@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2030年上车应用型/职业本科教职：远期岗位市场报告</title>
+<style>
+:root{
+  --ink:#1a1a1a; --paper:#faf9f6; --accent:#c8371e; --accent2:#0b4f8a;
+  --muted:#6b6b66; --line:#d8d5cd; --card:#ffffff;
+  --gold:#a8862c; --green:#1e6e4e;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--paper); color:var(--ink);
+  font-family:"Noto Serif SC","Source Han Serif SC","Songti SC","SimSun",Georgia,serif;
+  font-size:17px; line-height:1.9;
+  -webkit-font-smoothing:antialiased;
+}
+.sans{font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(20px,5vw,64px)}
+
+/* ---------- masthead ---------- */
+header{border-bottom:3px solid var(--ink);padding:72px 0 48px}
+.kicker{font-size:13px;letter-spacing:.4em;text-transform:uppercase;color:var(--accent);font-family:"PingFang SC",sans-serif;margin-bottom:24px}
+h1{font-size:clamp(38px,6vw,72px);line-height:1.15;font-weight:900;letter-spacing:.02em;max-width:20ch}
+.deck{margin-top:32px;font-size:19px;color:var(--muted);max-width:44ch;border-left:3px solid var(--accent);padding-left:20px}
+.meta-row{margin-top:40px;display:flex;gap:40px;font-family:"PingFang SC",sans-serif;font-size:13px;color:var(--muted);letter-spacing:.15em}
+.meta-row b{color:var(--ink)}
+
+/* ---------- section chrome ---------- */
+section{padding:96px 0 32px}
+.sec-no{font-family:Georgia,serif;font-size:88px;font-weight:900;color:transparent;-webkit-text-stroke:1.5px var(--line);line-height:1;user-select:none}
+h2{font-size:clamp(28px,3.6vw,44px);font-weight:900;margin:-30px 0 12px;line-height:1.25}
+.sec-sub{color:var(--muted);font-size:16px;margin-bottom:56px;font-family:"PingFang SC",sans-serif}
+.rule{height:1px;background:var(--line);margin:48px 0}
+
+/* ---------- pro/con cards ---------- */
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+.cmp-card{background:var(--card);border:1px solid var(--line);padding:44px 40px;transition:transform .35s ease,box-shadow .35s ease}
+.cmp-card:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(0,0,0,.08)}
+.cmp-card.good{border-top:6px solid var(--green)}
+.cmp-card.bad{border-top:6px solid var(--accent)}
+.cmp-tag{font-family:"PingFang SC",sans-serif;font-size:13px;letter-spacing:.3em;margin-bottom:18px}
+.good .cmp-tag{color:var(--green)} .bad .cmp-tag{color:var(--accent)}
+.cmp-card h3{font-size:24px;font-weight:900;margin-bottom:24px}
+.cmp-card ul{list-style:none}
+.cmp-card li{padding:14px 0 14px 26px;position:relative;border-bottom:1px dashed var(--line);font-size:16px;line-height:1.8}
+.cmp-card li:last-child{border-bottom:none}
+.good li::before{content:"＋";position:absolute;left:0;color:var(--green);font-weight:700}
+.bad li::before{content:"－";position:absolute;left:0;color:var(--accent);font-weight:700}
+.cmp-note{margin-top:20px;font-size:14px;color:var(--muted)}
+.tight-rank{display:inline-block;background:#f2efe8;padding:2px 10px;font-family:"PingFang SC",sans-serif;font-size:14px}
+.special{margin-top:32px;background:var(--ink);color:var(--paper);padding:32px 40px;transition:background .3s}
+.special:hover{background:#000}
+.special .cmp-tag{color:var(--gold)}
+.special p{font-size:17px;line-height:2}
+
+/* ---------- three layers ---------- */
+.layers{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-bottom:56px}
+.layer{background:var(--card);border:1px solid var(--line);padding:36px 30px;transition:transform .3s,box-shadow .3s}
+.layer:hover{transform:translateY(-5px);box-shadow:0 14px 30px rgba(0,0,0,.07)}
+.layer .no{font-family:Georgia,serif;font-size:44px;font-weight:900;color:var(--accent2);line-height:1}
+.layer h4{font-size:19px;font-weight:900;margin:16px 0 12px}
+.layer p{font-size:15px;color:#3c3c38;line-height:1.9}
+.valve{border-left:5px solid var(--accent2);padding:20px 28px;background:#eef3f8;font-size:16px;line-height:2}
+
+/* ---------- filter wall ---------- */
+.filter-bar{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:36px}
+.fbtn{font-family:"PingFang SC",sans-serif;font-size:14px;letter-spacing:.1em;padding:9px 22px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;transition:all .25s}
+.fbtn:hover{background:var(--ink);color:var(--paper)}
+.fbtn.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:24px}
+.school{background:var(--card);border:1px solid var(--line);padding:30px 28px;position:relative;transition:transform .3s,box-shadow .3s,opacity .4s}
+.school:hover{transform:translateY(-5px);box-shadow:0 14px 32px rgba(0,0,0,.08)}
+.school h4{font-size:20px;font-weight:900;margin-bottom:6px}
+.school .type{display:inline-block;font-family:"PingFang SC",sans-serif;font-size:12px;letter-spacing:.2em;padding:3px 12px;margin-bottom:16px}
+.type.zb{background:#e8f0ea;color:var(--green)}
+.type.yy{background:#e8eef5;color:var(--accent2)}
+.type.mb{background:#f3ece0;color:var(--gold)}
+.type.dl{background:#f5e8e6;color:var(--accent)}
+.school dl{font-size:14.5px;line-height:1.9;color:#3c3c38}
+.school dt{font-weight:700;color:var(--ink);margin-top:8px;font-family:"PingFang SC",sans-serif;font-size:13.5px}
+.school dd{margin-left:0}
+.school a{color:var(--accent2);text-decoration:none;border-bottom:1px dotted var(--accent2)}
+.school a:hover{color:var(--accent)}
+.hidden{display:none}
+
+/* ---------- risk sidebar ---------- */
+.risk-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:start}
+.risk-main p{margin-bottom:24px;font-size:16.5px;line-height:2}
+.risk-main b{background:linear-gradient(transparent 60%,#f5d9a8 60%)}
+aside.risk{background:#fdf6ec;border:1.5px solid #e3c9a0;border-top:6px solid var(--gold);padding:36px 32px;position:sticky;top:32px}
+aside.risk h3{font-size:22px;font-weight:900;color:#7a5b12;margin-bottom:8px}
+aside.risk .sub{font-family:"PingFang SC",sans-serif;font-size:13px;letter-spacing:.2em;color:#9a7b30;margin-bottom:24px}
+aside.risk li{list-style:none;padding:12px 0 12px 24px;border-bottom:1px dashed #e3c9a0;font-size:15px;line-height:1.9;position:relative}
+aside.risk li::before{content:"⚠";position:absolute;left:0;color:var(--gold)}
+.verdict{margin-top:24px;background:var(--ink);color:var(--paper);padding:16px 20px;font-size:14.5px;line-height:1.9}
+aside.risk cite{display:block;margin-top:16px;font-size:12.5px;font-style:normal;color:#9a7b30;line-height:1.8}
+aside.risk cite a{color:inherit}
+
+/* ---------- pull quote ---------- */
+.pull{padding:110px 0;text-align:center}
+.pull blockquote{font-size:clamp(26px,4vw,46px);font-weight:900;line-height:1.6;max-width:24ch;margin:0 auto}
+.pull .em-stock{color:var(--accent)} .pull .em-util{color:var(--accent2)}
+.pull cite{display:block;margin-top:32px;font-style:normal;font-family:"PingFang SC",sans-serif;font-size:14px;letter-spacing:.25em;color:var(--muted)}
+.pull blockquote span{opacity:0;transform:translateY(20px);transition:opacity .8s ease,transform .8s ease;display:inline-block}
+.pull blockquote span.on{opacity:1;transform:none}
+
+/* ---------- timeline ---------- */
+.timeline{position:relative;max-width:820px;margin:0 auto;padding-left:56px}
+.timeline::before{content:"";position:absolute;left:18px;top:0;bottom:0;width:2px;background:var(--line)}
+.tl-item{position:relative;padding:0 0 88px 0;opacity:0;transform:translateY(36px);transition:opacity .7s ease,transform .7s ease}
+.tl-item.on{opacity:1;transform:none}
+.tl-item::before{content:"";position:absolute;left:-45px;top:10px;width:16px;height:16px;background:var(--paper);border:3px solid var(--accent);border-radius:50%}
+.tl-item.gold::before{border-color:var(--gold)} .tl-item.blue::before{border-color:var(--accent2)}
+.tl-years{font-family:Georgia,serif;font-size:15px;letter-spacing:.2em;color:var(--muted);margin-bottom:6px}
+.tl-item h3{font-size:27px;font-weight:900;margin-bottom:20px}
+.tl-item p{font-size:16.5px;line-height:2.05;margin-bottom:16px;max-width:64ch}
+.tl-item b{background:linear-gradient(transparent 62%,#f5d9a8 62%)}
+.tl-card{background:var(--card);border:1px solid var(--line);padding:28px 30px;margin-bottom:16px;transition:box-shadow .3s}
+.tl-card:hover{box-shadow:0 10px 24px rgba(0,0,0,.06)}
+.tl-tag{display:inline-block;font-family:"PingFang SC",sans-serif;font-size:12.5px;letter-spacing:.2em;padding:3px 12px;background:#f2efe8;margin-bottom:10px}
+.cut-list li{list-style:none;counter-increment:cut;padding:10px 0 10px 40px;position:relative;font-size:15.5px;line-height:1.9;border-bottom:1px dashed var(--line)}
+.cut-list{counter-reset:cut}
+.cut-list li::before{content:counter(cut);position:absolute;left:0;top:12px;font-family:Georgia,serif;font-size:22px;font-weight:900;color:var(--accent)}
+.iron-list li{list-style:none;padding:10px 0 10px 26px;position:relative;font-size:15.5px;line-height:1.9;border-bottom:1px dashed var(--line)}
+.iron-list li::before{content:"◆";position:absolute;left:0;color:var(--green);font-size:12px;top:16px}
+
+/* ---------- sources / footer ---------- */
+.sources{padding:64px 0;border-top:3px solid var(--ink)}
+.sources h2{font-size:20px;margin-bottom:24px}
+.sources ul{columns:2;column-gap:48px;font-size:13.5px;line-height:2;color:var(--muted)}
+.sources a{color:var(--accent2);text-decoration:none;border-bottom:1px dotted}
+.audit{padding:0 0 80px}
+.audit-box{background:#f2f0ea;border:1px solid var(--line);padding:32px 36px;font-size:14px;line-height:2;color:#4a4a45}
+.audit-box b{color:var(--ink)}
+footer{border-top:1px solid var(--line);padding:28px 0;font-family:"PingFang SC",sans-serif;font-size:12.5px;color:var(--muted);letter-spacing:.15em}
+
+@media(max-width:860px){
+  .compare,.risk-grid,.layers{grid-template-columns:1fr}
+  aside.risk{position:static}
+  .timeline{padding-left:40px}
+  .timeline::before{left:10px}
+  .tl-item::before{left:-37px}
+  .sources ul{columns:1}
+}
+</style>
+<style id="book-toc-pill">.book-toc{position:fixed;right:16px;bottom:16px;z-index:2147483000;font:500 13px/1.4 "Noto Serif SC","Songti SC","SimSun",serif;letter-spacing:.14em;color:#f4ecd8;background:rgba(24,22,20,.78);border:1px solid rgba(244,236,216,.28);border-radius:999px;padding:8px 15px 8px 13px;text-decoration:none;box-shadow:0 2px 10px rgba(0,0,0,.22);backdrop-filter:blur(4px);transition:opacity .2s}.book-toc:hover{background:rgba(24,22,20,.95);color:#fff}@media print{.book-toc{display:none}}</style>
+</head>
+<body>
+
+<header class="wrap">
+  <p class="kicker">岗位市场 · 特刊 · Report Ⅲ</p>
+  <h1>2030年上车应用型/职业本科教职<br>一份远期岗位市场报告</h1>
+  <p class="deck">写给正在考虑约2030年前后以博士身份应聘应用型本科/职业本科教师的人。本文只讲岗位市场本身，不讨论个人学历路径。</p>
+  <div class="meta-row">
+    <span>视角 <b>2026年10月</b></span>
+    <span>覆盖 <b>岗位增量 · 编制形态 · 待遇 · 2035-2050推演</b></span>
+    <span>性质 <b>数据忠实原文</b></span>
+  </div>
+</header>
+
+<main class="wrap">
+
+<!-- 01 增量 -->
+<section id="s1">
+  <div class="sec-no">01</div>
+  <h2>岗位从哪冒出来：三层增量，一个阀门</h2>
+  <p class="sec-sub">升本潮、置换潮、补贴潮——全部经由"师资达标"这个阀门放行。</p>
+
+  <div class="layers">
+    <div class="layer"><div class="no">Ⅰ</div><h4>职业本科大扩容</h4>
+      <p>最大的岗位来源。2026年3月20日教育部一次性发函设立15所职业本科大学（12所公办：天津职业大学、襄阳职业技术大学、江苏建筑职业技术大学、河南工业职业技术大学、日照职业技术大学等；3所民办），全国职业本科达102所。仅三个月后的6月16日再次发函同意设立22所，且22所<b>全部为公办</b>。至此全国职业本科124所（公办97、民办27）——2024年9月这个数字还只有51所，两年翻了一倍多。</p></div>
+    <div class="layer"><div class="no">Ⅱ</div><h4>存量应用型置换</h4>
+      <p>老牌应用型本科退休潮 + 学科上新（AI、集成电路、智能制造）带来持续补充招聘。</p></div>
+    <div class="layer"><div class="no">Ⅲ</div><h4>地方人才政策加码</h4>
+      <p>苏北放量：宿迁、徐州、盐城、淮安，以及山东、河南、安徽的新升格职本。苏南名额更多但单人补贴更低。</p></div>
+  </div>
+
+  <div class="valve"><b>阀门机制：</b>每一所新升格学校都要在升本前后的"师资达标"窗口期突击补博士——本科设置标准对生师比、博士占比、高级职称比例有硬性红线，这就是2026年招聘公告井喷的直接原因。到2030年前后，按"新双高"高职院校继续升本的节奏，"升本补师"需求仍会延续，但节奏会比2025-2027放缓。</div>
+
+  <div class="rule"></div>
+  <p style="font-size:16.5px;line-height:2;margin-bottom:24px"><b>地方补贴的真实构成——"苏北补贴70-80万"的来源：</b><span class="tight-rank">校待遇 ＋ 市购房券 ＋ 省级人才项目</span> 三层叠加。以2026年9月<a href="http://m.offcn.com/jiaoshi/2026/0929/824423.html" style="color:var(--accent2)">宿迁学院江苏省人才招聘27人公告</a>为例：宿迁市为全职引进40岁以下博士提供30万购房券，世界前100高校毕业再叠加80万科研补贴；副高以上购房券15-30万；市级人才计划资助50-500万。相比之下，<a href="https://career.hebut.edu.cn/correcruit/content/id/80288.html" style="color:var(--accent2)">无锡职业技术大学</a>2026年招30名博士（机械/机电/计算机/电信/能动等工科岗16个，纳入编制管理），主打"编制＋平台"而非现金；苏州城市学院走"团队制＋一人一议"。</p>
+</section>
+
+<!-- filter wall -->
+<section id="wall">
+  <div class="sec-no">01½</div>
+  <h2>12所招聘样本：可筛选卡片墙</h2>
+  <p class="sec-sub">按学校类型筛选。数据忠实原文，细节以各公告为准。</p>
+
+  <div class="filter-bar" id="filterBar">
+    <button class="fbtn active" data-f="all">全部 (12)</button>
+    <button class="fbtn" data-f="zb">公办职业本科</button>
+    <button class="fbtn" data-f="yy">公办应用型本科</button>
+    <button class="fbtn" data-f="mb">民办</button>
+    <button class="fbtn" data-f="dl">独立学院</button>
+  </div>
+
+  <div class="wall" id="wallGrid">
+    <div class="school" data-t="zb"><h4>无锡职业技术大学</h4><span class="type zb">公办职本</span>
+      <dl><dt>2026招聘</dt><dd>30名博士，纳入编制管理；工科16、经管商贸艺术10、基础理学/社科/外语/中文8。年龄卡38岁。</dd>
+      <dt>打法</dt><dd>主打"编制＋平台"而非现金。<a href="https://career.hebut.edu.cn/correcruit/content/id/80288.html">公告</a></dd></dl></div>
+    <div class="school" data-t="zb"><h4>温州职业技术大学</h4><span class="type zb">公办职本</span>
+      <dl><dt>2026引进</dt><dd>25名博士，纳入事业单位报备员额内管理；智能制造4、AI学院5、瑞安＋永嘉7，工科约占3/4。<a href="https://www.webvpn.wzvtc.cn/show/8/28511.html">公告</a></dd></dl></div>
+    <div class="school" data-t="zb"><h4>深圳职业技术大学</h4><span class="type zb">公办职本</span>
+      <dl><dt>2026第二批</dt><dd>滚动招聘31岗，列集成电路/AI/电子通信学院；天线、通信雷达等工程经历优先。分选聘岗与公开招考岗，头部设首聘期协议。<a href="https://www.gaoxiaojob.com/announcement/detail/434382.html">公告</a></dd></dl></div>
+    <div class="school" data-t="zb"><h4>顺德职业技术大学</h4><span class="type zb">公办职本</span>
+      <dl><dt>帽子人才</dt><dd>"顺峰学者"开到百万级——但那是帽子人才赛道，非常规博士岗。</dd></dl></div>
+    <div class="school" data-t="zb"><h4>天津职业大学</h4><span class="type zb">公办职本</span>
+      <dl><dt>2026升格</dt><dd>3月20日教育部发函设立的15所职业本科大学之一（12所公办）。</dd></dl></div>
+    <div class="school" data-t="zb"><h4>襄阳职业技术大学</h4><span class="type zb">公办职本</span>
+      <dl><dt>2026升格</dt><dd>同批15所之一，升本前后进入"师资达标"窗口期。</dd></dl></div>
+    <div class="school" data-t="zb"><h4>江苏建筑职业技术大学</h4><span class="type zb">公办职本</span>
+      <dl><dt>2026升格</dt><dd>同批15所之一。</dd></dl></div>
+    <div class="school" data-t="zb"><h4>河南工业职业技术大学</h4><span class="type zb">公办职本</span>
+      <dl><dt>2026升格</dt><dd>同批15所之一。</dd></dl></div>
+    <div class="school" data-t="zb"><h4>日照职业技术大学</h4><span class="type zb">公办职本</span>
+      <dl><dt>2026升格</dt><dd>同批15所之一。6月第二批22所全部为公办。</dd></dl></div>
+    <div class="school" data-t="yy"><h4>宿迁学院</h4><span class="type yy">公办应用型</span>
+      <dl><dt>2026招聘</dt><dd>江苏省平台27人；市购房券30万（40岁以下博士）＋世界前100叠加80万＋市级计划50-500万。青年英才卡35岁；"3年企业项目管理/技术主管经历＋博士或正高"单开赛道。<a href="http://m.offcn.com/jiaoshi/2026/0929/824423.html">公告</a></dd></dl></div>
+    <div class="school" data-t="yy"><h4>苏州城市学院</h4><span class="type yy">公办应用型</span>
+      <dl><dt>2026领军/拔尖</dt><dd>苏南名额多但单人补贴更低，走"团队制＋一人一议"。</dd></dl></div>
+    <div class="school" data-t="mb"><h4>广东工商职业技术大学</h4><span class="type mb">民办</span>
+      <dl><dt>用人形式</dt><dd>纯劳动合同制，无编制兜底，15-25万。</dd></dl></div>
+  </div>
+</section>
+
+<!-- 02 pro/con -->
+<section id="s2">
+  <div class="sec-no">02</div>
+  <h2>什么博士抢手，什么博士没人要</h2>
+  <p class="sec-sub">看2026年真实公告的需求表：温州职大25人、无锡职大30人、深职大31岗——工科约占3/4。</p>
+
+  <div class="compare">
+    <div class="cmp-card good">
+      <p class="cmp-tag">HOT · 供不应求</p>
+      <h3>抢手的博士</h3>
+      <ul>
+        <li><b>"工科博士＋企业/工程经历＋能开实训课"的复合体</b>——三个条件同时满足才有溢价。</li>
+        <li>紧俏排序大致是：<span class="tight-rank">集成电路 ≈ AI/软件 ＞ 电气/控制/机械 ≈ 新能源 ＞ 电子信息</span>。</li>
+        <li>温州职大2026引进25名博士：智能制造学院4人（电气、控制、集成电路、智能科学等）、人工智能学院5人、瑞安＋永嘉学院7人（仍是机/电/计/软件），工科约占3/4；文科只有马院2人（限中共党员）、应用经济学1人、教育学/公共管理学1人。</li>
+        <li>深职大2026第二批滚动招聘31岗，明确列出集成电路、人工智能、电子与通信学院，写明"有生物医学工程、医疗电子、通信雷达、阵列天线、相控阵天线、超表面天线等相关工作经历的优先"。</li>
+      </ul>
+    </div>
+    <div class="cmp-card bad">
+      <p class="cmp-tag">COLD · 供需倒挂</p>
+      <h3>没人要的博士</h3>
+      <ul>
+        <li><b>纯理论文科博士</b>：中文、外语、教育学供需严重倒挂。</li>
+        <li><b>方向与该校专业群不对口的博士</b>：职业本科按"专业群"招人，不在群内的方向连投递入口都没有。无锡职大30个博士岗里工科16个、经管商贸艺术10个，基础理学/社科/外语/中文类只有8个，且明确"学校相关学科急需的才作为博士师资聘用"。</li>
+        <li><b>超龄者</b>：普遍卡35-38岁——无锡职大卡38岁，宿迁青年英才卡35岁。</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="special">
+    <p class="cmp-tag sans">SPECIAL · 特殊抢手货</p>
+    <p><b>"高水平应用型人才"通道</b>——宿迁学院公告明确"3年以上大中型企业项目管理或技术主管经历＋博士学位或正高职称"。学校已经在为产业人才单开赛道，<b>不必卷论文</b>。</p>
+  </div>
+</section>
+
+<!-- 03 编制 -->
+<section id="s3">
+  <div class="sec-no">03</div>
+  <h2>编制在回潮，但都是"带钩子的编制"</h2>
+  <p class="sec-sub">公办仍以事业编制（或备案制/员额制）为主——这是与研究型大学最大的区别。</p>
+
+  <div class="risk-grid">
+    <div class="risk-main">
+      <p><b>用人形式格局（2026年观察）：</b>无锡职大30个博士岗全部"纳入编制管理"；温州职大25人"纳入事业单位报备员额内管理"；宿迁学院走省属事业单位公开招聘平台；深职大分"选聘岗（博士/副高）"与"公开招考岗（硕士）"。民办本科（如广东工商职业技术大学）是纯劳动合同制。</p>
+      <p>大致估计：公办新进博士中<b>七成以上有编或员额</b>，预聘长聘主要在头部（深职大等对高端人才设首聘期协议）；民办全是合同制。</p>
+      <p><b>"非升即走"尚未大规模蔓延到应用型</b>——因为它们的KPI是教学＋产教融合而非论文。但苗子已经出现：安家费/人才待遇普遍通过《高层次人才引进协议》与首聘期考核绑定，"考核不合格追回＋解聘"条款正在把准预聘制的实质带进来。右侧是真实发生的司法后果。</p>
+      <p><b>"双师型"在面试中实际怎么考：</b>政策硬指标是2030年职业院校专业课教师中双师型占比不低于65%。实际操作中，面试除试讲外通常加一环"实践能力考核"：现场操作设备/调试程序/拆解真实工程案例，追问企业项目细节（负责什么模块、怎么解决某故障）。技能等级证书（技师/高级工程师）、发明专利、横向项目合同是硬通货——<b>纯论文好的博士在这一环节最容易露馅</b>。</p>
+    </div>
+    <aside class="risk">
+      <h3>安家费的坑</h3>
+      <p class="sub sans">RISK NOTICE · 有真实判例</p>
+      <ul>
+        <li>总额30-60万拆成5-10年分期、与C刊/国自然/年度考核挂钩、税前缩水、"合同写55万入职只发15万"。</li>
+        <li>服务期普遍5-8年，未满离职<b>全额返还＋违约金</b>。</li>
+        <li>首聘期不合格"已发的也要退"——业内戏称<b>"学术贷"</b>。</li>
+        <li>市里购房券另有服务期，离职要吐回去。</li>
+      </ul>
+      <div class="verdict"><b>重庆判例（司法层面真实执行）：</b>重庆五中院2025年度典型案例中，教师在职读博未按期返岗，被判返还资助金18万元＋协议违约金10万元＋聘用合同违约金，二审维持。判例导向明确：服务期与返还条款，法院认。</div>
+      <cite>来源：消失的高校安家费（搜狐/老简说事2026-08）；财新博客《从"橄榄枝"到"学术贷"》；重庆五中院刘某诉重庆某学院人事争议案</cite>
+    </aside>
+  </div>
+</section>
+
+<!-- pull quote -->
+<div class="pull">
+  <blockquote>
+    <span>这不是一个会暴跌的资产，</span><br>
+    <span>是一个从</span><span class="em-stock">"成长股"</span><span>转</span><span class="em-util">"公用事业股"</span><span>的资产。</span>
+  </blockquote>
+  <cite>—— 2030上车的20年剧本 · 终局判断</cite>
+</div>
+
+<!-- 04 待遇 -->
+<section id="s4">
+  <div class="sec-no">04</div>
+  <h2>待遇与性价比：比工业界低，但2030年差距未必扩大</h2>
+  <p class="sec-sub">现金口径输一半，总账口径未必输。</p>
+  <div class="layers" style="grid-template-columns:repeat(3,1fr)">
+    <div class="layer"><div class="no" style="color:var(--gold)">A</div><h4>苏北/中西部新升本</h4><p>综合15-25万（含安家费摊销后更高，宿迁三层叠加首年可破40万，<b>但大半是纸面</b>）。</p></div>
+    <div class="layer"><div class="no" style="color:var(--accent2)">B</div><h4>苏浙粤头部职本</h4><p>25-40万（深职大等可到50万+；顺德职大"顺峰学者"开到百万级，但那是帽子人才）。公积金苏浙粤普遍双边3000-5000+/月，是隐性大头。</p></div>
+    <div class="layer"><div class="no" style="color:var(--accent)">C</div><h4>民办</h4><p>15-25万但无编制兜底。横向项目提成是应用型特有的增收口：给本地中小厂做技改、培训、认证，能力强者年增收5-20万——研究型大学比不了的"地缘生意"。</p></div>
+  </div>
+  <div class="valve"><b>对比工业界：</b>同专业（集成电路/AI）应届博士在企业普遍40-70万总包起薪，高校现金口径普遍只有其一半到三分之二。但算总账：企业是35岁焦虑＋期权缩水＋裁员风险，高校是低薪＋长复利＋稳定。<b>2030年走向判断：</b>AI/集成电路等热门工科的校企差距大概率继续拉大（企业端涨幅更猛），高校对这类博士的议价方式会从现金转向"编制＋低竞争＋副业空间"；而机械、土木、传统电子等专业的企业薪资趋平甚至收缩，届时高校待遇的相对吸引力对这类博士反而<b>上升</b>。也就是说：<b>热门专业博士进高校的"牺牲感"变大，冷门工科博士进高校的"性价比"变高。</b></div>
+</section>
+
+<!-- 05 timeline -->
+<section id="s5">
+  <div class="sec-no">05</div>
+  <h2>"2030上车"的20年剧本</h2>
+  <p class="sec-sub">直白版推演：黄金五年 → 分化 → 收缩。向下滚动，逐幕展开。</p>
+
+  <div class="timeline">
+    <div class="tl-item gold" data-tl>
+      <p class="tl-years">2030 — 2035</p>
+      <h3>黄金五年</h3>
+      <div class="tl-card">
+        <span class="tl-tag sans">窗口期</span>
+        <p>升本扩容末期、生源未减，<b>35-40岁评上副高</b>，拿横向、攒双师证书，收入小高峰。这是整个20年剧本里唯一一段"攻城"的时间——之后所有剧本，都由这五年攒下的筹码决定。</p>
+      </div>
+    </div>
+
+    <div class="tl-item blue" data-tl>
+      <p class="tl-years">2035 — 2040</p>
+      <h3>分化</h3>
+      <div class="tl-card">
+        <span class="tl-tag sans">生源拐点</span>
+        <p><b>高考报名人数约2035年达峰</b>（对应2017年后出生人口近乎腰斩的人口结构），2038年前后高校新生开始锐减。所在职本若已站稳（有稳定财政、专业群对接本地产业），日子照过；弱势院校开始合并重组。</p>
+      </div>
+      <div class="tl-card">
+        <span class="tl-tag sans">策略</span>
+        <p>要做的是<b>绑定专业群而非绑学校</b>。</p>
+      </div>
+    </div>
+
+    <div class="tl-item" data-tl>
+      <p class="tl-years">2040 — 2050</p>
+      <h3>收缩期</h3>
+      <div class="tl-card">
+        <span class="tl-tag sans">深度洗牌</span>
+        <p>2040年代进入深度洗牌，数百所高校面临关停并转。课时被AI工具和生师比上调摊薄，编制内大概率以"转岗培训岗/社会服务岗/提早退"<b>软着陆</b>；真正出局的是编外者与弱校——民办和弱地方院校可能直接倒闭清算。</p>
+      </div>
+      <div class="tl-card">
+        <span class="tl-tag sans">先砍什么（按历史顺序）</span>
+        <ul class="cut-list">
+          <li>不续聘的先动<b>编外合同工/项目制人员</b>（现在招聘公告里已大量出现"项目制（非事业编制）"岗位，这就是缓冲垫）。</li>
+          <li>砍<b>辅修专业、就业率低的边缘专业</b>（2025-2026年本科专业裁撤潮已在文科和低就业工科先行）。</li>
+          <li>砍<b>行政和教辅外包</b>。</li>
+          <li>最后才动编制内教师——方式不是直接开除，而是"转岗分流"：派去社会培训、继续教育、校企合作岗，以及提前退休、待岗降薪。</li>
+        </ul>
+      </div>
+      <div class="tl-card">
+        <span class="tl-tag sans" style="background:#e8f0ea;color:var(--green)">相对铁的岗位</span>
+        <ul class="iron-list">
+          <li>紧缺工科实训教师——机器换人越快，越需要会带实训的人。</li>
+          <li><b>产教融合项目负责人</b>——能拉来企业订单、横向经费、共建产业学院的人，学校越缺生源越要把他供着。</li>
+          <li>双师型且持证的稀缺技能教师。</li>
+          <li>承担"职教出海"/社会培训创收的教师。</li>
+        </ul>
+        <p style="margin-top:16px;font-size:15px;color:var(--muted)">最脆的是：纯基础课、纯理论文科、以及"只有论文没有本事"的博士——<b>2030年上车时是什么人，决定了2038年是"主力"还是"分流对象"。</b></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<div class="pull" style="padding:80px 0">
+  <blockquote style="font-size:clamp(20px,2.6vw,30px);max-width:34ch">
+    <span>2030年上车要接受上限不高，但要挑对学校（公办、双高、专业贴产业）和专业（紧缺工科＋能做横向）。这个职业能给出的承诺就是——</span><br><br>
+    <span>"2035年后仍有一份体面、可控、有副业空间的稳定收入"，</span><br>
+    <span>仅此而已，<span class="em-stock">也值回票价</span>。</span>
+  </blockquote>
+</div>
+
+<section class="wrap sources">
+  <h2>主要信息来源</h2>
+  <ul>
+    <li><a href="https://www.eol.cn/news/yaowen/202603/t20260322_2723612.shtml">教育部15所职业本科获批（教育在线2026-03）</a></li>
+    <li><a href="https://zhijiao.eol.cn/detail/2026/06/16/1781603474_28009.html">22所职业本科获批（教育在线2026-06）</a></li>
+    <li><a href="http://m.offcn.com/jiaoshi/2026/0929/824423.html">宿迁学院2026招聘公告</a></li>
+    <li><a href="https://career.hebut.edu.cn/correcruit/content/id/80288.html">无锡职业技术大学2026人才招聘</a></li>
+    <li><a href="https://www.webvpn.wzvtc.cn/show/8/28511.html">温州职业技术大学2026紧缺人才引进</a></li>
+    <li><a href="https://www.gaoxiaojob.com/announcement/detail/434382.html">深圳职业技术大学2026第二批滚动招聘</a></li>
+    <li><a href="http://cq5zy.cqfygzfw.gov.cn/article/detail/2026/03/id/9220051.shtml">重庆五中院人事争议典型案例</a></li>
+    <li><a href="https://m.sohu.com/a/1057582842_121897422">消失的高校安家费（搜狐2026-08）</a></li>
+    <li><a href="https://m.sohu.com/a/820173035_214420">生源危机下的高职教师（聚焦职教）</a></li>
+  </ul>
+</section>
+
+<section class="wrap audit">
+  <div class="audit-box">
+    <b>审计附注（核验）：</b>硬数据：职本51→102→124所的时间线（教育部发函可查）、宿迁/无锡/温州/深职大公告细节、重庆五中院判例。合理估计：公办新进博士七成有编或员额、"三层叠加首年破40万但大半纸面"——方向可靠；"高考报名2035年达峰"与统计公报口径（学龄人口2032达峰）存在口径差（报名人数含复读与职教分流延迟），取保守区间即可，不影响判决。与报告2交叉验证：两份报告独立得出"2030年前是窗口、2032后恶化"，互证成立；报告2判"合同工化是基准情形"，本报告判"从成长股转公用事业股"——不矛盾，前者说的是身份，后者说的是收入曲线。
+  </div>
+</section>
+
+<footer class="wrap">岗位市场特刊 · 报告Ⅲ · 2030上车应用型职本的远期剧本 · 2026年10月视角</footer>
+
+<script>
+// filter wall (kept minimal: type filter demo data mirrors正文样本)
+// filter wall
+const fbar=document.getElementById('filterBar');
+if(fbar){
+  fbar.addEventListener('click',e=>{
+    const b=e.target.closest('.fbtn'); if(!b) return;
+    fbar.querySelectorAll('.fbtn').forEach(x=>x.classList.remove('active'));
+    b.classList.add('active');
+    const f=b.dataset.f;
+    document.querySelectorAll('#wallGrid .school').forEach(c=>{
+      c.classList.toggle('hidden', f!=='all' && c.dataset.t!==f);
+    });
+  });
+}
+
+// scroll-triggered fade-in
+const io = new IntersectionObserver((es)=>{
+  es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('on'); io.unobserve(e.target);} });
+},{threshold:0.18});
+document.querySelectorAll('[data-tl]').forEach(el=>io.observe(el));
+
+// pull-quote word-by-word reveal
+const pq = document.querySelectorAll('.pull blockquote span');
+const io2 = new IntersectionObserver((es)=>{
+  es.forEach(e=>{
+    if(e.isIntersecting){
+      pq.forEach((s,i)=>setTimeout(()=>s.classList.add('on'), i*140));
+      io2.unobserve(e.target);
+    }
+  });
+},{threshold:0.3});
+document.querySelectorAll('.pull').forEach(el=>io2.observe(el));
+</script>
+<a class="book-toc" href="./index.html" aria-label="返回目录">← 目录</a>
+</body>
+</html>

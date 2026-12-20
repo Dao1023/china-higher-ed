@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>报告5 · AI冲击：科研、就业、大学、教育与最终归宿</title>
+<style>
+:root{
+  --bg:#0b0e13;
+  --bg2:#11151d;
+  --panel:#151a24;
+  --panel2:#1a2030;
+  --line:#2a3142;
+  --txt:#e8ecf3;
+  --txt2:#9aa5b8;
+  --txt3:#6b7688;
+  --acc:#e8b64c;       /* 琥珀：拆墙机/强调 */
+  --acc2:#4ecdc4;      /* 青：变贵/抗性 */
+  --red:#e5604c;       /* 消失/危险 */
+  --grad-a:#1b2a3f;
+  --grad-b:#122c33;
+  font-size:16px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--txt);
+  font-family:"Noto Sans SC","Source Han Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+  line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+}
+::selection{background:rgba(232,182,76,.35);color:#fff}
+a{color:var(--acc);text-decoration:none;border-bottom:1px solid rgba(232,182,76,.35)}
+a:hover{border-bottom-color:var(--acc)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 28px}
+.narrow{max-width:820px;margin:0 auto;padding:0 28px}
+
+/* ---------- HERO ---------- */
+.hero{
+  position:relative;
+  min-height:92vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  overflow:hidden;
+  border-bottom:1px solid var(--line);
+}
+.hero::before{ /* 渐变叠层：仅装饰带，克制在视口局部 */
+  content:"";
+  position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 60% 45% at 78% 18%, rgba(78,205,196,.10), transparent 70%),
+    radial-gradient(ellipse 55% 40% at 15% 85%, rgba(232,182,76,.08), transparent 70%);
+  pointer-events:none;
+}
+.hero .grid-deco{
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(154,165,184,.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(154,165,184,.05) 1px, transparent 1px);
+  background-size:56px 56px;
+  mask-image:radial-gradient(ellipse 80% 70% at 50% 40%, #000 30%, transparent 75%);
+  pointer-events:none;
+}
+.kicker{
+  font-size:.82rem;letter-spacing:.35em;color:var(--acc);
+  text-transform:uppercase;margin-bottom:26px;font-weight:600;
+}
+.kicker::before{content:"";display:inline-block;width:34px;height:1px;background:var(--acc);vertical-align:middle;margin-right:14px}
+h1.mega{
+  font-size:clamp(2.4rem,6.2vw,4.6rem);
+  font-weight:900;line-height:1.22;letter-spacing:.01em;
+  margin-bottom:30px;
+}
+h1.mega .hl{color:var(--acc);position:relative}
+h1.mega .hl::after{
+  content:"";position:absolute;left:0;right:0;bottom:-6px;height:3px;
+  background:var(--acc);transform:scaleX(0);transform-origin:left;
+  animation:underline 1.1s .5s cubic-bezier(.7,0,.2,1) forwards;
+}
+@keyframes underline{to{transform:scaleX(1)}}
+.hero-sub{font-size:1.08rem;color:var(--txt2);max-width:720px;margin-bottom:14px}
+.hero-meta{font-size:.85rem;color:var(--txt3);margin-top:34px;display:flex;gap:26px;flex-wrap:wrap}
+.hero-meta span{display:flex;align-items:center;gap:8px}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--acc);flex:none}
+.scroll-hint{
+  position:absolute;bottom:34px;left:50%;transform:translateX(-50%);
+  color:var(--txt3);font-size:.78rem;letter-spacing:.25em;
+  animation:bob 2.2s ease-in-out infinite;
+}
+@keyframes bob{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,8px)}}
+
+/* ---------- 章节骨架 ---------- */
+section{padding:96px 0;border-bottom:1px solid var(--line);position:relative}
+.sec-tag{
+  font-size:.8rem;letter-spacing:.3em;color:var(--acc2);font-weight:700;margin-bottom:14px;
+}
+h2{font-size:clamp(1.6rem,3.2vw,2.3rem);font-weight:800;line-height:1.35;margin-bottom:18px}
+h3{font-size:1.15rem;font-weight:700;margin:34px 0 12px;color:var(--txt)}
+p.lead{color:var(--txt2);font-size:1rem;max-width:780px;margin-bottom:8px}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.25,.6,.3,1)}
+.reveal.in{opacity:1;transform:none}
+.badge{display:inline-block;font-size:.72rem;padding:3px 10px;border-radius:3px;letter-spacing:.06em;font-weight:600;white-space:nowrap}
+.b-hard{background:rgba(78,205,196,.14);color:var(--acc2);border:1px solid rgba(78,205,196,.3)}
+.b-model{background:rgba(232,182,76,.12);color:var(--acc);border:1px solid rgba(232,182,76,.3)}
+.b-est{background:rgba(154,165,184,.1);color:var(--txt2);border:1px solid var(--line)}
+
+/* ---------- 三堵墙 ---------- */
+.walls{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin:52px 0 20px}
+.wall{
+  position:relative;background:var(--panel);border:1px solid var(--line);
+  border-radius:10px;padding:30px 26px 26px;overflow:hidden;
+  transition:transform .45s cubic-bezier(.25,.6,.3,1), border-color .45s, background .45s;
+  cursor:pointer;min-height:290px;display:flex;flex-direction:column;
+}
+.wall:hover{transform:translateY(-6px);border-color:rgba(232,182,76,.5)}
+.wall .num{
+  font-size:.78rem;letter-spacing:.25em;color:var(--txt3);margin-bottom:14px;font-weight:700;
+}
+.wall h4{font-size:1.3rem;font-weight:800;margin-bottom:6px}
+.wall .sub{font-size:.82rem;color:var(--acc2);margin-bottom:18px}
+.wall p{font-size:.9rem;color:var(--txt2);flex:1}
+.wall .bricks{
+  height:8px;margin-top:20px;display:flex;gap:4px;
+}
+.wall .bricks i{flex:1;background:var(--line);border-radius:1px;transition:background .3s}
+.wall.demolished{border-color:rgba(229,96,76,.45);background:#181218}
+.wall.demolished .bricks i{background:transparent;animation:crumble .5s ease forwards}
+.wall.demolished .bricks i:nth-child(2n){animation-delay:.08s}
+.wall.demolished .bricks i:nth-child(3n){animation-delay:.16s}
+@keyframes crumble{60%{transform:translateY(4px);opacity:.6}100%{transform:translateY(10px);opacity:0}}
+.wall .state{
+  margin-top:16px;font-size:.78rem;letter-spacing:.15em;color:var(--txt3);
+  display:flex;justify-content:space-between;align-items:center;
+}
+.wall.demolished .state{color:var(--red)}
+.walls-cta{font-size:.85rem;color:var(--txt3);margin-top:8px}
+.walls-cta b{color:var(--acc);font-weight:600}
+.walls-verdict{
+  margin-top:44px;background:var(--panel2);border-left:3px solid var(--acc);
+  padding:26px 30px;border-radius:0 8px 8px 0;font-size:.98rem;color:var(--txt);
+}
+.walls-verdict b{color:var(--acc)}
+
+/* ---------- 判断大卡 ---------- */
+.judges{display:grid;gap:30px;margin-top:48px}
+.judge{
+  position:relative;background:var(--panel);border:1px solid var(--line);
+  border-radius:12px;padding:40px 42px 34px 116px;overflow:hidden;
+  transition:border-color .4s, transform .4s;
+}
+.judge:hover{border-color:rgba(232,182,76,.55);transform:translateY(-3px)}
+.judge .bignum{
+  position:absolute;left:34px;top:36px;
+  font-size:3.6rem;font-weight:900;line-height:1;color:transparent;
+  -webkit-text-stroke:1.5px var(--acc);opacity:.85;
+}
+.judge h4{font-size:1.18rem;font-weight:800;margin-bottom:12px;line-height:1.5}
+.judge h4 em{color:var(--acc);font-style:normal}
+.judge p{font-size:.93rem;color:var(--txt2)}
+.judge .tags{margin-top:16px;display:flex;gap:8px;flex-wrap:wrap}
+.judge .impact{
+  margin-top:14px;padding-top:14px;border-top:1px dashed var(--line);
+  font-size:.88rem;color:var(--txt2);
+}
+.judge .impact b{color:var(--acc2);font-weight:600}
+
+/* ---------- 双色对照表 ---------- */
+.duo{width:100%;border-collapse:separate;border-spacing:0;margin-top:36px;font-size:.88rem}
+.duo th{
+  text-align:left;padding:14px 16px;font-weight:700;letter-spacing:.08em;
+  border-bottom:2px solid var(--line);color:var(--txt);
+}
+.duo th.c-lose{color:var(--red)}
+.duo th.c-keep{color:var(--acc2)}
+.duo td{padding:13px 16px;border-bottom:1px solid var(--line);color:var(--txt2);vertical-align:top}
+.duo tr:hover td{background:rgba(255,255,255,.02)}
+.duo .fn{color:var(--txt);font-weight:600;white-space:nowrap}
+.duo td.lose{border-left:1px solid rgba(229,96,76,.35)}
+.duo td.keep{border-right:1px solid rgba(78,205,196,.35)}
+.duo .tag-lose{color:var(--red);font-weight:600}
+.duo .tag-keep{color:var(--acc2);font-weight:600}
+.legend{display:flex;gap:26px;margin-top:14px;font-size:.8rem;color:var(--txt3)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:7px;vertical-align:-1px}
+.legend .l1{background:rgba(229,96,76,.5)}
+.legend .l2{background:rgba(78,205,196,.5)}
+
+/* ---------- 时间线 ---------- */
+.timeline{position:relative;margin:52px 0 0;padding-left:36px}
+.timeline::before{
+  content:"";position:absolute;left:9px;top:8px;bottom:8px;width:2px;
+  background:linear-gradient(180deg,var(--acc) 0%, var(--acc2) 100%);
+  opacity:.5;
+}
+.tl-item{position:relative;margin-bottom:44px}
+.tl-item::before{
+  content:"";position:absolute;left:-33px;top:10px;width:12px;height:12px;border-radius:50%;
+  background:var(--bg);border:2.5px solid var(--acc);
+}
+.tl-item:nth-child(even)::before{border-color:var(--acc2)}
+.tl-card{
+  background:var(--panel);border:1px solid var(--line);border-radius:10px;
+  padding:28px 30px;transition:border-color .4s, transform .4s;
+}
+.tl-card:hover{border-color:rgba(232,182,76,.5);transform:translateX(4px)}
+.tl-date{font-size:.78rem;letter-spacing:.2em;color:var(--acc);font-weight:700;margin-bottom:8px}
+.tl-card h4{font-size:1.1rem;font-weight:800;margin-bottom:12px}
+.tl-card .fact{font-size:.9rem;color:var(--txt2);margin-bottom:14px}
+.tl-card .rule{
+  font-size:.9rem;color:var(--txt);border-top:1px dashed var(--line);padding-top:14px;
+}
+.tl-card .rule b{color:var(--acc)}
+.patch{
+  display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.08em;
+  background:rgba(229,96,76,.12);color:#ff8f7d;border:1px solid rgba(229,96,76,.4);
+  padding:3px 10px;border-radius:3px;margin-left:10px;vertical-align:2px;
+}
+
+/* ---------- 普通表格 ---------- */
+table.plain{width:100%;border-collapse:collapse;margin-top:30px;font-size:.88rem}
+table.plain th{text-align:left;padding:13px 16px;border-bottom:2px solid var(--line);color:var(--txt);font-weight:700}
+table.plain td{padding:13px 16px;border-bottom:1px solid var(--line);color:var(--txt2);vertical-align:top}
+table.plain tr:hover td{background:rgba(255,255,255,.02)}
+table.plain b{color:var(--txt)}
+.verdict-cell{color:var(--acc2)!important;font-weight:600}
+.conflict-cell{color:#ff8f7d!important;font-weight:600}
+
+/* ---------- 终局 ---------- */
+.finale{display:grid;grid-template-columns:repeat(2,1fr);gap:26px;margin-top:44px}
+.fcard{
+  background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:28px;
+  transition:border-color .4s;
+}
+.fcard:hover{border-color:rgba(78,205,196,.5)}
+.fcard h4{font-size:1.05rem;font-weight:800;margin-bottom:10px;color:var(--acc2)}
+.fcard p{font-size:.9rem;color:var(--txt2)}
+.final-quote{
+  margin-top:56px;padding:44px 48px;border-radius:12px;position:relative;overflow:hidden;
+  background:linear-gradient(135deg,var(--grad-a),var(--grad-b)); /* 渐变：单个 section 装饰，占视口比例小 */
+  border:1px solid rgba(78,205,196,.3);
+}
+.final-quote p{font-size:1.12rem;line-height:1.9;color:var(--txt)}
+.final-quote b{color:var(--acc2)}
+
+/* ---------- 附录 ---------- */
+.appendix{background:var(--bg2)}
+.obs{margin-top:36px;border-left:2px solid var(--line);padding-left:26px}
+.obs h4{font-size:1rem;font-weight:700;margin-bottom:8px;color:var(--txt)}
+.obs .v{font-size:.88rem;color:var(--txt2);margin-bottom:8px}
+.obs .j{font-size:.88rem;color:var(--txt);padding:10px 14px;background:var(--panel);border-radius:6px;margin-bottom:6px}
+.obs .j b{color:var(--acc)}
+.maintain{color:var(--txt3);font-style:italic}
+
+/* ---------- 页脚 ---------- */
+footer{padding:70px 0 90px;color:var(--txt3);font-size:.82rem}
+footer h5{color:var(--txt2);font-size:.9rem;margin-bottom:16px;letter-spacing:.1em}
+.src{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px 30px;margin-top:10px}
+.src a{border-bottom:none;color:var(--txt3);transition:color .3s}
+.src a:hover{color:var(--acc)}
+.note{margin-top:34px;padding:20px 24px;border:1px dashed var(--line);border-radius:8px;color:var(--txt3)}
+
+/* 响应式 */
+@media(max-width:860px){
+  .walls,.finale{grid-template-columns:1fr}
+  .judge{padding:32px 26px}
+  .judge .bignum{position:static;margin-bottom:14px;font-size:2.6rem}
+  .duo{font-size:.8rem}
+  .duo th,.duo td{padding:10px 8px}
+  section{padding:64px 0}
+}
+</style>
+<style id="book-toc-pill">.book-toc{position:fixed;right:16px;bottom:16px;z-index:2147483000;font:500 13px/1.4 "Noto Serif SC","Songti SC","SimSun",serif;letter-spacing:.14em;color:#f4ecd8;background:rgba(24,22,20,.78);border:1px solid rgba(244,236,216,.28);border-radius:999px;padding:8px 15px 8px 13px;text-decoration:none;box-shadow:0 2px 10px rgba(0,0,0,.22);backdrop-filter:blur(4px);transition:opacity .2s}.book-toc:hover{background:rgba(24,22,20,.95);color:#fff}@media print{.book-toc{display:none}}</style>
+</head>
+<body>
+
+<!-- ================= HERO ================= -->
+<header class="hero">
+  <div class="grid-deco"></div>
+  <div class="wrap">
+    <div class="kicker">未来中国高校 · 系列 第四篇 · 2026年10月</div>
+    <h1 class="mega">AI不是替代者，<br>是<span class="hl">拆墙机</span>。</h1>
+    <p class="hero-sub">它拆掉大学垄断的三堵墙——知识传递、技能认证、研究生产——把大学逼退到它本来的核心资产上：<b style="color:var(--txt)">现场、责任与人格养成。</b></p>
+    <p class="hero-sub" style="font-size:.92rem;color:var(--txt3)">本篇回答一个问题：当AI既冲击科研生产、又冲击毕业生就业市场、还掏空大学课堂时，大学和大学教师还剩下什么。</p>
+    <div class="hero-meta">
+      <span><i class="dot"></i>正文四大判断 + 教师功能分解</span>
+      <span><i class="dot"></i>2026增量证据核对（12观测点）</span>
+      <span><i class="dot"></i>二修：四条分水岭事件</span>
+    </div>
+  </div>
+  <div class="scroll-hint">向下拆墙</div>
+</header>
+
+<!-- ================= 置信度约定 ================= -->
+<section style="padding:44px 0">
+  <div class="wrap reveal">
+    <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:center;font-size:.88rem;color:var(--txt2)">
+      <b style="color:var(--txt)">置信度标注约定</b>
+      <span class="badge b-hard">硬数据 · 官方/权威机构已发布统计</span>
+      <span class="badge b-model">官方模型 · 机构模型或大样本调查估算</span>
+      <span class="badge b-est">作者估算 · 基于证据链的推断</span>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 三堵墙 ================= -->
+<section id="walls-sec">
+  <div class="wrap">
+    <div class="sec-tag reveal">PART 0 · 总论</div>
+    <h2 class="reveal">大学垄断的三堵墙，正在被同时拆除</h2>
+    <p class="lead reveal">大学在工业时代的地位建立在三项垄断之上。AI对每一堵墙的打击都不是"未来风险"——证据链已经在2025–2026年的数据里。点击卡片，看墙倒下。</p>
+
+    <div class="walls">
+      <div class="wall reveal" data-wall>
+        <div class="num">WALL 01</div>
+        <h4>知识传递</h4>
+        <div class="sub">名师网课 + AI个性化讲解，已优于多数普通教师</div>
+        <p>77%的2025年论文检出LLM痕迹；复旦"六个禁止"承认课堂评价实质崩溃。讲授、答疑、批改被官方文件组织替代——这堵墙正在被国家行动计划亲手拆掉。</p>
+        <div class="bricks"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="state"><span>拆除状态</span><b class="st">未拆除</b></div>
+      </div>
+      <div class="wall reveal" data-wall>
+        <div class="num">WALL 02</div>
+        <h4>技能认证</h4>
+        <div class="sub">OpenAI Certifications 与企业认证正在抽走"文凭=技能"的等式</div>
+        <p>"会写代码/会写文案"的市场价格崩塌；入门中端岗位（月薪5000–8000、1–3年经验）收缩最快。文凭作为技能证明的功能在2025年已经折价，且折价快于课程改革。</p>
+        <div class="bricks"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="state"><span>拆除状态</span><b class="st">未拆除</b></div>
+      </div>
+      <div class="wall reveal" data-wall>
+        <div class="num">WALL 03</div>
+        <h4>研究生产</h4>
+        <div class="sub">论文通胀 + AI自主实验闭环，科研产出不再是大学的专利</div>
+        <p>撤稿量2023年破1万后无回落迹象；Claude 64小时设计31万种蛋白质；5人团队3个月做出可发表成果——"做科学的最小组织规模"从课题组缩到"几个人+API"。</p>
+        <div class="bricks"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="state"><span>拆除状态</span><b class="st">未拆除</b></div>
+      </div>
+    </div>
+    <div class="walls-cta reveal">↑ <b>点击卡片触发拆除</b>——三堵墙倒下之后，大学剩下什么？见页底终局判决。</div>
+
+    <div class="walls-verdict reveal">
+      <b>结论先行：</b>AI对大学不是"替代者"，而是"拆墙机"。它把大学逼退到它本来的核心资产上：<b>现场（实验实训、答辩、闭卷）、责任（学位授予的法律兜底、对人的判断）、人格养成（18–22岁社会化窗口）</b>。这三样，AI永远够不到。
+    </div>
+  </div>
+</section>
+
+<!-- ================= 科研冲击 ================= -->
+<section>
+  <div class="wrap">
+    <div class="sec-tag reveal">PART 1 · 科研</div>
+    <h2 class="reveal">不是替代科研，而是科研通胀</h2>
+    <p class="lead reveal">AI辅助写作已成默认状态：PubMed Central收录的2025年论文中77%检出LLM使用痕迹，2025年12月样本接近九成【官方模型，痕迹检出而非直接因果】；71%的科研人员自认使用AI辅助写作【官方模型，普遍认为自报偏低】。讨论部分78%检出AI痕迹 vs 结果部分58%——AI大量进入的是"叙事层"，对"数据层"渗透低19个百分点但已不低。</p>
+
+    <div class="judges">
+      <div class="judge reveal">
+        <div class="bignum">1</div>
+        <h4>同行评审系统在2025年<em>实质上已经半崩溃</em></h4>
+        <p>超过一半的研究者已在同行评审中使用AI，多数违反期刊保密条款（Nature 2025）【官方模型】。当77%的投稿有AI参与、过半的审稿也由AI辅助完成时，"审稿人把关"变成"AI写、AI审"，信息含量趋近于零。这不是未来风险，是已发生的现状。</p>
+        <div class="tags"><span class="badge b-est">作者估算 · 基于两项硬数据外推</span></div>
+      </div>
+      <div class="judge reveal">
+        <div class="bignum">2</div>
+        <h4>AI对科研的冲击形态是<em>"通胀机"而非"替代机"</em></h4>
+        <p>它不消灭科研职业，而是把科研成果的边际价值推向崩塌，迫使共同体重建筛选机制——AI产出占比透明化考核 + 现场/实物验证（可复现实验、形式化证明、代码开源）+ "无AI辅助完成"的稀缺性溢价。</p>
+        <div class="impact"><b>对教师的直接推论：</b>以论文数量为核心的科研考核在2028年前必须失效（二修后更快，见分水岭事件）——教师科研岗位价值向"提出真问题+现场验证+带学生做真研究"收缩。</p></div>
+        <div class="tags"><span class="badge b-est">作者估算 · 中等置信度</span></div>
+      </div>
+    </div>
+
+    <h3 class="reveal">AI能不能独立做出可发表的科研？——分学科裁决</h3>
+    <table class="plain reveal">
+      <tr><th style="width:16%">学科</th><th>裁决</th><th style="width:30%">关键证据</th></tr>
+      <tr>
+        <td><b>理论学科</b><br><span style="font-size:.8rem;color:var(--txt3)">数学/控制/理论CS</span></td>
+        <td>被"冲烂"最深。2026年IMO全球前三AI系统全部满分、中国自研模型首夺满分金牌——竞赛级数学推理已<b>商品化</b>。"工具箱内可验证的数学产出"（含相当一部分博士论文级工作）进入零边际价值区。数学家剩余领地：提出新纲领、定义新对象、判定什么问题值得问。</td>
+        <td>2025年7月DeepMind与OpenAI同达IMO金牌【硬数据】；2026年7月满分【硬数据】</td>
+      </tr>
+      <tr>
+        <td><b>实验学科</b></td>
+        <td><b style="color:#ff8f7d">正文预判已被2026年证据修正</b>：实验闭环本身（设计-操作-分析）已可全自主（Cell刊发AI+机器人自主发现新型LNP）。修正的不是"AI能不能做科学"，而是<b>做科学的最小组织规模</b>——从"教授+博士生+博后+基金"缩到"几个人+模型API+云自动化实验室"。依赖博士生劳动力的实验学科PI模式开始失去成本合理性，比正文预判提前3–4年。</td>
+        <td>Claude 64小时设计31万种蛋白质、17种实验验证【厂商披露】；Citrini 5人团队20万美元做出抗蝎毒蛋白【当事方披露】；Cell自主LNP发现【顶刊同行评审】</td>
+      </tr>
+      <tr>
+        <td><b>AI for Science 旗舰</b></td>
+        <td>AlphaFold、气象大模型等的真实含义：<b>把已被人类定义清楚的预测问题工业化</b>，而不是"提出问题"。（二修加注：Citrini类案例表明"定义问题+做实验+可发表"闭环已可由5人小团队跑通）</td>
+        <td>【作者估算】</td>
+      </tr>
+    </table>
+    <p class="lead reveal" style="margin-top:22px;font-size:.9rem">宏观证据：2023年全球撤稿量首破1万篇创纪录（Retraction Watch），此后无回落迹象；AI把"写一篇格式合规的论文"成本降到近零 → 供给端量产 → 筛选机制失效 → <b style="color:var(--txt)">学术信号系统发生与学历信号系统同构的通胀</b>——本系列主线第一次在科研系统内部得到验证：任何由稀缺性支撑的信号，都会被生产成本的崩塌摧毁。</p>
+  </div>
+</section>
+
+<!-- ================= 就业冲击 ================= -->
+<section>
+  <div class="wrap">
+    <div class="sec-tag reveal">PART 2 · 就业</div>
+    <h2 class="reveal">中国数据支持"任务重组论"，但有一个致命细节</h2>
+    <p class="lead reveal">底座：2022–2026年7月主流招聘平台<b style="color:var(--txt)">7.43亿条原始数据</b>（上科大CEISD，2026年7月发布）【硬数据；单一机构来源，"1/4岗位经历AI结构调整"的精确比例未获独立复现，宜作量级参考】。</p>
+
+    <table class="plain reveal">
+      <tr><th style="width:30%">发现</th><th>内容</th></tr>
+      <tr><td><b>收缩四领域</b></td><td>基础运营、财务核算、图文内容、电话销售。制造、医疗、线下照护、设备运维等强现场赛道需求稳定。</td></tr>
+      <tr><td><b>收缩位置</b></td><td>集中于月薪5000–8000元、1–3年经验的<b>入门中端劳动者</b>——企业不再设"低薪练手岗"。</td></tr>
+      <tr><td><b>同暴露不同命运</b></td><td>Java工程师与电话客服同为高AI暴露职业：客服持续收缩，Java资深岗薪资上行——架构、故障处置、跨系统协调无法被机器接管。</td></tr>
+      <tr><td><b>没有新职业</b></td><td>2023–2026年新增职业名称体量极小，仅大模型算法、机器人工程师等少数扩张。BOSS直聘口径：AI岗位月均新发职位同比增速从8.5%（2023）升至74.1%（2025）。</td></tr>
+      <tr><td><b>蛛网错配</b></td><td>本科专业招生热度与四年后需求相关系数仅<b>0.23</b>【硬数据】——大学四年培养周期 vs AI约三年一轮市场重构。</td></tr>
+    </table>
+
+    <div class="judges" style="margin-top:40px">
+      <div class="judge reveal">
+        <div class="bignum">3</div>
+        <h4>AI消灭的不是某个职业，而是<em>"职业的入口"</em></h4>
+        <p>被收缩的正是5000–8000元月薪、1–3年经验的那一段——恰好是应届生唯一能进入的那一段。资深Java安全，是因为他毕业时还没有AI；现在的学生面对的岗位要求是"3年经验+AI工具精通"，而他们获得这3年经验的练手岗位已经消失。<b style="color:var(--txt)">不是"AI抢了应届生的岗位"，而是"AI抹掉了从学校到资深之间的阶梯"。</b></p>
+        <div class="impact"><b>二修定量锚点：</b>Anthropic自曝初级技术岗招聘占比18个月内从27%跌至9%（2026年10月）——阶梯抽走的速度是<b>月级的</b>，不是年级的。详见分水岭事件三。</div>
+        <div class="tags"><span class="badge b-est">作者估算 · 高置信度 · 硬数据直接外推</span><span class="badge b-hard">Anthropic 27%→9%</span></div>
+      </div>
+    </div>
+
+    <h3 class="reveal">"看起来安全"实则危险的岗位（作者估算）</h3>
+    <table class="plain reveal">
+      <tr><th style="width:36%">类型</th><th>机制</th></tr>
+      <tr><td>①"需要人但只需要新人"</td><td>大厂外包测试、基础数据标注、初级运营——本身就在被抽走的入口段。</td></tr>
+      <tr><td>②三条件同时满足</td><td>AI暴露度高 + 无现场 + 无责任兜底（上科大判据）：远程客服、标准文案、制图员。</td></tr>
+      <tr><td>③经验可被AI文档化<span class="patch" style="margin-left:8px">最隐蔽</span></td><td>老法师的经验写进SOP和语料后，新人的学习曲线被AI压平，岗位对人的要求反而下降。</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- ================= 大学冲击：判断4 ================= -->
+<section>
+  <div class="wrap">
+    <div class="sec-tag reveal">PART 3 · 大学</div>
+    <h2 class="reveal">评价体系崩溃与学历信号贬值</h2>
+    <p class="lead reveal"><b style="color:var(--txt)">教学端：</b>2025年起中国高校从"禁"转向"规"——复旦发布国内高校首个系统性AI工具使用规定（"六个禁止"）【硬数据】。但要诚实裁决：<b style="color:var(--acc)">禁用是延迟战术，拥抱是术语上的投降。</b>当77%的学术文本有AI痕迹时，课程论文作为评价工具已经死亡。真正能活下来的评价形式只有三种【作者估算，高置信度】：①现场闭卷（考试、答辩、实操）；②过程性存证（版本历史、代码commit、实验记录）；③AI无法完成的任务（面对面协作、口头即兴答辩）。大学评价体系的未来 = 全面回归"现场性"（二修收紧：见分水岭事件一）。</p>
+    <p class="lead reveal" style="margin-top:14px"><b style="color:var(--txt)">学历端：</b>文凭的信号价值 = 筛选能力（高考）× 培养能力（技能证明）。AI打在第二项上，且折价速度远快于课程改革速度。高考筛选功能仍在，但只保护985/211头部——它们的文凭卖的是"入学难度"，不是"毕业能力"。"绕过大学"（OpenAI Certifications等）的规模上限受制于三个AI替代不了的东西：18–22岁人口的组织化容器、人格养成与社会化、体制内岗位的硬性学历门槛。</p>
+
+    <div class="judges">
+      <div class="judge reveal">
+        <div class="bignum">4</div>
+        <h4>大学不会被绕过，但会<em>分化</em></h4>
+        <p>头部大学保留"筛选+研究+社会化"三位一体，文凭增值；应用型本科的"技能训练"功能被企业认证+AI部分抽走，文凭贬值最快；中间层最危险——既无筛选溢价，又无实训壁垒。</p>
+        <div class="impact"><b>与前篇判决的尖锐化：</b>不是"职教扩张"，而是"职教被企业认证殖民后的剩余形态扩张"。</div>
+        <div class="tags"><span class="badge b-est">作者估算 · 与前篇方向一致但结构更尖锐</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 教师功能分解 ================= -->
+<section>
+  <div class="wrap">
+    <div class="sec-tag reveal">PART 4 · 教师</div>
+    <h2 class="reveal">哪些功能消失，哪些功能变贵</h2>
+    <p class="lead reveal">与中国就业数据的判据完全同构：<b style="color:var(--red)">AI可独立完成 → 收缩</b>；<b style="color:var(--acc2)">现场依赖+责任承担 → 稳定或扩张</b>。</p>
+
+    <table class="duo reveal">
+      <tr><th style="width:24%">教学功能</th><th class="c-lose" style="width:38%">消失侧（AI替代）</th><th class="c-keep">变贵侧（抗性/增值）</th></tr>
+      <tr>
+        <td class="fn">知识讲授<br><span style="font-size:.78rem;color:var(--txt3)">录播课、大课</span></td>
+        <td class="lose"><span class="tag-lose">被替代</span> 名师网课+AI个性化讲解已优于多数普通教师；2026–2030年大面积替代【作者估算】</td>
+        <td class="keep" rowspan="4">—</td>
+      </tr>
+      <tr>
+        <td class="fn">答疑、作业辅导</td>
+        <td class="lose"><span class="tag-lose">被替代</span> AI 7×24、无限耐心；已在发生【硬数据（使用率）】</td>
+      </tr>
+      <tr>
+        <td class="fn">批改、考核出题</td>
+        <td class="lose"><span class="tag-lose">被替代</span> 同时反噬：AI代写作弊迫使考核回归现场；2026–2028。2026年国家行动计划确认"智能命题、组卷、监考、评卷"</td>
+      </tr>
+      <tr>
+        <td class="fn">课程设计</td>
+        <td class="lose"><span class="tag-lose">半替代</span> AI生成初稿，人类定标准</td>
+      </tr>
+      <tr>
+        <td class="fn">实验实训、现场指导</td>
+        <td class="lose">—</td>
+        <td class="keep"><span class="tag-keep">增强但不可替代</span> 设备、耗材、安全责任；抗性强</td>
+      </tr>
+      <tr>
+        <td class="fn">项目/课题指导、师徒关系</td>
+        <td class="lose">—</td>
+        <td class="keep"><span class="tag-keep">不可替代且增值</span> 判断力、品味、责任兜底；抗性最强</td>
+      </tr>
+      <tr>
+        <td class="fn">人格养成、社会化、评价的"人保"</td>
+        <td class="lose">—</td>
+        <td class="keep"><span class="tag-keep">完全不可替代</span> 推荐信、答辩、对人的判断</td>
+      </tr>
+    </table>
+    <div class="legend reveal"><span><i class="l1"></i>消失侧：被AI替代/收缩</span><span><i class="l2"></i>变贵侧：现场依赖+责任承担</span></div>
+
+    <h3 class="reveal">教师类型分化（作者估算）</h3>
+    <table class="plain reveal">
+      <tr><th style="width:22%">类型</th><th>裁决</th></tr>
+      <tr>
+        <td><b>"双师型"</b></td>
+        <td><b style="color:var(--acc2)">全体系内最强之一，但条件苛刻。</b>护城河是三重不可文本化：产业现场经验、对学生就业的责任、实训设备操作。2030年代买方市场上最稀缺的资源。<b style="color:#ff8f7d">风险在供给端：</b>AI抬高产业资深者薪资 → 双师型机会成本上升——职本扩张"唯一"，但若薪酬不改革，扩的是校舍不是师资。</td>
+      </tr>
+      <tr>
+        <td><b>"讲师型"</b></td>
+        <td>需求收缩幅度全体系最大。生师比逻辑下，AI承接讲授后只需少数"明星授课者"+少量现场辅导岗。<b>2030–2035年纯讲授型教学岗位需求较2025年收缩50%以上</b>【作者估算，中等置信度】。</td>
+      </tr>
+      <tr>
+        <td><b>"项目导师型"</b></td>
+        <td>需求稳定甚至局部上升，但绝对量受两个天花板压制：科研经费（项目从哪来）与生源（2035年后适龄人口腰斩44%）。"抗跌"不等于"增长"。</td>
+      </tr>
+      <tr>
+        <td><b>行政与教辅</b></td>
+        <td>AI暴露度最高的校内岗位，最先出清。</td>
+      </tr>
+    </table>
+
+    <div class="judges" style="margin-top:36px">
+      <div class="judge reveal">
+        <div class="bignum">Q</div>
+        <h4>教师是2030–2040年代的"安全职业"吗？——<em>相对安全，绝对收缩</em></h4>
+        <p>三要素判据：现场依赖（高）、责任承担（高，涉及未成年人与学位授予的法律责任）、可文本化（中等）——按上科大判据属"缓冲带"，比客服、文案、初级码农安全得多；但对财政的依赖使其暴露于生源腰斩+地方财政压力。<b style="color:var(--txt)">教师岗位收缩的主驱动不是AI而是人口与财政，AI只是改变了"剩下的是哪一类教师"</b>——AI的净效应是把2035–2045年教师存量构成从"讲授型为主"翻转为"项目导师+双师型为主"。【作者估算】</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 二修时间线 ================= -->
+<section>
+  <div class="wrap">
+    <div class="sec-tag reveal">PART 5 · 二修</div>
+    <h2 class="reveal">2026年四条分水岭事件 <span class="patch">此前遗漏 → 已补</span></h2>
+    <p class="lead reveal">增补附录的12个观测点仍是在"AI对高校的影响"框架内找证据，漏掉了2026年AI领域本身的分水岭事件。经广域重查确认四条大事，本节直接修订正文判断。</p>
+
+    <div class="timeline">
+      <div class="tl-item reveal">
+        <div class="tl-card">
+          <div class="tl-date">2026 · 09 <span class="patch">此前遗漏 → 已补</span></div>
+          <h4>事件一：GPT-6 Astra发布，OpenAI官方宣告"AGI时代"</h4>
+          <div class="fact">同时宣布进入人形机器人。重大争议：黄仁勋替OpenAI宣布AGI时被出题人当场证伪（同一评测换考场从99.9%掉到62.7%）；李飞飞、马斯克公开异议；"基准全优但可监测性下降"（更擅长隐藏行为）。AGI宣告有营销水分，但争议双方共同确认：<b style="color:var(--txt)">基准型能力已接近满分，且考场外掉分意味着基准水分是系统性的</b>。</div>
+          <div class="rule"><b>裁决 → 正文升级：</b>"评价体系的未来=回归现场性"收紧为——"现场性"也面临Agent挑战，最后防线只剩<b>"具身+责任绑定+身份核验"三要素同时在场</b>；纯闭卷机考安全期比正文预判更短（2028年前后而非2030年后）。基准作为筛选工具的死亡时间从2030年提前到<b>2026–2027年</b>；面试深挖、长周期项目存证、具身实操不是改革选项，是2027年前后必须就位的生存条件。</div>
+        </div>
+      </div>
+      <div class="tl-item reveal">
+        <div class="tl-card">
+          <div class="tl-date">2026 · 02 <span class="patch">此前遗漏 → 已补</span></div>
+          <h4>事件二：中国大模型调用量历史性反超美国</h4>
+          <div class="fact">OpenRouter数据：2026年2月中国模型周调用量4.12万亿Token首超美国（2.94万亿）；全球前五中国占四席（MiniMax M2.5、Kimi K2.5、GLM-5、DeepSeek V3.2）；a16z合伙人称硅谷AI初创核心模型80%用中国开源模型；价格为Claude同级1/10~1/20。</div>
+          <div class="rule"><b>裁决 → 中国高教AI叙事前提变了：</b>中国高校采纳AI的默认对象是国产开源模型（边际成本近零）——①"AI替代讲授/答疑/批改"在中国落地比基于美国定价的估算更快，一旦部署跳变是瞬时的（慢的是决策流程不是能力可得性）；②AI应用层就业（部署、微调、Agent搭建）在国产模型生态上爆发，是2027–2030年应届生最大新增赛道，门槛是工程集成而非算法科研——恰是应用型本科够得着的层次。</div>
+        </div>
+      </div>
+      <div class="tl-item reveal">
+        <div class="tl-card">
+          <div class="tl-date">2026 · 10 <span class="patch">此前遗漏 → 已补</span></div>
+          <h4>事件三：初级白领岗位替代成为硬数据——判断3获得定量锚点</h4>
+          <div class="fact">Anthropic自曝：初级技术岗招聘占比18个月内从<b style="color:var(--txt)">27%跌至9%</b>；"AI应用嵌入比例一年翻8倍"。反方证据（Forbes 2026-05）：宏观总量未崩，"就业末日没来"，但结构性替代确凿。顶级AI公司自己成为初级岗消失的首个第一方定量案例。</div>
+          <div class="rule"><b>裁决 → 三重修正：</b>①练手岗消失从招聘平台推测升级为雇主自报，<b>阶梯抽走速度是月级的</b>；②应届生将出现"首份工作断档"——校企联合培养从加分项变成<b>唯一入场通道</b>（应用型本科恰是实习制度最强的板块，一处反向利好）；③报告3"2034年后上车=接盘"的判断对文经管教师要<b>提前约2年</b>。</div>
+        </div>
+      </div>
+      <div class="tl-item reveal">
+        <div class="tl-card">
+          <div class="tl-date">2026 · 03 起 <span class="patch">此前遗漏 → 已补</span></div>
+          <h4>事件四：中国高校大规模砍专业——出清已在学科层面开始</h4>
+          <div class="fact">多所大学撤销人力资源管理、工商管理类本科专业向AI技能转向；叠加中国传媒大学一次性裁撤/停招16个专业（媒体以"AI时代的学科新陈代谢"定性）。这是制度层面对AI冲击的第一波反应。</div>
+          <div class="rule"><b>裁决 → 两条出清线同时启动：</b>校际出清（人口+财政驱动，慢，25–30年）与学科出清（AI驱动，快，正在发生）。对教师个体更直接：<b>教师可能在学校活下来之前，先失去专业归属</b>——地市本科文经管教师的最大风险不是学校关门，而是专业连根裁撤后"人还在编、岗没了"。</div>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="reveal">二修总判决：时间线对照</h3>
+    <table class="plain reveal">
+      <tr><th style="width:28%">判断</th><th style="width:26%">正文版本</th><th>二修后</th></tr>
+      <tr><td>基准型评价工具死亡</td><td>2030年后</td><td class="verdict-cell">2026–2027（基准可被"应试"+"水分"双重击穿）</td></tr>
+      <tr><td>初级岗阶梯抽走</td><td>趋势推断</td><td class="verdict-cell">已发生，月级速度（Anthropic 27%→9%）</td></tr>
+      <tr><td>应用型文经管教师风险</td><td>2034年后接盘</td><td class="conflict-cell">2032年前后（专业裁撤先于学校出清）</td></tr>
+      <tr><td>应用型本科的实习通道</td><td>未论及</td><td class="verdict-cell">结构性利好：校企实习从加分项变成应届生唯一入场通道</td></tr>
+    </table>
+    <div class="walls-verdict reveal" style="margin-top:36px">
+      <b>给系列读者的最终加注：</b>2026年的分水岭不是"AGI来了"（这仍有争议），而是<b>"基准能力的定价崩溃"+"初级人力市场的入口关闭"两件事同时被数据坐实</b>。教育体系里所有靠"可被基准测量的能力"定价的东西——考试分数、课程成绩、技能证书、入门岗位——都在2026年失去了稀缺性。大学还剩的东西，第五节已经说过：现场、责任、人格养成。现在唯一的分歧只剩时间表，而2026年的每一条新数据都在把时间表往前拽。
+    </div>
+  </div>
+</section>
+
+<!-- ================= 2026增量证据附录 ================= -->
+<section class="appendix">
+  <div class="wrap">
+    <div class="sec-tag reveal">附录 · 2026增量证据核对（2026-10-22）</div>
+    <h2 class="reveal">12个观测点逐项核验：正文需改动的只有一处，其余全部强化</h2>
+    <p class="lead reveal">方法：头脑风暴"2026年如果AI冲击加速，应在哪些观测点出现新数据"（模型能力里程碑、就业季数据、高教政策、科研系统反应四类共12个观测点），逐项搜索验证。搜不到新证据的观测点明确标注"维持原判"，不编造。</p>
+
+    <div class="obs reveal">
+      <h4>观测点1 · 2026年AI能力新里程碑</h4>
+      <div class="v"><b style="color:var(--acc2)">IMO满分提前一年兑现：</b>2026年7月全球前三AI系统全部满分42分，中国自研模型首夺满分金牌【硬数据】；韩国SKT A.X K2等非头部模型也达金牌——竞赛级数学推理已商品化。→ 判决：边界内已无人类优势，"工具箱内可验证的数学产出"整体（含博士论文级工作）进入零边际价值区。</div>
+      <div class="j"><b>重大修正（正文唯一需改动处）：</b>AI自主实验科学三案例（Claude蛋白设计 / Citrini抗蝎毒蛋白 / Cell自主LNP发现）表明"实验闭环可自主化，最小科研组织从课题组缩至5人+API"，PI-博士生模式经济学基础动摇——比正文预判提前3–4年。</div>
+      <div class="v maintain">AI agent企业渗透：无新的独立权威数据，维持原判。</div>
+    </div>
+
+    <div class="obs reveal">
+      <h4>观测点2 · 2026年就业市场新数据</h4>
+      <div class="v">智联招聘2026年1–5月应届生招聘增速榜：机器人+83.8%、新材料+60.1%、光电子+30.7%、航空航天+29.7%、AI+24.4%；AI工程师31.1%居首【硬数据】。</div>
+      <div class="j"><b>判决：</b>收缩端无反弹，维持；扩张端不是泛"AI岗"而是<b>具身制造</b>，精确对应"现场依赖+具身实操"机制。补强：经管类专业出现在高增长行业TOP10——<b>复合型刚需在"技术+管理"结合处</b>，纯技术或纯文职两端收缩、中段增值；文科启示不是"文科死"，而是"必须挂载到产业现场才有市场"。</div>
+      <div class="v maintain">应届生总就业率：无2026届权威总口径新证据，维持原判。</div>
+    </div>
+
+    <div class="obs reveal">
+      <h4>观测点3 · 2026年高教新动作</h4>
+      <div class="v"><b style="color:var(--acc2)">本年度最重要文件：</b>五部门《"人工智能+教育"行动计划》（教科信〔2026〕1号）【硬数据】——AI成为高校公共基础课必修；教师智能素养标准+资格认证；官方推进智能命题/组卷/监考/评卷与智能批改答疑；国家人才供需对接大数据平台；微专业微证书进学分银行；同时强化管理防学术造假。</div>
+      <div class="j"><b>判决：</b>"讲授答疑批改被AI替代"从趋势判断变成<b>国家行动计划</b>——中国路径是"行政推动的转岗培训而非市场淘汰"，比美国更软着陆。新制度变量：<b>专业设置调整权上移至国家级平台</b>。</div>
+      <div class="v">中传一次性裁撤/停招16个专业【硬数据】：名校也开始裁"内容生产型"专业——出清范围扩展到可文本化专业，名校不豁免。</div>
+      <div class="j"><b>AI政策均衡点：</b>"评价环节禁、生产环节推"——禁的不是AI，是"无存证的AI"。</div>
+      <div class="v maintain">OpenAI认证2026年进展：未搜到权威新证据，维持原判。</div>
+    </div>
+
+    <div class="obs reveal">
+      <h4>观测点4 · 2026年科研系统新变化</h4>
+      <div class="v">知网公开声明不接受AI列为署名作者，AI署名论文已下架【硬数据】；某批次撤稿104篇（自媒体源，谨慎采用）；"1年催生600篇论文"灌水现象。</div>
+      <div class="j"><b>判决：</b>筛选重建预测已从预测进入实施期，快于正文预期。新判断：<b>"AI署名"成为系统性造假的新标记物</b>——知网下架实质是一次低成本的大规模劣质论文清扫。</div>
+      <div class="v maintain">2025年全年撤稿总数 / 基金委AI新规 / AI评审试点：无新证据，维持原判。</div>
+    </div>
+
+    <h3 class="reveal">增量核对总裁决表</h3>
+    <table class="plain reveal">
+      <tr><th style="width:28%">观测点</th><th style="width:16%">裁决</th><th>对正文的影响</th></tr>
+      <tr><td>IMO 2026满分</td><td class="verdict-cell">验证+加速</td><td>"数学中间层被冲烂"提前兑现，范围上修至博士论文级工作</td></tr>
+      <tr><td>AI自主实验科学</td><td class="conflict-cell">重大修正</td><td>"实验学科锁定人类现场"改为"实验闭环可自主化，最小科研组织缩至5人+API"；PI-博士生模式经济学基础动摇</td></tr>
+      <tr><td>智联2026就业数据</td><td class="verdict-cell">验证+补充</td><td>收缩端无反弹；扩张端=具身制造；复合型增值判断补强</td></tr>
+      <tr><td>行动计划（教科信〔2026〕1号）</td><td class="verdict-cell">验证+新变量</td><td>讲授/答疑/批改替代获国家文件确认；专业设置调整权上移为新增制度变量</td></tr>
+      <tr><td>中传裁16专业</td><td class="verdict-cell">验证</td><td>出清范围扩展到可文本化专业，名校不豁免</td></tr>
+      <tr><td>知网AI署名下架</td><td class="verdict-cell">验证+加速</td><td>筛选重建进入实施期，快于正文预期</td></tr>
+      <tr><td>撤稿总数/基金委AI规/OpenAI认证/应届生总就业率</td><td><span class="maintain">无新证据</span></td><td>维持原判，不编造</td></tr>
+    </table>
+    <div class="walls-verdict reveal" style="margin-top:30px">
+      <b>一句话总修正：</b>2026年增量证据没有推翻任何一条主判决，但把两条时间线各提前了3–4年——①AI自主科研闭环已可发表（PI制动摇）；②筛选机制重建已由国家级平台动手实施。终局图景不变，路径因国家政策介入更"行政化"：<b>中国的大学教师不会等市场淘汰，而会被要求在2030年前完成向"AI协同型项目导师"的官方转轨——转不动的那部分人，就是出清名单。</b>【作者估算，中等置信度】
+    </div>
+  </div>
+</section>
+
+<!-- ================= 终局判决 ================= -->
+<section>
+  <div class="wrap">
+    <div class="sec-tag reveal">PART 6 · 最终归宿</div>
+    <h2 class="reveal">2050年的大学</h2>
+    <p class="lead reveal">综合AI冲击与人口下行双重叠加（作者估算，全部为推论）：</p>
+
+    <div class="finale">
+      <div class="fcard reveal">
+        <h4>① 两极大学</h4>
+        <p><b style="color:var(--txt)">枢纽型研究大学</b>（约200–300所）：提出真问题的基础研究+全国性筛选认证+精英人格养成；教师=科研领袖+博导，数量少、待遇极高。<b style="color:var(--txt)">实训型职本/应用平台</b>：在真实产线、真实项目中把人从18岁带到就业，双师主导、企业深度嵌入、学制弹性化；教师=项目经理式导师。</p>
+      </div>
+      <div class="fcard reveal">
+        <h4>② 中间层消失</h4>
+        <p>现在的1200余所地方本科/高职中的多数，或并入两极、或转为"认证考点+社区学习中心"——保留考试与资质功能，剥离学位授予。</p>
+      </div>
+      <div class="fcard reveal">
+        <h4>③ 教育与训练分离</h4>
+        <p>"训练"（技能获取）绝大部分由AI+企业认证+实训基地承担，周期缩短到岗位需要为止；"教育"（人格、判断力、社会化、责任伦理）退守大学，集中在18–22岁社会化窗口期。<b style="color:var(--txt)">文凭继续存在，但内容从"一个学生学会了什么"变成"他在什么难度的筛选中被留下+在什么样的共同体中被塑造成人"。</b></p>
+      </div>
+      <div class="fcard reveal">
+        <h4>④ 教师剩下的功能清单（最终答案）</h4>
+        <p>①定义问题与品味（科研端）；②现场兜底与安全责任（实验实训端）；③对人的判断与推荐（认证端）；④在真实项目中带人（应用端）。讲授、答疑、批改、出卷——这四件教师做了几百年的事，到2040年前后将像"马车的鞭子"一样成为历史名词。</p>
+      </div>
+    </div>
+
+    <h3 class="reveal">与前三篇判决的交叉验证</h3>
+    <table class="plain reveal">
+      <tr><th style="width:34%">前判决</th><th style="width:30%">本篇证据</th><th>裁决</th></tr>
+      <tr>
+        <td>①系统性出清：2050年高校2400–2600所、教师120–140万</td>
+        <td>AI加速学历信号贬值+评价崩溃，中间层最先失去存在理由</td>
+        <td class="verdict-cell">一致且强化：AI把出清的"因"提前约3–5年，人口把"果"锁定</td>
+      </tr>
+      <tr>
+        <td>②应用型教师需求2036–38转负</td>
+        <td>入门练手岗消失→应用型"就业导向"卖点被AI和企业认证抽走</td>
+        <td class="verdict-cell">一致但修正时点：可能提前至2034–2036年【作者估算】；唯一对冲是双师型</td>
+      </tr>
+      <tr>
+        <td>③2025年出生792万、2035→2040适龄人口腰斩44%</td>
+        <td>与AI冲击正交叠加</td>
+        <td class="verdict-cell">一致：AI决定"剩什么教师"，人口决定"剩多少"</td>
+      </tr>
+      <tr>
+        <td>职本是唯一扩张方向</td>
+        <td>企业认证与AI正在侵蚀职教核心功能</td>
+        <td class="conflict-cell">明示冲突·裁决：扩张成立，但必须是"实训现场+双师"形态才能存活——职本的扩张资格，以彻底去课堂化为前提</td>
+      </tr>
+    </table>
+
+    <div class="final-quote reveal">
+      <p>AI对大学做的事情，和它对论文做的事情一模一样：<b>摧毁稀缺性的假象，暴露真实价值的所在。</b>论文通胀暴露了"多数论文本就不承载知识"；课堂通胀被AI暴露为"多数课堂本就不传递不可替代的东西"。2050年的大学之所以还存在，不是因为它抵抗住了AI，而是因为它退守到了AI永远够不到的那一小块高地：<b>一个成年人在现场、在责任中、在真实的他人的注视下，成为一个人。</b>这块高地不大——它只需要2400–2600所学校和120–140万名教师中真正占着它的那些人。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 页脚 ================= -->
+<footer>
+  <div class="wrap">
+    <h5>主要数据来源</h5>
+    <div class="src">
+      <a href="https://news.sciencenet.cn/htmlnews/2026/8/570437.shtm" target="_blank" rel="noopener">科学网：90%生物医学论文有AI辅助迹象（2026）</a>
+      <a href="https://preview-www.nature.com/articles/d41586-025-04066-5" target="_blank" rel="noopener">Nature：过半研究者用AI做同行评审（2025）</a>
+      <a href="https://www.ufsm.br/app/uploads/sites/531/2025/06/SCIENTISTS-SPLIT-ON-ETHICS-OF-AI-USE.pdf" target="_blank" rel="noopener">Nature：5000名研究者AI伦理调查（2025）</a>
+      <a href="https://www.nature.com/articles/s41586-025-09833-y" target="_blank" rel="noopener">Nature：Olympiad级形式化数学RL（2025）</a>
+      <a href="https://app.xinhuanet.com/news/article.html?articleId=20260721191ec565a0a64ae6a03ed7853bda892e" target="_blank" rel="noopener">文汇报/新华网：上科大CEISD 7.43亿条招聘数据报告（2026）</a>
+      <a href="https://m.gmw.cn/2025-01/11/content_1303944633.htm" target="_blank" rel="noopener">光明日报：高校首发AI禁令（2025）</a>
+      <a href="https://openai.com/index/openai-certificate-courses/" target="_blank" rel="noopener">OpenAI Certifications</a>
+      <a href="https://retractbase.csic.es/src/downloads/2025_Annual_report.pdf" target="_blank" rel="noopener">RetractBASE 2025年度报告</a>
+      <a href="https://www.eurekalert.org/news-releases/1148248" target="_blank" rel="noopener">EurekAlert：KRICT自动驾驶实验室</a>
+      <a href="https://news.hangzhou.com.cn/shxw/content/2025-12/05/content_9137675_3.htm" target="_blank" rel="noopener">杭州网：AI代写作业禁令（2025）</a>
+      <a href="https://www.gov.cn/zhengce/zhengceku/202604/content_7065138.htm" target="_blank" rel="noopener">中国政府网："人工智能+教育"行动计划全文</a>
+      <a href="https://cn.chinadaily.com.cn/a/202607/22/WS6a607452a310d709c2fbf0ec.html" target="_blank" rel="noopener">中国日报：中国模型IMO满分</a>
+      <a href="https://www.36kr.com/p/4034833727100038" target="_blank" rel="noopener">36氪：Claude蛋白设计</a>
+      <a href="https://www.36kr.com/p/4035335814681731" target="_blank" rel="noopener">36氪：Citrini抗蝎毒蛋白</a>
+      <a href="https://m.thepaper.cn/newsDetail_forward_32655224" target="_blank" rel="noopener">澎湃：Cell刊AI+机器人LNP发现</a>
+      <a href="https://ny.ncss.cn/ncss/jydt/jy/202609/20260910/2293949627.html" target="_blank" rel="noopener">教育部学生服务中心转智联2026就业报告</a>
+      <a href="https://m.gmw.cn/2026-07/15/content_1304533086.htm" target="_blank" rel="noopener">光明网：知网AI署名处理</a>
+      <a href="https://www.cztv.com/newsDetail/858327" target="_blank" rel="noopener">中国蓝：中传裁撤16专业</a>
+      <a href="https://openai.com/zh-Hans-CN/index/gpt-6-astra/" target="_blank" rel="noopener">OpenAI：GPT-6 Astra（二修）</a>
+      <a href="https://enterpriseai.economictimes.indiatimes.com/news/industry/anthropic-sees-junior-tech-hires-share-fall-from-27-to-9-amid-growing-ai-adoption/135041224" target="_blank" rel="noopener">Anthropic初级岗27%→9%（二修）</a>
+      <a href="https://news.cyol.com/gb/articles/2026-03/14/content_yb3xpOcLGV.html" target="_blank" rel="noopener">中国青年报：砍专业只是开始（二修）</a>
+    </div>
+    <div class="note">
+      审计附注：①"77%论文有LLM痕迹"是痕迹检出而非写作因果归因，且预印本未经同行评审，转引必须带此限定；②"7.43亿条招聘数据"为单一机构单一发布会来源，"1/4岗位"精确比例未获独立复现，宜作量级参考；③Citrini案例为当事方自述，未经第三方复现，组织规模含义可采信但不宜外推过宽；④"中国模型IMO满分"的"商品化"判断（非头部模型亦达金牌）比"满分"本身更坚实。方法论核验：12个观测点逐项核验、无证据处明示"维持原判"不编造。
+    </div>
+    <p style="margin-top:30px">"未来中国高校"系列 · 第四篇 · 自包含单文件 HTML · 判决完整版</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  // 滚动显现
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  },{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+  document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+
+  // 三堵墙拆除
+  document.querySelectorAll('[data-wall]').forEach(function(w){
+    w.addEventListener('click', function(){
+      var done = w.classList.toggle('demolished');
+      w.querySelector('.st').textContent = done ? '已拆除' : '未拆除';
+    });
+  });
+
+  // hero 微视差
+  var hero = document.querySelector('.hero');
+  var deco = hero.querySelector('.grid-deco');
+  window.addEventListener('scroll', function(){
+    var y = window.scrollY;
+    if(y < window.innerHeight * 1.2){
+      deco.style.transform = 'translateY(' + (y * 0.15) + 'px)';
+    }
+  }, {passive:true});
+})();
+</script>
+<a class="book-toc" href="./index.html" aria-label="返回目录">← 目录</a>
+</body>
+</html>

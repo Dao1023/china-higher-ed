@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>报告4 · 长期人口结构的冲击与最终归宿</title>
+<style>
+  :root{
+    --bg:#faf7f2; --paper:#ffffff; --ink:#1a1a1a; --ink2:#5a5651;
+    --accent:#b3372b; --accent-soft:#f3e3e0; --line:#e5e0d8;
+    --mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{background:var(--bg)}
+  body{font-family:-apple-system,"PingFang SC","Microsoft YaHei","Segoe UI",sans-serif;
+    color:var(--ink);background:var(--bg);line-height:1.65;font-size:16px}
+  .wrap{max-width:1080px;margin:0 auto;padding:48px 24px 96px}
+  .kicker{font-family:var(--mono);font-size:12px;letter-spacing:.18em;color:var(--accent);
+    text-transform:uppercase;margin-bottom:10px}
+  h1{font-size:34px;line-height:1.25;font-weight:800;margin-bottom:14px;letter-spacing:-.01em}
+  .standfirst{font-size:17px;color:var(--ink2);max-width:46em;margin-bottom:8px}
+  .meta{font-size:12.5px;color:var(--ink2);border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);padding:10px 0;margin:22px 0 44px;font-family:var(--mono)}
+  h2{font-size:13px;font-family:var(--mono);letter-spacing:.16em;color:var(--accent);
+    text-transform:uppercase;border-top:3px solid var(--ink);padding-top:12px;margin:56px 0 6px}
+  h3{font-size:22px;font-weight:800;margin:6px 0 18px;letter-spacing:-.01em}
+  p.note{font-size:13.5px;color:var(--ink2);max-width:52em;margin-bottom:18px}
+  .tag{display:inline-block;font-size:11px;font-family:var(--mono);padding:1px 7px;border-radius:3px;
+    vertical-align:2px;white-space:nowrap}
+  .t-hard{background:#e3efe3;color:#2c6e33}.t-est{background:#f3e3e0;color:var(--accent)}
+  .t-off{background:#e3e9f0;color:#2b4d6f}
+
+  /* big chart */
+  .chartbox{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:26px 22px 16px;margin-bottom:14px;position:relative}
+  .bignum{font-family:var(--mono);font-size:13px;color:var(--ink2);margin-bottom:14px}
+  .bignum b{font-size:44px;color:var(--accent);font-weight:800;letter-spacing:-.02em;font-family:var(--mono)}
+  .legend{display:flex;gap:16px;font-size:12px;color:var(--ink2);margin-top:8px;font-family:var(--mono)}
+  .legend i{display:inline-block;width:14px;height:8px;margin-right:5px;vertical-align:middle}
+  #tooltip{position:absolute;pointer-events:none;background:var(--ink);color:#fff;font-size:12px;
+    font-family:var(--mono);padding:6px 10px;border-radius:4px;display:none;white-space:nowrap;z-index:5}
+  .chartcall{font-size:13.5px;color:var(--ink2);margin:16px 2px 0;max-width:56em}
+  .chartcall strong{color:var(--accent)}
+
+  /* 传导链 */
+  .chain{display:flex;align-items:stretch;gap:0;flex-wrap:wrap;margin:26px 0 8px}
+  .chain-node{flex:1;min-width:150px;background:var(--paper);border:1px solid var(--line);
+    border-radius:8px;padding:16px 14px;text-align:center;position:relative}
+  .chain-node .n-title{font-weight:800;font-size:16px}
+  .chain-node .n-sub{font-size:12px;color:var(--ink2);font-family:var(--mono);margin-top:4px}
+  .chain-node .n-val{font-size:24px;font-weight:800;color:var(--accent);font-family:var(--mono);margin-top:6px}
+  .chain-link{flex:0 0 86px;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative}
+  .chain-link .lag{font-size:11px;font-family:var(--mono);color:var(--ink2);margin-bottom:4px;background:var(--bg);padding:1px 4px;z-index:1}
+  .chain-link .arrow{width:100%;height:2px;background:var(--accent);position:relative;animation:flow 1.6s linear infinite}
+  .chain-link .arrow::after{content:"";position:absolute;right:-1px;top:-4px;border-left:8px solid var(--accent);
+    border-top:5px solid transparent;border-bottom:5px solid transparent}
+  .chain-link .arrow::before{content:"";position:absolute;left:-10px;top:-2px;width:10px;height:6px;
+    background:var(--accent);border-radius:3px;animation:dot 1.6s linear infinite}
+  @keyframes dot{from{left:-10px;opacity:1}to{left:100%;opacity:1}from{opacity:0}10%{opacity:1}90%{opacity:1}to{left:100%;opacity:0}}
+  @keyframes flow{0%,100%{opacity:.55}50%{opacity:1}}
+
+  /* 对冲牌条形图 */
+  .bars{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:26px 26px 20px;margin-bottom:14px}
+  .barrow{display:grid;grid-template-columns:170px 1fr 130px;align-items:center;gap:14px;margin:13px 0}
+  .barrow .bl{font-size:14.5px;font-weight:700;text-align:right}
+  .barrow .bl small{display:block;font-weight:400;font-size:11.5px;color:var(--ink2)}
+  .bartrack{background:var(--bg);border-radius:4px;height:26px;position:relative;overflow:hidden}
+  .barfill{height:100%;background:var(--accent);border-radius:4px;width:0;transition:width 1s cubic-bezier(.2,.7,.2,1)}
+  .barfill.zero{background:repeating-linear-gradient(45deg,#d8d3ca 0 6px,#efece6 6px 12px)}
+  .barval{font-family:var(--mono);font-size:14px;font-weight:700;color:var(--accent)}
+  .barval.z{color:var(--ink2)}
+  .totalbox{display:flex;align-items:center;gap:18px;border-top:2px solid var(--ink);margin-top:20px;padding-top:18px}
+  .totalbox .big{font-family:var(--mono);font-size:52px;font-weight:800;color:var(--accent);letter-spacing:-.02em}
+  .totalbox .desc{font-size:14px;color:var(--ink2);max-width:30em}
+
+  /* 2025 vs 2050 对照 */
+  .vs{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:16px}
+  .vscard{background:var(--paper);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+  .vscard .head{font-family:var(--mono);font-size:13px;letter-spacing:.12em;padding:12px 18px;color:#fff;background:var(--ink)}
+  .vscard.future .head{background:var(--accent)}
+  .vsrow{display:flex;justify-content:space-between;align-items:baseline;padding:13px 18px;border-bottom:1px solid var(--line);gap:10px}
+  .vsrow:last-child{border-bottom:none}
+  .vsrow .k{font-size:13.5px;color:var(--ink2)}
+  .vsrow .v{font-family:var(--mono);font-size:17px;font-weight:700;text-align:right}
+  .vsrow .v small{font-size:12px;color:var(--ink2);font-weight:400}
+  .delta{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px;margin-top:2px}
+  .chip{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:10px 14px;
+    font-family:var(--mono);font-size:13px;flex:1;min-width:180px}
+  .chip b{color:var(--accent);font-size:16px}
+  .chip .up{color:#2c6e33}
+
+  /* 三国 */
+  .tri{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:12px}
+  .country{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:20px 18px;display:flex;flex-direction:column}
+  .country.china{border-top:4px solid var(--accent)}
+  .country h4{font-size:18px;font-weight:800;margin-bottom:2px}
+  .country .route{font-family:var(--mono);font-size:11.5px;color:var(--accent);letter-spacing:.08em;margin-bottom:12px}
+  .country ul{list-style:none;font-size:13.5px;color:#3d3a36}
+  .country li{padding:7px 0;border-bottom:1px dashed var(--line)}
+  .country li:last-child{border-bottom:none}
+  .country li b{color:var(--ink)}
+  .verdict{background:var(--paper);border-left:5px solid var(--accent);border-radius:0 8px 8px 0;
+    padding:20px 24px;margin-top:16px;font-size:15.5px}
+  .verdict b{color:var(--accent)}
+
+  .judgement{background:var(--paper);border:1px solid var(--line);border-left:5px solid var(--accent);
+    border-radius:0 8px 8px 0;padding:16px 22px;margin:20px 0;font-size:15px}
+  .judgement .jl{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--accent);display:block;margin-bottom:6px}
+  .src{font-size:12px;color:var(--ink2);margin-top:56px;border-top:1px solid var(--line);padding-top:16px;line-height:1.8}
+  .src a{color:var(--accent)}
+  footer{margin-top:30px;font-size:12px;color:var(--ink2);font-family:var(--mono)}
+  @media(max-width:760px){
+    .vs,.tri{grid-template-columns:1fr}
+    .barrow{grid-template-columns:110px 1fr 90px}
+    .barrow .bl{font-size:12.5px}
+    h1{font-size:26px}
+  }
+</style>
+<style id="book-toc-pill">.book-toc{position:fixed;right:16px;bottom:16px;z-index:2147483000;font:500 13px/1.4 "Noto Serif SC","Songti SC","SimSun",serif;letter-spacing:.14em;color:#f4ecd8;background:rgba(24,22,20,.78);border:1px solid rgba(244,236,216,.28);border-radius:999px;padding:8px 15px 8px 13px;text-decoration:none;box-shadow:0 2px 10px rgba(0,0,0,.22);backdrop-filter:blur(4px);transition:opacity .2s}.book-toc:hover{background:rgba(24,22,20,.95);color:#fff}@media print{.book-toc{display:none}}</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="kicker">未来中国高校系列报告 · 之三 · 人口数据可视化</div>
+  <h1>一条单行道：长期人口结构的冲击与高等教育的最终归宿</h1>
+  <p class="standfirst">2025年出生792万【硬数据】锁死了2043年18岁人口不超过800万。中国18岁人口的腰斩不发生在遥远的未来，而发生在2035–2040这五年之间——从1723万跌到956万，五年跌44%。政策只能改变收缩的形态，不能改变方向。</p>
+  <div class="meta">数据口径：国家统计局 / 教育部2025年公报 · 置信度标注：【硬数据】【官方模型】【作者估算】 · 交互提示：悬停曲线查看逐年度数值</div>
+
+  <!-- ============ 大图：18岁人口曲线 ============ -->
+  <h2>§1 人口事实链 · The Conveyor Belt</h2>
+  <h3>18岁人口曲线 2016–2060：五年腰斩</h3>
+  <p class="note">18岁人口 = 18年前的出生队列——这是恒等式，不依赖任何生育率假设（2043年前）；2043年后才引入总和生育率假设（区间放宽）。
+    <span class="tag t-hard">硬数据</span> <span class="tag t-est">作者估算</span></p>
+  <div class="chartbox">
+    <div class="bignum">2035 → 2040：<b>-44%</b> &nbsp;（1723万 → 956万，全球高教史上未见过的收缩速度——日本同等跌幅用了32年，中国将用不到10年）</div>
+    <svg id="mainchart" viewBox="0 0 1000 420" width="100%" style="display:block"></svg>
+    <div id="tooltip"></div>
+    <div class="legend">
+      <span><i style="background:var(--accent)"></i>已锁定（出生队列恒等式）</span>
+      <span><i style="background:repeating-linear-gradient(45deg,var(--accent) 0 4px,#d9a49d 4px 8px)"></i>依赖TFR假设的推演区间</span>
+      <span><i style="background:var(--ink);height:2px;width:16px"></i>2028–2030 应用型教师需求顶峰（最后的峰值平台）</span>
+    </div>
+  </div>
+  <p class="chartcall">高考人数的历史峰值还没到，但出生端的断崖已经完成——两者之间是一条<strong>已经注定、无法更改的18年传送带</strong>。2024年龙年反弹（954万）被2025年的792万证伪：一年之内降17%，比2016年峰值蒸发56%。</p>
+  <div class="judgement"><span class="jl">判断四 · 置信度：高</span>中国18岁人口的腰斩发生在2035–2040这五年之间。这是全世界高等教育史上未见过的收缩速度——这就是本系列前两篇判决的时间锚。</div>
+
+  <!-- ============ 传导链条 ============ -->
+  <h2>§2 传导时间表 · 每一级滞后几年</h2>
+  <h3>从产房到讲台：18–30年的滞后传送带</h3>
+  <p class="note">高考报名2025年1335万【硬数据】；普通高中在校生2025年已达3039.5万【硬数据】——2028年高考适龄人口仍是高峰。<b>高教在校生规模的历史峰值因此锁定在2029–2032年，约5100–5300万</b>【作者估算】。</p>
+  <div class="chain">
+    <div class="chain-node"><div class="n-title">出生</div><div class="n-sub">2025年实际</div><div class="n-val">792万</div></div>
+    <div class="chain-link"><span class="lag">滞后 18 年</span><div class="arrow"></div></div>
+    <div class="chain-node"><div class="n-title">18岁高考</div><div class="n-sub">2035 峰值平台末年</div><div class="n-val">1723万</div></div>
+    <div class="chain-link"><span class="lag">滞后 +4 年</span><div class="arrow"></div></div>
+    <div class="chain-node"><div class="n-title">本科毕业</div><div class="n-sub">在校生峰值 2029–2032</div><div class="n-val">5100–5300万</div></div>
+    <div class="chain-link"><span class="lag">滞后 +4–8 年</span><div class="arrow"></div></div>
+    <div class="chain-node"><div class="n-title">博士入高校任教</div><div class="n-sub">毕业滞后 26–30 年</div><div class="n-val">蓄水池排水中</div></div>
+    <div class="chain-link"><span class="lag">峰值滞后 0–3 年</span><div class="arrow"></div></div>
+    <div class="chain-node"><div class="n-title">教师需求</div><div class="n-sub">顶峰→拐点→转负</div><div class="n-val">2028→2032→2036</div></div>
+  </div>
+  <div class="judgement"><span class="jl">判断五 · 作者估算</span>2035年是一个伪装成常态的悬崖边——在校生规模看起来与2025年（4872.57万）几乎一样，但支持它的是2017年出生的最后一批大队列；<b>2040年数据出台之日，所有基于"当前规模恒定"的编制、校舍、师资规划同时作废。</b></div>
+
+  <!-- ============ 五张对冲牌 ============ -->
+  <h2>§3 政府的对冲手段及其极限</h2>
+  <h3>五张牌，合计对冲不到15%</h3>
+  <p class="note">基准口径：相对2040年比2025年少约1600万的在校生缺口。没有任何政策组合能对抗出生队列的算术。</p>
+  <div class="bars">
+    <div class="barrow"><div class="bl">留学生招生<small>2024–25学年38万人，乐观翻三倍</small></div><div class="bartrack"><div class="barfill" data-w="8%"></div></div><div class="barval">2–4%（乐观&lt;8%）</div></div>
+    <div class="barrow"><div class="bl">研究生蓄水池<small>429.95万在学，时间平移而非消除</small></div><div class="bartrack"><div class="barfill" data-w="33%"></div></div><div class="barval">买3–5年时间</div></div>
+    <div class="barrow"><div class="bl">延迟退休<small>自然流出率降1个百分点/年</small></div><div class="bartrack"><div class="barfill" data-w="33%"></div></div><div class="barval">≈5%（20年累计）</div></div>
+    <div class="barrow"><div class="bl">职教分流<small>只改变"谁去高考"，不改变人数</small></div><div class="bartrack"><div class="barfill zero" data-w="0.5%"></div></div><div class="barval z">0%（结构性再分配）</div></div>
+    <div class="barrow"><div class="bl">合并重组<small>改变死法，不改变数量</small></div><div class="bartrack"><div class="barfill zero" data-w="0.5%"></div></div><div class="barval z">0%（行政程序）</div></div>
+    <div class="totalbox">
+      <div class="big">&lt;15%</div>
+      <div class="desc">五张牌合计对冲极限。<b>研究生扩招是唯一有效的短期对冲</b>，但其代价是2035年后自己制造的第二波供给冲击：2040年前后每年博士毕业生远超学术岗位退休空缺，"85%博士放弃研究型"会从趋势变成机制。留学生是外交叙事牌，不是人口对冲牌。</div>
+    </div>
+  </div>
+
+  <!-- ============ 2025 vs 2050 ============ -->
+  <h2>§4 最终归宿判决</h2>
+  <h3>2050年的中国高等教育：新均衡态</h3>
+  <p class="note">推演【作者估算，各分项置信度中；校数与结构判断置信度中高】。对比2025年硬数据（教育部2025年公报）。</p>
+  <div class="vs">
+    <div class="vscard">
+      <div class="head">2025 · 硬数据 NOW</div>
+      <div class="vsrow"><span class="k">高校总数（名义）</span><span class="v">3167 <small>所</small></span></div>
+      <div class="vsrow"><span class="k">实质办学体</span><span class="v">~2900 <small>所</small></span></div>
+      <div class="vsrow"><span class="k">在学总规模</span><span class="v">4872.57 <small>万</small></span></div>
+      <div class="vsrow"><span class="k">专任教师总量</span><span class="v">222.36 <small>万</small></span></div>
+      <div class="vsrow"><span class="k">结构（研究型:应用型:职本）</span><span class="v">10 : 60 : 30</span></div>
+    </div>
+    <div class="vscard future">
+      <div class="head">2050 · 推演 NEW EQUILIBRIUM</div>
+      <div class="vsrow"><span class="k">高校总数（名义）</span><span class="v">2400–2600 <small>所 ↓ 约-20%</small></span></div>
+      <div class="vsrow"><span class="k">实质办学体</span><span class="v">约1800 <small>所 ↓ 约-38%</small></span></div>
+      <div class="vsrow"><span class="k">在学总规模</span><span class="v">2400–2700 <small>万 ↓ 约-48%</small></span></div>
+      <div class="vsrow"><span class="k">专任教师总量</span><span class="v">120–140 <small>万 ↓ 约-45%</small></span></div>
+      <div class="vsrow"><span class="k">结构（研究型:应用型:职本）</span><span class="v">8 : 57 : 35</span></div>
+    </div>
+    <div class="delta">
+      <div class="chip">高校总数 <b>↓ -20%</b> 靠合并转设维持名义数量，避免"倒闭"叙事</div>
+      <div class="chip">实质办学体 <b>↓ -38%</b> 扣除长期停招、空壳化学校</div>
+      <div class="chip">在学规模 <b>↓ -48%</b> 成人/网络教育形态先萎缩一半以上</div>
+      <div class="chip">教师总量 <b>↓ -45%</b> 退休潮消化为主（含隐性挤压的总减员）</div>
+      <div class="chip">职业本科 87所 → 约300所 <b class="up">↑ 唯一结构性扩张项</b></div>
+    </div>
+  </div>
+  <div class="judgement"><span class="jl">判断十</span><b>2045–2055年是整个体系最痛的十年</b>——退休潮红利耗尽，而18岁人口仍在下行，教师总量必须开始主动收缩，编制保护与"非升即走"的矛盾正面相撞。</div>
+
+  <!-- ============ 三国对比 ============ -->
+  <h2>§4.1 两条对照路 · 中国走哪条</h2>
+  <h3>日本 / 韩国 / 中国：三种出清路线</h3>
+  <div class="tri">
+    <div class="country">
+      <h4>🇯🇵 日本</h4><div class="route">温和收缩路线 · 市场滴漏</div>
+      <ul>
+        <li>18岁人口 <b>205万(1992)→约106万(2024)</b>，32年腰斩</li>
+        <li>四年制大学不降反升：<b>约520→800所</b>；退出的是短期大学（595→约300所）</li>
+        <li>私立40年累计约<b>600所退场</b>，每年10–15所"滴漏"，政府从不兜底</li>
+        <li>最新：财务省正式提议<b>2040年前削减240–250所私立大学</b>——连日本都转向行政规划出清</li>
+      </ul>
+    </div>
+    <div class="country">
+      <h4>🇰🇷 韩国</h4><div class="route">剧烈出清路线 · 地方死循环</div>
+      <ul>
+        <li>生育率跌得比中国<b>早、快</b>（2023年TFR 0.72）</li>
+        <li>2025年<b>27所大学招生不足八成</b></li>
+        <li>济州国际大学新生<b>仅10人</b>——地方私立成批进入停招-清算程序</li>
+        <li>无退休潮缓冲，教师队伍年轻，私立校必须倒闭</li>
+      </ul>
+    </div>
+    <div class="country china">
+      <h4>🇨🇳 中国 · 判决九</h4><div class="route">日本最终形态 + 韩国力度×0.7 + 程序变形</div>
+      <ul>
+        <li><b>公办主导（约74%在校生）</b>：退出主体是财政而非市场——"拨款削减→合并转设→停招消化编制"</li>
+        <li><b>退休潮是唯一的运气</b>：同一根出生曲线，先制造了教师，再制造了他们的退休——可自然消化60–70%减员</li>
+        <li><b>失血是区域性的</b>：地级市本科、县域高职、东北与西部高校是结构性失血带，以"并入省会母校作分校区"收尾</li>
+        <li>分类本身就是<b>中国式出清的程序设计</b></li>
+      </ul>
+    </div>
+  </div>
+  <div class="verdict"><b>判决九（本篇核心）：</b>中国将走出"日本的最终形态 + 韩国的收缩力度打七折 + 中国独有的程序变形"。定性为"收缩到新均衡"，而非长期失血；但均衡的实现路径是财政供养下的行政收缩，其代价由地方财政和教师个体分层承担。</div>
+
+  <h2>§5 结论</h2>
+  <h3>留给政策的时间窗：2026–2032</h3>
+  <div class="judgement"><span class="jl">一条单行道</span>① 事实链已闭合：2025年出生792万【硬数据】锁死2043年18岁人口≤800万。② 高教规模峰值在2029–2032年，此后政策只能改变收缩的形态。③ 2050年新均衡：2400–2600所名义高校（实质约1800）、在校2400–2700万、教师120–140万。④ 当前在校生仍处峰值、财政尚有余力、退休潮刚开始——窗口内完成分类定位、专业停招与地方整合是低成本出清的最后机会；<b>窗口关闭后，每一年的拖延都会把压力转嫁给个体教师与地方财政。</b></div>
+
+  <div class="src">
+    <b>主要数据来源：</b>
+    <a href="https://www.stats.gov.cn/xxgk/jd/sjjd2020/202601/t20260119_1962338.html">国家统计局2025年人口数据解读</a> ·
+    <a href="http://www.moe.gov.cn/jyb_sjzl/sjzl_fztjgb/202607/t20260706_1442870.html">教育部2025年全国教育事业发展统计公报</a> ·
+    <a href="https://m.gmw.cn/toutiao/2026-10/02/content_1304571053.htm">民政部2025年民政事业发展统计公报</a> ·
+    <a href="https://news.cnr.cn/native/gd/20250730/t20250730_527291791.shtml">2024年结婚登记610.6万对（央广网）</a> ·
+    <a href="http://english.scio.gov.cn/chinavoices/2026-05/07/content_118480959.html">来华留学生38万（China Daily/国新办）</a> ·
+    <a href="https://teric.naer.edu.tw/wSite/PDFReader?xmlId=2070032&fileName=1782713904579&format=pdf">日本财务省削减私立大学案（NAER编译）</a> ·
+    <a href="https://finance.sina.com.cn/roll/2025-12-30/doc-inheqqfk9536087.shtml">韩国空壳高校问题（新浪财经）</a>
+    <footer>审计附注：2040年前18岁人口曲线为出生队列恒等式（不依赖任何生育率假设）；"退休潮消化减员"应理解为含隐性挤压（冻结招聘+转岗分流+不续聘）的总减员，而非体面的自然减员。日本削减240–250所私立大学案为单一编译来源，精确数字待日本官方文本核验。</footer>
+  </div>
+</div>
+
+<script>
+(function(){
+  // ---------- 大图：18岁人口曲线 ----------
+  // [年份, 数值万, 类型: hard|lock(恒等式锁定)|est(估算区间)]，2043年后为TFR假设中值
+  var data = [
+    [2016,1500,'est'],[2017,1520,'est'],[2018,1545,'est'],[2019,1570,'est'],[2020,1600,'est'],
+    [2021,1620,'est'],[2022,1640,'est'],[2023,1660,'est'],[2024,1680,'est'],[2025,1655,'est'],
+    [2026,1608,'est'],[2027,1590,'est'],[2028,1604,'est'],[2029,1635,'est'],[2030,1640,'est'],
+    [2031,1687,'est'],[2032,1655,'est'],[2033,1690,'est'],[2034,1786,'hard'],[2035,1723,'hard'],
+    [2036,1523,'hard'],[2037,1465,'hard'],[2038,1202,'hard'],[2039,1062,'hard'],[2040,956,'hard'],
+    [2041,902,'hard'],[2042,954,'hard'],[2043,792,'hard'],[2044,770,'est'],[2045,740,'est'],
+    [2046,725,'est'],[2047,700,'est'],[2048,680,'est'],[2049,660,'est'],[2050,640,'est'],
+    [2052,625,'est'],[2055,610,'est'],[2060,600,'est']
+  ];
+  var svg=document.getElementById('mainchart'), NS='http://www.w3.org/2000/svg';
+  var W=1000,H=420,L=58,R=20,T=26,B=46;
+  var x0=2016,x1=2060,y0=0,y1=1900;
+  function X(y){return L+(y-x0)/(x1-x0)*(W-L-R)}
+  function Y(v){return T+(1-(v-y0)/(y1-y0))*(H-T-B)}
+  function el(n,a){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);svg.appendChild(e);return e}
+  // grid
+  [0,400,800,1200,1600].forEach(function(v){
+    el('line',{x1:L,x2:W-R,y1:Y(v),y2:Y(v),stroke:'#eee9e1','stroke-width':1});
+    el('text',{x:L-8,y:Y(v)+4,'text-anchor':'end','font-size':11,fill:'#8a857e','font-family':'monospace'}).textContent=v;
+  });
+  for(var yr=2016;yr<=2060;yr+=8){
+    el('text',{x:X(yr),y:H-B+18,'text-anchor':'middle','font-size':11,fill:'#8a857e','font-family':'monospace'}).textContent=yr;
+  }
+  // 面积（分段：锁定 / 推演）
+  function areaPath(pts){return 'M'+X(pts[0][0])+','+Y(y0)+' '+pts.map(function(p){return 'L'+X(p[0])+','+Y(p[1])}).join(' ')+' L'+X(pts[pts.length-1][0])+','+Y(y0)+' Z'}
+  var lockPts=data.filter(function(p){return p[0]<=2043&&p[0]>=2016});
+  var estPts=data.filter(function(p){return p[0]>=2043});
+  // 推演区间（2045-2060 高低带）
+  var band=[[2044,770],[2045,750],[2050,660],[2055,650],[2060,650],[2060,550],[2055,570],[2050,620],[2045,730],[2044,750]];
+  el('path',{d:'M'+band.map(function(p){return X(p[0])+','+Y(p[1])}).join(' L ')+' Z',
+    fill:'#d9a49d','opacity':.45});
+  el('path',{d:areaPath(lockPts),fill:'#b3372b','opacity':.14});
+  el('path',{d:areaPath(estPts),fill:'#b3372b','opacity':.07});
+  // 线
+  el('path',{d:'M'+lockPts.map(function(p){return X(p[0])+','+Y(p[1])}).join(' L '),
+    fill:'none',stroke:'#b3372b','stroke-width':2.5,'stroke-linejoin':'round'});
+  el('path',{d:'M'+estPts.map(function(p){return X(p[0])+','+Y(p[1])}).join(' L '),
+    fill:'none',stroke:'#b3372b','stroke-width':2,'stroke-dasharray':'6 4','stroke-linejoin':'round'});
+  // 分界线 2043
+  el('line',{x1:X(2043),x2:X(2043),y1:T,y2:H-B,stroke:'#8a857e','stroke-width':1,'stroke-dasharray':'3 3'});
+  el('text',{x:X(2043)+5,y:T+12,'font-size':10.5,fill:'#8a857e','font-family':'monospace'}).textContent='2043年后需TFR假设';
+  // 教师需求顶峰标记 2028-2030
+  el('line',{x1:X(2028),x2:X(2030),y1:T,y2:T,stroke:'#1a1a1a','stroke-width':3});
+  el('text',{x:X(2029),y:T+12,'text-anchor':'middle','font-size':10.5,fill:'#1a1a1a','font-family':'monospace'}).textContent='教师需求顶峰 2028–30';
+  // 关键点
+  var keys=[[2034,1786,'2016队列·峰值',-10],[2035,1723,'1723万',-16],[2040,956,'956万',-16],[2043,792,'≤800万',-14],[2050,640,'~620-660万',-14]];
+  keys.forEach(function(k){
+    el('circle',{cx:X(k[0]),cy:Y(k[1]),r:4,fill:'#b3372b',stroke:'#fff','stroke-width':1.5});
+    var t=el('text',{x:X(k[0]),y:Y(k[1])+k[3],'text-anchor':'middle','font-size':12,'font-weight':'bold',fill:'#b3372b','font-family':'monospace'});
+    t.textContent=k[2];
+  });
+  // 腰斩标注
+  var mx=(X(2035)+X(2040))/2, my=(Y(1723)+Y(956))/2;
+  var g=el('g',{transform:'translate('+mx+','+(my+40)+')'});
+  var rect=document.createElementNS(NS,'rect');
+  rect.setAttribute('x',-72);rect.setAttribute('y',-16);rect.setAttribute('width',144);rect.setAttribute('height',32);
+  rect.setAttribute('rx',5);rect.setAttribute('fill','#b3372b');g.appendChild(rect);
+  var tx=document.createElementNS(NS,'text');
+  tx.setAttribute('text-anchor','middle');tx.setAttribute('y',5);
+  tx.setAttribute('fill','#fff');tx.setAttribute('font-size','14');tx.setAttribute('font-weight','bold');tx.setAttribute('font-family','monospace');
+  tx.textContent='五年 −44%';g.appendChild(tx);
+  // hover
+  var tip=document.getElementById('tooltip'), box=svg.parentNode;
+  var hoverLine=el('line',{x1:0,x2:0,y1:T,y2:H-B,stroke:'#b3372b','stroke-width':1,opacity:0});
+  var hoverDot=el('circle',{r:5,fill:'none',stroke:'#b3372b','stroke-width':2,opacity:0});
+  var labels=['硬数据','恒等式锁定','作者估算'];
+  svg.addEventListener('mousemove',function(ev){
+    var r=svg.getBoundingClientRect();
+    var vx=(ev.clientX-r.left)/r.width*W;
+    var yr=x0+(vx-L)/(W-L-R)*(x1-x0);
+    var best=null,bd=1e9;
+    data.forEach(function(p){var d=Math.abs(p[0]-yr);if(d<bd){bd=d;best=p}});
+    if(best&&bd<1.2){
+      hoverLine.setAttribute('x1',X(best[0]));hoverLine.setAttribute('x2',X(best[0]));hoverLine.setAttribute('opacity',.35);
+      hoverDot.setAttribute('cx',X(best[0]));hoverDot.setAttribute('cy',Y(best[1]));hoverDot.setAttribute('opacity',1);
+      tip.style.display='block';
+      tip.innerHTML=best[0]+'年18岁人口：<b>'+best[1]+'万</b>（'+labels[{hard:0,lock:0,est:2}[best[2]]||0]+'）';
+      var bx=(ev.clientX-r.left)+14, by=(ev.clientY-r.top)-30;
+      if(bx>r.width-200)bx-=220;
+      tip.style.left=bx+'px';tip.style.top=by+'px';
+    }else{hoverLine.setAttribute('opacity',0);hoverDot.setAttribute('opacity',0);tip.style.display='none'}
+  });
+  svg.addEventListener('mouseleave',function(){hoverLine.setAttribute('opacity',0);hoverDot.setAttribute('opacity',0);tip.style.display='none'});
+
+  // ---------- 对冲牌条形图：入场动画 ----------
+  var fills=document.querySelectorAll('.barfill');
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){if(e.isIntersecting){
+      fills.forEach(function(f,i){setTimeout(function(){f.style.width=f.dataset.w},i*150)});
+      io.disconnect();
+    }});
+  },{threshold:.3});
+  io.observe(document.querySelector('.bars'));
+})();
+</script>
+<a class="book-toc" href="./index.html" aria-label="返回目录">← 目录</a>
+</body>
+</html>

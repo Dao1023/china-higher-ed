@@ -1,0 +1,1684 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="报告 13：AI 行业的岗位分布与未来变化。三层市场、十七族地图、500 万与 30 万的溯源、美国对照，以及一张给个人的位置判断。">
+<link rel="icon" href="data:,">
+<title>AI 行业的岗位分布与未来变化 · 报告 13</title>
+<style>
+:root{
+  --bg:#0E1620; --panel:#141F2B; --panel-2:#101A24;
+  --ink:#EDF1F5; --ink-2:#C7D1DA; --sub:#93A3B3;
+  --cyan:#35D6C6; --amber:#E3A44A; --red:#C9564A;
+  --cyan-t:rgba(53,214,198,.08); --amber-t:rgba(227,164,74,.09); --red-t:rgba(201,86,74,.10);
+  --line:rgba(255,255,255,.08); --line-2:rgba(255,255,255,.18);
+  --track:rgba(255,255,255,.07); --grid:rgba(255,255,255,.10);
+  --serif:Georgia,"Songti SC","SimSun","Noto Serif CJK SC",serif;
+  --sans:"Segoe UI","Microsoft YaHei","PingFang SC","Hiragino Sans GB","Noto Sans CJK SC",sans-serif;
+  --mono:"Cascadia Mono",Consolas,"SFMono-Regular","Courier New",monospace;
+  --head:56px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--head) + 18px);-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:var(--sans);font-size:16px;line-height:1.85;
+  font-variant-numeric:tabular-nums;font-kerning:normal;
+  text-rendering:optimizeLegibility;
+}
+[hidden]{display:none!important}
+::selection{background:rgba(53,214,198,.24);color:var(--ink)}
+a{color:inherit;text-decoration:none}
+strong{font-weight:700}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+.skip{position:absolute;left:12px;top:-70px;z-index:200;background:var(--ink);color:var(--bg);padding:8px 14px;font-size:13px}
+.skip:focus{top:10px}
+
+/* ---------- shell ---------- */
+.wrap{width:min(1180px,calc(100% - 56px));margin:0 auto}
+.site-head{position:sticky;top:0;z-index:60;background:var(--bg);border-bottom:1px solid var(--line)}
+.head-in{width:min(1180px,calc(100% - 56px));height:var(--head);margin:0 auto;display:flex;align-items:center;gap:28px}
+.brand{display:flex;align-items:baseline;gap:10px;white-space:nowrap}
+.brand b{font-family:var(--serif);font-size:16px;letter-spacing:.02em;font-weight:700}
+.brand span{font-size:10.5px;letter-spacing:.14em;color:var(--sub)}
+.nav{flex:1;min-width:0;overflow-x:auto;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav ul{display:flex;gap:2px;margin:0;padding:0;list-style:none;justify-content:flex-end}
+.nav a{display:block;padding:7px 8px;font-size:11.5px;letter-spacing:.05em;color:var(--sub);white-space:nowrap;border-bottom:1px solid transparent;transition:color .18s,border-color .18s}
+.nav a:hover{color:var(--ink)}
+.nav a.on{color:var(--cyan);border-bottom-color:var(--cyan)}
+.progress{height:2px;background:rgba(255,255,255,.06)}
+.progress i{display:block;width:0;height:100%;background:var(--cyan)}
+
+/* ---------- hero ---------- */
+.hero{min-height:calc(100vh - var(--head));display:flex;align-items:center;padding:clamp(44px,7vw,86px) 0 clamp(40px,6vw,68px);border-bottom:1px solid var(--line)}
+.kicker{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin:0 0 26px;font-size:11px;letter-spacing:.16em;color:var(--sub)}
+.kicker::before{content:"";width:38px;height:1px;background:var(--cyan);flex:none}
+.kicker .dot{color:var(--line-2)}
+h1{font-family:var(--serif);font-size:clamp(40px,5.4vw,72px);line-height:1.2;letter-spacing:-.012em;font-weight:700;margin:0;max-width:1000px;text-wrap:balance}
+h1 .l2{display:block;color:var(--cyan)}
+.br-m{display:none}
+.hero-deck{max-width:860px;margin:26px 0 0;font-size:clamp(15.5px,1.25vw,18px);line-height:1.95;color:var(--ink-2);text-wrap:pretty}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:clamp(34px,4.4vw,52px) 0 0;border-top:1px solid var(--line-2)}
+.fig{position:relative;padding:22px 22px 4px 0;border-right:1px solid var(--line)}
+.fig:last-child{border-right:0;padding-right:0}
+.fig::before{content:"";position:absolute;left:0;top:-1px;width:34px;height:2px;background:var(--cyan)}
+.fig:nth-child(3)::before,.fig:nth-child(4)::before{background:var(--amber)}
+.fig-n{font-family:var(--mono);font-size:clamp(34px,3.7vw,52px);line-height:1;letter-spacing:-.03em}
+.fig-n .u{font-size:.4em;margin-left:2px;color:var(--sub);letter-spacing:0}
+.fig-l{margin:13px 0 0;font-size:13.5px;font-weight:600;line-height:1.55}
+.fig-s{margin:5px 0 0;font-size:11.5px;line-height:1.7;color:var(--sub)}
+.fineprint{margin:30px 0 0;padding-top:16px;border-top:1px solid var(--line);max-width:1000px;font-size:11px;line-height:1.85;color:var(--sub)}
+.fineprint b{color:var(--ink-2);font-weight:600}
+
+/* ---------- section frame ---------- */
+.screen{padding:clamp(62px,7.6vw,100px) 0;border-bottom:1px solid var(--line)}
+.eyebrow{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin:0 0 20px;font-size:11px;letter-spacing:.16em;color:var(--sub)}
+.eyebrow b{font-family:var(--mono);font-weight:400;color:var(--cyan);letter-spacing:.08em}
+.eyebrow i{display:block;width:30px;height:1px;background:var(--line-2);flex:none}
+h2{font-family:var(--serif);font-size:clamp(28px,3.3vw,44px);line-height:1.28;letter-spacing:-.008em;font-weight:700;margin:0;max-width:920px;text-wrap:balance}
+.sec-deck{max-width:840px;margin:16px 0 0;font-size:15.5px;line-height:1.95;color:var(--ink-2);text-wrap:pretty}
+.sub{margin:clamp(42px,5vw,64px) 0 0;padding-top:22px;border-top:1px solid var(--line-2)}
+.sub-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.sub-no{font-family:var(--mono);font-size:11.5px;color:var(--amber);letter-spacing:.1em;white-space:nowrap}
+.sub h3{font-family:var(--serif);font-size:clamp(20px,2vw,26px);line-height:1.45;margin:0;font-weight:700;text-wrap:pretty}
+.sub-deck{max-width:820px;margin:10px 0 0;font-size:14px;line-height:1.9;color:var(--sub);text-wrap:pretty}
+
+/* ---------- verdict ---------- */
+.vlist{border-top:1px solid var(--line-2)}
+.vitem{display:grid;grid-template-columns:54px minmax(0,1fr);gap:24px;padding:26px 0 28px;border-bottom:1px solid var(--line)}
+.vno{width:42px;height:42px;border:1px solid rgba(53,214,198,.5);display:grid;place-items:center;font-family:var(--mono);font-size:12.5px;color:var(--cyan);margin-top:3px}
+.vbody h3{font-family:var(--serif);font-size:clamp(19px,1.75vw,23px);line-height:1.55;margin:0 0 10px;font-weight:700;text-wrap:pretty}
+.vbody p{margin:0 0 8px;font-size:14.5px;line-height:1.95;color:var(--ink-2);text-wrap:pretty}
+.vbody p:last-child{margin-bottom:0}
+.punch{margin-top:10px!important;color:var(--ink)!important;font-weight:600}
+.punch::before{content:"→ ";color:var(--cyan);font-weight:400}
+.vbody .jdinline{font-family:var(--mono);font-size:13px;line-height:1.95;color:var(--ink);border-left:2px solid var(--cyan);padding-left:14px;display:block;margin:10px 0 10px;overflow-wrap:anywhere}
+
+/* ---------- layers ---------- */
+.layers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:28px}
+.layer{background:var(--panel);padding:26px 24px 22px;display:flex;flex-direction:column;min-height:410px}
+.layer-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.layer-name{font-family:var(--serif);font-size:19px;line-height:1.4;margin:0;font-weight:700}
+.layer-share{font-family:var(--mono);font-size:30px;line-height:1;letter-spacing:-.02em;white-space:nowrap}
+.layer-share .u{font-size:.45em;color:var(--sub);margin-left:1px}
+.layer-desc{margin:10px 0 0;font-size:12.5px;line-height:1.7;color:var(--sub);min-height:42px}
+.layer-mid{margin:26px 0 0}
+.meter{display:flex;align-items:flex-end;gap:14px}
+.meter-track{position:relative;width:10px;height:132px;background:var(--track);flex:none}
+.meter-track i{position:absolute;left:0;right:0;bottom:0;height:var(--p);background:var(--cyan)}
+.meter-track .eq{position:absolute;left:-6px;right:-6px;bottom:40%;border-top:1px dashed var(--line-2)}
+.meter-val{font-family:var(--mono);font-size:27px;line-height:1;letter-spacing:-.02em}
+.meter-val span{display:block;margin-top:7px;font-family:var(--sans);font-size:10.5px;letter-spacing:.1em;color:var(--sub)}
+.layer--app .meter-track i{background:var(--amber)}
+.layer--ops .meter-track i{background:var(--red)}
+.layer-foot{margin-top:auto;padding-top:18px}
+.layer-pay{margin:0;font-family:var(--mono);font-size:20px;line-height:1.2}
+.layer-pay span{font-family:var(--sans);font-size:11px;color:var(--sub);margin-left:5px;letter-spacing:.02em}
+.layer-read{margin:9px 0 0;padding-top:10px;border-top:1px solid var(--line);font-size:12.5px;line-height:1.75;color:var(--ink-2)}
+.readings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;margin:30px 0 0;padding:0;list-style:none;counter-reset:rd}
+.readings li{position:relative;padding-left:30px;font-size:13.5px;line-height:1.9;color:var(--ink-2);counter-increment:rd;text-wrap:pretty}
+.readings li::before{content:counter(rd,decimal-leading-zero);position:absolute;left:0;top:1px;font-family:var(--mono);font-size:11px;color:var(--amber)}
+.readings b{color:var(--ink)}
+
+/* ---------- notes ---------- */
+.note{margin:26px 0 0;padding:15px 18px;border-left:2px solid var(--amber);background:var(--amber-t);font-size:13.5px;line-height:1.9;color:var(--ink-2);text-wrap:pretty}
+.note b{color:var(--amber);font-weight:600}
+.note--red{border-left-color:var(--red);background:var(--red-t)}
+.note--red b{color:var(--red)}
+.note--cyan{border-left-color:var(--cyan);background:var(--cyan-t)}
+.note--cyan b{color:var(--cyan)}
+
+/* ---------- chart ---------- */
+.figure{margin:34px 0 0;padding:22px 22px 14px;border:1px solid var(--line);background:var(--panel)}
+.figure figcaption{font-size:12px;line-height:1.8;color:var(--sub)}
+.figure figcaption b{color:var(--ink-2);font-weight:600}
+.chart{display:block;width:100%;max-width:780px;height:auto;margin:8px auto 0;overflow:visible}
+.c-grid{stroke:var(--grid);stroke-width:1}
+.c-base{stroke:var(--line-2);stroke-width:1}
+.c-cv{stroke:var(--red);stroke-width:2.5;fill:none}
+.c-app{stroke:var(--cyan);stroke-width:2.5;fill:none}
+.c-dot-cv{fill:var(--red)}
+.c-dot-app{fill:var(--cyan)}
+.c-cross{stroke:var(--amber);stroke-width:1;stroke-dasharray:4 4}
+.c-crossdot{fill:var(--bg);stroke:var(--amber);stroke-width:1.5}
+.c-sub{fill:var(--sub);font-family:var(--sans);font-size:10.5px}
+.c-ink{fill:var(--ink);font-family:var(--sans);font-size:11px}
+.c-red{fill:var(--red);font-family:var(--mono);font-size:12px}
+.c-cyan{fill:var(--cyan);font-family:var(--mono);font-size:12px}
+.c-amber{fill:var(--amber);font-family:var(--sans);font-size:10.5px}
+.legend{display:flex;flex-wrap:wrap;gap:18px;justify-content:flex-end;margin:6px 0 0;font-size:11px;color:var(--sub)}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.legend i{display:inline-block;width:16px;height:2px;background:var(--cyan)}
+.legend .r{background:var(--red)}
+.legend .a{background:var(--amber);height:1px}
+
+/* ---------- tables ---------- */
+.tbl-wrap{overflow-x:auto;margin:22px 0 0;border-top:1px solid var(--line-2);scrollbar-width:thin}
+.tbl-hint{display:none;font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;color:var(--amber);margin:18px 0 -8px}
+.nowrap{white-space:nowrap}
+.tbl{width:100%;border-collapse:collapse;font-size:14px;line-height:1.72;min-width:620px}
+.tbl caption{caption-side:top;text-align:left;padding:9px 0;font-size:11px;letter-spacing:.1em;color:var(--sub)}
+.tbl th{text-align:left;vertical-align:bottom;padding:9px 14px;font-size:11.5px;font-weight:600;letter-spacing:.06em;color:var(--sub);border-bottom:1px solid var(--line-2);white-space:nowrap}
+.tbl td{padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top;text-wrap:pretty}
+.tbl tbody tr:hover{background:rgba(255,255,255,.025)}
+.tbl .n{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+.tbl .nowrap{white-space:nowrap}
+.tbl .sub{color:var(--sub)}
+.tbl--tight{font-size:13px;min-width:560px}
+.tbl--tight td{padding:9px 12px}
+.tbl--tight th{padding:8px 12px}
+.tbl--wide{min-width:760px}
+.tbl--xwide{min-width:900px}
+
+/* ---------- facts / duo ---------- */
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:28px}
+.fact{background:var(--panel);padding:22px 24px}
+.fact b{display:block;font-family:var(--mono);font-size:33px;line-height:1.1;letter-spacing:-.02em;color:var(--cyan)}
+.fact.f2 b{color:var(--amber)}
+.fact p{margin:9px 0 0;font-size:13px;line-height:1.8;color:var(--ink-2);text-wrap:pretty}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:26px}
+.duo-item{background:var(--panel);padding:24px 24px 22px}
+.duo-n{font-family:var(--mono);font-size:clamp(38px,4.2vw,54px);line-height:1;letter-spacing:-.03em}
+.duo-item:first-child .duo-n{color:var(--cyan)}
+.duo-item:last-child .duo-n{color:var(--amber)}
+.duo-n .u{font-size:.4em;color:var(--sub);margin-left:3px}
+.duo p{margin:12px 0 0;font-size:13px;line-height:1.85;color:var(--ink-2);text-wrap:pretty}
+
+/* ---------- families ---------- */
+.filters{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:24px 0 0}
+.filters .lab{font-size:11px;letter-spacing:.1em;color:var(--sub);margin-right:4px}
+.chip{appearance:none;background:transparent;border:1px solid var(--line-2);color:var(--sub);font-family:var(--sans);font-size:12px;padding:5px 12px;cursor:pointer;line-height:1.5;transition:color .15s,border-color .15s,background .15s}
+.chip:hover{color:var(--ink);border-color:var(--sub)}
+.chip.is-on{color:var(--bg);background:var(--cyan);border-color:var(--cyan)}
+.chip:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.fcount{margin-left:auto;font-size:11.5px;color:var(--sub);letter-spacing:.04em}
+.sort{appearance:none;background:none;border:0;padding:0;margin:0;color:inherit;font:inherit;letter-spacing:inherit;cursor:pointer;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.sort:hover{color:var(--ink)}
+.sort .si{font-family:var(--mono);font-size:11px;color:var(--cyan);opacity:.55}
+th[aria-sort="ascending"] .sort,th[aria-sort="descending"] .sort{color:var(--ink)}
+th[aria-sort="ascending"] .si,th[aria-sort="descending"] .si{opacity:1}
+.tbl tbody tr.row-empty{background:var(--red-t)}
+.tbl tbody tr.row-empty:hover{background:rgba(201,86,74,.15)}
+.tbl tbody tr.row-empty td:first-child{box-shadow:inset 2px 0 0 var(--red)}
+.tag{display:inline-block;padding:1px 8px;border:1px solid var(--line-2);font-size:11.5px;line-height:1.7;white-space:nowrap}
+.tag--strong{color:var(--cyan);border-color:rgba(53,214,198,.45);background:var(--cyan-t)}
+.tag--mid{color:var(--amber);border-color:rgba(227,164,74,.45);background:var(--amber-t)}
+.tag--thin{color:var(--ink);border-color:rgba(227,164,74,.55);background:var(--amber-t)}
+.tag--none{color:var(--ink);border-color:rgba(201,86,74,.6);background:var(--red-t)}
+
+/* ---------- empty families ---------- */
+.empty-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:26px}
+.empty{background:var(--panel);padding:24px 22px}
+.empty-n{margin:0;font-family:var(--mono);font-size:40px;line-height:1;color:var(--red);letter-spacing:-.03em}
+.empty-n span{font-size:.38em;color:var(--sub);margin-left:4px;letter-spacing:0}
+.empty h4{margin:12px 0 0;font-family:var(--serif);font-size:18px;line-height:1.5;font-weight:700}
+.empty p{margin:8px 0 0;font-size:12.5px;line-height:1.85;color:var(--ink-2);text-wrap:pretty}
+.empty .verdict-line{margin-top:10px;padding-top:10px;border-top:1px solid var(--line);color:var(--ink);font-weight:600}
+.empty .verdict-line::before{content:"结论 → ";color:var(--red);font-weight:400;font-size:11px;letter-spacing:.06em}
+
+/* ---------- evidence ---------- */
+.evidence{padding:30px 0;border-top:1px solid var(--line)}
+.evidence.first{border-top:1px solid var(--line-2);padding-top:24px}
+.ev-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.ev-no{font-family:var(--mono);font-size:11.5px;color:var(--amber);letter-spacing:.1em;white-space:nowrap}
+.ev-head h3{font-family:var(--serif);font-size:clamp(19px,1.9vw,24px);line-height:1.45;margin:0;font-weight:700;text-wrap:pretty}
+.jd{margin:14px 0 0;padding:8px 0 8px 20px;border-left:3px solid var(--cyan);font-family:var(--mono);font-size:13.5px;line-height:1.95;color:var(--ink);overflow-wrap:anywhere;text-wrap:pretty}
+.ev-note{margin:13px 0 0;font-size:13.5px;line-height:1.9;color:var(--sub);text-wrap:pretty}
+.ev-note b{color:var(--ink-2);font-weight:600}
+.ev-read{margin:13px 0 0;font-size:15px;font-weight:600;line-height:1.85;text-wrap:pretty}
+.ev-read::before{content:"读法 → ";color:var(--amber);font-weight:400;font-size:11.5px;letter-spacing:.06em}
+.shift-rows{margin-top:16px;border-top:1px solid var(--line)}
+.shift-row{display:grid;grid-template-columns:120px minmax(0,1fr) 200px;gap:20px;padding:13px 0;border-bottom:1px solid var(--line);font-size:13.5px;line-height:1.8}
+.shift-row b{font-weight:600}
+.shift-row .q{color:var(--sub);text-wrap:pretty}
+.shift-row .r{color:var(--cyan);text-wrap:pretty}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:22px}
+.stat{background:var(--panel);padding:18px 18px 16px}
+.stat b{display:block;font-family:var(--mono);font-size:23px;line-height:1.25;letter-spacing:-.02em}
+.stat b em{font-style:normal;color:var(--sub);font-size:.72em;margin:0 2px}
+.stat span{display:block;margin-top:7px;font-size:11.5px;line-height:1.7;color:var(--sub);text-wrap:pretty}
+
+/* ---------- supply split ---------- */
+.split{display:grid;grid-template-columns:1fr 88px 1fr;align-items:stretch;margin-top:26px}
+.side{border:1px solid var(--line);background:var(--panel);padding:24px 26px}
+.side h3{margin:0;font-family:var(--serif);font-size:19px;line-height:1.4}
+.side .lead{margin:6px 0 0;font-size:11.5px;letter-spacing:.08em;color:var(--sub)}
+.kpis{list-style:none;margin:16px 0 0;padding:0}
+.kpis li{display:flex;align-items:baseline;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.kpis li:first-child{border-top:0;padding-top:0}
+.kpis b{font-family:var(--mono);font-size:24px;line-height:1.1;letter-spacing:-.02em;white-space:nowrap}
+.kpis span{font-size:12px;line-height:1.65;color:var(--sub)}
+.split-mid{display:flex;align-items:center;justify-content:center;background:var(--panel-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.split-mid span{writing-mode:vertical-rl;font-family:var(--serif);font-size:13.5px;letter-spacing:.2em;color:var(--amber);white-space:nowrap}
+.split-note{margin:16px 0 0;grid-column:1 / -1;font-size:13px;line-height:1.9;color:var(--ink-2);text-wrap:pretty}
+.split-note b{color:var(--ink)}
+
+/* ---------- myth ---------- */
+.myth{margin:34px 0 0;padding:26px;border:1px solid rgba(201,86,74,.35);background:var(--red-t)}
+.myth-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.flag{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;color:var(--red);border:1px solid rgba(201,86,74,.55);padding:1px 7px;white-space:nowrap}
+.myth-head h3{margin:0;font-family:var(--serif);font-size:clamp(20px,2vw,25px);line-height:1.45;font-weight:700;text-wrap:pretty}
+.myth-nums{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;margin:24px 0 0;padding:22px 0;border-top:1px solid rgba(201,86,74,.25);border-bottom:1px solid rgba(201,86,74,.25)}
+.myth-a,.myth-b{min-width:0}
+.myth-b{text-align:right}
+.myth .big{display:block;font-family:var(--mono);font-size:clamp(44px,6.6vw,82px);line-height:1;letter-spacing:-.04em;white-space:nowrap}
+.myth .big em{font-style:normal;font-size:.32em;letter-spacing:0;margin-left:4px;color:var(--sub)}
+.myth-a .big{color:var(--red)}
+.myth-b .big{color:var(--cyan)}
+.myth p{margin:8px 0 0;font-size:11.5px;line-height:1.7;color:var(--sub)}
+.myth-x{font-family:var(--serif);font-size:13px;line-height:1.6;color:var(--amber);text-align:center;white-space:nowrap}
+.myth-x b{display:block;font-family:var(--mono);font-size:20px;font-weight:400;letter-spacing:-.02em}
+.timeline{list-style:none;margin:20px 0 0;padding:0 0 0 2px;border-left:1px solid rgba(201,86,74,.4)}
+.timeline li{position:relative;padding:0 0 16px 20px;font-size:13px;line-height:1.85;color:var(--ink-2);text-wrap:pretty}
+.timeline li:last-child{padding-bottom:0}
+.timeline li::before{content:"";position:absolute;left:-4px;top:9px;width:7px;height:7px;background:var(--bg);border:1px solid var(--red)}
+.timeline b{display:block;font-family:var(--mono);font-size:11.5px;font-weight:400;letter-spacing:.06em;color:var(--amber);margin-bottom:1px}
+.official{margin:18px 0 0;padding:14px 0 14px 18px;border-left:2px solid var(--cyan);font-family:var(--mono);font-size:12.5px;line-height:1.95;color:var(--ink);overflow-wrap:anywhere}
+.official cite{display:block;margin-top:6px;font-family:var(--sans);font-style:normal;font-size:11px;color:var(--sub)}
+
+/* ---------- bars ---------- */
+.bar-figure{margin:24px 0 0;padding:20px 20px 14px;border:1px solid var(--line);background:var(--panel)}
+.bars{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;align-items:end;height:206px}
+.bar{display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center}
+.bar b{font-family:var(--mono);font-size:12.5px;line-height:1.2;margin-bottom:5px;color:var(--ink)}
+.bar i{display:block;width:100%;background:rgba(53,214,198,.45);height:var(--h)}
+.bar.peak i{background:var(--cyan)}
+.bar.low i{background:var(--red)}
+.bar span{display:block;margin-top:7px;font-size:10.5px;color:var(--sub);letter-spacing:.02em;white-space:nowrap}
+.bar-figure figcaption{margin-top:12px;padding-top:10px;border-top:1px solid var(--line);font-size:11.5px;line-height:1.8;color:var(--sub)}
+.bar-figure figcaption b{color:var(--ink-2)}
+
+/* ---------- twin ---------- */
+.twin{display:grid;grid-template-columns:1fr 56px 1fr;align-items:center;gap:0;margin-top:26px;border:1px solid var(--line);background:var(--panel)}
+.twin-side{padding:24px 26px}
+.twin-k{margin:0;font-size:11px;letter-spacing:.12em;color:var(--sub)}
+.twin-n{margin:12px 0 0;font-family:var(--mono);font-size:clamp(40px,4.6vw,58px);line-height:1;letter-spacing:-.035em}
+.twin-side:first-child .twin-n{color:var(--amber)}
+.twin-side:last-child .twin-n{color:var(--cyan)}
+.twin-n .u{font-size:.4em;color:var(--sub);margin-left:2px}
+.twin-s{margin:8px 0 0;font-size:11.5px;line-height:1.75;color:var(--sub)}
+.twin-mid{text-align:center;font-family:var(--mono);font-size:11px;color:var(--sub);letter-spacing:.1em}
+
+/* ---------- future ---------- */
+.seams{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:26px}
+.seam{background:var(--panel);padding:22px 22px 20px}
+.seam .s-no{font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--amber)}
+.seam h4{margin:8px 0 0;font-family:var(--serif);font-size:18px;line-height:1.5;font-weight:700;text-wrap:pretty}
+.seam p{margin:9px 0 0;font-size:12.5px;line-height:1.85;color:var(--ink-2);text-wrap:pretty}
+.seam p b{color:var(--ink)}
+
+/* ---------- position ---------- */
+.bigline{font-family:var(--serif);font-size:clamp(24px,3vw,38px);line-height:1.6;margin:30px 0 0;max-width:1000px;text-wrap:balance}
+.bigline b{color:var(--cyan);font-weight:700}
+.cross{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:30px}
+.cross-item{background:var(--panel);padding:20px 22px}
+.cross-item .c-ref{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;color:var(--amber)}
+.cross-item p{margin:8px 0 0;font-size:12.5px;line-height:1.85;color:var(--ink-2);text-wrap:pretty}
+.cross-item p b{color:var(--ink)}
+.actions{margin-top:10px;border-top:1px solid var(--line-2)}
+.action{display:grid;grid-template-columns:46px minmax(0,1fr);gap:20px;padding:24px 0 26px;border-bottom:1px solid var(--line)}
+.a-no{font-family:var(--mono);font-size:12px;color:var(--cyan);border:1px solid rgba(53,214,198,.4);width:34px;height:34px;display:grid;place-items:center;margin-top:4px}
+.action h4{margin:0 0 8px;font-family:var(--serif);font-size:20px;line-height:1.5;font-weight:700;text-wrap:pretty}
+.action p{margin:0 0 8px;font-size:14px;line-height:1.9;color:var(--ink-2);text-wrap:pretty}
+.action p:last-child{margin-bottom:0}
+.rank{list-style:none;margin:12px 0 0;padding:0;counter-reset:rk}
+.rank li{position:relative;padding:9px 0 9px 84px;border-top:1px solid var(--line);font-size:13.5px;line-height:1.8;color:var(--ink-2)}
+.rank li b{position:absolute;left:0;top:9px;font-size:11px;letter-spacing:.06em;color:var(--amber);font-weight:600;width:74px}
+.finale{margin-top:34px;padding:clamp(30px,4vw,50px) 0 6px;border-top:1px solid var(--line-2)}
+.finale p{font-family:var(--serif);font-size:clamp(21px,2.6vw,32px);line-height:1.7;margin:0;text-wrap:balance}
+.finale p b{color:var(--cyan)}
+.finale .sig{margin-top:18px;font-family:var(--sans);font-size:11.5px;letter-spacing:.12em;color:var(--sub)}
+
+/* ---------- details / footer ---------- */
+.appendix{margin-top:44px;border-bottom:1px solid var(--line)}
+details{border-top:1px solid var(--line)}
+summary{cursor:pointer;padding:17px 0;font-size:13.5px;font-weight:600;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-family:var(--mono);font-size:16px;color:var(--cyan);font-weight:400}
+details[open] summary::after{content:"−"}
+summary:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.dbody{padding:0 0 22px;font-size:12.5px;line-height:1.9;color:var(--ink-2)}
+.dbody ol,.dbody ul{margin:0;padding-left:20px}
+.dbody li{margin:0 0 8px}
+.dbody li:last-child{margin-bottom:0}
+.dbody b{color:var(--ink)}
+.foot{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;padding:26px 0 40px;font-size:11px;line-height:1.8;color:var(--sub)}
+.foot a{color:var(--sub);border-bottom:1px solid var(--line-2)}
+.foot a:hover{color:var(--cyan)}
+
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+@media (max-width:1020px){
+  .shift-row{grid-template-columns:110px minmax(0,1fr) 160px;gap:14px}
+}
+@media (max-width:880px){
+  .wrap,.head-in{width:calc(100% - 40px)}
+  .nav a{padding:7px 7px}
+  .layers{grid-template-columns:1fr}
+  .layer{min-height:0;padding:22px 18px 20px}
+  .layer-desc{min-height:0}
+  .layer-mid{margin-top:18px}
+  .meter{width:100%;align-items:center;gap:14px}
+  .meter-track{width:100%;height:8px;flex:1}
+  .meter-track i{left:0;top:0;right:auto;bottom:0;width:var(--p);height:100%}
+  .meter-track .eq{left:40%;top:-5px;bottom:-5px;right:auto;border-top:0;border-left:1px dashed var(--line-2)}
+  .meter-val{font-size:22px;min-width:74px;text-align:right}
+  .meter-val span{display:inline-block;margin:0 0 0 5px;font-size:10px}
+  .readings{grid-template-columns:1fr;gap:16px}
+  .facts,.duo,.empty-grid,.seams,.cross{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .split{grid-template-columns:1fr;gap:0}
+  .split-mid{border-left:1px solid var(--line);border-right:1px solid var(--line);border-top:0;border-bottom:0;padding:10px 0}
+  .split-mid span{writing-mode:horizontal-tb;letter-spacing:.24em}
+  .split-note{grid-column:auto}
+  .shift-row{grid-template-columns:1fr;gap:4px;padding:12px 0}
+  .twins,.twin{grid-template-columns:1fr}
+  .twin-mid{padding:6px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .myth{padding:20px 18px}
+  .timeline li{font-size:12.5px}
+}
+@media (max-width:720px){
+  .head-in{height:auto;flex-direction:column;align-items:stretch;gap:0;width:calc(100% - 24px)}
+  .brand{padding:10px 2px 6px;justify-content:space-between}
+  .brand span{font-size:10px}
+  .nav ul{justify-content:flex-start;gap:0}
+  .nav a{padding:6px 9px 8px;font-size:11px}
+  html{scroll-padding-top:96px}
+  :root{--head:78px}
+  .hero{min-height:0}
+  .figs{grid-template-columns:repeat(2,minmax(0,1fr));border-top:0}
+  .fig{padding:18px 14px 18px 0;border-top:1px solid var(--line);border-right:1px solid var(--line)}
+  .fig:nth-child(2n){border-right:0;padding-right:0}
+  .fig:nth-child(-n+2){border-top:0}
+  .fig-n{font-size:34px}
+  h1{font-size:clamp(32px,9vw,40px)}
+  .vitem{grid-template-columns:34px minmax(0,1fr);gap:14px}
+  .vno{width:32px;height:32px;font-size:11px}
+  .myth-nums{gap:8px}
+  .myth-x{font-size:11px}
+  .myth-x b{font-size:16px}
+  .myth .big{font-size:clamp(38px,12vw,52px)}
+  .rank li{padding-left:0;padding-top:24px}
+  .rank li b{top:7px;width:auto}
+  .action{grid-template-columns:34px minmax(0,1fr);gap:14px}
+  .a-no{width:30px;height:30px;font-size:11px}
+  .bars{height:170px;gap:5px}
+  .bar b{font-size:11px}
+  .bar span{font-size:9.5px}
+  .figure,.bar-figure{padding:16px 14px 10px}
+  .c-sub{font-size:13.5px}
+  .c-ink{font-size:14px}
+  .c-red,.c-cyan{font-size:15px}
+  .c-amber{font-size:13px}
+  .tbl{font-size:13px;min-width:560px}
+  .tbl--wide,.tbl--xwide{min-width:700px}
+  .foot{flex-direction:column;gap:6px}
+}
+@media (max-width:400px){
+  .wrap,.head-in{width:calc(100% - 20px)}
+  .fig-n{font-size:30px}
+  .kpis b{font-size:21px}
+  .empty-n{font-size:34px}
+}
+@media (max-width:560px){.br-m{display:inline}}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none!important;animation:none!important}
+}
+
+/* ---------- print ---------- */
+@page{size:A4;margin:13mm 14mm}
+@media print{
+  :root{
+    --bg:#FFFFFF; --panel:#FFFFFF; --panel-2:#FFFFFF;
+    --ink:#111111; --ink-2:#222222; --sub:#3F4A55;
+    --cyan:#0B6B62; --amber:#7A4E0A; --red:#9B3A2E;
+    --cyan-t:#EEF6F4; --amber-t:#FBF3E6; --red-t:#F8EDEA;
+    --line:#C9CFD5; --line-2:#8C959D;
+    --track:#E4E8EB; --grid:#D8DDE1;
+  }
+  html{scroll-padding-top:0}
+  body{background:#fff!important;color:#111;font-size:9.6pt;line-height:1.58;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  .wrap,.head-in{width:100%;max-width:none}
+  .site-head,.progress,.nav,.filters,.skip,.foot a{display:none!important}
+  section.screen{padding:0 0 4mm;border-bottom:0}
+  #verdict{break-before:page;page-break-before:always;break-after:page;page-break-after:always}
+  #hero{min-height:252mm;display:flex;flex-direction:column;justify-content:center;padding:26mm 0 4mm;border-bottom:0}
+  .finale{break-inside:avoid;page-break-inside:avoid}
+  .tbl-hint{display:none!important}
+  .hero-deck{font-size:10pt}
+  h1{font-size:30pt;line-height:1.22}
+  h2{font-size:21pt;line-height:1.3}
+  h1,h2,h3,h4{break-after:avoid;page-break-after:avoid}
+  .sec-deck,.sub-deck{font-size:9.4pt}
+  .figs{grid-template-columns:repeat(4,1fr)}
+  .fig{padding-top:14px}
+  .fig-n{font-size:25pt}
+  .fig-s{font-size:7.4pt;line-height:1.5}
+  .fineprint{font-size:7.4pt;line-height:1.55}
+  .vitem{padding:10px 0 11px;break-inside:avoid;page-break-inside:avoid;grid-template-columns:40px 1fr;gap:12px}
+  .vno{width:30px;height:30px;font-size:8.5pt}
+  .vbody h3{font-size:11.6pt;line-height:1.45;margin-bottom:3px}
+  .vbody p{font-size:9.1pt;line-height:1.55;margin-bottom:2px}
+  .vbody .jdinline{font-size:8.6pt;line-height:1.5;margin:4px 0}
+  .punch{margin-top:3px!important}
+  .layers{grid-template-columns:repeat(3,1fr);break-inside:avoid}
+  .layer{min-height:0;padding:12px 12px 10px;background:#fff}
+  .layer-name{font-size:11pt}
+  .layer-share{font-size:16pt}
+  .layer-desc{font-size:8pt;min-height:0}
+  .layer-mid{margin-top:10px}
+  .meter-track{width:7px;height:24mm}
+  .meter-val{font-size:14pt}
+  .layer-pay{font-size:11pt}
+  .layer-read{font-size:8pt}
+  .readings{margin-top:6mm;gap:5mm}
+  .readings li{font-size:8.4pt;line-height:1.55}
+  .note{font-size:8.4pt;line-height:1.55;padding:8px 10px;margin-top:8px;break-inside:avoid}
+  .figure,.bar-figure{padding:8px 10px;margin-top:8px;break-inside:avoid;background:#fff}
+  .chart{max-width:150mm}
+  .c-sub{fill:#3F4A55}.c-ink{fill:#111}.c-red{fill:#9B3A2E}.c-cyan{fill:#0B6B62}.c-amber{fill:#7A4E0A}
+  .c-grid{stroke:#D8DDE1}.c-base{stroke:#8C959D}.c-cross{stroke:#7A4E0A}
+  .c-crossdot{fill:#fff}
+  .tbl-wrap{overflow:visible;border-top:1px solid #8C959D}
+  .tbl{min-width:0!important;font-size:8.2pt;line-height:1.45}
+  .tbl th{font-size:7.4pt;padding:5px 6px;white-space:normal}
+  .tbl td{padding:5px 6px;border-bottom:1px solid #DDE2E6}
+  .tbl tbody tr:hover{background:none}
+  .tbl tbody tr.row-empty{background:#F8EDEA}
+  .tbl tr{break-inside:avoid;page-break-inside:avoid}
+  .tag{font-size:7pt;padding:0 4px}
+  .facts,.duo,.empty-grid,.seams,.cross,.stats{break-inside:avoid}
+  .fact b{font-size:18pt}.fact p{font-size:8.2pt}
+  .duo-n{font-size:22pt}
+  .empty-n{font-size:24pt}
+  .empty p,.seam p,.cross-item p{font-size:8.2pt}
+  .myth{break-inside:avoid;padding:10px 12px;background:#fff;border-color:#C9A49E}
+  .myth-nums{padding:6px 0;margin-top:8px}
+  .myth .big{font-size:34pt}
+  .timeline li{font-size:8.3pt}
+  .official{font-size:8.2pt}
+  .split{grid-template-columns:1fr 20mm 1fr;break-inside:avoid}
+  .split-mid span{writing-mode:vertical-rl}
+  .split-mid{border-top:1px solid #C9CFD5;border-bottom:1px solid #C9CFD5}
+  .kpis b{font-size:14pt}
+  .side{padding:10px 12px;background:#fff}
+  .bars{height:32mm}
+  .bar i{background:#B7DDD8}
+  .bar.peak i{background:#0B6B62}
+  .bar.low i{background:#9B3A2E}
+  .bar b{font-size:7.4pt}
+  .bar span{font-size:6.8pt}
+  .twin{grid-template-columns:1fr 14mm 1fr;break-inside:avoid}
+  .twin-side{padding:10px 12px}
+  .twin-n{font-size:22pt}
+  .twin-mid{font-size:7pt;padding:0}
+  .bigline{font-size:15pt;line-height:1.5;margin-top:5mm}
+  .action{break-inside:avoid;padding:10px 0}
+  .action h4{font-size:11pt}
+  .action p{font-size:8.6pt}
+  .rank li{font-size:8.4pt}
+  .finale p{font-size:14pt;line-height:1.55}
+  .appendix{margin-top:6mm}
+  details{border-top:1px solid #C9CFD5}
+  summary{padding:8px 0;font-size:8.6pt}
+  .dbody{font-size:8pt}
+  .foot{font-size:7pt;padding:4mm 0 0}
+  .screen[hidden],tr[hidden]{display:revert!important}
+  #famTable tr{display:table-row!important}
+  .chip,.sort .si{display:none!important}
+}
+</style>
+<style id="book-toc-pill">.book-toc{position:fixed;right:16px;bottom:16px;z-index:2147483000;font:500 13px/1.4 "Noto Serif SC","Songti SC","SimSun",serif;letter-spacing:.14em;color:#f4ecd8;background:rgba(24,22,20,.78);border:1px solid rgba(244,236,216,.28);border-radius:999px;padding:8px 15px 8px 13px;text-decoration:none;box-shadow:0 2px 10px rgba(0,0,0,.22);backdrop-filter:blur(4px);transition:opacity .2s}.book-toc:hover{background:rgba(24,22,20,.95);color:#fff}@media print{.book-toc{display:none}}</style>
+</head>
+<body>
+<a class="skip" href="#verdict">跳到正文</a>
+
+<header class="site-head">
+  <div class="head-in">
+    <a class="brand" href="#hero"><b>报告 13</b><span>AI 岗位分布</span></a>
+    <nav class="nav" aria-label="章节导航">
+      <ul>
+        <li><a href="#verdict" data-nav>判决</a></li>
+        <li><a href="#structure" data-nav>三层</a></li>
+        <li><a href="#ledger" data-nav>盘子</a></li>
+        <li><a href="#paygate" data-nav>薪资</a></li>
+        <li><a href="#families" data-nav>十七族</a></li>
+        <li><a href="#evidence" data-nav>JD</a></li>
+        <li><a href="#supply" data-nav>供给</a></li>
+        <li><a href="#us" data-nav>美国</a></li>
+        <li><a href="#future" data-nav>未来</a></li>
+        <li><a href="#public-position" data-nav>位置</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="progress" role="progressbar" aria-label="阅读进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="progressBar"></i></div>
+</header>
+
+<header class="hero" id="hero">
+  <div class="wrap">
+    <p class="kicker">2026-11-18<span class="dot">/</span>24 节<span class="dot">/</span>证据等级六级</p>
+    <h1><span class="l1">AI 行业<br class="br-m">没有“人才缺口”，</span><span class="l2">只有“责任缺口”。</span></h1>
+    <p class="hero-deck">二十四节，从 2,110 条腾讯 JD、四家平台口径与一份 2020 年的官方报告出发，量一遍这个盘子：它有多大、由什么构成、在往哪里长，以及一个具体的人该站在哪一格。</p>
+
+    <div class="figs">
+      <div class="fig">
+        <p class="fig-n">2.01<span class="u">%</span></p>
+        <p class="fig-l">AI 职位占全部招聘职位</p>
+        <p class="fig-s">2024H1 的 0.72% 升上来；职位量 +119%。科锐国际【机构测算】</p>
+      </div>
+      <div class="fig">
+        <p class="fig-n">60.97<span class="u">%</span></p>
+        <p class="fig-l">应用开发占 AI 岗位</p>
+        <p class="fig-s">月薪 61,502 元、供需比 1.20。脉脉 2026.1–7【机构测算】</p>
+      </div>
+      <div class="fig">
+        <p class="fig-n">0.78</p>
+        <p class="fig-l">技术底座供需比</p>
+        <p class="fig-s">供给小于需求；月薪 71,325 元、占岗 24.55%。同上</p>
+      </div>
+      <div class="fig">
+        <p class="fig-n">3.4<span class="u">%</span></p>
+        <p class="fig-l">预训练＋后训练占腾讯在招</p>
+        <p class="fig-s">28＋44 条 / 2,110 条；数据标注仅 3 条。腾讯社招池 2026-11-18</p>
+      </div>
+    </div>
+
+    <p class="fineprint"><b>口径提示：</b>凡【机构测算】均为平台自家样本，不可外部复核，只读方向不读小数；JD 原文全部来自腾讯一家，跨公司量级不可比。证据等级沿用全系列六级：【硬数据】/【机构测算】/【媒体转述】/【作者估算】/【官方模型】/【未获取】。本页与正文的每个数字，都可回到同一份报告里找到同一出处。</p>
+  </div>
+</header>
+
+<!-- 01 判决 -->
+<section class="screen" id="verdict" aria-labelledby="verdict-h">
+  <div class="wrap">
+    <p class="eyebrow"><b>01</b><i></i>判决<span class="dot">·</span>先给结论，再给账</p>
+    <h2 id="verdict-h">五条判决</h2>
+    <p class="sec-deck">所有数字后面都跟着一句人话。五条结论先摆在这里，后面每一编逐条对账。</p>
+
+    <div class="vlist">
+      <article class="vitem">
+        <div class="vno" aria-hidden="true">01</div>
+        <div class="vbody">
+          <h3>AI 不是一个行业，是三层市场，而这三层的经济学完全不同。</h3>
+          <p>技术底座（预训练/后训练/推理/Infra）占岗位 <strong>24.55%</strong>、月薪 <strong>71,325 元</strong>、供需比 <strong>0.78</strong>；应用开发（Agent/Workflow/RAG/工具调用）占 <strong>60.97%</strong>、月薪 61,502 元、供需比 1.20；业务效能占 <strong>14.48%</strong>、月薪 44,183 元、供需比 <strong>2.45</strong>（脉脉 2026.1–7，机构测算）。</p>
+          <p>三层的入场券、护城河、薪资天花板是三套东西，把“AI 行业”当一个整体谈，等于把三种职业混为一谈。</p>
+          <p class="punch">同一个词，三种经济学；先分层，再谈择业。</p>
+        </div>
+      </article>
+
+      <article class="vitem">
+        <div class="vno" aria-hidden="true">02</div>
+        <div class="vbody">
+          <h3>盘子还在涨，但涨的位置换了——从“造模型”换到“用模型”和“交付模型”。</h3>
+          <p>AI 职位占全部招聘职位比 0.72%→<strong>2.01%</strong>，职位量同期 <strong>+119%</strong>（科锐，2024H1→2026H1）。同期结构：核心算法岗占 AI 岗位 <strong>68%→45%</strong>，应用岗+关联岗升到 <strong>55%</strong>。招聘指数第一的是 <strong>Agent 开发（393.93，+436.04%）</strong>；扩招最快的技术岗是 <strong>FDE/现场部署（+1522.73%）</strong>。</p>
+          <p class="punch">这不是“AI 岗位变多”，这是“AI 岗位的形状变了”。</p>
+        </div>
+      </article>
+
+      <article class="vitem">
+        <div class="vno" aria-hidden="true">03</div>
+        <div class="vbody">
+          <h3>门槛没有抬到博士，抬到了“经验”和“能干活”。</h3>
+          <p>AI 岗学历结构：本科 <strong>75.20%</strong>、硕士 21.28%；经验结构：3–5 年 <strong>32.29%</strong>，<strong>1 年以内不足 1%</strong>。腾讯在招池 2,110 条 JD 里，全文检索“博士”仅 <strong>12 条</strong>，“硕士”113 条；论文要求只在三处写死（多模态“一作”、后训练“顶会/开源优先”、压缩“优先”），工程岗用“可量化的性能案例”“竞赛加分”替代。</p>
+          <p class="punch">学历是过滤器，经验才是门。</p>
+        </div>
+      </article>
+
+      <article class="vitem">
+        <div class="vno" aria-hidden="true">04</div>
+        <div class="vbody">
+          <h3>赢者通吃只发生在最上面一层，而且那一层几乎不招硕士。</h3>
+          <p>预训练+后训练在腾讯 2,110 条在招里合计只有 <strong>3.4%</strong>（28+44 条）；数据标注 3 条（0.1%）。底座层是“少数公司、少数团队、少数人”的游戏，赢者通吃的确是事实——但通吃的范围小到不构成择业市场。<strong>普通人能进的 96.6%，是碎片化市场，价格由行业 know-how 与交付能力决定，不由模型能力决定。</strong></p>
+          <p>美国对照：三个核心 AI 职业合计只占非农就业 <strong>1.55%</strong>，且数据科学家的中位年薪比软件开发者低 <strong>12%</strong>（$120,230 vs $135,980）——技术含量最高的岗位，不是付钱最高的岗位。</p>
+          <p class="punch">塔尖很亮，但塔尖不招人。</p>
+        </div>
+      </article>
+
+      <article class="vitem">
+        <div class="vno" aria-hidden="true">05</div>
+        <div class="vbody">
+          <h3>未来五年的分化不在“AI 替代人”，在“AI 把岗位拆成两半，一半被工具吃掉，一半被责任留下”。</h3>
+          <p>最硬的一条证据不是预测，是 JD 原文：</p>
+          <span class="jdinline">使用 Cursor / Claude Code / Codex 等进行重度编程，对 agentic coding 的能力边界和 failure mode 有切身的体感</span>
+          <p>腾讯 Agent Harness 岗原文。<strong>招聘方已经在要求应聘者用 AI 干这份工作本身。</strong>同时三处岗位内涵在迁移：评测岗要“自建评测 Agent + MCP/Skill 落地”、数据运营要“自动化预标 + 管过 100 人团队”、ML 平台 SRE 的加分项新增“Agent/Harness 架构”。</p>
+          <p class="punch">被吃掉的是执行，被留下的是判断与责任。</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 02 三层市场 -->
+<section class="screen" id="structure" aria-labelledby="structure-h">
+  <div class="wrap">
+    <p class="eyebrow"><b>02</b><i></i>第一编 · 结构<span class="dot">·</span>三层市场</p>
+    <h2 id="structure-h">三层市场，三套经济学</h2>
+    <p class="sec-deck">这是全报告最重要的一张表。它是唯一同时给出“占比 + 薪资 + 供需比”三项的口径（脉脉 2026.1–7）。</p>
+
+    <div class="layers">
+      <article class="layer layer--base">
+        <div class="layer-top">
+          <h3 class="layer-name">技术底座</h3>
+          <p class="layer-share">24.55<span class="u">%</span></p>
+        </div>
+        <p class="layer-desc">预训练 / 后训练 / RL / 推理优化 / Infra</p>
+        <div class="layer-mid">
+          <div class="meter" role="img" aria-label="技术底座供需比 0.78，低于 1.00 平衡线，供给小于需求">
+            <div class="meter-track"><i style="--p:31.2%"></i><span class="eq" aria-hidden="true"></span></div>
+            <p class="meter-val">0.78<span>供需比</span></p>
+          </div>
+        </div>
+        <div class="layer-foot">
+          <p class="layer-pay">71,325<span>元 / 月</span></p>
+          <p class="layer-read">岗少、钱多、人不够；硕士基本进不去</p>
+        </div>
+      </article>
+
+      <article class="layer layer--app">
+        <div class="layer-top">
+          <h3 class="layer-name">应用开发</h3>
+          <p class="layer-share">60.97<span class="u">%</span></p>
+        </div>
+        <p class="layer-desc">Agent / Workflow / RAG / 工具调用 / 应用工程</p>
+        <div class="layer-mid">
+          <div class="meter" role="img" aria-label="应用开发供需比 1.20，略高于 1.00 平衡线">
+            <div class="meter-track"><i style="--p:48%"></i><span class="eq" aria-hidden="true"></span></div>
+            <p class="meter-val">1.20<span>供需比</span></p>
+          </div>
+        </div>
+        <div class="layer-foot">
+          <p class="layer-pay">61,502<span>元 / 月</span></p>
+          <p class="layer-read">量最大、门槛中、护城河最浅</p>
+        </div>
+      </article>
+
+      <article class="layer layer--ops">
+        <div class="layer-top">
+          <h3 class="layer-name">业务效能</h3>
+          <p class="layer-share">14.48<span class="u">%</span></p>
+        </div>
+        <p class="layer-desc">会用 AI 工具在业务里拿结果（运营/产品/设计/支持）</p>
+        <div class="layer-mid">
+          <div class="meter" role="img" aria-label="业务效能供需比 2.45，明显高于 1.00 平衡线，求职者多于岗位">
+            <div class="meter-track"><i style="--p:98%"></i><span class="eq" aria-hidden="true"></span></div>
+            <p class="meter-val">2.45<span>供需比</span></p>
+          </div>
+        </div>
+        <div class="layer-foot">
+          <p class="layer-pay">44,183<span>元 / 月</span></p>
+          <p class="layer-read">量不小、钱最少、人最多</p>
+        </div>
+      </article>
+    </div>
+
+    <ol class="readings">
+      <li><b>岗位主体（61%）在应用层，不在算法层。</b>说“AI 行业就是算法岗”是统计错误。</li>
+      <li><b>只有底座层是卖方市场（0.78）。</b>应用层 1.20 已接近平衡，业务效能层 2.45 是买方市场——这三层的议价权方向相反。</li>
+      <li><b>钱与岗位数反向。</b>底座 24.55% 的岗拿走最高的价，应用层最大的量拿中间价，业务层最多的竞争者拿最低价。</li>
+    </ol>
+
+    <p class="note"><b>口径不可比警告：</b>猎聘说“算法工程师占 AI 技术类职位 67.17%”、智联说“算法+数据标注占 AI 需求 49%”、脉脉说“核心算法占全部 AI 岗 45%”——分母分别是“AI 技术类”“AI 需求岗”“全部 AI 岗”，三个数都对，放在一起就错。</p>
+
+    <figure class="figure">
+      <figcaption><b>时间维度上，重心还在继续往应用侧滑。</b>核心算法岗占 AI 岗位 68%（2024H1）→45%（2026H1）；应用岗+关联岗 32%→55%。数据：科锐国际。</figcaption>
+      <svg class="chart" viewBox="0 0 420 280" role="img" aria-labelledby="chartTitle chartDesc">
+        <title id="chartTitle">核心算法岗与应用岗占比变化</title>
+        <desc id="chartDesc">2024H1 核心算法岗 68%，应用岗加关联岗 32%；2026H1 分别为 45% 与 55%，两条线在 2025 年前后交叉。</desc>
+        <line class="c-grid" x1="52" y1="46" x2="372" y2="46"/>
+        <line class="c-grid" x1="52" y1="93.5" x2="372" y2="93.5"/>
+        <line class="c-grid" x1="52" y1="141" x2="372" y2="141"/>
+        <line class="c-grid" x1="52" y1="188.5" x2="372" y2="188.5"/>
+        <line class="c-base" x1="52" y1="236" x2="372" y2="236"/>
+        <text class="c-sub" x="44" y="49" text-anchor="end">100</text>
+        <text class="c-sub" x="44" y="96.5" text-anchor="end">75</text>
+        <text class="c-sub" x="44" y="144" text-anchor="end">50</text>
+        <text class="c-sub" x="44" y="191.5" text-anchor="end">25</text>
+        <text class="c-sub" x="44" y="239" text-anchor="end">0</text>
+        <text class="c-sub" x="52" y="256" text-anchor="start">2024H1</text>
+        <text class="c-sub" x="372" y="256" text-anchor="end">2026H1</text>
+        <line class="c-cross" x1="212" y1="236" x2="212" y2="141"/>
+        <polyline class="c-cv" points="64,106.8 350,150.5"/>
+        <polyline class="c-app" points="64,175.2 350,131.5"/>
+        <circle class="c-dot-cv" cx="64" cy="106.8" r="3"/>
+        <circle class="c-dot-app" cx="64" cy="175.2" r="3"/>
+        <circle class="c-crossdot" cx="212" cy="141" r="4.5"/>
+        <text class="c-red" x="72" y="100" text-anchor="start">68%</text>
+        <text class="c-cyan" x="72" y="190" text-anchor="start">32%</text>
+        <text class="c-red" x="358" y="154">45%</text>
+        <text class="c-cyan" x="358" y="128">55%</text>
+        <text class="c-amber" x="212" y="272" text-anchor="middle">交叉点 · 2025 前后</text>
+      </svg>
+      <p class="legend"><span><i class="r"></i>核心算法岗</span><span><i></i>应用岗＋关联岗</span><span><i class="a"></i>2025 前后交叉</span></p>
+    </figure>
+  </div>
+</section>
+
+<!-- 03 盘子 -->
+<section class="screen" id="ledger" aria-labelledby="ledger-h">
+  <div class="wrap">
+    <p class="eyebrow"><b>03</b><i></i>第一编 · 总量<span class="dot">·</span>口径</p>
+    <h2 id="ledger-h">2% 的市场，三年翻了一倍多</h2>
+    <p class="sec-deck">先把分母摆正。所有“AI 岗位暴涨十倍”的说法，都建立在“新发岗位”这个极小的分子上。</p>
+
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <caption>四个口径，四组数：只读方向，不读小数</caption>
+        <thead>
+          <tr><th scope="col">口径</th><th scope="col">数字</th><th scope="col">时点</th><th scope="col">说明</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>AI 职位占<strong>全部</strong>招聘职位比</td>
+            <td class="n">0.72% → <strong>2.01%</strong>，职位量 <strong>+119%</strong></td>
+            <td class="nowrap">2024H1→2026H1</td>
+            <td class="sub">科锐国际，唯一给出“分母＝全行业全部广告”的口径【机构测算】</td>
+          </tr>
+          <tr>
+            <td>新发 AI 岗位同比</td>
+            <td class="n"><strong>+789.47%</strong>，渗透率 32.62%，月薪 63,160 元</td>
+            <td class="nowrap">2026.1–7</td>
+            <td class="sub">脉脉；分母是“新经济行业新发岗”，含“要求会用 AI”的岗【机构测算】</td>
+          </tr>
+          <tr>
+            <td>新发 AI 岗位同比</td>
+            <td class="n"><strong>+543%</strong>（9 月单月 +11 倍）</td>
+            <td class="nowrap">2025.1–10</td>
+            <td class="sub">同机构上一版【机构测算】</td>
+          </tr>
+          <tr>
+            <td>AI 岗年薪 50 万+ 占比</td>
+            <td class="n"><strong>30.9%</strong> vs 全行业 6.5%</td>
+            <td class="nowrap">2025.1–10</td>
+            <td class="sub">猎聘【机构测算】</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="note"><b>这三个增速不能互换：</b>时间窗不同（1–10 月 / 1–7 月）、分母不同（后两者只算社招新发岗）、2025H2 基数极低、同一机构三次滚动修订。只能读方向——<strong>三位数量级增长是真的，具体倍数不可引用</strong>。</p>
+
+    <div class="facts">
+      <div class="fact">
+        <b>84%</b>
+        <p>的 AI 岗位来自“AI 岗位占自身招聘不足 30%”的企业（科锐）。AI 人才的主要雇主不是 AI 公司，是“开始用 AI 的传统公司”。</p>
+      </div>
+      <div class="fact f2">
+        <b>33.49% / +1040.57%</b>
+        <p>万人以上大厂贡献 33.49% 的新发 AI 岗；100 人以下小微企业增幅 +1040.57%（脉脉）。供给端极度分散，这决定了“AI 行业”没有统一的雇主画像。</p>
+      </div>
+    </div>
+
+    <div class="sub">
+      <div class="sub-head"><span class="sub-no">第五节</span><h3>七个数都对，放一起就错</h3></div>
+      <p class="sub-deck">同一个指标，四家平台给出互相打架的答案。不是谁造假，是分母不同。</p>
+      <div class="tbl-wrap">
+        <table class="tbl tbl--tight tbl--wide">
+          <caption>口径冲突对照：并列，不合并</caption>
+          <thead>
+            <tr><th scope="col">#</th><th scope="col">指标</th><th scope="col">口径 A</th><th scope="col">口径 B</th><th scope="col">差异原因</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="n">1</td><td>AI 岗位增速</td><td>+543%（2025.1–10）</td><td>+789.47%（2026.1–7）、+超 10 倍（2025.1–7）</td><td class="sub">时间窗 + 低基数 + 同机构滚动修订</td></tr>
+            <tr><td class="n">2</td><td>AI 岗占招聘比</td><td>2.01%（科锐，全行业分母）</td><td>32.62%（脉脉，“新经济新发岗”分母 + 含“会用 AI”岗）</td><td class="sub">分母不同</td></tr>
+            <tr><td class="n">3</td><td>学历结构</td><td>本科 75.20% / 硕士 21.28%（全部 AI 岗）</td><td>硕博近 47%（猎聘，明确要求学位）；硕博 72.99%（同页另一处）</td><td class="sub">分母与“要求”定义不同</td></tr>
+            <tr><td class="n">4</td><td>供需比</td><td>2.09（新经济整体，2026.1–4）</td><td>0.78 / 1.20 / 2.45（AI 三族）</td><td class="sub">整体 vs 细分</td></tr>
+            <tr><td class="n">5</td><td>城市分布</td><td>京沪深 58.53%（猎聘）</td><td>新一线 38.3% &gt; 一线 36.0%（智联）</td><td class="sub">“一线”定义不同</td></tr>
+            <tr><td class="n">6</td><td>薪资水平</td><td>平均月薪 63,160（全部 AI 岗）</td><td>算法工程师主段 20–50K（在招存量分桶）</td><td class="sub">含不含底座高薪岗</td></tr>
+            <tr><td class="n">7</td><td>在招量</td><td>腾讯池 2,110 条（单公司）</td><td>全市场无公开总数</td><td class="sub">单公司样本</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note note--cyan"><b>绝对量仍然是缺口。</b>岗位数（万个）、人才存量与缺口（万人）两项均【未获取】：四家平台只公开增速与占比；工信部人才交流中心无公开 PDF、信通院站点返回 412；流传的“缺口 500 万”“供求比 1:10”是 2019 年旧口径的循环引用，无原始统计表。</p>
+    </div>
+  </div>
+</section>
+
+<!-- 04 薪资与门槛 -->
+<section class="screen" id="paygate" aria-labelledby="paygate-h">
+  <div class="wrap">
+    <p class="eyebrow"><b>04</b><i></i>第一编 · 价格与门槛</p>
+    <h2 id="paygate-h">贵在稀缺，不贵在技术</h2>
+    <p class="sec-deck">同一个“AI 行业”，薪资差 3–5 倍，差在岗位族，不差在努力程度。</p>
+
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <caption>岗位族薪资锚点：价钱跟着稀缺度走，不跟着技术含量走</caption>
+        <thead><tr><th scope="col">岗位族</th><th scope="col">月薪（元）</th><th scope="col">口径</th></tr></thead>
+        <tbody>
+          <tr><td>大模型预训练</td><td class="n"><strong>80,801</strong></td><td class="sub">脉脉 2026.1–7，全岗位薪资榜首</td></tr>
+          <tr><td>NLP 算法</td><td class="n">79,293</td><td class="sub">同上（后训练族借此口径）</td></tr>
+          <tr><td>多模态算法</td><td class="n">77,698</td><td class="sub">同上</td></tr>
+          <tr><td>技术底座均值</td><td class="n">71,325</td><td class="sub">同上</td></tr>
+          <tr><td>Agent 开发</td><td class="n">69,834</td><td class="sub">同上</td></tr>
+          <tr><td>AI 应用工程师</td><td class="n">66.2% 拿 20–50K</td><td class="sub">职友集</td></tr>
+          <tr><td>北京数据标注</td><td class="n">57.5% 拿 6–15K</td><td class="sub">职友集（919 个在招）</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="duo">
+      <div class="duo-item">
+        <p class="duo-n">13,971<span class="u">个</span></p>
+        <p>北京在招算法工程师；<strong>74.7% 拿 30–50K 以上</strong>。</p>
+      </div>
+      <div class="duo-item">
+        <p class="duo-n">919<span class="u">个</span></p>
+        <p>北京在招数据标注；<strong>57.5% 拿 6–15K、本科占 60.1%</strong>。</p>
+      </div>
+    </div>
+
+    <p class="note">而“数据标注＝低学历兜底岗”这个印象已经过期：北京样本里本科 <strong>60.1%</strong>、大专 23.3%、高中仅 0.6%。它变成了<strong>一个本科生的入门岗</strong>——这也解释了为什么它会成为“AI 就业蓄水池”。</p>
+
+    <div class="sub">
+      <div class="sub-head"><span class="sub-no">第四节</span><h3>门槛：本科够用，经验卡死，论文只在三个地方写死</h3></div>
+      <div class="tbl-wrap">
+        <table class="tbl tbl--tight">
+          <caption>学历是过滤器，经验才是门</caption>
+          <thead><tr><th scope="col">维度</th><th scope="col">事实</th><th scope="col">来源</th></tr></thead>
+          <tbody>
+            <tr><td>学历</td><td>本科 <strong>75.20%</strong>、硕士 21.28%（全部 AI 岗）</td><td class="sub">脉脉【机构测算】</td></tr>
+            <tr><td>经验</td><td>3–5 年 <strong>32.29%</strong>；<strong>1 年以内 &lt;1%</strong></td><td class="sub">脉脉【机构测算】</td></tr>
+            <tr><td>学位词频</td><td>腾讯 2,110 条 JD：硕士 113 条、<strong>博士 12 条</strong>、论文 63 条、开源 67 条</td><td class="sub">腾讯社招全文检索【机构测算】</td></tr>
+            <tr><td>论文硬门槛</td><td>只有三处：多模态（“以第一作者发表过论文”，CVPR/ICCV/NIPS/ICLR/AAAI）、后训练（顶会/开源“优先”）、压缩（“优先”）</td><td class="sub">【JD 原文】</td></tr>
+            <tr><td>替代凭证</td><td>工程岗用“可量化的性能案例”“竞赛背景加分”替代论文</td><td class="sub">【JD 原文】</td></tr>
+            <tr><td>校招侧</td><td>校招 AI 岗渗透率 26.41%→<strong>37.56%</strong>，AI 岗 +47.30% vs 校招总量 +3.56%</td><td class="sub">脉脉/媒体【机构测算】</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note note--red"><b>“1 年以内不足 1%”是这张表里最锋利的一刀。</b>它意味着 AI 行业几乎没有“练手岗”——企业不为“培养”付钱，只为“已经会”付钱。这与报告 5 的判断一致：AI 消灭的不是职业，是职业的入口。</p>
+    </div>
+  </div>
+</section>
+
+<!-- 05 十七族 -->
+<section class="screen" id="families" aria-labelledby="families-h">
+  <div class="wrap">
+    <p class="eyebrow"><b>05</b><i></i>第二编 · 岗位族地图</p>
+    <h2 id="families-h">十七族，三个空族</h2>
+    <p class="sec-deck">腾讯社招池，2,110 条，2026-11-18。点表头排序，按强度筛选；三行砖红底的族，需求不在这个池子里。</p>
+
+    <div class="filters" role="group" aria-label="按强度筛选岗位族">
+      <span class="lab">强度</span>
+      <button type="button" class="chip is-on" data-filter="all" aria-pressed="true">全部</button>
+      <button type="button" class="chip" data-filter="强" aria-pressed="false">强</button>
+      <button type="button" class="chip" data-filter="中" aria-pressed="false">中</button>
+      <button type="button" class="chip" data-filter="薄" aria-pressed="false">薄</button>
+      <button type="button" class="chip" data-filter="缺" aria-pressed="false">缺</button>
+      <span class="fcount" id="famCount" aria-live="polite">显示 17 / 17 族</span>
+    </div>
+
+    <div class="tbl-wrap">
+      <table class="tbl tbl--xwide" id="famTable">
+        <caption>岗位族命中、薪资锚点与强度（点击表头排序）</caption>
+        <thead>
+          <tr>
+            <th scope="col" aria-sort="ascending"><button type="button" class="sort" data-sort="no">#<span class="si" aria-hidden="true">↑</span></button></th>
+            <th scope="col" aria-sort="none"><button type="button" class="sort" data-sort="name">岗位族<span class="si" aria-hidden="true">↕</span></button></th>
+            <th scope="col" aria-sort="none"><button type="button" class="sort" data-sort="hits">在招命中<span class="si" aria-hidden="true">↕</span></button></th>
+            <th scope="col">薪资锚点</th>
+            <th scope="col" aria-sort="none"><button type="button" class="sort" data-sort="strength">强度<span class="si" aria-hidden="true">↕</span></button></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr data-no="1" data-name="训练/预训练" data-hits="28" data-strength="强">
+            <td class="n">1</td><td>训练/预训练</td><td>预训练 28</td><td>80,801 元/月</td><td><span class="tag tag--strong">强</span></td>
+          </tr>
+          <tr data-no="2" data-name="后训练与对齐" data-hits="73" data-strength="强">
+            <td class="n">2</td><td>后训练与对齐</td><td>后训练 44、RLHF 29</td><td>79,293（借 NLP）</td><td><span class="tag tag--strong">强</span></td>
+          </tr>
+          <tr data-no="3" data-name="推理优化" data-hits="24" data-strength="强">
+            <td class="n">3</td><td>推理优化</td><td>推理优化 24、端侧推理 0</td><td>71,325（底座均值）</td><td><span class="tag tag--strong">强</span></td>
+          </tr>
+          <tr data-no="4" data-name="AI Infra/平台" data-hits="72" data-strength="强">
+            <td class="n">4</td><td>AI Infra/平台</td><td>Infra 64、机器学习平台 8</td><td>未单列</td><td><span class="tag tag--strong">强</span></td>
+          </tr>
+          <tr data-no="5" data-name="Agent 工程" data-hits="264" data-strength="强">
+            <td class="n">5</td><td>Agent 工程</td><td>Agent 245、Agent 开发 19</td><td>69,834</td><td><span class="tag tag--strong">强</span></td>
+          </tr>
+          <tr data-no="6" data-name="RAG/知识库" data-hits="95" data-strength="强">
+            <td class="n">6</td><td>RAG/知识库</td><td>RAG 86、知识库 9</td><td>借大模型算法口径</td><td><span class="tag tag--strong">强</span></td>
+          </tr>
+          <tr data-no="7" data-name="多模态" data-hits="82" data-strength="强">
+            <td class="n">7</td><td>多模态</td><td>多模态 82</td><td>77,698</td><td><span class="tag tag--strong">强</span></td>
+          </tr>
+          <tr class="row-empty" data-no="8" data-name="具身智能算法" data-hits="6" data-strength="薄">
+            <td class="n">8</td><td>具身智能算法</td><td>具身智能 5（全产品/销售）、机器人算法 0、VLA 1（销售）</td><td>北京机器人算法 84.5% 拿 20–50K</td><td><span class="tag tag--thin">薄</span></td>
+          </tr>
+          <tr class="row-empty" data-no="9" data-name="自动驾驶感知规划" data-hits="4" data-strength="缺">
+            <td class="n">9</td><td>自动驾驶感知规划</td><td>自动驾驶 4（全汽车销售）、感知算法 0、规划控制 0、高精地图 0</td><td>—</td><td><span class="tag tag--none">缺</span></td>
+          </tr>
+          <tr class="row-empty" data-no="10" data-name="AI 编译器/芯片软件" data-hits="35" data-strength="中">
+            <td class="n">10</td><td>AI 编译器/芯片软件</td><td>芯片 35；<strong>“编译器” 0</strong></td><td>未获取</td><td><span class="tag tag--mid">中</span></td>
+          </tr>
+          <tr data-no="11" data-name="MLOps/评测" data-hits="88" data-strength="强">
+            <td class="n">11</td><td>MLOps/评测</td><td>评测 73、大模型评测 8、MLOps 7</td><td>未单列</td><td><span class="tag tag--strong">强</span></td>
+          </tr>
+          <tr data-no="12" data-name="数据工程与标注" data-hits="3" data-strength="中">
+            <td class="n">12</td><td>数据工程与标注</td><td>数据标注 3、AI 训练师 0</td><td>57.5% 拿 6–15K</td><td><span class="tag tag--mid">中</span></td>
+          </tr>
+          <tr data-no="13" data-name="AI 产品经理" data-hits="17" data-strength="强">
+            <td class="n">13</td><td>AI 产品经理</td><td>AI 产品经理 17</td><td>北京 2,159 在招、75.4% 拿 20–50K</td><td><span class="tag tag--strong">强</span></td>
+          </tr>
+          <tr data-no="14" data-name="解决方案与交付（FDE）" data-hits="108" data-strength="强">
+            <td class="n">14</td><td>解决方案与交付（FDE）</td><td>FDE 13、解决方案 91、交付工程师 4</td><td>—</td><td><span class="tag tag--strong">强</span></td>
+          </tr>
+          <tr data-no="15" data-name="AI 安全与合规" data-hits="19" data-strength="强">
+            <td class="n">15</td><td>AI 安全与合规</td><td>AI 安全 13、大模型安全 6</td><td>—</td><td><span class="tag tag--strong">强</span></td>
+          </tr>
+          <tr data-no="16" data-name="AI 应用开发（Copilot 类）" data-hits="51" data-strength="强">
+            <td class="n">16</td><td>AI 应用开发（Copilot 类）</td><td>AI 应用开发 14、大模型应用 37</td><td>66.2% 拿 20–50K</td><td><span class="tag tag--strong">强</span></td>
+          </tr>
+          <tr data-no="17" data-name="算法工程化（压缩/端侧）" data-hits="8" data-strength="中">
+            <td class="n">17</td><td>算法工程化（压缩/端侧）</td><td>模型压缩 4、端侧 4</td><td>71,325（底座均值）</td><td><span class="tag tag--mid">中</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="note note--cyan"><b>换算（分母 2,110）：</b>大模型相关 322＝15.3%；Agent 245＝11.6%；RAG 86＝4.1%；多模态 82＝3.9%；评测 73＝3.5%；芯片 35＝1.7%；AI 产品经理 17＝0.8%；数据标注 3＝0.1%。<strong>预训练 28＋后训练 44＝72 条＝3.4%。</strong></p>
+    <p class="note"><b>一个统计陷阱：</b>该站 keyword＝AI Infra 返回 661 条，是服务端切词后 OR 匹配的假数（单搜 Infra 只有 64 条）。凡含空格的多词关键词命中数，一律不可用。</p>
+
+    <div class="sub">
+      <div class="sub-head"><span class="sub-no">第七节</span><h3>三个“空族”：需求在别处，不在这张池子里</h3></div>
+      <p class="sub-deck">这三族必须单独说，因为它们的“0 条”不是“没需求”，是“需求不在招聘网站上”。</p>
+      <div class="empty-grid">
+        <article class="empty">
+          <p class="empty-n">0<span>条算法岗</span></p>
+          <h4>自动驾驶感知规划</h4>
+          <p>智能驾驶/感知算法/规划控制/高精地图/无人驾驶全部 0 命中，只有 1 条面向车企的 FDE 交付架构师。而智联口径里“智能驾驶系统工程师”是 AI 需求 TOP10。</p>
+          <p class="verdict-line">需求在车企（上汽/蔚小理/华为车 BU），不在互联网大厂池。</p>
+        </article>
+        <article class="empty">
+          <p class="empty-n">5<span>条，全是产品/销售</span></p>
+          <h4>具身智能算法</h4>
+          <p>机器人算法 0、VLA 1（销售）。两条 JD 原文里出现 VLA/世界模型/仿真合成数据/数据飞轮/真机数据采集——但都是“卖云的人”在描述技术。算法岗在智元/宇树，而它们的招聘站被网络策略拦死。</p>
+          <p class="verdict-line">头部具身公司的岗位不靠公网投递（相关调研）。</p>
+        </article>
+        <article class="empty">
+          <p class="empty-n">0<span>条编译器</span></p>
+          <h4>AI 编译器</h4>
+          <p>芯片族 35 条，全是芯片前端设计/建模/架构，没有一条编译器岗。这个“卡脖子中的卡脖子”方向，在公开市场里几乎不招人。</p>
+          <p class="verdict-line">它靠内部转岗与校招定向。</p>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 06 JD 证据 -->
+<section class="screen" id="evidence" aria-labelledby="evidence-h">
+  <div class="wrap">
+    <p class="eyebrow"><b>06</b><i></i>第二编 · JD 原文</p>
+    <h2 id="evidence-h">比预测更硬的三条证据</h2>
+    <p class="sec-deck">94 处 JD 原文里，挑出三条能改写判断的。原文全部来自腾讯社招官网；跨公司岗位量级不可比，只能读“岗位长什么样”。</p>
+
+    <article class="evidence first">
+      <div class="ev-head"><span class="ev-no">证据 01</span><h3>岗位自己要求“用 AI 干这个岗位”</h3></div>
+      <blockquote class="jd">使用 Cursor / Claude Code / Codex 等进行重度编程，对 agentic coding 的能力边界和 failure mode 有切身的体感</blockquote>
+      <p class="ev-note">腾讯 Agent Harness 岗原文。FDE 岗：「深入使用国内外的 AI coding 工具」；交付架构师：「可熟练运用 AI Coding 辅助工具」。</p>
+      <p class="ev-read">招聘方不再问“会不会用 AI”，而是“有没有和 AI 一起干过活、知不知道它在哪里翻车”。</p>
+    </article>
+
+    <article class="evidence">
+      <div class="ev-head"><span class="ev-no">证据 02</span><h3>岗位内涵在向上迁移，执行层被压缩</h3></div>
+      <div class="shift-rows">
+        <div class="shift-row">
+          <b>评测岗</b>
+          <span class="q">从“人工评测”变成“AI 辅助测试与评测流程的建设能力，有实际 MCP/Skill/Agent 开发落地经验”</span>
+          <span class="r">从执行岗变成建设岗</span>
+        </div>
+        <div class="shift-row">
+          <b>数据运营岗</b>
+          <span class="q">要求“熟悉自动化预标方案”＋“独立负责过 100 人以上标注团队”</span>
+          <span class="r">中间层被砍，只剩管理层</span>
+        </div>
+        <div class="shift-row">
+          <b>ML 平台 SRE</b>
+          <span class="q">加分项新增“Agent / Harness 应用架构”</span>
+          <span class="r">运维岗开始要求懂 Agent</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="evidence">
+      <div class="ev-head"><span class="ev-no">证据 03</span><h3>AI 已经在改写“初级岗”的供给</h3></div>
+      <div class="stats">
+        <div class="stat"><b>17.37<em>→</em>34.16%</b><span>编程 Agent 工具使用占比（2026 年 5→8 月）</span></div>
+        <div class="stat"><b>7.67<em>→</em>25.87%</b><span>AI 承担 &gt;50% 工作的人</span></div>
+        <div class="stat"><b>50.90%</b><span>研发岗 AI 承担 &gt;50% 工作者的比例；中后台 9.90%</span></div>
+        <div class="stat"><b>56.30%</b><span>认同“AI 越强越累”；24.00% 工时反而增加</span></div>
+      </div>
+      <p class="ev-note">【机构测算，脉脉】</p>
+      <p class="ev-read">产出上升、工时没降——这与“AI 让人轻松”的直觉相反，也与报告 5 的“拆墙机”判断一致。</p>
+    </article>
+  </div>
+</section>
+
+<!-- 07 供给 -->
+<section class="screen" id="supply" aria-labelledby="supply-h">
+  <div class="wrap">
+    <p class="eyebrow"><b>07</b><i></i>第三编 · 供给</p>
+    <h2 id="supply-h">涌进来的人，比岗位多，还是比岗位少？</h2>
+    <p class="sec-deck">供给端每年近 10 万毕业、954 所高职；需求端 AI 岗只占招聘 2.01%、底座层 3.4%。两个数放在一起，才是这轮“AI 人才热”的真实形状。</p>
+
+    <div class="split">
+      <div class="side">
+        <h3>供给端</h3>
+        <p class="lead">一个学科，批量生产</p>
+        <ul class="kpis">
+          <li><b>近 10 万</b><span>“智能科学与技术”年毕业</span></li>
+          <li><b>超 60 万</b><span>该学科在校生</span></li>
+          <li><b>954 所</b><span>高职“人工智能技术应用”备案院校（2025 备案/2026 招生）</span></li>
+        </ul>
+      </div>
+      <div class="split-mid" aria-hidden="true"><span>结构性错配</span></div>
+      <div class="side">
+        <h3>需求端</h3>
+        <p class="lead">一个 2% 的盘子</p>
+        <ul class="kpis">
+          <li><b>2.01%</b><span>AI 职位占全部招聘职位（科锐 2026H1）</span></li>
+          <li><b>24.55%</b><span>技术底座占 AI 岗位（脉脉 2026.1–7）</span></li>
+          <li><b>3.4%</b><span>预训练+后训练占腾讯在招（28+44 / 2,110 条）</span></li>
+        </ul>
+      </div>
+      <p class="split-note"><b>不是缺人，是缺“能立刻干活的人”；不是供给不足，是供给错配。</b>价格性缺口，不是数量性缺口。</p>
+    </div>
+
+    <div class="myth">
+      <div class="myth-head"><span class="flag">溯源</span><h3>先拆掉一个流传了十年的数</h3></div>
+      <p class="sec-deck">“中国 AI 人才缺口 500 万”——这句话被引用了十年，但从没有人给出原文。</p>
+      <div class="myth-nums">
+        <div class="myth-a">
+          <span class="big">500<em>万</em></span>
+          <p>流传口径 · 无原始统计表</p>
+        </div>
+        <div class="myth-x">差<b>16 倍</b></div>
+        <div class="myth-b">
+          <span class="big">30<em>万</em></span>
+          <p>官方报告 · 有效人才缺口</p>
+        </div>
+      </div>
+      <ol class="timeline">
+        <li><b>2016</b>最早可考出处：工信部教育考试中心副主任周明的个人表态（搜狐 2017-12-29 转《中国大数据》）。</li>
+        <li><b>2020-03-29</b>工信部人才交流中心《人工智能产业人才发展报告（2019—2020 年版）》：样本 2,224 家企业／92,741 个岗位／383,226 人次，原文写的是“有效人才缺口达 30 万”。</li>
+        <li><b>2025</b>人社部标题、央视/一财报道全部复述 500 万；没有任何一份官方报告给出过 500 万的测算。</li>
+      </ol>
+      <blockquote class="official">以 2020 年实现人工智能核心产业规模超过 1500 亿元为目标，预计当前我国人工智能产业内有效人才缺口达 30 万。<cite>工信部人才交流中心《人工智能产业人才发展报告（2019—2020 年版）》</cite></blockquote>
+    </div>
+
+    <div class="sub">
+      <div class="sub-head"><span class="sub-no">第九节</span><h3>分岗位供需比：缺的是算法，不缺技能</h3></div>
+      <p class="sub-deck">同一份报告里还有一组比“缺口”更有用的数。它说明了中国 AI 人才问题的真实形状：不是“总量不够”，是“结构错位”。</p>
+      <div class="tbl-wrap">
+        <table class="tbl">
+          <thead><tr><th scope="col">岗位方向</th><th scope="col">供需比</th><th scope="col">读法</th></tr></thead>
+          <tbody>
+            <tr><td>计算机视觉</td><td class="n"><strong>0.09</strong></td><td>9 个岗位等 1 个人</td></tr>
+            <tr><td>算法研究</td><td class="n"><strong>0.13</strong></td><td>极端卖方市场</td></tr>
+            <tr><td>应用开发</td><td class="n">0.17</td><td>卖方市场</td></tr>
+            <tr><td>机器学习</td><td class="n">0.23</td><td>卖方市场</td></tr>
+            <tr><td>实用技能</td><td class="n"><strong>0.98</strong></td><td>基本平衡</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note note--cyan"><b>2026 年智联的需供比给出了同一方向：</b>AI 工程师 2.62（需大于供）、汽车行业 AI 工程师 8.2、AI 智能体开发需求 +244%【机构测算】。</p>
+    </div>
+
+    <div class="sub">
+      <div class="sub-head"><span class="sub-no">第十节</span><h3>七年铺了 628 个本科布点</h3></div>
+      <p class="sub-deck">两个转折：2019 年一年铺 180 所，2023 年跌到 38 所，2024 年又反弹到 91 所（+139%）。</p>
+      <figure class="bar-figure">
+        <div class="bars" role="img" aria-label="2018 到 2024 年人工智能本科新增布点：35、180、130、95、59、38、91 所，累计 628 所">
+          <div class="bar"><b>35</b><i style="height:33px"></i><span>2018</span></div>
+          <div class="bar peak"><b>180</b><i style="height:160px"></i><span>2019</span></div>
+          <div class="bar"><b>130</b><i style="height:116px"></i><span>2020</span></div>
+          <div class="bar"><b>95</b><i style="height:85px"></i><span>2021</span></div>
+          <div class="bar"><b>59</b><i style="height:53px"></i><span>2022</span></div>
+          <div class="bar low"><b>38</b><i style="height:34px"></i><span>2023</span></div>
+          <div class="bar"><b>91</b><i style="height:81px"></i><span>2024</span></div>
+        </div>
+        <figcaption><b>新增布点（所）／累计：</b>35→35、180→215、130→345、95→440、59→499、38→537、<b>91→628</b>。2025 年度【未获取】。前一段是“抢着开”，中间是“开不动了”（就业率与评估压力），2024 年反弹与“人工智能+”行动（国发〔2025〕11 号）同年——<b>政策一推，布点就回。</b></figcaption>
+      </figure>
+      <p class="ev-note">同期其他 AI 相关专业：机器人工程 2020 年见顶（53）后回落到 32；数据科学与大数据 2020 年 73 后跌到 15；智能科学与技术 2024 年反弹到 25。四个专业 2024 年合计新增 164 个布点，人工智能占 55.5%。</p>
+      <p class="note"><b>2026 年的目录变化：</b>新设“交叉学科”门类，首批 11 种已有专业（未来机器人、交叉工程等）＋4 种新专业，其中<strong>“具身智能”由哈工大、北航等 9 校首批增设</strong>。教育部的专业目录，已经把这个国家下一轮的产业方向写进去了。</p>
+    </div>
+
+    <div class="sub">
+      <div class="sub-head"><span class="sub-no">第十一节</span><h3>一个学科，60 万在读，年毕业 10 万</h3></div>
+      <div class="tbl-wrap">
+        <table class="tbl tbl--tight">
+          <caption>供给端的全部家底</caption>
+          <thead><tr><th scope="col">口径</th><th scope="col">数字</th><th scope="col">来源</th></tr></thead>
+          <tbody>
+            <tr><td>智能科学与技术一级学科硕博授权点</td><td>近 <strong>2,000 个</strong></td><td class="sub">教育部发布会 2026-04-10【硬数据】</td></tr>
+            <tr><td>该学科在校生</td><td>超 <strong>60 万人</strong></td><td class="sub">同上【硬数据】</td></tr>
+            <tr><td>该学科年毕业</td><td>近 <strong>10 万人</strong></td><td class="sub">同上【硬数据】</td></tr>
+            <tr><td>占全国研究生年毕业（116.65 万）</td><td><strong>8.6%</strong></td><td class="sub">本报告折算【作者估算】</td></tr>
+            <tr><td>人工智能本科专业在校生</td><td>约 4 万多人（2024）</td><td class="sub">央视财经/一财【媒体转述】</td></tr>
+            <tr><td>高职“人工智能技术应用”备案院校</td><td><strong>954 所</strong>（2025 备案/2026 招生）</td><td class="sub">教育部备案结果（媒体转述）【媒体转述】</td></tr>
+            <tr><td>全国研究生招生/在学/毕业（2025）</td><td>143.85 万 / 429.95 万 / 116.65 万</td><td class="sub">2025 教育统计公报【硬数据】</td></tr>
+            <tr><td>AI 研究人员存量（2024）</td><td>5.2 万人，10 年 CAGR 28.7%，硕博近三成，35 岁以下 &gt;93%</td><td class="sub">劳科院蓝皮书【硬数据】</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note note--red"><b>“AI 人才缺口”这个说法，在 2026 年已经分成两句完全不同的话：</b>在算法/研究侧，缺人，缺得厉害（供需比 0.09–0.23，博士 12 条 JD vs 硕士 113 条）；在应用/技能侧，不缺人，缺的是“能交付的人”（实用技能供需比 0.98、业务效能层供需比 2.45）。</p>
+    </div>
+
+    <div class="sub">
+      <div class="sub-head"><span class="sub-no">第十二节</span><h3>政策：目标写得很硬，工具全在供给端</h3></div>
+      <div class="tbl-wrap">
+        <table class="tbl tbl--tight tbl--wide">
+          <thead><tr><th scope="col">文件</th><th scope="col">时间</th><th scope="col">关键表述</th></tr></thead>
+          <tbody>
+            <tr><td>国发〔2025〕11 号《关于深入实施“人工智能+”行动的意见》</td><td class="nowrap">2025-08-26</td><td>2027 年智能终端/智能体普及率 <strong>&gt;70%</strong>、2030 年 <strong>&gt;90%</strong>、2035 年全面步入智能经济社会；“超常规构建领军人才培养新模式”</td></tr>
+            <tr><td>教科信〔2026〕1 号《“人工智能+教育”行动计划》（五部门）</td><td class="nowrap">2026-04-02</td><td>2030 年“AI 人才培养规模与质量显著提升”；“新设一批适应新技术、新产业、新业态的学科专业”；“AI 领域高技能人才集群培养计划”</td></tr>
+            <tr><td>《教育发展“十五五”规划》</td><td class="nowrap">2026-06-29</td><td>“双一流”本科招生 <strong>+10 万人以上</strong>；“稳步提高研究生教育层次占比”；“超常规布局急需学科专业”</td></tr>
+            <tr><td>国办发〔2026〕29 号《关于适应人工智能技术发展助力构建就业友好型发展方式的意见》</td><td class="nowrap">2026-10-16</td><td>强调 AI 的就业创造效应、减缓替代影响；<strong>未见具体人才缺口数字</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note"><b>读法：</b>四个文件，三个在扩供给，只有一个在管就业影响，且没有量化目标。政策把“人”当抓手，把“岗”当结果——这是过去二十年教育政策的惯性，也是“毕业即错配”的制度来源。</p>
+      <p class="note note--cyan"><b>一个必须说清的边界：</b>政策目标（2027 年普及率 &gt;70%）是<strong>行政目标</strong>，不等于市场达成率。2026 年 10 月的国办发文里已经出现“就业风险评估”“减少对就业的冲击”的表述——政策自己开始给“AI 创造岗位”这句话打补丁了。</p>
+    </div>
+  </div>
+</section>
+
+<!-- 08 美国 -->
+<section class="screen" id="us" aria-labelledby="us-h">
+  <div class="wrap">
+    <p class="eyebrow"><b>08</b><i></i>第四编 · 全球对照</p>
+    <h2 id="us-h">美国：门不开；中国：门换了位置</h2>
+    <p class="sec-deck">两个国家的 AI 岗位都只占就业 2% 上下。差别不在“有没有冲击”，而在收缩的机制。</p>
+
+    <div class="twin">
+      <div class="twin-side">
+        <p class="twin-k">美国 · 三个核心职业合计</p>
+        <p class="twin-n">1.55<span class="u">%</span></p>
+        <p class="twin-s">2,464,600 ÷ 159,293,000 非农就业【作者估算】</p>
+      </div>
+      <div class="twin-mid" aria-hidden="true">VS</div>
+      <div class="twin-side">
+        <p class="twin-k">中国 · AI 职位占全部招聘</p>
+        <p class="twin-n">2.01<span class="u">%</span></p>
+        <p class="twin-s">科锐 2026H1【机构测算】</p>
+      </div>
+    </div>
+
+    <div class="sub">
+      <div class="sub-head"><span class="sub-no">第十三节</span><h3>规模：两个国家的 AI 岗位，都只占就业的 2% 左右</h3></div>
+      <div class="tbl-wrap">
+        <table class="tbl tbl--wide">
+          <thead><tr><th scope="col">指标</th><th scope="col">美国</th><th scope="col">中国</th></tr></thead>
+          <tbody>
+            <tr><td>AI 相关岗位占比</td><td>三个核心职业合计 <strong>1.55%</strong> 非农就业（2,464,600 ÷ 159,293,000）【作者估算】</td><td>AI 职位占全部招聘 <strong>2.01%</strong>（科锐 2026H1）【机构测算】</td></tr>
+            <tr><td>数据科学家</td><td>275,600 人、中位 <strong>$120,230</strong></td><td>无对应口径</td></tr>
+            <tr><td>软件开发者</td><td>1,717,800 人、中位 <strong>$135,980</strong></td><td>—</td></tr>
+            <tr><td>提及 AI 的岗位占全部岗位</td><td>Indeed 正文提及 <strong>7.2%</strong>（2026-09）；职位名含 AI <strong>8.3%</strong>（2026Q1）</td><td>含“要求会用 AI”的岗计入后渗透率 32.62%（脉脉，分母不同）</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="ev-note">两个数不能直接比（一个是 BLS 职业统计、一个是平台招聘广告），但方向一致：在最大的两个经济体里，“AI 岗位”都只是就业市场的 2% 上下。这不是一个“全民转行”的市场，是一个“少数岗位、极高杠杆”的市场。</p>
+      <p class="note"><b>一个细节：</b>数据科学家中位年薪（$120,230）比软件开发者（$135,980）低 <strong>12%</strong>。在中国语境里常被当作“最高薪”的算法/数据岗，在美国并不是薪资塔尖——<strong>塔尖是“能交付系统的软件工程师”。</strong></p>
+    </div>
+
+    <div class="sub">
+      <div class="sub-head"><span class="sub-no">第十四节</span><h3>入门岗：全世界都在同一个位置被夹住</h3></div>
+      <div class="tbl-wrap">
+        <table class="tbl tbl--wide">
+          <thead><tr><th scope="col">指标</th><th scope="col">数值</th><th scope="col">口径</th></tr></thead>
+          <tbody>
+            <tr><td>22–25 岁在 AI 高暴露职业的就业</td><td>比“若无 AI”的反事实低 <strong>19%</strong></td><td class="sub">ADP 薪酬数据，至 2026-06</td></tr>
+            <tr><td>水平量</td><td>两个最暴露五分位 <strong>−11%</strong>；三个最低暴露五分位 <strong>+10%</strong></td><td class="sub">同上</td></tr>
+            <tr><td>回归系数</td><td>−0.179（无控制）→ <strong>−0.09</strong>（加教育控制，10% 显著）；26 岁以上无差异</td><td class="sub">同上</td></tr>
+            <tr><td>机制</td><td><strong>主要通过减少招聘，而非增加裁员</strong>；降幅集中在“替代型”用法，增强型持平或上升</td><td class="sub">同上</td></tr>
+            <tr><td>应届生“学历不匹配就业”</td><td><strong>50.4%</strong>（2025 届毕业一年后），十年常态 &lt;40%</td><td class="sub">Indeed 履历×岗位学历要求</td></tr>
+            <tr><td>招聘层级</td><td>2025-01→2026-09：高级岗 <strong>+19.2%</strong>，初级与中级岗<strong>各约 −4%</strong>；初级岗占比低近 <strong>4pp</strong></td><td class="sub">Indeed</td></tr>
+            <tr><td>软件开发岗反弹的构成</td><td>2025-05→2026-05 净增中 <strong>71% 是高级岗</strong>、37% 标题含 AI</td><td class="sub">Indeed</td></tr>
+            <tr><td>20–24 岁失业率</td><td><strong>7.5%</strong> vs 全体 4.1%（2026-10），倍数 1.83</td><td class="sub">BLS/FRED</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="ev-note">这组数字与中国那一侧的“1 年以内经验岗 &lt;1%”是同一件事的两种量法：中国看招聘广告，看到的是“几乎不招新人”；美国看实际雇佣，看到的是“新人就业比应有水平低 19%”。<strong>两边都没有大规模裁员，两边都在悄悄关掉入口。</strong></p>
+      <p class="note note--red"><b>一个必须说清的区别：</b>美国这套数据里，裁员率只有 <strong>1.0%</strong>（JOLTS，历史低位）。所以这不是“AI 把人赶走了”，是“AI 让公司不必再招人”。对个体而言，这两种机制的后果一样：<strong>门关了。</strong></p>
+    </div>
+
+    <div class="sub">
+      <div class="sub-head"><span class="sub-no">第十五节</span><h3>企业采用与生产率：效应是真的，但只在新人和标准任务上</h3></div>
+      <div class="tbl-wrap">
+        <table class="tbl">
+          <thead><tr><th scope="col">场景</th><th scope="col">效应量</th><th scope="col">边界</th></tr></thead>
+          <tbody>
+            <tr><td>客服</td><td><strong>+14~15%</strong>（新人/低技能 +30~35%，资深约 0）</td><td>标准化对话</td></tr>
+            <tr><td>编程（Copilot）</td><td><strong>+26%</strong>（初级受益最大）</td><td>标准任务、有明确验收</td></tr>
+            <tr><td>会计</td><td><strong>+55%</strong></td><td>专业任务实验</td></tr>
+            <tr><td>营销</td><td><strong>+50%</strong></td><td>现场实验</td></tr>
+            <tr><td><strong>资深开源开发者（METR）</strong></td><td><strong>−19%</strong>（自评“变快 20%”，实际变慢）</td><td>自家成熟仓库、复杂跨系统任务</td></tr>
+            <tr><td>学习新库</td><td><strong>0%</strong>（学习惩罚）</td><td>受控任务</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="ev-read">AI 提升的是“新人做标准活”的效率，降低的是“老手做复杂活”的效率。AI 最擅长替代的，恰好是新人用来变成老手的那些活。</p>
+      <p class="note"><b>企业侧采用率的分歧：</b>88% 的组织说“在用 AI”、70% 说“至少一个职能在用生成式 AI”、但只有 <strong>25%</strong> 的员工说雇主“高度采用并整合”，31% 说“低度或零采用”。从 88% 到 25% 的落差，就是“试用”与“改造组织”之间的落差。</p>
+    </div>
+
+    <div class="sub">
+      <div class="sub-head"><span class="sub-no">第十六节</span><h3>反面证据：为什么现在还不能说“AI 造成大规模失业”</h3></div>
+      <div class="tbl-wrap">
+        <table class="tbl tbl--wide">
+          <thead><tr><th scope="col">指标</th><th scope="col">数值</th></tr></thead>
+          <tbody>
+            <tr><td>职位空缺</td><td><strong>7,523 千</strong>，空缺率 4.5%（峰值 12,301 千，2022-03）</td></tr>
+            <tr><td>裁员率 / 离职率</td><td><strong>1.0%</strong> / 2.1%（历史低位）</td></tr>
+            <tr><td>整体失业率</td><td>4.1%（2026-10）；年度 2023 3.62% → 2025 4.26% → 2026 4.23%</td></tr>
+            <tr><td>失业率与 AI 暴露度</td><td><strong>最不暴露</strong>五分位失业率升 <strong>0.94pp</strong>，最暴露五分位只升 <strong>0.30pp</strong></td></tr>
+            <tr><td>科技岗</td><td>软件开发岗自 Claude Code 发布以来 <strong>+近 15%</strong>（同期全岗位 −7%），但仍比疫情前低 <strong>27.5%</strong></td></tr>
+            <tr><td>员工观感</td><td>Glassdoor 提 AI 的正面率 <strong>82%（2019）→45%（2026）</strong>；提 AI 的评论提“裁员”的概率是基准的 <strong>7.1 倍</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="ev-read">“最不暴露的职业失业率反而涨得更多”——这条数据是对“AI 导致失业”最直接的反驳，也是本报告必须保留的反面证据。</p>
+      <p class="note note--cyan"><b>但同一份数据里还有另一面：</b>员工的感受在急剧恶化（正面率 82%→45%、51% 只在缺点里提 AI）。统计上的就业稳定，与个体感受到的职业不安全，是同时成立的。这也是为什么“平均失业率”这个指标，对判断个人处境几乎没有用。</p>
+    </div>
+
+    <div class="sub">
+      <div class="sub-head"><span class="sub-no">第十七节</span><h3>中美同构与差异：三条同构，两条差异</h3></div>
+      <div class="seams">
+        <article class="seam">
+          <span class="s-no">同构 01</span>
+          <h4>都在 2% 量级</h4>
+          <p>美国 1.55%、中国 2.01%。AI 岗位是“高杠杆的少数”，不是“就业的主体”。</p>
+        </article>
+        <article class="seam">
+          <span class="s-no">同构 02</span>
+          <h4>入口都在关</h4>
+          <p>美国 22–25 岁 −19%、初级岗 −4pp；中国 1 年以内 &lt;1%。</p>
+        </article>
+        <article class="seam">
+          <span class="s-no">同构 03</span>
+          <h4>涨的都是“担责/交付”侧</h4>
+          <p>美国软件开发岗反弹 71% 来自高级岗、数据中心安装维护岗薪资高 42%；中国 FDE +1522.73%、交付 91 条。</p>
+        </article>
+      </div>
+      <div class="facts" style="margin-top:1px">
+        <div class="fact">
+          <b>差异 01 · 机制</b>
+          <p>美国是“低招聘、低裁员”的<strong>冻结式</strong>收缩（裁员率 1.0%）；中国是“岗位结构直接改型”的<strong>替换式</strong>收缩（算法岗 68%→45%）。美国人被“冻在原地”，中国人被“换到别处”。</p>
+        </div>
+        <div class="fact f2">
+          <b>差异 02 · 缓冲</b>
+          <p>美国有失业救济与再培训体系，代价是“长期失业中位 11.9 周”；中国的缓冲是家庭与灵活就业（2 亿人），代价是“没有失业统计、只有收入下降”。</p>
+        </div>
+      </div>
+      <p class="note note--cyan"><b>一句话对照：</b>美国的 AI 就业问题是“门不开”，中国的 AI 就业问题是“门换了位置”。前者等周期，后者要重新找门。</p>
+    </div>
+  </div>
+</section>
+
+<!-- 09 变化方向 -->
+<section class="screen" id="future" aria-labelledby="future-h">
+  <div class="wrap">
+    <p class="eyebrow"><b>09</b><i></i>第五编 · 变化方向</p>
+    <h2 id="future-h">什么在涨、什么在缩、什么在分化</h2>
+    <p class="sec-deck">涨的三类与缩的三类，理由是同一个：责任能不能外包给模型。</p>
+
+    <div class="sub" style="margin-top:26px;border-top:0;padding-top:0">
+      <div class="sub-head"><span class="sub-no">第十八节</span><h3>在涨的三类岗，涨的理由是同一个</h3></div>
+      <div class="tbl-wrap">
+        <table class="tbl tbl--wide">
+          <thead><tr><th scope="col">类别</th><th scope="col">证据</th><th scope="col">为什么涨</th></tr></thead>
+          <tbody>
+            <tr><td><strong>交付类</strong></td><td>FDE/现场部署 <strong>+1522.73%</strong>（扩招最快技术岗第一）；“解决方案” 91 条、“交付工程师” 4 条</td><td>客户买了模型不会用，必须有人到现场把它接进产线/流程</td></tr>
+            <tr><td><strong>工程化类</strong></td><td>推理优化 24、Infra 64、MLOps 7、评测 73；Agent 开发招聘指数 <strong>393.93（+436.04%）</strong></td><td>模型越强，把它跑稳、跑便宜、跑准的人越贵</td></tr>
+            <tr><td><strong>场景类</strong></td><td>AI 产品经理 17 条（需求 +323%）、AI 安全 13 条、VLA +365.70%、具身 +283.91%；教育部 9 校新设“具身智能”专业</td><td>能力要落到具体行业才产生收入，落地处需要“懂行的人”</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="ev-read">它们都不是“知道模型怎么工作”，而是“知道模型在什么地方不工作”。这些活的共同结构是“责任”——出了事有人要负责，而责任不能外包给模型。</p>
+    </div>
+
+    <div class="sub">
+      <div class="sub-head"><span class="sub-no">第十九节</span><h3>在缩的三类岗，缩的理由也是同一个</h3></div>
+      <div class="tbl-wrap">
+        <table class="tbl tbl--wide">
+          <thead><tr><th scope="col">类别</th><th scope="col">证据</th><th scope="col">为什么缩</th></tr></thead>
+          <tbody>
+            <tr><td><strong>执行层</strong></td><td>数据标注在头部大厂池只有 <strong>3 条（0.1%）</strong>，且已要求“自动化预标 + 管过 100 人团队”；评测岗从“人工评测”变“自建评测 Agent + MCP/Skill 落地”</td><td>执行动作可被工具替代，留下的是“设计执行”</td></tr>
+            <tr><td><strong>入门层</strong></td><td>AI 岗 <strong>1 年以内经验 &lt;1%</strong>；AI 承担 &gt;50% 工作的研发岗比例 <strong>50.90%</strong>（中后台 9.90%）；编程 Agent 使用率 17.37%→<strong>34.16%</strong></td><td>入门岗原本的功能是“练手”，而练手的活正好是 AI 最擅长的</td></tr>
+            <tr><td><strong>中介层</strong></td><td>家乐福 200+→4 家、银行网点两年退 5,160 家、学而思北京 155→26 校（见报告 12.4）</td><td>只卖“信息差”的中间商，被直连替代</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="ev-read">缩掉的不是“人”，是“只做搬运的岗位”。数据标注没有消失（北京仍有 919 个在招），消失的是“纯手工标注”这个岗位形态。</p>
+    </div>
+
+    <div class="sub">
+      <div class="sub-head"><span class="sub-no">第二十节</span><h3>分化的三条缝，比涨跌更重要</h3></div>
+      <div class="seams">
+        <article class="seam">
+          <span class="s-no">缝 01</span>
+          <h4>同一族内部，头尾差 3–5 倍</h4>
+          <p>预训练 <b>80,801 元/月</b> vs 数据标注 <b>6–15K/月</b>；论文写死的只有多模态一作，工程岗用“可量化性能案例”替代。<b>“AI 行业”内部的收入差距，已经大于“AI 行业”与“传统行业”之间的差距。</b></p>
+        </article>
+        <article class="seam">
+          <span class="s-no">缝 02</span>
+          <h4>同一岗位内部，“用不用 AI”把人分成两半</h4>
+          <p><b>56.30%</b> 的人认同“AI 越强越累”，<b>24.00%</b> 工时反而增加；研发岗 AI 承担 &gt;50% 工作的比例 50.90%，中后台只有 9.90%。<b>AI 先替代了“离代码近”的那部分执行，并把剩下的人的工作强度推高了。</b></p>
+        </article>
+        <article class="seam">
+          <span class="s-no">缝 03</span>
+          <h4>同一市场内部，供给极度分散</h4>
+          <p><b>84%</b> 的 AI 岗位来自“AI 岗位占自身招聘不足 30%”的企业；100 人以下小微企业的新发 AI 岗增幅 <b>+1040.57%</b>，万人以上大厂只贡献 33.49%。<b>“AI 就业”不是“进几家大厂”，是“进一千家正在数字化的传统公司”。</b></p>
+        </article>
+      </div>
+    </div>
+
+    <div class="sub">
+      <div class="sub-head"><span class="sub-no">第二十一节</span><h3>往后五年：四条可被判据检验的判断</h3></div>
+      <div class="tbl-wrap">
+        <table class="tbl tbl--xwide">
+          <thead><tr><th scope="col">#</th><th scope="col">判断</th><th scope="col">判据（可逐年核）</th><th scope="col">判断可能错在哪</th></tr></thead>
+          <tbody>
+            <tr><td class="n">1</td><td>应用层岗位继续涨，但单价下行</td><td>应用开发供需比从 1.20 起继续上行；AI 应用岗中位薪资不涨或涨幅低于 CPI</td><td class="sub">若企业把“会用 AI”当默认技能而不设岗，应用岗数量会缩而不是涨</td></tr>
+            <tr><td class="n">2</td><td>底座层份额稳定在 3–5%，价格维持</td><td>腾讯池预训练+后训练占比维持 3–4%；预训练月薪维持 8 万级</td><td class="sub">若开源模型让“训练”变成少数巨型实验室的垄断，岗位会更少但更贵</td></tr>
+            <tr><td class="n">3</td><td>交付层是最大增量，且最难被 AI 替代</td><td>FDE/交付类岗位增速持续高于算法岗；交付岗 JD 仍要求“到现场/驻场/客户验收”</td><td class="sub">若远程运维+Agent 自助部署成熟，交付岗会被压缩成“远程排障”</td></tr>
+            <tr><td class="n">4</td><td>入门岗继续收缩，“实习”成为唯一入口</td><td>1 年以内经验岗占比继续低于 1%；校招 AI 岗渗透率升但绝对量小；实习转正条款变多</td><td class="sub">若企业重启“培养型校招”（成本低于挖人时会发生），入门岗会回</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note"><b>共同前提：</b>AI 的能力边界继续“锯齿状”扩张——在可机器验证的任务上超过人，在需要担责、需要现场、需要跨部门协调的任务上仍低于人。只要这个前提成立，<strong>涨的就永远是“担责的岗”，缩的就永远是“执行的岗”。</strong></p>
+    </div>
+  </div>
+</section>
+
+<!-- 10 普通人的位置 -->
+<section class="screen" id="public-position" aria-labelledby="public-position-h">
+  <div class="wrap">
+    <p class="eyebrow"><b>10</b><i></i>第六编 · 普通人的位置</p>
+    <h2 id="public-position-h">普通人不在 AI 行业里，在 AI 的交付侧</h2>
+    <p class="sec-deck">这不是一句安慰。它是三份报告交叉之后，坐标唯一重合的那一格。</p>
+
+    <p class="bigline">普通人不在“AI 行业”里，<span class="nowrap">而在“AI 的交付侧”里，</span><b>这一侧正在扩张。</b></p>
+
+    <div class="cross">
+      <article class="cross-item">
+        <p class="c-ref">相关调研</p>
+        <p>具身智能的钱在“簇”上，硕士能进的是<b>数据管线/部署/运控</b>，不是 VLA。</p>
+      </article>
+      <article class="cross-item">
+        <p class="c-ref">相关调研</p>
+        <p>实习入口里门槛最低、最对口的是非夕 QA、非夕服务工程师、星逻部署——<b>全是交付与工程化岗</b>。</p>
+      </article>
+      <article class="cross-item">
+        <p class="c-ref">本报告</p>
+        <p>FDE +1522.73%、交付 91 条、工程化 73+64+24 条——<b>这一层是唯一“量在涨、且 AI 不容易替代”的地方</b>。</p>
+      </article>
+    </div>
+
+    <p class="note note--cyan"><b>三条线指向同一个位置：</b>工业具身的交付与工程化（视觉引导、现场部署、数据管线、评测）。这不是“退而求其次”，这是这个市场里<strong>供需比最健康、且经验可积累</strong>的那一格。</p>
+
+    <div class="actions">
+      <article class="action">
+        <div class="a-no" aria-hidden="true">01</div>
+        <div>
+          <h4>把简历从“算法”改成“交付＋工程化”</h4>
+          <p>理由：算法岗 68%→45% 在缩份额，且底座层 3.4% 的坑几乎不招硕士；交付与工程化在扩。</p>
+          <p>改法：把兼职项目写成“视觉系统在现场的部署与验收”，写清<strong>节拍、成功率、停线时长、误检率</strong>——这正是 FDE JD 里问的东西。</p>
+        </div>
+      </article>
+
+      <article class="action">
+        <div class="a-no" aria-hidden="true">02</div>
+        <div>
+          <h4>投递清单按“三层市场”排序，不按公司名气</h4>
+          <ol class="rank">
+            <li><b>第一顺位</b>工业具身交付/工程化（梅卡曼德、非夕、节卡、飒智、埃斯顿）——供需比最健康</li>
+            <li><b>第二顺位</b>头部具身的工程化岗（星海图、智元工业团队）——名气大但坑少</li>
+            <li><b>第三顺位</b>通用 Agent 应用开发——量大（60.97%）但护城河最浅，供需比 1.20 且在恶化</li>
+          </ol>
+        </div>
+      </article>
+
+      <article class="action">
+        <div class="a-no" aria-hidden="true">03</div>
+        <div>
+          <h4>把“会用 AI 工具”变成可验证的证据，而不是简历形容词</h4>
+          <p>腾讯 Agent Harness 岗的原话是“对 agentic coding 的能力边界和 failure mode 有切身的体感”。这句话翻译成行动：<strong>留下三次“用 AI 帮忙干活、但它在某处翻车、人怎么发现并修好”的记录</strong>。</p>
+          <p>这比“熟悉 Cursor”值钱，因为它是判断力，不是工具熟练度。</p>
+        </div>
+      </article>
+    </div>
+
+    <div class="finale">
+      <p><b>AI 行业没有“人才缺口”，只有“责任缺口”。</b>缺的是愿意到现场、能对结果负责、知道模型在哪里不灵的人；多的是会调 API、会写提示词、会在简历上写“熟悉大模型”的人。过去两年在工业视觉现场积累的经验——误检、标定、节拍、客户验收——恰好是前者。<b>这不是要转行去 AI，是 AI 正在往工业现场这一侧长。</b></p>
+      <p class="sig">报告 13 · 第二十四节</p>
+    </div>
+
+    <div class="appendix">
+      <details>
+        <summary>附录 A · 数据源与证据等级</summary>
+        <div class="dbody">
+          <ul>
+            <li><b>资料-报告13-A-中国AI岗位大盘.md</b>：250 行、21 张表、26 个唯一一手链接、8 项【未获取】。</li>
+            <li><b>资料-报告13-C-岗位族细分地图.md</b>：279 行、17 族、实读 48 条完整 JD、引用 45 个 postId、94 处【JD 原文】。</li>
+            <li><b>资料-报告13-D-人才供给与政策.md</b>：134 行、58 处 URL、49 条【硬数据】/7 条【媒体转述】/3 条【机构测算】/6 项【未获取】。</li>
+            <li>等级分布（C 文件自述）：【JD 原文】94 处、【机构测算】33 处、【媒体转述】3 处、【未获取】14 处。</li>
+          </ul>
+        </div>
+      </details>
+      <details>
+        <summary>附录 B · 审计附注（9 条）</summary>
+        <div class="dbody">
+          <ol>
+            <li><b>JD 原文单源：</b>全部来自腾讯社招官网。跨公司岗位量级不可比，只能读“岗位长什么样”，不能读“市场有多大”。</li>
+            <li><b>“机构测算”不可外部复核：</b>脉脉/猎聘/科锐/职友集均为自家样本，同一指标不同机构差 2–15 倍是常态，本报告并列不合并。</li>
+            <li><b>增速一律读方向：</b>+119%、+543%、+789%、+2150% 分属不同分母与时间窗，不作跨期比较。</li>
+            <li><b>“1 年以内 &lt;1%”是单一口径</b>（脉脉 2026.1–7 全部 AI 岗），未见第二来源，暂作方向性证据。</li>
+            <li><b>“500 万”缺口已溯源为个人表态</b>（2016 年工信部教育考试中心副主任周明），官方报告口径是“有效缺口 30 万”（工信部人才交流中心 2020），两者相差 16 倍，本报告并列不合并。</li>
+            <li><b>数据标注从业人数、AI 岗位绝对数、人才存量缺口</b>三项均未获取，本报告不给估算值。</li>
+            <li><b>政策目标不是预测：</b>国发〔2025〕11 号“2027 年智能体应用普及率 &gt;70%”是行政目标，与市场实际达成率是两件事；2026-10 国办发〔2026〕29 号已出现“就业风险评估”表述。</li>
+            <li>13-C 的族级薪资沿用 13-A 已核表，未独立复采（职友集当日弹验证码）；凡引用处已标【机构测算】＋原 URL。</li>
+            <li><b>“供给 60 万 / 年毕业 10 万”是“智能科学与技术”单学科口径；“AI 本科在校 4 万”是媒体口径（央视财经）；两者不可相加，也不可当成“AI 专业总供给”。</b></li>
+          </ol>
+        </div>
+      </details>
+    </div>
+
+    <div class="foot">
+      <span>报告 13 · AI 行业的岗位分布与未来变化 · 数据截止 2026-11-18</span>
+      <span>单文件离线阅读 · 无外部请求 · 数字以原报告为准</span>
+      <a href="#hero">回到顶部 ↑</a>
+    </div>
+  </div>
+</section>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ---------- 阅读进度 ---------- */
+  var doc = document.documentElement;
+  var bar = document.getElementById('progressBar');
+  var progress = bar ? bar.parentNode : null;
+
+  function updateProgress() {
+    var max = doc.scrollHeight - doc.clientHeight;
+    var pct = max > 0 ? (doc.scrollTop / max) * 100 : 0;
+    if (pct < 0) { pct = 0; }
+    if (pct > 100) { pct = 100; }
+    if (bar) { bar.style.width = pct + '%'; }
+    if (progress) { progress.setAttribute('aria-valuenow', String(Math.round(pct))); }
+  }
+
+  /* ---------- 导航高亮 ---------- */
+  var links = Array.prototype.slice.call(document.querySelectorAll('[data-nav]'));
+  var byId = {};
+  links.forEach(function (a) {
+    var id = a.getAttribute('href').slice(1);
+    byId[id] = a;
+  });
+
+  function setActive(id) {
+    links.forEach(function (a) {
+      var on = a === byId[id];
+      a.classList.toggle('on', on);
+      if (on) { a.setAttribute('aria-current', 'location'); }
+      else { a.removeAttribute('aria-current'); }
+    });
+  }
+
+  var sections = Array.prototype.slice.call(document.querySelectorAll('section[id]'));
+  var io = null;
+
+  if ('IntersectionObserver' in window) {
+    io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting && byId[entry.target.id]) {
+          setActive(entry.target.id);
+        }
+      });
+    }, { rootMargin: '-42% 0px -52% 0px', threshold: 0 });
+    sections.forEach(function (s) { io.observe(s); });
+  }
+
+  function syncActive() {
+    var mark = doc.scrollTop + window.innerHeight * 0.38;
+    var current = sections.length ? sections[0].id : '';
+    for (var i = 0; i < sections.length; i++) {
+      var top = sections[i].getBoundingClientRect().top + doc.scrollTop;
+      if (top <= mark) { current = sections[i].id; }
+    }
+    if (doc.scrollTop + doc.clientHeight >= doc.scrollHeight - 4 && sections.length) {
+      current = sections[sections.length - 1].id;
+    }
+    if (current && byId[current]) { setActive(current); }
+  }
+
+  var ticking = false;
+  function onScroll() {
+    if (ticking) { return; }
+    ticking = true;
+    window.requestAnimationFrame(function () {
+      updateProgress();
+      syncActive();
+      ticking = false;
+    });
+  }
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  updateProgress();
+  syncActive();
+
+  /* ---------- 十七族表：排序 ---------- */
+  var table = document.getElementById('famTable');
+  if (!table) { return; }
+
+  var tbody = table.tBodies[0];
+  var rows = Array.prototype.slice.call(tbody.rows);
+  var state = { key: 'no', dir: 1 };
+  var order = { '强': 4, '中': 3, '薄': 2, '缺': 1 };
+
+  function valueOf(tr, key) {
+    if (key === 'no') { return parseInt(tr.getAttribute('data-no'), 10); }
+    if (key === 'hits') { return parseInt(tr.getAttribute('data-hits'), 10); }
+    if (key === 'strength') { return order[tr.getAttribute('data-strength')] || 0; }
+    return tr.getAttribute('data-name') || '';
+  }
+
+  function applySort() {
+    rows.sort(function (a, b) {
+      var x = valueOf(a, state.key);
+      var y = valueOf(b, state.key);
+      if (typeof x === 'string') {
+        return x.localeCompare(y, 'zh-Hans-CN') * state.dir;
+      }
+      return (x - y) * state.dir;
+    });
+    rows.forEach(function (tr) { tbody.appendChild(tr); });
+  }
+
+  var sortButtons = Array.prototype.slice.call(table.querySelectorAll('.sort'));
+  sortButtons.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var th = btn.closest('th');
+      var key = btn.getAttribute('data-sort');
+      if (state.key === key) {
+        state.dir = state.dir * -1;
+      } else {
+        state.key = key;
+        state.dir = (key === 'hits') ? -1 : 1;
+      }
+      Array.prototype.forEach.call(table.tHead.rows[0].cells, function (cell) {
+        cell.setAttribute('aria-sort', 'none');
+      });
+      th.setAttribute('aria-sort', state.dir === 1 ? 'ascending' : 'descending');
+      sortButtons.forEach(function (b) {
+        var icon = b.querySelector('.si');
+        if (icon) { icon.textContent = '↕'; }
+      });
+      var activeIcon = btn.querySelector('.si');
+      if (activeIcon) { activeIcon.textContent = state.dir === 1 ? '↑' : '↓'; }
+      applySort();
+    });
+  });
+
+  /* ---------- 十七族表：筛选 ---------- */
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var count = document.getElementById('famCount');
+  var activeFilter = 'all';
+
+  function applyFilter() {
+    var shown = 0;
+    rows.forEach(function (tr) {
+      var on = activeFilter === 'all' || tr.getAttribute('data-strength') === activeFilter;
+      tr.hidden = !on;
+      if (on) { shown += 1; }
+    });
+    if (count) {
+      count.textContent = '显示 ' + shown + ' / ' + rows.length + ' 族';
+    }
+  }
+
+  chips.forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      activeFilter = chip.getAttribute('data-filter');
+      chips.forEach(function (c) {
+        var on = c === chip;
+        c.classList.toggle('is-on', on);
+        c.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      applyFilter();
+    });
+  });
+
+  applySort();
+  applyFilter();
+})();
+</script>
+<script>
+(function () {
+  var wraps = Array.prototype.slice.call(document.querySelectorAll('.tbl-wrap'));
+  var hints = wraps.map(function (w) {
+    var h = document.createElement('p');
+    h.className = 'tbl-hint';
+    h.textContent = '左右滑动查看完整表格 →';
+    w.parentNode.insertBefore(h, w);
+    return { w: w, h: h };
+  });
+  function sync() {
+    var mobile = window.matchMedia('(max-width:720px)').matches;
+    hints.forEach(function (x) {
+      var over = x.w.scrollWidth > x.w.clientWidth + 2;
+      x.h.style.display = (mobile && over) ? 'block' : 'none';
+    });
+  }
+  window.addEventListener('load', sync);
+  window.addEventListener('resize', sync);
+  sync();
+})();
+</script>
+<a class="book-toc" href="./index.html" aria-label="返回目录">← 目录</a>
+</body>
+</html>

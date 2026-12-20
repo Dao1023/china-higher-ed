@@ -1,0 +1,1705 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>进入教育行业，是不是好选择？· 报告 10 · 教育行业</title>
+<meta name="description" content="以北京探月学校为样本的教育行业解剖：三段薪资、三道门、四类学段拐点与四条路线。">
+<meta name="theme-color" content="#FAF7F2">
+<style>
+:root{
+  --paper:#FAF7F2;
+  --paper2:#F4EFE6;
+  --ink:#1E1B18;
+  --green:#1F3D33;
+  --red:#B23A2E;
+  --gv:#6B7F76;
+  --muted:#55685F;
+  --rule:#DED7CA;
+  --rule2:#E7E1D5;
+  --serif:"Songti SC","Noto Serif SC",Georgia,serif;
+  --sans:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",-apple-system,"Helvetica Neue",Arial,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;
+  background-color:var(--paper);
+  background-image:repeating-linear-gradient(0deg,rgba(31,61,51,.026) 0 1px,transparent 1px 30px);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:16px;
+  line-height:1.9;
+  font-variant-numeric:tabular-nums;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+::selection{background:var(--green);color:var(--paper)}
+a{color:var(--green);text-decoration:none;border-bottom:1px solid rgba(31,61,51,.32)}
+a:hover{border-bottom-color:var(--green)}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.wrap{width:100%;max-width:1140px;margin:0 auto;padding:0 clamp(18px,4.4vw,44px)}
+.skip{position:absolute;left:-9999px;top:0;z-index:99;background:var(--green);color:var(--paper);padding:8px 14px}
+.skip:focus{left:8px;top:8px}
+
+/* ---------- running head ---------- */
+.masthead{position:sticky;top:0;z-index:40;background:rgba(250,247,242,.95);border-bottom:1px solid var(--rule)}
+.masthead .bar{display:flex;align-items:center;justify-content:space-between;gap:14px;height:42px;font-size:10px;letter-spacing:.2em;color:var(--muted);text-transform:uppercase}
+.masthead .mid{display:flex;align-items:center;gap:10px;letter-spacing:.24em;color:var(--green)}
+.masthead .mid::before,.masthead .mid::after{content:"";width:24px;height:1px;background:var(--gv);opacity:.7}
+.mh-r{white-space:nowrap}
+
+/* ---------- hero ---------- */
+.hero{padding:clamp(30px,5.4vw,64px) 0 0}
+.kicker{display:flex;align-items:center;gap:10px;font-size:11px;letter-spacing:.22em;color:var(--muted)}
+.kicker i{width:5px;height:5px;background:var(--red);display:block}
+h1.title{
+  font-family:var(--serif);font-weight:600;
+  font-size:clamp(30px,5.1vw,58px);line-height:1.18;letter-spacing:.01em;
+  margin:16px 0 0;color:var(--ink);
+}
+.subtitle{font-family:var(--serif);font-size:clamp(15px,1.7vw,19px);line-height:1.7;color:#4A4238;margin:14px 0 0;letter-spacing:.03em}
+.hero-rule{height:1px;background:var(--green);margin:clamp(20px,3vw,30px) 0 0;transform:scaleX(0);transform-origin:left center;animation:ruleIn .9s cubic-bezier(.2,.7,.2,1) .1s forwards}
+@keyframes ruleIn{to{transform:scaleX(1)}}
+.figures{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--rule2)}
+.fig{padding:16px 14px 15px;border-left:1px solid var(--rule2)}
+.fig:first-child{border-left:0;padding-left:0}
+.fig .n{font-family:var(--serif);font-size:clamp(21px,2.5vw,31px);line-height:1.25;color:var(--green);letter-spacing:.01em}
+.fig .l{font-size:11.5px;line-height:1.55;color:var(--muted);margin-top:5px}
+.fig .ev{margin-top:7px}
+
+/* ---------- toc ---------- */
+.toc{display:flex;flex-wrap:wrap;margin:24px 0 0;border-top:1px solid var(--rule2);border-bottom:1px solid var(--rule2)}
+.toc a{flex:1 1 auto;min-width:118px;display:flex;align-items:baseline;gap:7px;padding:9px 11px;font-size:11.5px;letter-spacing:.06em;color:#3A342E;border-bottom:0;border-left:1px solid var(--rule2)}
+.toc a:first-child{border-left:0;padding-left:2px}
+.toc a b{font-family:var(--serif);font-weight:400;color:var(--red);font-size:11px}
+.toc a:hover{color:var(--green);background:rgba(31,61,51,.03)}
+
+/* ---------- section headers ---------- */
+.book{margin-top:clamp(48px,6.6vw,80px);scroll-margin-top:64px}
+.book-head{display:flex;align-items:flex-end;gap:14px;border-bottom:1px solid var(--green);padding-bottom:8px}
+.book-rom{font-family:var(--serif);font-size:clamp(25px,3vw,36px);line-height:1;color:var(--green);letter-spacing:.02em}
+.book-t{font-family:var(--serif);font-size:clamp(19px,2.3vw,25px);line-height:1.25;letter-spacing:.02em}
+.book-s{margin-left:auto;font-size:10px;letter-spacing:.2em;color:var(--muted);white-space:nowrap;padding-bottom:3px}
+.sec-label{display:flex;align-items:baseline;gap:12px;border-top:1px solid var(--green);padding-top:9px;margin-top:clamp(34px,4.6vw,52px);scroll-margin-top:64px}
+.sec-label .l{font-size:10px;letter-spacing:.24em;color:var(--red)}
+.sec-label .t{font-family:var(--serif);font-size:clamp(20px,2.2vw,26px);letter-spacing:.02em}
+
+/* ---------- chapters ---------- */
+.chapter{display:grid;grid-template-columns:84px minmax(0,1fr);column-gap:clamp(14px,2.2vw,26px);margin-top:clamp(34px,4.6vw,52px);scroll-margin-top:64px}
+.ch-num{font-family:var(--serif);font-size:clamp(38px,4.6vw,56px);line-height:.86;color:var(--green);letter-spacing:-.02em;padding-top:4px}
+.ch-body{min-width:0}
+.ch-eyebrow{font-size:10px;letter-spacing:.22em;color:var(--muted);border-top:1px solid var(--rule);padding-top:8px}
+.ch-title{font-family:var(--serif);font-size:clamp(20px,2.5vw,28px);line-height:1.36;margin:4px 0 0;letter-spacing:.01em;font-weight:600}
+.ch-body>.lead{margin-top:16px}
+
+/* ---------- prose ---------- */
+.prose p{margin:.85em 0;font-size:15.5px;line-height:1.95;color:#241F1B}
+.prose p+ p{margin-top:.55em}
+.lead{font-family:var(--serif);font-size:clamp(16.5px,1.9vw,19px);line-height:1.9;color:#241F1B;margin:0 0 4px}
+strong{font-weight:600;color:var(--ink)}
+.hl{color:var(--red)}
+.small{font-size:13px;line-height:1.8;color:var(--muted)}
+.mt{margin-top:18px}
+
+/* ---------- evidence chips ---------- */
+.ev{display:inline-block;font-size:9.5px;line-height:1.65;letter-spacing:.06em;padding:0 4px;border:1px solid var(--rule);color:var(--muted);white-space:nowrap;font-style:normal;vertical-align:1px}
+.ev-hard,.ev-off{color:var(--green);border-color:rgba(31,61,51,.42)}
+.ev-media,.ev-job,.ev-ind{color:var(--muted);border-color:var(--rule)}
+.ev-est{color:var(--red);border-color:rgba(178,58,46,.42)}
+.ev-none{color:var(--muted);border-color:var(--rule);border-style:dashed}
+
+/* ---------- verdict ---------- */
+.verdict{position:relative;border:1px solid var(--red);border-left-width:3px;padding:22px 20px 16px;margin-top:20px;background:rgba(178,58,46,.016)}
+.vtag{position:absolute;top:-10px;left:14px;background:var(--paper);padding:0 6px;font-size:9.5px;letter-spacing:.3em;color:var(--red)}
+.vnum{font-family:var(--serif);font-size:12px;letter-spacing:.18em;color:var(--muted);display:block;margin-bottom:8px}
+.vlead{font-family:var(--serif);font-size:clamp(17px,1.95vw,21px);line-height:1.7;margin:0 0 10px;font-weight:600;color:var(--ink)}
+.vbody{font-size:14.5px;line-height:1.9;margin:0;color:#2B2622}
+.vbody+.vbody{margin-top:8px}
+.vev{margin:12px 0 0;font-size:11.5px;color:var(--muted);letter-spacing:.02em}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}
+.chip{font-size:12px;padding:2px 9px;border:1px solid var(--green);color:var(--green);letter-spacing:.04em}
+.chip.alt{border-color:var(--rule);color:var(--muted)}
+
+/* ---------- quote ---------- */
+.quote{margin:22px 0;padding:2px 0 2px 18px;border-left:2px solid var(--green);font-family:var(--serif);font-size:clamp(15.5px,1.75vw,18px);line-height:1.9;color:#2B2622}
+.quote p{margin:0}
+.quote .src{display:block;font-family:var(--sans);font-size:11.5px;color:var(--muted);margin-top:10px;letter-spacing:.04em}
+.quote.alert{border-left-color:var(--red)}
+
+/* ---------- stats ---------- */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--rule2);border-top:2px solid var(--green);margin:22px 0 0}
+.stat{padding:13px 13px 11px;border-right:1px solid var(--rule2);border-bottom:1px solid var(--rule2)}
+.stat:nth-child(4n){border-right:0}
+.stat .k{font-size:10.5px;letter-spacing:.1em;color:var(--muted);line-height:1.6}
+.stat .v{font-family:var(--serif);font-size:20px;line-height:1.4;color:var(--ink);margin-top:2px}
+.stat .v small{font-size:11.5px;font-family:var(--sans);color:var(--muted);margin-left:2px}
+.stat .ev{margin-top:5px}
+
+/* ---------- timeline ---------- */
+.timeline{list-style:none;margin:24px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);position:relative}
+.timeline::before{content:"";position:absolute;left:0;right:0;top:6px;height:1px;background:var(--green)}
+.timeline li{position:relative;padding:24px 18px 0 0}
+.timeline li::before{content:"";position:absolute;top:2px;left:0;width:9px;height:9px;background:var(--paper);border:1px solid var(--green);border-radius:50%}
+.timeline .yr{font-family:var(--serif);font-size:22px;line-height:1.2;color:var(--green);letter-spacing:.03em}
+.timeline .tx{font-size:12.5px;line-height:1.75;color:#3A342E;margin-top:4px}
+.timeline .tx b{display:block;font-weight:600;color:var(--ink);margin-bottom:2px}
+
+/* ---------- gates ---------- */
+.gates{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}
+.gate{border:1px solid var(--rule);padding:15px 15px 13px;display:flex;flex-direction:column;background:rgba(255,255,255,.28)}
+.gate .no{font-size:9.5px;letter-spacing:.22em;color:var(--muted)}
+.gate h4{font-family:var(--serif);font-size:17px;line-height:1.45;margin:5px 0 2px;font-weight:600}
+.gate .pay{font-family:var(--serif);font-size:21px;color:var(--green);line-height:1.35;margin:1px 0 8px}
+.gate p{font-size:12.5px;line-height:1.8;margin:0 0 10px;color:#3A342E}
+.gate .badge{margin-top:auto;align-self:flex-start;font-size:10px;letter-spacing:.14em;padding:2px 8px;border:1px solid}
+.badge.open{color:var(--green);border-color:var(--green);background:rgba(31,61,51,.05)}
+.badge.shut{color:var(--red);border-color:var(--red);background:rgba(178,58,46,.05)}
+
+/* ---------- alert ---------- */
+.alertbox{border-left:3px solid var(--red);background:rgba(178,58,46,.045);padding:13px 16px;margin:20px 0;font-size:14px;line-height:1.9}
+.alertbox b{color:var(--red)}
+
+/* ---------- tables ---------- */
+.tbl-wrap{margin:20px 0 0;border-top:1px solid var(--green);overflow-x:auto;overscroll-behavior-x:contain}
+table{width:100%;border-collapse:collapse;font-size:13px;line-height:1.7;min-width:760px}
+.tbl-sm table{min-width:560px}
+th{text-align:left;font-weight:600;font-size:11px;letter-spacing:.08em;color:var(--green);padding:9px 10px;border-bottom:1px solid var(--rule);vertical-align:bottom;white-space:nowrap;background:var(--paper)}
+td{padding:9px 10px;border-bottom:1px solid var(--rule2);vertical-align:top;color:#2B2622}
+tbody tr:hover td{background:rgba(31,61,51,.032)}
+th:first-child,td:first-child{position:sticky;left:0;z-index:2;background:var(--paper);box-shadow:1px 0 0 var(--rule2)}
+tbody tr:hover td:first-child{background:#F6F2E9}
+td b{font-weight:600;color:var(--ink)}
+.tnote{font-size:11.5px;color:var(--muted);line-height:1.8;margin:8px 0 0;letter-spacing:.01em}
+.tbl-wrap+.tnote{margin-top:8px}
+
+/* ---------- filter ---------- */
+.filterbar{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:18px 0 0}
+.filterbar .lab{font-size:10.5px;letter-spacing:.16em;color:var(--muted);margin-right:2px}
+.fbtn{font:inherit;font-size:12px;letter-spacing:.05em;padding:4px 12px;background:transparent;border:1px solid var(--rule);color:#3A342E;cursor:pointer;line-height:1.7}
+.fbtn:hover{border-color:var(--green);color:var(--green)}
+.fbtn[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:var(--paper)}
+.count{font-size:11px;color:var(--muted);margin-left:auto;letter-spacing:.06em}
+tr[hidden]{display:none}
+
+/* ---------- figures ---------- */
+figure{margin:26px 0 0}
+.fig-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-bottom:1px solid var(--rule);padding-bottom:6px}
+.fig-head .ft{font-size:11px;letter-spacing:.16em;color:var(--green)}
+.fig-head .fs{font-size:10.5px;color:var(--muted);letter-spacing:.06em;text-align:right}
+.fig-scroll{overflow-x:auto;overscroll-behavior-x:contain}
+.fig-scroll svg{display:block;width:100%;height:auto}
+figcaption{font-size:11.5px;line-height:1.8;color:var(--muted);margin-top:8px}
+figcaption b{color:var(--ink);font-weight:600}
+.fig-hint{display:none;font-size:10.5px;color:var(--muted);letter-spacing:.1em;margin-top:6px}
+.svg-lab{font-family:var(--sans);font-size:12px;fill:#1E1B18}
+.svg-lab2{font-family:var(--sans);font-size:10.5px;fill:#55685F;letter-spacing:.04em}
+.svg-num{font-family:var(--serif);font-size:13px;fill:#1E1B18}
+.svg-tick{font-family:var(--sans);font-size:10.5px;fill:#55685F}
+.svg-peak{font-family:var(--serif);font-size:13px;fill:#1F3D33}
+.hit{cursor:default;outline:none}
+.hit:hover rect,.hit:focus-visible rect{filter:brightness(1.08)}
+.hit:focus-visible rect{stroke:#B23A2E;stroke-width:1.5}
+
+/* ---------- tooltip ---------- */
+#tip{position:fixed;left:0;top:0;z-index:80;max-width:250px;background:#1E1B18;color:#FAF7F2;font-size:12px;line-height:1.6;padding:7px 10px;border:1px solid #1E1B18;opacity:0;visibility:hidden;transition:opacity .12s ease;pointer-events:none;letter-spacing:.02em}
+#tip.on{opacity:1;visibility:visible}
+
+/* ---------- route cards ---------- */
+.route-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:18px}
+.route{border:1px solid var(--rule);padding:16px 16px 14px;position:relative;background:rgba(255,255,255,.3)}
+.route .rid{font-family:var(--serif);font-size:13px;letter-spacing:.12em;color:var(--red)}
+.route h4{font-family:var(--serif);font-size:17.5px;line-height:1.45;margin:4px 0 6px;font-weight:600}
+.route p{font-size:13px;line-height:1.85;margin:0 0 8px;color:#2B2622}
+.route ul{margin:6px 0 0;padding-left:16px;font-size:12.5px;line-height:1.8;color:#3A342E}
+.route li{margin:2px 0}
+.route .grade{position:absolute;top:14px;right:14px;font-family:var(--serif);font-size:16px;color:var(--green);letter-spacing:.04em}
+.route.wide{grid-column:1 / -1}
+.route.muted{background:transparent;border-style:dashed}
+
+/* ---------- misc ---------- */
+.folio{display:flex;align-items:center;gap:10px;font-size:10px;letter-spacing:.2em;color:var(--muted);margin:30px 0 0}
+.folio::before{content:"";flex:1;height:1px;background:var(--rule2)}
+.hairline{height:1px;background:var(--rule2);margin:26px 0}
+.pull{font-family:var(--serif);font-size:clamp(17px,2.1vw,23px);line-height:1.75;color:var(--green);margin:24px 0;padding-left:16px;border-left:1px solid var(--gv)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,2.4vw,30px)}
+.sub{display:flex;align-items:baseline;gap:9px;margin:26px 0 8px;font-family:var(--serif);font-size:15.5px;color:var(--green);letter-spacing:.05em}
+.sub .s-n{font-size:10px;letter-spacing:.16em;color:var(--red);font-family:var(--sans)}
+ol.num,ul.num{margin:12px 0 0;padding-left:1.35em}
+ol.num>li,ul.num>li{margin:7px 0;font-size:14.5px;line-height:1.9;color:#2B2622}
+ol.num>li::marker,ul.num>li::marker{color:var(--red);font-family:var(--serif)}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:0;margin:14px 0 0;border-top:1px solid var(--rule2)}
+.kv dt{font-size:11.5px;color:var(--muted);padding:8px 16px 8px 0;border-bottom:1px solid var(--rule2);letter-spacing:.06em;white-space:nowrap}
+.kv dd{margin:0;font-size:13.5px;padding:8px 0;border-bottom:1px solid var(--rule2);color:#2B2622}
+
+/* ---------- appendix ---------- */
+details.ap{border-top:1px solid var(--rule2);padding:4px 0}
+details.ap summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px;padding:9px 0;font-family:var(--serif);font-size:16.5px;color:var(--green);letter-spacing:.03em}
+details.ap summary::-webkit-details-marker{display:none}
+details.ap summary .plus{margin-left:auto;width:20px;height:20px;border:1px solid var(--rule);display:grid;place-items:center;font-size:12px;color:var(--muted);font-family:var(--sans);line-height:1}
+details.ap summary .plus::before{content:"+"}
+details.ap[open] summary .plus::before{content:"–"}
+details.ap summary:hover .plus{border-color:var(--green);color:var(--green)}
+details.ap .inner{padding:2px 0 14px}
+.srcs{list-style:none;margin:6px 0 0;padding:0;columns:2;column-gap:34px}
+.srcs li{font-size:12.5px;line-height:1.85;margin:0 0 6px;break-inside:avoid;color:#3A342E}
+.srcs li b{font-weight:600;color:var(--ink)}
+.srcs a{word-break:break-word}
+
+/* ---------- footer ---------- */
+footer{margin-top:52px;border-top:2px solid var(--green);padding:18px 0 46px}
+.legend{display:flex;flex-wrap:wrap;gap:7px 16px;align-items:center}
+.legend .lg-t{font-size:10px;letter-spacing:.2em;color:var(--muted);margin-right:2px}
+.legend .item{font-size:11px;color:var(--muted);display:inline-flex;align-items:center;gap:5px}
+.foot-note{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-top:16px;font-size:11px;color:var(--muted);letter-spacing:.06em}
+
+/* ---------- responsive ---------- */
+@media (max-width:980px){
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .stat:nth-child(4n){border-right:1px solid var(--rule2)}
+  .stat:nth-child(2n){border-right:0}
+  .gates{grid-template-columns:1fr}
+  .route-grid{grid-template-columns:1fr}
+  .srcs{columns:1}
+}
+@media (max-width:760px){
+  body{font-size:15.5px}
+  .masthead .mid{display:none}
+  .chapter{grid-template-columns:1fr}
+  .ch-num{font-size:34px;line-height:1;padding:0 0 2px}
+  .ch-eyebrow{border-top:0;padding-top:0}
+  .book-s{display:none}
+  .figures{grid-template-columns:1fr 1fr}
+  .fig{padding:13px 12px 12px}
+  .fig:nth-child(odd){border-left:0;padding-left:0}
+  .fig:nth-child(1),.fig:nth-child(2){border-bottom:1px solid var(--rule2)}
+  .timeline{grid-template-columns:1fr}
+  .timeline::before{left:4px;right:auto;top:0;bottom:0;width:1px;height:auto}
+  .timeline li{padding:0 0 18px 24px}
+  .timeline li::before{top:7px}
+  .two{grid-template-columns:1fr}
+  .quote{padding-left:14px}
+  .verdict{padding:20px 15px 14px}
+  .fig-scroll svg{min-width:560px}
+  .fig-hint{display:block}
+  .srcs{columns:1}
+  .toc a{min-width:50%;flex:1 1 45%}
+  .toc a:nth-child(odd){border-left:0;padding-left:2px}
+  .toc a:nth-child(n+3){border-top:1px solid var(--rule2)}
+}
+@media (max-width:420px){
+  .stats{grid-template-columns:1fr}
+  .stat{border-right:0}
+  .fig .n{font-size:22px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+  .hero-rule{transform:none}
+}
+@media print{
+  @page{margin:16mm 14mm}
+  body{background:#fff;background-image:none;color:#000;font-size:10.5pt;line-height:1.7}
+  .masthead,.toc,.filterbar,.fig-hint,#tip,.no-print,.skip,.plus{display:none!important}
+  .wrap{max-width:none;padding:0}
+  a{color:#000;border-bottom:0;text-decoration:none}
+  .verdict{border-color:#000;background:none;break-inside:avoid}
+  .vtag{background:#fff;color:#000}
+  .ev{border-color:#999;color:#333}
+  .stats,.gate,.route,figure,table,.quote{break-inside:avoid}
+  .fig-scroll{overflow:visible}
+  .fig-scroll svg{min-width:0;width:100%}
+  .ch-num,.book-rom,.fig .n,.gate .pay,.route .grade{color:#000}
+  .book-head,.sec-label{border-color:#000}
+  th:first-child,td:first-child{background:#fff;box-shadow:none}
+  th{background:#fff}
+  details.ap{border-color:#999}
+  details.ap .inner{display:block!important}
+  footer{border-top:1px solid #000}
+}
+/* ---------- extended blocks ---------- */
+.book-lead{font-family:var(--serif);font-size:clamp(14px,1.6vw,16px);line-height:1.85;color:#4A4238;margin:10px 0 0;max-width:74ch}
+.gates.g4{grid-template-columns:repeat(2,1fr)}
+.verdict>p{margin:0 0 9px;font-size:14.5px;line-height:1.9;color:#2B2622}
+.verdict>p:last-child{margin-bottom:0}
+.verdict .vs{font-size:13px;color:#4A4238;border-top:1px solid rgba(178,58,46,.25);padding-top:9px;margin-top:12px}
+blockquote.q{margin:22px 0;padding:2px 0 2px 18px;border-left:2px solid var(--green);font-family:var(--serif);font-size:clamp(15.5px,1.75vw,17.5px);line-height:1.9;color:#2B2622}
+blockquote.q cite{display:block;font-family:var(--sans);font-style:normal;font-size:11.5px;color:var(--muted);margin-top:8px;letter-spacing:.05em}
+.timeline .tl-row{position:relative;padding:24px 18px 0 0}
+.timeline .tl-row::before{content:"";position:absolute;top:2px;left:0;width:9px;height:9px;border:1px solid var(--green);background:var(--paper);border-radius:50%}
+.timeline .tl-y{display:block;font-family:var(--serif);font-size:21px;color:var(--green);line-height:1.2;letter-spacing:.02em}
+.timeline .tl-t{display:block;font-size:12.5px;line-height:1.75;color:#3A342E;margin-top:4px}
+.route .rt-head{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;border-bottom:1px solid var(--rule2);padding-bottom:7px;margin-bottom:10px}
+.route .rt-k{font-family:var(--serif);font-size:19px;color:var(--red);line-height:1}
+.route .rt-n{font-family:var(--serif);font-size:15px;line-height:1.4;color:var(--ink)}
+.route .rt-t{font-size:12.5px;color:#3A342E;border-top:1px dashed var(--rule);padding-top:8px;margin-top:2px;margin-bottom:0}
+.badge.g-a,.g-a{color:var(--green)}
+.badge.g-b,.g-b{color:#4C5E56}
+.badge.g-c,.g-c{color:var(--red)}
+.badge.g-n,.g-n{color:var(--muted)}
+.route .badge{margin-left:auto;font-family:var(--serif);font-size:13px;padding:1px 8px;border:1px solid currentColor;letter-spacing:.04em}
+.kv-list{margin:14px 0 0;border-top:1px solid var(--rule2)}
+.kv-list .kv{display:grid;grid-template-columns:104px minmax(0,1fr);margin:0;border:0}
+.kv-list .kk{font-size:11.5px;color:var(--green);letter-spacing:.1em;padding:9px 14px 9px 0;border-bottom:1px solid var(--rule2);white-space:nowrap}
+.kv-list .vv{font-size:13.5px;line-height:1.85;padding:9px 0;border-bottom:1px solid var(--rule2);color:#2B2622}
+.equip{border:1px solid var(--rule);border-left:3px solid var(--green);padding:14px 16px;margin:20px 0 0;background:rgba(31,61,51,.026)}
+.equip .eq-t{font-size:10px;letter-spacing:.2em;color:var(--muted);margin:0;line-height:1.7}
+.equip .eq-l{font-family:var(--serif);font-size:15px;line-height:1.9;color:var(--ink);margin:7px 0 0}
+.equip .eq-s{font-size:12px;line-height:1.8;color:#3A342E;margin:7px 0 0;border-top:1px solid var(--rule2);padding-top:7px}
+.exp{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:22px 0 0}
+.exp .ex{border:1px solid var(--rule);padding:14px 15px 13px;background:rgba(255,255,255,.3)}
+.exp .ex-n{display:block;font-family:var(--serif);font-size:12px;letter-spacing:.18em;color:var(--red)}
+.exp h4{font-family:var(--serif);font-size:16px;line-height:1.5;margin:5px 0 5px;font-weight:600}
+.exp p{font-size:12.5px;line-height:1.8;margin:0;color:#3A342E}
+.combo{border-top:1px solid var(--green);border-bottom:1px solid var(--green);padding:16px 0;margin:24px 0 0}
+.combo .c-k{font-size:10px;letter-spacing:.24em;color:var(--muted);margin:0}
+.combo .c-v{font-family:var(--serif);font-size:clamp(15px,1.8vw,19px);line-height:1.7;margin:6px 0 0}
+.combo .c-s{font-size:12px;color:var(--muted);margin:6px 0 0;line-height:1.8}
+.pull.big{font-size:clamp(19px,2.5vw,28px);line-height:1.6;border-left:2px solid var(--red);padding-left:18px;margin:30px 0}
+.muted{color:var(--muted)}
+.cross td:first-child{width:112px}
+.final{border-top:1px solid var(--green);padding-top:20px}
+.final .ch-num{color:var(--red)}
+.grade td:nth-child(2){white-space:nowrap}
+.hit:hover,.hit:focus-visible{stroke:#B23A2E;stroke-width:2.4}
+@media (max-width:980px){
+  .gates.g4{grid-template-columns:1fr}
+  .exp{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+  .kv-list .kv{grid-template-columns:1fr}
+  .kv-list .kk{padding-bottom:0;border-bottom:0}
+  .pull.big{border-left-width:1px;padding-left:12px}
+  .route .badge{margin-left:0}
+}
+@media print{
+  .book-lead{color:#000}
+  .g-a,.g-b,.g-c,.g-n,.route .rt-k{color:#000}
+  .equip,.exp .ex,.route{background:none;border-color:#999}
+  .combo{border-color:#000}
+  .pull.big{border-left-color:#000;color:#000}
+}
+</style>
+<style id="book-toc-pill">.book-toc{position:fixed;right:16px;bottom:16px;z-index:2147483000;font:500 13px/1.4 "Noto Serif SC","Songti SC","SimSun",serif;letter-spacing:.14em;color:#f4ecd8;background:rgba(24,22,20,.78);border:1px solid rgba(244,236,216,.28);border-radius:999px;padding:8px 15px 8px 13px;text-decoration:none;box-shadow:0 2px 10px rgba(0,0,0,.22);backdrop-filter:blur(4px);transition:opacity .2s}.book-toc:hover{background:rgba(24,22,20,.95);color:#fff}@media print{.book-toc{display:none}}</style>
+</head>
+
+<body>
+<a class="skip" href="#main">跳到正文</a>
+
+<header class="masthead">
+  <div class="wrap bar">
+    <span>报告 10 · 教育行业</span>
+    <span class="mid">Moonshot Academy · Field Notes</span>
+    <span class="mh-r">2026-11-07 · 第 10 号</span>
+  </div>
+</header>
+
+<main id="main">
+<div class="wrap">
+
+  <!-- ================= HERO ================= -->
+  <section class="hero">
+    <div class="kicker"><i></i><span>行业解剖 · 单校样本 · 判决页</span></div>
+    <h1 class="title">进入教育行业，<br>是不是好选择？</h1>
+    <p class="subtitle">以北京探月学校为样本的行业解剖</p>
+    <div class="hero-rule"></div>
+
+    <div class="figures">
+      <div class="fig">
+        <div class="n">3–9 倍</div>
+        <div class="l">同一张“教师”名片，头部与地方创客的价差</div>
+        <span class="ev ev-est">作者估算</span>
+      </div>
+      <div class="fig">
+        <div class="n">43.4 万</div>
+        <div class="l">鼎石工程教师年总包，本科＋3 年档</div>
+        <span class="ev ev-off">官方原文</span>
+      </div>
+      <div class="fig">
+        <div class="n">12–15k</div>
+        <div class="l">探月科创 STEAM 教师月薪，挂牌价</div>
+        <span class="ev ev-job">招聘平台</span>
+      </div>
+      <div class="fig">
+        <div class="n">−56%</div>
+        <div class="l">2041 年前后高中适龄人口，相对 2016 年峰值</div>
+        <span class="ev ev-est">作者估算</span>
+      </div>
+    </div>
+
+    <nav class="toc" aria-label="本册导航">
+      <a href="#verdict"><b>00</b>判决</a>
+      <a href="#book1"><b>I</b>事实</a>
+      <a href="#book2"><b>II</b>行业</a>
+      <a href="#book3"><b>III</b>裁决</a>
+      <a href="#book4"><b>IV</b>路线</a>
+      <a href="#appendix"><b>V</b>附录</a>
+    </nav>
+    <p class="small" style="margin-top:10px">样本：北京探月学校（Moonshot Academy）｜对照：北京鼎石、地方创客岗｜证据分级见页脚图例</p>
+  </section>
+
+  <!-- ================= 判决 ================= -->
+  <section class="sec-label" id="verdict">
+    <span class="l">00 / VERDICT</span>
+    <span class="t">判决（先给结论，后面是证据）</span>
+  </section>
+
+  <article class="verdict">
+    <span class="vtag">判决</span>
+    <span class="vnum">第一条</span>
+    <p class="vlead">求职者想去的不是“教育行业”，是“带着人做真东西的场”。这两个东西的重叠不到三成。</p>
+    <p class="vbody">教育行业的日常是备课、评估、家长沟通、招生、行政表格；“一起创造”是项目周里的峰值体验，不是日常。一个人在产线上做交付，有客户、有验收、有节拍，那是真的创造；学校里的项目制，验收标准是“学生成长”和“大学录取”，不是“系统跑通”。这是两种不同的手艺，不是同一种手艺的两个场景。</p>
+    <p class="vev">证据级：<span class="ev ev-est">作者判断</span> 依据第八章“排课表上的一个格子”，非统计数据。</p>
+  </article>
+
+  <article class="verdict">
+    <span class="vtag">判决</span>
+    <span class="vnum">第二条</span>
+    <p class="vlead">教育行业不是一个价，是三个价——而通常默认看到的那一个（探月 12–15k），是最低那一档。</p>
+
+    <div class="tbl-wrap tbl-sm">
+      <table>
+        <thead>
+          <tr><th scope="col">档位</th><th scope="col">代表（2025–26 校方示例）</th><th scope="col">年总包（税前）</th><th scope="col">证据级</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><b>头部</b></td><td>北京鼎石：本科＋3 年 43.4 万；硕士＋10 年 54.0 万；博士＋20 年 66.8 万</td><td><b>43–67 万</b></td><td><span class="ev ev-off">官网薪资表</span></td></tr>
+          <tr><td><b>腰部</b></td><td>探月科创 STEAM 老师 12–15k×12＋12% 公积金</td><td><b>16–20 万</b></td><td><span class="ev ev-job">招聘平台</span> <span class="ev ev-off">官网</span></td></tr>
+          <tr><td><b>地方／创客岗</b></td><td>全国“创客教师”57 份样本，57.9% 落在 6–10k/月</td><td><b>7–12 万</b></td><td><span class="ev ev-job">平台聚合</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="vbody" style="margin-top:12px">同一张“教师”名片，价差 3–9 倍。差别不在能力，在付费方：头部校的家长一年付 30 万学费，地方民办的家长付 2–4 万。<strong>所以这不是被“教育行业”折价，是被“非头部学校”折价。</strong></p>
+    <p class="vev">证据级：<span class="ev ev-off">官方原文</span> <span class="ev ev-job">招聘平台</span> <span class="ev ev-est">作者估算</span>（3–9 倍为区间相除，未做城市与资历校正）。</p>
+  </article>
+
+  <article class="verdict">
+    <span class="vtag">判决</span>
+    <span class="vnum">第三条</span>
+    <p class="vlead">真问题是“能不能进头部”，不是“要不要进教育”。</p>
+    <p class="vbody">头部的门票写得很清楚，而且是三样硬货：</p>
+    <div class="chips">
+      <span class="chip">教师资格证</span>
+      <span class="chip">双语授课</span>
+      <span class="chip">可被评审的作品集</span>
+    </div>
+    <p class="vbody" style="margin-top:12px">鼎石工程教师 JD 的原话是——“<b>Strong robotics experience outside a school environment would be seen as equivalent</b>”（校外的强机器人经验被视为同等资格），并且要求提交“cover letter、CV、教育理念陈述”和“可供团队评估的过往项目作品集”。<span class="ev ev-off">官方原文</span>这是全套 JD 里唯一一条把工业界经验写成等价条件的原文，也是唯一一条不需要“师范出身”就能走的门。</p>
+    <p class="vbody">够得着头部：这条路与工业界平价（43–54 万 vs 30–45 万），还多两个寒暑假，且工程能力是加分项而不是装饰。<br>够不着：就是 16–20 万、无编制、单校风险。<strong>这不是“教育的价”，是“够不着头部时的价”。</strong></p>
+  </article>
+
+  <div class="folio">01</div>
+
+
+  <!-- ================= 第一编 ================= -->
+  <section class="book" id="book1">
+    <div class="book-head">
+      <span class="book-rom">I</span>
+      <span class="book-t">第一编 · 事实：这所学校长什么样</span>
+      <span class="book-s">FACTS / ONE SCHOOL</span>
+    </div>
+
+    <!-- 一章 -->
+    <section class="chapter" id="ch1">
+      <div class="ch-num" aria-hidden="true">一</div>
+      <div class="ch-body">
+        <div class="ch-eyebrow">CHAPTER 01 · 学校</div>
+        <h2 class="ch-title">探月解剖：一所“接管了牌照”的精英学校</h2>
+
+        <p class="lead">它不是新学校，是继承来的资质。</p>
+        <div class="prose">
+          <p>法人主体是 2012 年成立的北京市朝阳区清华附中国际学校，历经“清森学校”更名，2023 年经朝阳区教委批复定名“探月学校”，2024 年 7 月才由“中学教育（含小学、初中）”扩为<strong>十二年一贯制</strong>。<span class="ev ev-off">官网原文</span><span class="ev ev-media">百科转述</span></p>
+        </div>
+
+        <ol class="timeline">
+          <li>
+            <div class="yr">2012</div>
+            <div class="tx"><b>北京市朝阳区清华附中国际学校</b>法人主体成立——今天这所学校的“前身”。</div>
+          </li>
+          <li>
+            <div class="yr">2022</div>
+            <div class="tx"><b>接管清森学校</b>接手原本由清华附中管理的校址与资质，从高中向下拓展到小学、初中。</div>
+          </li>
+          <li>
+            <div class="yr">2023</div>
+            <div class="tx"><b>定名“探月学校”</b>经朝阳区教委批复，品牌与法人主体正式对齐。</div>
+          </li>
+          <li>
+            <div class="yr">2024.7</div>
+            <div class="tx"><b>扩为十二年一贯制</b>由“中学教育（含小学、初中）”扩口，K12 资质闭环。</div>
+          </li>
+        </ol>
+
+        <div class="quote">
+          <p>“2022 年，该校接管了原本由清华附中管理的清森学校……开启了从高中拓展到小学和初中的旅程。”</p>
+          <span class="src">人民网 <span class="ev ev-media">媒体报道</span></span>
+        </div>
+
+        <div class="prose">
+          <p>这句话的信息量比它看起来大：<strong>新设一所带学籍的国际高中，资质极难；能拿到 K12 资质的路径是“接管一所老校”。</strong>这既是它的护城河，也是它的脆弱处——它的合法性挂在牌照继承上，不在品牌上。</p>
+          <p><strong>它不教 IB，也不教 A-Level。</strong>课程结构是“国家课程为底 ＋ CCSS/NGSS/CSTA 标准 ＋ AP”，高中 21 门 AP、近 100 门课。<span class="ev ev-off">官网原文</span><span class="ev ev-media">媒体报道</span>八大学部里有一个直接对口的：<b>D.R.E.A.M ＝ Design（设计）、Robotics（机器人）、Engineering（工程）、AI/Algorithm（人工智能／算法）、Maker（创客）</b>。<span class="ev ev-off">官网原文</span></p>
+        </div>
+
+        <div class="sub"><span class="s-n">1.1</span>规模薄得超出一般想象</div>
+        <div class="stats">
+          <div class="stat"><div class="k">在校生</div><div class="v">500–550<small>人</small></div><span class="ev ev-media">媒体报道</span></div>
+          <div class="stat"><div class="k">教职工（含非教学）</div><div class="v">210<small>余名</small></div><span class="ev ev-media">媒体报道</span></div>
+          <div class="stat"><div class="k">师生比</div><div class="v">1 : 5</div><span class="ev ev-off">官方原文</span></div>
+          <div class="stat"><div class="k">高中学费（年）</div><div class="v">23.8<small>万</small></div><span class="ev ev-off">官方原文</span><span class="ev ev-media">口碑</span></div>
+          <div class="stat"><div class="k">2025–26 高中招生</div><div class="v">35<small>人（9–11 年级合计）</small></div><span class="ev ev-off">官网快照</span></div>
+          <div class="stat"><div class="k">2027–28 高中招生</div><div class="v">60<small>人（9–11 年级）</small></div><span class="ev ev-off">官方原文</span></div>
+          <div class="stat"><div class="k">累计募资</div><div class="v">过亿<small>元</small></div><span class="ev ev-off">官方原文</span></div>
+          <div class="stat"><div class="k">搬家次数</div><div class="v">5<small>次（五年内）</small></div><span class="ev ev-media">媒体报道</span></div>
+        </div>
+        <p class="tnote">学费另两档：初中 21.8 万／年、小学 19.8 万／年；三个口径的在校生数为“550 余／约 500／500 余”。</p>
+
+        <div class="prose mt">
+          <p><strong>钱的故事比使命的故事更值得读。</strong>累计募资“过亿元”，2024 年 5 月设基金会、宣布“永久非营利”、收入 100% 回流。<span class="ev ev-off">官方原文</span>但 2020 年它差点死掉——</p>
+        </div>
+
+        <div class="quote alert">
+          <p>“交完房租和装修款账上就没有钱了，快要连老师的工资都发不出来。”“几个创始员工拿出了自己的养老钱……给老师们发工资。”创始人“抵押了自己全部资产”，“还曾打算过就此关闭探月”。</p>
+          <span class="src">搜狐 2023 年长文 <span class="ev ev-media">媒体报道</span></span>
+        </div>
+
+        <div class="prose">
+          <p>五年搬了五次家，数千万装修费打水漂。<strong>这不是黑它，这是这行的常态</strong>：一所 500 人的学校，收入＝学费×人数，成本＝人力（1:5 师生比）×场地（国家网球中心），中间没有缓冲垫。它的抗风险能力不取决于理念多好，取决于<strong>下一届能不能招满 60 个人</strong>。</p>
+        </div>
+
+        <div class="folio">02</div>
+      </div>
+    </section>
+
+    <!-- 二章 -->
+    <section class="chapter" id="ch2">
+      <div class="ch-num" aria-hidden="true">二</div>
+      <div class="ch-body">
+        <div class="ch-eyebrow">CHAPTER 02 · 入口</div>
+        <h2 class="ch-title">它招什么人：只有三处门可走</h2>
+
+        <p class="lead">2026-11-07 能抓到的在招岗位全过了一遍（猎聘 4 条 ＋ 官网储备岗 ＋ MIC 实习），结论很干脆。</p>
+
+        <div class="gates">
+          <div class="gate">
+            <div class="no">门一 · 在招</div>
+            <h4>科创 STEAM 老师</h4>
+            <div class="pay">12–15k<span style="font-size:12px;font-family:var(--sans);color:var(--muted)"> / 月</span></div>
+            <p>本科、经验不限、学生可投。JD 未提教师资格证、未提教龄、未提师范。</p>
+            <p class="small" style="margin-top:0">“电子电路、3D 打印、机器人等专业加分，优秀的动手能力加分。”</p>
+            <span class="badge open">进得去</span>
+          </div>
+          <div class="gate">
+            <div class="no">门二 · 储备</div>
+            <h4>STREAM（科创、计算机科学）老师</h4>
+            <div class="pay">薪酬未列<span style="font-size:12px;font-family:var(--sans);color:var(--muted)"> / 官网储备岗</span></div>
+            <p>官网常年挂着的储备岗，面向小初部。不承诺编制与到岗时间，等于“先递简历，等坑”。</p>
+            <p class="small" style="margin-top:0"><span class="ev ev-none">薪酬未获取</span></p>
+            <span class="badge open">进得去</span>
+          </div>
+          <div class="gate">
+            <div class="no">门三 · 实习</div>
+            <h4>MIC 科创课程设计实习生</h4>
+            <div class="pay">150–200<span style="font-size:12px;font-family:var(--sans);color:var(--muted)"> 元 / 天</span></div>
+            <p>面向 6–16 岁学习者的科创教育社区；要求理工科背景（电子、电气、机械、计算机等），有 Arduino 经验加分。官网明写“表现优秀者可转全职”。</p>
+            <span class="badge open">进得去</span>
+          </div>
+        </div>
+
+        <div class="alertbox" style="margin-top:16px">
+          <b>正门是关着的。</b>这所学校的教师池是“名校 ＋ 名校附中”：官网原话，教师毕业于哈佛、耶鲁、北大、清华、布朗、宾大、哥大、UCL、新加坡国立，曾任职于人大附中、北大附中、清华附中、上海平和、北京王府。<span class="ev ev-off">官方原文</span>在“学科教师”这条通道上，双非硕士的简历大概率进不了初筛；能进的只有“科创／项目”这条侧门，而侧门一年可能只开一两次。
+        </div>
+
+        <div class="alertbox">
+          <b>卡点只有一个，但是硬的：双语。</b>官网通用 JD 写着“能进行中文和英文双语教学”，猎聘标注“语言要求：英语、普通话”，没有豁免表述。<span class="ev ev-off">官方原文</span><span class="ev ev-job">招聘平台</span>这不是“英语好加分”，是“不会双语就进不了教室”。
+        </div>
+
+        <div class="prose">
+          <p>但也有一条对求职者有利的原文：钛媒体写“探月的老师很多来自科技公司、咨询公司、媒体、艺术等不同领域，拥有丰富的职业经历”。<span class="ev ev-media">媒体报道</span><strong>企业背景转教师，在这所学校是显性特征，不是例外。</strong>可点名者至少五位：校企联培负责人 Dr. Mark Xu、计算机与机器人教师 Randy Stadham、把宇树机器狗带进课堂的小学科创顾万通、计算机张铭健、科创中心运营官王维。</p>
+        </div>
+
+        <div class="folio">03</div>
+      </div>
+    </section>
+
+
+    <!-- 三章 -->
+    <section class="chapter" id="ch3">
+      <div class="ch-num" aria-hidden="true">三</div>
+      <div class="ch-body">
+        <div class="ch-eyebrow">CHAPTER 03 · 价格</div>
+        <h2 class="ch-title">老师过得怎么样：一份 12–15k 的“体面”</h2>
+
+        <p class="lead">先看一个被忽略的对照：这不是“国际化学校都只给 12k”。</p>
+        <div class="prose">
+          <p>顶思 2024 年薪酬调研显示，国际化学校中教月薪 <b>1.5–2.1 万</b>、IBDP 学科教师 <b>21127 元</b>、物理 <b>21218 元</b>、数学 <b>19843 元</b>；中教四年累计 <b>＋54%</b>、2024 年 <b>＋18%</b>；外教仍高 53%。折年薪 18–25 万，头部校另有住房补贴。<span class="ev ev-ind">行业报告</span>（澎湃转引）</p>
+          <p>探月的科创岗 12–15k，<strong>比行业头部中教低 30% 左右</strong>——它给的不是“教育行业价”，是“这所学校对非考试科目的定价”。</p>
+        </div>
+
+        <figure>
+          <div class="fig-head">
+            <span class="ft">图 1 · 同一张“教师”名片，三种定价</span>
+            <span class="fs">年总包（税前）· 万元</span>
+          </div>
+          <div class="fig-scroll">
+            <svg viewBox="0 0 700 404" role="group" aria-label="薪资三档对比条形图：头部鼎石 43.4 至 66.8 万，腰部探月 16 至 20 万，地方创客 7 至 12 万">
+              <title>薪资三档对比</title>
+              <desc>头部鼎石三档 43.4、54.0、66.8 万元；腰部探月科创 STEAM 16–20 万元；地方创客岗 7–12 万元；灰色虚带为工业界工程岗 30–45 万元。</desc>
+
+              <rect x="392.9" y="34" width="96.4" height="296" fill="rgba(31,61,51,.05)"/>
+              <line x1="392.9" y1="34" x2="392.9" y2="330" stroke="#6B7F76" stroke-width="1" stroke-dasharray="3 4"/>
+              <line x1="489.3" y1="34" x2="489.3" y2="330" stroke="#6B7F76" stroke-width="1" stroke-dasharray="3 4"/>
+              <text x="441" y="24" text-anchor="middle" class="svg-lab2">工业界工程岗 30–45 万／年（相关调研）</text>
+
+              <g stroke="#E7E1D5" stroke-width="1">
+                <line x1="200" y1="34" x2="200" y2="330"/>
+                <line x1="264.3" y1="34" x2="264.3" y2="330"/>
+                <line x1="328.6" y1="34" x2="328.6" y2="330"/>
+                <line x1="457.1" y1="34" x2="457.1" y2="330"/>
+                <line x1="521.4" y1="34" x2="521.4" y2="330"/>
+                <line x1="585.7" y1="34" x2="585.7" y2="330"/>
+                <line x1="650" y1="34" x2="650" y2="330"/>
+              </g>
+              <line x1="0" y1="202" x2="650" y2="202" stroke="#E7E1D5" stroke-width="1"/>
+              <line x1="0" y1="264" x2="650" y2="264" stroke="#E7E1D5" stroke-width="1"/>
+              <line x1="200" y1="330" x2="650" y2="330" stroke="#1F3D33" stroke-width="1"/>
+
+              <g class="svg-lab2">
+                <text x="200" y="348" text-anchor="middle">0</text>
+                <text x="264.3" y="348" text-anchor="middle">10</text>
+                <text x="328.6" y="348" text-anchor="middle">20</text>
+                <text x="392.9" y="348" text-anchor="middle">30</text>
+                <text x="457.1" y="348" text-anchor="middle">40</text>
+                <text x="521.4" y="348" text-anchor="middle">50</text>
+                <text x="585.7" y="348" text-anchor="middle">60</text>
+                <text x="650" y="348" text-anchor="middle">70</text>
+              </g>
+
+              <g class="hit" tabindex="0" data-tip="头部 · 北京鼎石｜博士＋20 年｜年总包 66.8 万｜2025–26 校方薪资表">
+                <rect x="200" y="45" width="429.4" height="26" fill="#1F3D33"/>
+                <text x="55" y="55" class="svg-lab2">头部 · 鼎石</text>
+                <text x="55" y="70" class="svg-lab">博士＋20 年</text>
+                <text x="637.4" y="63" class="svg-num">66.8</text>
+              </g>
+              <g class="hit" tabindex="0" data-tip="头部 · 北京鼎石｜硕士＋10 年｜年总包 54.0 万｜2025–26 校方薪资表">
+                <rect x="200" y="101" width="347.1" height="26" fill="#1F3D33"/>
+                <text x="55" y="111" class="svg-lab2">头部 · 鼎石</text>
+                <text x="55" y="126" class="svg-lab">硕士＋10 年</text>
+                <text x="555.1" y="119" class="svg-num">54.0</text>
+              </g>
+              <g class="hit" tabindex="0" data-tip="头部 · 北京鼎石｜本科＋3 年｜年总包 43.4 万｜2025–26 校方薪资表">
+                <rect x="200" y="157" width="279.0" height="26" fill="#1F3D33"/>
+                <text x="55" y="167" class="svg-lab2">头部 · 鼎石</text>
+                <text x="55" y="182" class="svg-lab">本科＋3 年</text>
+                <text x="487.0" y="175" class="svg-num">43.4</text>
+              </g>
+
+              <g class="hit" tabindex="0" data-tip="腰部 · 探月｜科创 STEAM 12–15k×12＋12% 公积金｜年总包 16–20 万｜招聘平台＋官网">
+                <rect x="302.9" y="221" width="25.7" height="26" fill="#6B7F76"/>
+                <line x1="302.9" y1="215" x2="302.9" y2="253" stroke="#6B7F76" stroke-width="2"/>
+                <line x1="328.6" y1="215" x2="328.6" y2="253" stroke="#6B7F76" stroke-width="2"/>
+                <text x="55" y="231" class="svg-lab2">腰部 · 探月</text>
+                <text x="55" y="246" class="svg-lab">科创 STEAM</text>
+                <text x="336.6" y="239" class="svg-num">16–20</text>
+              </g>
+
+              <g class="hit" tabindex="0" data-tip="地方 · 创客岗｜57 份样本中 57.9% 落 6–10k/月｜折 7–12 万/年｜招聘平台聚合">
+                <rect x="246.3" y="281" width="30.8" height="26" fill="#B23A2E"/>
+                <line x1="246.3" y1="275" x2="246.3" y2="313" stroke="#B23A2E" stroke-width="2"/>
+                <line x1="277.1" y1="275" x2="277.1" y2="313" stroke="#B23A2E" stroke-width="2"/>
+                <text x="55" y="291" class="svg-lab2">地方 · 创客</text>
+                <text x="55" y="306" class="svg-lab">6–10K／月 × 12</text>
+                <text x="285.1" y="299" class="svg-num">7–12</text>
+              </g>
+
+              <text x="0" y="392" class="svg-lab2">单位：万元／年（税前）；区间条为样本区间，非点估计</text>
+            </svg>
+          </div>
+          <p class="fig-hint">← 横向滑动查看完整图表 →</p>
+          <figcaption><b>读法：</b>三根深绿是同一所学校的三档学历／年限，灰色虚线带是工业界工程岗的市场价（30–45 万）。探月的 16–20 万落在带子左侧；地方创客的 7–12 万在带子更左。价格差不是行业差，是档位差。</figcaption>
+        </figure>
+
+        <div class="pull">同叫老师，差 3–9 倍：差别不在能力，在付费方。</div>
+        <div class="prose">
+          <p>头部校的家长一年付 30 万学费，地方民办的家长付 2–4 万。<strong>所以这不是被“教育行业”折价，是被“非头部学校”折价。</strong>同一个人，换一扇门，价格差三倍。</p>
+        </div>
+
+        <div class="sub"><span class="s-n">3.1</span>福利是实的，账也是真的</div>
+        <div class="prose">
+          <p>12% 住房公积金、补充商业保险、免费三餐、寒暑假、“中网假”、子女教育支持、弹性工作。<span class="ev ev-off">官方原文</span></p>
+          <p>但账要这么算：<strong>学费 23.8 万、师生比 1:5 的学校，给主讲老师挂 12–15k。</strong>这不是“低薪”，是“这行的定价逻辑”——它卖的是“小班 ＋ 个性化 ＋ 升学结果”，成本大头在人力与场地，能给到一线教学岗的就这么多。按 12–15k×12 算，年现金 14.4–18 万，加 12% 公积金，总包约 <b>16–20 万</b>。<strong>在北京。</strong><span class="ev ev-est">作者估算</span></p>
+        </div>
+
+        <div class="tbl-wrap tbl-sm">
+          <table>
+            <caption class="small" style="text-align:left;padding:8px 0 6px;caption-side:top">同一个人、同一年：五个选项的到手与编制（估）</caption>
+            <thead>
+              <tr><th scope="col">选项</th><th scope="col">年到手（估）</th><th scope="col">编制</th><th scope="col">生活成本</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>探月科创老师</td><td><b>16–20 万</b></td><td>无</td><td>北京</td></tr>
+              <tr><td>国际化学校头部校中教（对照）</td><td>18–25 万</td><td>无</td><td>京沪</td></tr>
+              <tr><td>长三角职本／应用型高校双师岗</td><td>12–18 万</td><td>事业编／员额</td><td>地市级</td></tr>
+              <tr><td>上海工业视觉／具身算法</td><td><b>30–45 万</b></td><td>无</td><td>上海</td></tr>
+              <tr><td>央国企（南瑞／中车级）</td><td>15–25 万</td><td>有（正式工）</td><td>二线</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="tnote"><span class="ev ev-est">作者估算</span>基于相关报告与调研的区间与本报告薪资原文；未做城市与资历校正。</p>
+
+        <div class="folio">04</div>
+      </div>
+    </section>
+
+    <!-- 四章 -->
+    <section class="chapter" id="ch4">
+      <div class="ch-num" aria-hidden="true">四</div>
+      <div class="ch-body">
+        <div class="ch-eyebrow">CHAPTER 04 · 风险</div>
+        <h2 class="ch-title">风险：不是“会不会裁员”，是“学校还在不在”</h2>
+
+        <p class="lead">这所学校的风险不是“岗位风险”，是“机构风险”。</p>
+
+        <ol class="num">
+          <li><b>2020 年差点发不出工资。</b>“交完房租和装修款账上就没有钱了”；创始员工拿出养老钱发工资，创始人抵押全部资产。<span class="ev ev-media">媒体报道</span></li>
+          <li><b>五年搬了五次家。</b>数千万装修费打水漂；今天租在国家网球中心，场地是租的，不是资产。<span class="ev ev-media">媒体报道</span></li>
+          <li><b>2025 年 3 月起，用“连续 4 年 120% 全额奖学金”抢科技创业方向生源。</b>这是抢生源，也是现金流压力的信号。<span class="ev ev-off">官方原文</span></li>
+          <li><b>2023 年那篇长文的标题直接叫《探月学院七年史：极有可能失败》。</b>口碑两极。<span class="ev ev-media">媒体报道</span></li>
+          <li><b>关停传闻无实证。</b>2026 年 11 月仍在正常招生。<span class="ev ev-none">未获取实证</span></li>
+        </ol>
+
+        <div class="prose mt">
+          <p>再补三条结构性事实，它们不写进“五条”，但决定了上面五条会不会同时发生：单届 35 人却开近 100 门课，只能跨年级混班、一人多课——“教什么”由排课决定，不由专长决定；收入单一，学费占比极高，捐赠额与盈亏平衡点未公开；政策合规三事同体（民办 ＋ 国际课程 ＋ 学籍），行业面风险有媒体明文（2022 年“国际高中资质整顿”讨论）。<span class="ev ev-none">未获取</span><span class="ev ev-media">媒体报道</span></p>
+        </div>
+
+        <article class="verdict" style="margin-top:24px">
+          <span class="vtag">判决</span>
+          <p class="vlead">在大厂被裁，损失的是一份工作；在一所 500 人的学校被裁（或学校关停），损失的是“这所学校教师”这个身份。</p>
+          <p class="vbody">而它在人才市场上的折价，比大厂履历高得多。岗位风险可以靠换工作对冲，机构风险不能——校名一旦从简历上消失，带走的是“一个做过创新教育的老师”，不是一套可迁移的职级。</p>
+          <p class="vev">证据级：<span class="ev ev-est">作者判断</span> 依据第一编的规模、收入结构与搬迁史。</p>
+        </article>
+
+        <div class="folio">05</div>
+      </div>
+    </section>
+  </section>
+
+
+  <!-- ================= 第二编 ================= -->
+  <section class="book" id="book2">
+    <div class="book-head">
+      <span class="book-rom">II</span>
+      <span class="book-t">第二编 · 行业：这行的钱从哪来，人往哪去</span>
+      <span class="book-s">INDUSTRY / UNIT ECONOMICS</span>
+    </div>
+
+    <!-- 五章 -->
+    <section class="chapter" id="ch5">
+      <div class="ch-num" aria-hidden="true">五</div>
+      <div class="ch-body">
+        <div class="ch-eyebrow">CHAPTER 05 · 算术</div>
+        <h2 class="ch-title">一门生意的算术</h2>
+
+        <p class="lead">民办国际化学校的商业模型，一句话能说完：学费 × 人数 − 人力（师生比决定）− 场地 − 招生成本。</p>
+
+        <div class="pull">500 名学生 × 平均约 21 万 ≈ 1.05 亿／年</div>
+        <div class="prose">
+          <p>平均 21 万来自三档学费：高中 23.8 万、初中 21.8 万、小学 19.8 万。<span class="ev ev-off">官方原文</span><span class="ev ev-est">作者估算</span>人力端 210 人，若人力成本占 <b>55–65%</b>，人均薪酬包 <b>28–32 万</b>（含社保公积金），到手 18–22 万——这与“主讲岗 12–15k”的挂牌价对得上。</p>
+        </div>
+
+        <figure>
+          <div class="fig-head">
+            <span class="ft">图 2 · 1.05 亿学费收入，怎么分掉</span>
+            <span class="fs">作者估算 · 非财务报表</span>
+          </div>
+          <div class="fig-scroll">
+            <svg viewBox="0 0 700 122" role="group" aria-label="学费收入分配堆叠条：人力 55 至 65%，场地招生及其他 35 至 45%">
+              <title>学费收入分配</title>
+              <desc>学费收入约 1.05 亿元；人力成本占 55–65%，即 210 人、人均 28–32 万；场地、招生与其他合计 35–45%，未拆分。</desc>
+              <defs>
+                <pattern id="hx" width="6" height="6" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+                  <line x1="0" y1="0" x2="0" y2="6" stroke="#FAF7F2" stroke-width="1.2" opacity=".75"/>
+                </pattern>
+              </defs>
+
+              <text x="0" y="14" class="svg-lab2">学费收入 ≈ 1.05 亿／年 的分配（%）</text>
+              <text x="700" y="14" text-anchor="end" class="svg-lab2">作者估算，非财务报表</text>
+
+              <g class="hit" tabindex="0" data-tip="人力 55–65%｜210 人 × 人均薪酬包 28–32 万 ≈ 0.59–0.67 亿｜作者估算">
+                <rect x="0" y="28" width="455" height="58" fill="#1F3D33"/>
+                <rect x="385" y="28" width="70" height="58" fill="url(#hx)"/>
+                <text x="196" y="63" text-anchor="middle" style="font-family:var(--sans);font-size:13px;fill:#FAF7F2">人力 55–65%</text>
+              </g>
+              <g class="hit" tabindex="0" data-tip="场地 ＋ 招生 ＋ 其他 35–45%｜未拆分（单校财务报表未公开）｜作者估算">
+                <rect x="455" y="28" width="245" height="58" fill="#EFE9DD" stroke="#DED7CA" stroke-width="1"/>
+                <text x="577" y="63" text-anchor="middle" style="font-family:var(--sans);font-size:12.5px;fill:#3A342E">场地＋招生＋其他</text>
+              </g>
+
+              <line x1="385" y1="86" x2="385" y2="94" stroke="#55685F" stroke-width="1"/>
+              <line x1="455" y1="86" x2="455" y2="94" stroke="#55685F" stroke-width="1"/>
+              <text x="385" y="110" text-anchor="middle" class="svg-tick">55%</text>
+              <text x="455" y="110" text-anchor="middle" class="svg-tick">65%</text>
+            </svg>
+          </div>
+          <p class="fig-hint">← 横向滑动查看完整图表 →</p>
+          <figcaption><b>交叉验算：</b>210 人 × 28–32 万 ＝ 0.59–0.67 亿，正好落在 1.05 亿的 55–65% 区间内——挂牌价 12–15k 与人均薪酬包 28–32 万并不矛盾，差额在中后台、外教、管理与社保。右侧 35–45% 未拆分：单校财务报表未公开，不补白。</figcaption>
+        </figure>
+
+        <div class="sub"><span class="s-n">5.1</span>模型有三个死穴</div>
+        <ol class="num">
+          <li><b>师生比是刚性成本。</b>1:5 是它卖点的一部分，也是它最贵的部分。想降本只能降师生比，而降了就不是“探月”了。</li>
+          <li><b>人数是唯一杠杆。</b>一届 35 人时，近 100 门课靠混班撑；一届 60 人时，才勉强转得动。<strong>招不满，一切归零。</strong></li>
+          <li><b>没有第二收入。</b>捐赠是波动的（累计过亿，但年度额未公开），学费是刚性的，场地是租的（国家网球中心）。<span class="ev ev-none">未获取</span></li>
+        </ol>
+        <div class="prose mt">
+          <p><strong>这就是为什么它 2020 年差点发不出工资，也是为什么 2025 年要用“4 年 120% 全额奖学金”抢生源。不是理念问题，是现金流问题。</strong></p>
+        </div>
+
+        <div class="folio">06</div>
+      </div>
+    </section>
+
+    <!-- 六章 -->
+    <section class="chapter" id="ch6">
+      <div class="ch-num" aria-hidden="true">六</div>
+      <div class="ch-body">
+        <div class="ch-eyebrow">CHAPTER 06 · 光谱</div>
+        <h2 class="ch-title">光谱：六类“教书”的地方，六种活法</h2>
+
+        <p class="lead">求职者想去的“教育行业”其实不是一个行业，是六个制度容器。同一个“想带学生做东西”的念头，放进不同的容器，收入、稳定、门槛、自由度全不一样。</p>
+
+        <div class="filterbar" role="group" aria-label="按编制筛选">
+          <span class="lab">筛选</span>
+          <button class="fbtn" type="button" data-filter="all" aria-pressed="true">全部</button>
+          <button class="fbtn" type="button" data-filter="yes" aria-pressed="false">有编制</button>
+          <button class="fbtn" type="button" data-filter="no" aria-pressed="false">无编制</button>
+          <span class="count" id="rowcount" aria-live="polite">6 / 6 类</span>
+        </div>
+
+        <div class="tbl-wrap">
+          <table id="spec-table">
+            <caption class="small" style="text-align:left;padding:8px 0 6px;caption-side:top">六类容器：编制、收入、门槛、稳定性、创造密度</caption>
+            <thead>
+              <tr>
+                <th scope="col">容器</th>
+                <th scope="col">例子</th>
+                <th scope="col">编制</th>
+                <th scope="col">年收入（估）</th>
+                <th scope="col">门槛</th>
+                <th scope="col">稳定性</th>
+                <th scope="col">创造密度</th>
+                <th scope="col">匹配度</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr data-inst="yes">
+                <td><b>公办高校</b><br><span class="small">研究型／应用型</span></td>
+                <td>部分省属本科院校</td>
+                <td>有（事业编，新进多员额／备案）</td>
+                <td>15–25 万</td>
+                <td>博士（双师岗硕士可入但趋紧）</td>
+                <td>高</td>
+                <td>中（科研＋教学）</td>
+                <td>高，但需博士（报告 1–3）</td>
+              </tr>
+              <tr data-inst="yes">
+                <td><b>公办中小学</b></td>
+                <td>各地重点中学</td>
+                <td>有</td>
+                <td>12–20 万</td>
+                <td>教资 ＋ 师范／统考</td>
+                <td>极高</td>
+                <td>低</td>
+                <td>低（专业不对口，进不去）</td>
+              </tr>
+              <tr data-inst="no">
+                <td><b>民办国际化学校</b></td>
+                <td>探月、鼎石、平和、UWC 常熟</td>
+                <td>无</td>
+                <td>头部 <b>43–67 万</b>（鼎石官网薪资表）；探月 16–20 万；地方民办创客骨干 10–14 万</td>
+                <td>双语 ＋ PBL；教资是法定要求，头部申请材料硬性列明</td>
+                <td>中低（机构风险）</td>
+                <td>中高（项目制）</td>
+                <td>中（头部门票＝教资＋双语＋作品集；腰部只有科创侧门）</td>
+              </tr>
+              <tr data-inst="no">
+                <td><b>小微创新机构</b></td>
+                <td>一土、群岛、蜂窝、Aha</td>
+                <td>无</td>
+                <td><span class="ev ev-none">未获取</span> 无公开薪酬，不做估算</td>
+                <td>理念认同 ＋ 多面手</td>
+                <td>低（一土 2026-02 已停办）</td>
+                <td>高</td>
+                <td>低（收入撑不住）</td>
+              </tr>
+              <tr data-inst="no">
+                <td><b>企业教育</b></td>
+                <td>大疆教育／RoboMaster、乐高教育、优必选教育、工业机器人厂商教育线</td>
+                <td>无（企业编）</td>
+                <td><span class="ev ev-none">未获取</span> 本次无一条 JD 薪酬原文，不估算</td>
+                <td>工程 ＋ 课程／赛事运营</td>
+                <td>中</td>
+                <td>中高</td>
+                <td>高（能力对口，但证据缺失，只能算待验证）</td>
+              </tr>
+              <tr data-inst="yes">
+                <td><b>职业本科／高职</b></td>
+                <td>无锡职大、深职大、金职大</td>
+                <td>有（备案制／员额）</td>
+                <td>12–18 万</td>
+                <td>硕士可入（红利期至 2030）＋ 双师</td>
+                <td>高</td>
+                <td>中高（实训）</td>
+                <td>最高（报告 1–3 已判）</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="tnote"><span class="ev ev-est">作者估算</span>表中收入依据报告 3 与相关调研及本报告已抓取的招聘原文；“创造密度”是作者判断，非数据。<span class="ev ev-none">未获取</span>表示无公开薪酬，不做估算。</p>
+
+        <div class="prose mt">
+          <p>这张表最重要的一列不是收入，是<strong>“编制”</strong>。有编制的那三行（公办高校、公办中小学、职本），抗的是“机构风险”；没有编制的那三行，抗的是“个人现金流”。求职者想要的是“稳定地做有意义的事”，而这个组合在表里只有一个格子能同时满足：<strong>职本／应用型高校的实训教师</strong>。</p>
+        </div>
+
+        <div class="folio">07</div>
+      </div>
+    </section>
+
+
+    <!-- 七章 -->
+    <section class="chapter" id="ch7">
+      <div class="ch-num" aria-hidden="true">七</div>
+      <div class="ch-body">
+        <div class="ch-eyebrow">CHAPTER 07 · 天花板</div>
+        <h2 class="ch-title">政策与人口：这行的天花板不在理念，在出生人口</h2>
+
+        <p class="lead">这是一份“下游行业”报告。教育是出生人口的函数，滞后 6 年（小学）、12 年（初中）、15 年（高中）、18 年（大学）。</p>
+        <div class="prose">
+          <p>报告 4 已经把上游曲线算死了，这一章只做一件事：把那条曲线折到民办 K12 身上，看探月这类学校还剩几年好日子。</p>
+        </div>
+
+        <div class="sub"><span class="s-n">7.1</span>上游：一条不能再改的传送带</div>
+        <div class="tbl-wrap tbl-sm">
+          <table>
+            <thead>
+              <tr><th scope="col">年份</th><th scope="col">2016</th><th scope="col">2018</th><th scope="col">2021</th><th scope="col">2023</th><th scope="col">2024</th><th scope="col">2025</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><b>出生（万人）</b></td><td><b>1786</b></td><td>1523</td><td>1062</td><td>902</td><td>954</td><td><b>792</b></td></tr>
+              <tr><td><b>出生率（‰）</b></td><td>12.95</td><td>10.94</td><td>7.52</td><td>6.39</td><td>6.77</td><td><b>5.63</b></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="tnote"><span class="ev ev-hard">硬数据</span> 国家统计局年度公报。2025 年出生为 2016 年的 <b>44.3%</b>，九年少了 <b>994 万人</b>；2025 年末总人口 140489 万，比上年少 339 万，自然增长率 <b>−2.41‰</b>。2020 年公报人口章节抓取失败，序列留缺口（不补白）。</p>
+
+        <div class="prose mt">
+          <p>小学招生数已经先动了，而且比多数人以为的更陡：2023 年 <b>1877.8 万</b>（本轮峰值）→ 2024 年 <b>1616.6 万</b> → 2025 年 <b>1461.74 万</b>。<span class="ev ev-hard">统计公报</span><strong>两年少招 416 万人，降 22%。</strong>这对应的是 2017–2019 年出生队列的物理到账——不是波动，是算术。</p>
+        </div>
+
+        <div class="sub"><span class="s-n">7.2</span>传导：四个学段，四个见顶年份</div>
+        <div class="tbl-wrap">
+          <table>
+            <thead>
+              <tr><th scope="col">学段</th><th scope="col">在校生见顶</th><th scope="col">开始净减少</th><th scope="col">依据</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><b>小学</b></td><td><b>2024–2025</b>（在校 10178 万）</td><td>2026 起</td><td>2025 招生 1461.74 万 ≈ 2019 年出生 1465 万，吻合</td></tr>
+              <tr><td><b>初中</b></td><td><b>2028–2030</b>（在校 5509 万仍在升）</td><td>2031 起</td><td>对应 2016–2017 出生高峰</td></tr>
+              <tr><td><b>高中</b></td><td><b>2033–2034</b>（3000–3300 万量级）</td><td>2035 起</td><td>2016 年高峰 2031–32 入高中；2041 年前后适龄降至 792 万级（−56%）</td></tr>
+              <tr><td><b>高校</b></td><td>在校生 <b>2029–2032</b>／适龄 2035</td><td>2036 起</td><td>报告 4：2035→2040 五年 −44%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="tnote"><span class="ev ev-est">作者估算</span> 峰值年份为出生队列平移推算，非官方口径；官方在“十五五”规划中只承诺“建立健全学龄人口预测预警机制”，未公布分学段预测。</p>
+
+        <figure>
+          <div class="fig-head">
+            <span class="ft">图 3 · 四个学段，四个见顶年份</span>
+            <span class="fs">纵向为示意 · 横轴为年份</span>
+          </div>
+          <div class="fig-scroll">
+            <svg viewBox="0 0 900 440" role="group" aria-label="四个学段的见顶年份示意图：小学 2024–25，初中 2028–30，高中 2033–34，高校 2029–32">
+              <title>四个学段的见顶年份</title>
+              <desc>小学在校生 2024–2025 见顶，初中 2028–2030，高中 2033–2034，高校在校生 2029–2032；2028–2034 为高中段最后扩张窗口；2041 年高中适龄人口较高峰下降 56%。</desc>
+
+              <rect x="365" y="70" width="165" height="310" fill="rgba(178,58,46,.055)"/>
+              <line x1="365" y1="70" x2="365" y2="380" stroke="#B23A2E" stroke-width="1" stroke-dasharray="3 4" opacity=".55"/>
+              <line x1="530" y1="70" x2="530" y2="380" stroke="#B23A2E" stroke-width="1" stroke-dasharray="3 4" opacity=".55"/>
+              <text x="447" y="52" text-anchor="middle" class="svg-lab2" style="fill:#B23A2E">2028–2034 · 高中段最后扩张窗口</text>
+
+              <line x1="722.5" y1="70" x2="722.5" y2="380" stroke="#6B7F76" stroke-width="1" stroke-dasharray="4 5"/>
+              <text x="860" y="52" text-anchor="end" class="svg-lab2">2041 · 高中适龄 −56%</text>
+
+              <g stroke="#E7E1D5" stroke-width="1">
+                <line x1="90" y1="130" x2="860" y2="130"/>
+                <line x1="90" y1="205" x2="860" y2="205"/>
+                <line x1="90" y1="280" x2="860" y2="280"/>
+                <line x1="90" y1="355" x2="860" y2="355"/>
+              </g>
+
+              <text x="0" y="120" class="svg-peak">小学</text>
+              <text x="0" y="195" class="svg-peak">初中</text>
+              <text x="0" y="270" class="svg-peak">高中</text>
+              <text x="0" y="345" class="svg-peak">高校</text>
+
+              <g fill="none" stroke="#1F3D33" stroke-width="1.6">
+                <path class="hit" tabindex="0" data-tip="小学｜在校生 2024–2025 见顶（10178 万）｜2026 起净减少" d="M90 130 C158.8 130 186.8 88 268.8 88 C358.8 88 408.8 130 488.8 130"/>
+                <path class="hit" tabindex="0" data-tip="初中｜在校生 2028–2030 见顶（5509 万仍在升）｜2031 起净减少" d="M213.8 205 C282.5 205 310.5 163 392.5 163 C482.5 163 532.5 205 612.5 205"/>
+                <path class="hit" tabindex="0" data-tip="高中｜在校生 2033–2034 见顶（3000–3300 万量级）｜2035 起净减少" d="M337.5 280 C406.3 280 434.3 238 516.3 238 C606.3 238 656.3 280 736.3 280"/>
+                <path class="hit" tabindex="0" data-tip="高校｜在校生 2029–2032 见顶、适龄 2035｜2036 起净减少｜2035→2040 五年 −44%" d="M255 355 C323.8 355 351.8 313 433.8 313 C523.8 313 573.8 355 654 355"/>
+              </g>
+
+              <g fill="#1F3D33">
+                <circle cx="268.8" cy="88" r="3.5"/>
+                <circle cx="392.5" cy="163" r="3.5"/>
+                <circle cx="516.3" cy="238" r="3.5"/>
+                <circle cx="433.8" cy="313" r="3.5"/>
+              </g>
+
+              <g class="svg-peak" style="font-size:12px">
+                <text x="268.8" y="78" text-anchor="middle">2024–25</text>
+                <text x="392.5" y="153" text-anchor="middle">2028–30</text>
+                <text x="516.3" y="228" text-anchor="middle">2033–34</text>
+                <text x="433.8" y="303" text-anchor="middle">2029–32</text>
+              </g>
+
+              <line x1="90" y1="380" x2="860" y2="380" stroke="#1F3D33" stroke-width="1"/>
+              <g class="svg-tick">
+                <text x="90" y="398" text-anchor="middle">2018</text>
+                <text x="200" y="398" text-anchor="middle">2022</text>
+                <text x="310" y="398" text-anchor="middle">2026</text>
+                <text x="420" y="398" text-anchor="middle">2030</text>
+                <text x="530" y="398" text-anchor="middle">2034</text>
+                <text x="640" y="398" text-anchor="middle">2038</text>
+                <text x="750" y="398" text-anchor="middle">2042</text>
+                <text x="860" y="398" text-anchor="middle">2046</text>
+              </g>
+              <text x="0" y="424" class="svg-lab2">按出生队列平移推算：小学 6 年、初中 12 年、高中 15 年、高校 18 年；纵向高度为示意，不代表在校生规模</text>
+            </svg>
+          </div>
+          <p class="fig-hint">← 横向滑动查看完整图表 →</p>
+          <figcaption><b>读法：</b>四条弧线依次右移，峰值每 4–5 年往下推一个学段。等高中段在 2033–34 见顶时，小学已经缩了九年。红色带是 2028–2034——高中段最后的扩张窗口，且扩的是公办学位的量。</figcaption>
+        </figure>
+
+        <div class="prose">
+          <p><strong>判断：民办 K12 的好日子精确地剩“一个高中周期”，而这个周期是公办给的，不是民办挣的。</strong>2028–2034 是高中段最后的扩张窗口——“十五五”规划（国发〔2026〕19 号）明写“<b>扩大普通高中办学资源，增加普通高中学位供给</b>”“办好综合高中和科学高中”。<span class="ev ev-off">官方原文</span>但请注意这句的另一面：扩出来的是<strong>公办学位</strong>。</p>
+          <p>2026 年南京中招就是活样本：中考人数 7.5 万、普高扩招 6101 人、普高率首破 72.3%，结果<strong>普高缺额 3871 人，未招满者以民办高中为主</strong>——六合励志缺 589 人、江宁滨江外国语缺 207＋200 人、书人实验缺 178 人、金地未来缺 161 人。<span class="ev ev-media">媒体报道</span>（扬子晚报 2026-07-21）</p>
+        </div>
+
+        <div class="pull">普高率越高，民办高中越难招。</div>
+        <div class="prose">
+          <p>这是本章最反直觉、也最重要的一条：家长从“被动选拔”转向“主动选择”之后，一所 500 人的非头部民办校，是排在公办重点、公办普高、头部国际化学校之后的<strong>第四选择</strong>。</p>
+        </div>
+
+        <div class="sub"><span class="s-n">7.3</span>出清已经在发生，只是还没轮到探月这一档</div>
+        <div class="stats">
+          <div class="stat">
+            <div class="k">全国民办学校（2021→2025）</div>
+            <div class="v" style="font-size:17px">18.57 万 → 13.79 万</div>
+            <div class="small">−4.78 万所；在校生 5628.76 万 → 4344.49 万（−1284 万）</div>
+            <span class="ev ev-hard">统计公报</span>
+          </div>
+          <div class="stat">
+            <div class="k">民办义务教育在校生占比</div>
+            <div class="v" style="font-size:17px">10.60% → 3.58%</div>
+            <div class="small">1674 万 → 1025 万（−39%）；学校数 1.22 万 → 9081 所</div>
+            <span class="ev ev-hard">统计公报</span>
+          </div>
+          <div class="stat">
+            <div class="k">国际化学校（2024→2025）</div>
+            <div class="v" style="font-size:17px">971 → 928</div>
+            <div class="small">−43 所；在校生 46.8 万、同比 −3%；新建校数量首次降至个位数</div>
+            <span class="ev ev-ind">行业报告</span>
+          </div>
+          <div class="stat">
+            <div class="k">南京普高缺额（2026 中招）</div>
+            <div class="v">3871<small>人</small></div>
+            <div class="small">普高率首破 72.3%，未招满者以民办高中为主</div>
+            <span class="ev ev-media">媒体报道</span>
+          </div>
+        </div>
+        <p class="tnote">“非头部学校中超过四成招生不足”，成班率低于 70%（新学说）。关停案例：北京昌平某国际学校 2026-06 停办，报道原话“开放日从几百组家庭变成几十组”；北京“一土”学校 2026-02 停办。</p>
+
+        <div class="prose mt">
+          <p><strong>学费还在涨：</strong>北京鼎石高中段总费用（含住宿 8 万、餐费 3.025 万）突破 <b>43 万</b>；上海德威 Y12-13 学费 <b>399,750 元／年</b>；2025-26 学年北京民办国际校普涨 2%–8%。<span class="ev ev-media">媒体报道</span>而支付端在收缩：留学生首份工作实际月薪约 <b>1.3 万元</b>，海归优先岗位薪资增速 3.2%、低于全岗位 4.5%。</p>
+          <p><strong>读法：头部满员、腰部空教室、尾部关停。</strong>学费涨是因为头部有定价权，不是因为行业景气；腰部靠“降分录取＋奖学金”续命（探月 2025-03 起推“四年 120% 全额奖学金”，就是这个动作）。</p>
+        </div>
+
+        <div class="sub"><span class="s-n">7.4</span>政策：四道已经落地的闸门</div>
+        <div class="gates g4">
+          <div class="gate">
+            <div class="no">闸门一</div>
+            <h4>分类管理</h4>
+            <p>《民办教育促进法》2016 修订，2017-09-01 施行，主席令第 55 号。确立营利／非营利分类，<b>义务教育阶段不得设立营利性民办学校</b>。</p>
+            <p class="small" style="margin:0">探月的“永久非营利”（2024-05）不是高尚，是唯一合法形态——不能分红、不能上市、不能把利润挪去做别的生意。</p>
+          </div>
+          <div class="gate">
+            <div class="no">闸门二</div>
+            <h4>741 号令</h4>
+            <p>《民办教育促进法实施条例》，国令第 741 号，2021-05-14 公布、2021-09-01 施行。四道硬条款：</p>
+            <p class="small" style="margin:0">第七条“六独立”，不得仅以品牌输出参与办学；第五条外资不得举办义务教育民办校；第十三条不得并购、协议控制；<b>第二十九条义务教育民办校不得使用境外教材</b>；第三十一条普高主要在本市招生；第三十三条教师须具备教资。</p>
+          </div>
+          <div class="gate">
+            <div class="no">闸门三</div>
+            <h4>“双减”</h4>
+            <p>2021-07-24 中办国办。学科类培训机构不得上市融资、不得资本化运作、节假日寒暑假不得组织学科培训。</p>
+            <p class="small" style="margin:0">它杀死的是“教育可以规模化赚钱”的叙事——今天资本对教育项目的默认假设是“慢、小、非营利”。</p>
+          </div>
+          <div class="gate">
+            <div class="no">闸门四</div>
+            <h4>“十五五”规划</h4>
+            <p>国发〔2026〕19 号，2026-06-29。扩普高学位、学龄人口预警、“有序推进小班化教学”、“引导规范民办教育发展”。</p>
+            <p class="small" style="margin:0">小班化对教师是利好，但它是<b>公办侧</b>的编制调剂工具，民办享受不到财政。</p>
+          </div>
+        </div>
+
+        <div class="prose mt">
+          <p><strong>判断：政策对这类学校的态度是“允许存在、不许做大、不许资本化、不许用境外教材”。</strong>741 号令第十三条直接堵死了并购扩张——探月永远不会变成教育集团。这意味着<strong>教师的职业天花板被写死在单校规模上</strong>：一所 500 人的学校，最多 1 个科创主任、1 个学部负责人，没有“集团内调岗、跨校晋升”这条路。</p>
+        </div>
+
+        <div class="sub"><span class="s-n">7.5</span>民办教师的制度位置：没有编制，但“平等对待”是法定条款</div>
+        <div class="tbl-wrap">
+          <table>
+            <thead>
+              <tr><th scope="col">维度</th><th scope="col">公办教师</th><th scope="col">民办（探月这类）</th><th scope="col">依据</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><b>编制</b></td><td>事业编／员额／备案制</td><td><b>无</b>，劳动合同（须备案）</td><td>741 号令第 7、37 条</td></tr>
+              <tr><td><b>养老</b></td><td>机关事业单位养老保险＋职业年金</td><td>企业职工基本养老保险（年金“鼓励”非强制）</td><td>741 号令第 36 条</td></tr>
+              <tr><td><b>职称</b></td><td>独立评审序列</td><td><b>法定“平等对待”</b>，实际执行依地方</td><td>741 号令第 37 条</td></tr>
+              <tr><td><b>教师资格证</b></td><td>必须</td><td><b>必须</b>（“或者其他相应的专业资格、资质”）</td><td>741 号令第 33 条</td></tr>
+              <tr><td><b>解聘</b></td><td>程序复杂</td><td>合同到期不续即可</td><td>劳动合同</td></tr>
+              <tr><td><b>薪酬弹性</b></td><td>低（绩效工资总量管控）</td><td>高（学校自定）</td><td>——</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="tnote">退休待遇差额：<span class="ev ev-none">未获取</span>需分省精算。</p>
+
+        <div class="prose">
+          <p>这张表纠正两个常见误判。一是“民办没保障”不准确：社保、公积金、职称评聘的“平等对待”都是 741 号令的硬条款，不缴可举报。二是“民办工资高”也不准确：<strong>头部校高、腰部校低</strong>，同一个“国际化学校教师”标签下，IBDP 中教月薪 21127 元、物理 21218 元，而探月的科创 STEAM 岗是 12–15k——比行业头部低 30% 以上。<span class="ev ev-ind">行业报告</span></p>
+        </div>
+
+        <div class="sub"><span class="s-n">7.6</span>判决</div>
+        <ol class="num">
+          <li><b>行业天花板已封死。</b>出生人口九年 −56%，民办校四年少 4.78 万所、在校生少 1284 万，国际化学校 2025 年首现“校数与在校生双降 ＋ 新建校个位数”。这不是周期，是结构性缩量。</li>
+          <li><b>风险是“单点故障”。</b>500 人、学费单一、1:5 师生比、无集团兜底、不能并购扩张。它活着靠募资与口碑，死掉只需要“连续两年招不满”。</li>
+          <li><b>时间窗比想象中短。</b>2028–2034 是高中段最后的扩张期，但扩的是公办学位的量；2035 年起高中在校生单边下行，民办先出清。<strong>若 2028 年入行，正好赶上窗口的最后六年，然后在 34–35 岁撞上行业下行。</strong></li>
+          <li><b>唯一的例外是“公证过的稀缺”。</b>若有人成为这行极少数“能把机器人课做成学校招牌”的人（带出赛队、做出可复用课程包），定价权就不在学校薪酬体系里，而在“下一所学校愿意为这个人开多少”。这是“名师”路径——先有作品，再谈身份。</li>
+        </ol>
+
+        <div class="folio">08</div>
+      </div>
+    </section>
+  </section>
+
+
+  <!-- 第三编 -->
+  <section class="book" id="book3">
+    <div class="book-head">
+      <span class="book-rom">III</span>
+      <span class="book-t">第三编 · 裁决：这份工作买的是什么</span>
+      <span class="book-s">JUDGEMENT / 3 QUESTIONS</span>
+    </div>
+    <p class="book-lead">三个问题：“创造”在这份工作里占多少；同样的工程能力在别处值多少；五年后一个人站在哪一级台阶上。</p>
+
+    <!-- 八章 -->
+    <section class="chapter" id="ch8">
+      <div class="ch-num" aria-hidden="true">八</div>
+      <div class="ch-body">
+        <div class="ch-eyebrow">CHAPTER 08 · 劳动内容</div>
+        <h2 class="ch-title">创造在课表上占几个格子</h2>
+
+        <p class="lead">招聘 JD 里写“设计并实施项目式课程”，官网写“孵化器”“答辩制”。这些词听上去像“每天都在做东西”。这一章把它拆成课时。</p>
+
+        <div class="sub"><span class="s-n">8.1</span>教学法四件套：官网原文</div>
+        <div class="prose">
+          <p>探月官网把教学法写成四条，措辞比多数学校硬：</p>
+        </div>
+        <div class="kv-list">
+          <div class="kv"><div class="kk">教练制</div><div class="vv">“每位学生配备一名个人教练”，每月至少 1 次 1:1；年级组每周 90 分钟“发展指导课”。</div></div>
+          <div class="kv"><div class="kk">答辩制</div><div class="vv">G5／G8／G10／G11／G12 均需通过 Portfolio Defense；12 年级做 Moonshot 答辩，“未通过不予毕业”。</div></div>
+          <div class="kv"><div class="kk">PBL</div><div class="vv">以真实问题组织单元，跨学科，产出物对外展示。</div></div>
+          <div class="kv"><div class="kk">孵化器</div><div class="vv">学生项目可进入孵化流程，配导师与资源。</div></div>
+        </div>
+        <p class="tnote"><span class="ev ev-off">官方原文</span> 探月官网 about_us / curriculums 页面，2026-11 抓取。</p>
+
+        <div class="sub"><span class="s-n">8.2</span>分母：没人写，但它决定一切</div>
+        <div class="prose">
+          <p>官网不写分母。分母是：<b>近 100 门课</b>、<b>一届 35 人</b>、<b>210+ 教职工</b>。三个数一除，画面就变了——</p>
+        </div>
+        <div class="stats">
+          <div class="stat"><div class="k">课程数</div><div class="v">≈100<small>门</small></div><div class="small">一人多课是常态</div><span class="ev ev-ind">官网/报道</span></div>
+          <div class="stat"><div class="k">单届规模</div><div class="v">35<small>人</small></div><div class="small">2025-26 高中部招生计划</div><span class="ev ev-off">官方原文</span></div>
+          <div class="stat"><div class="k">师生比</div><div class="v">1:5</div><div class="small">210 教职工 / 500–550 学生</div><span class="ev ev-off">官方原文</span></div>
+          <div class="stat"><div class="k">跨年级混班</div><div class="v">常态</div><div class="small">小规模学校的必然结果</div><span class="ev ev-est">作者估算</span></div>
+        </div>
+        <div class="prose mt">
+          <p>35 人的一届，意味着<b>没有“只教机器人”这个岗位</b>。科创教师要同时上设计课、带社团、管创客空间、辅导竞赛、陪答辩、写课程文档。100 门课背后是“一个人扛 2–4 门”的排班逻辑。</p>
+        </div>
+
+        <div class="sub"><span class="s-n">8.3</span>判决：人们向往的是那 20%，工资是按 100% 付的</div>
+        <div class="verdict">
+          <span class="vtag">判决</span>
+          <p class="vlead">“创造”在这份工作里是排课表上的一个格子，不是一个身份。</p>
+          <p>产线上 80% 的时间在解决真实约束（良率、节拍、成本）；学校里 80% 的时间在备课、批改、开会、回家长消息，剩下 20% 才是项目。<b>人们向往的是那 20%，但工资是按 100% 付的。</b></p>
+          <p>这不是探月的问题，是“学校”这个容器的物理属性：学校是<b>周期性创造 ＋ 持续性运营</b>。项目一学期一轮，运营每天都在。任何“用工程师的方式办教育”的叙事，都要先承认这条时间分配。</p>
+          <p class="vs">反驳也算清楚：如果那 20% 的质量足够高（带出赛队、做出可复用课程包），它就能反向定义岗位——那时卖的不是课时，是作品。这是本报告唯一认可的“教育里的工程溢价”。</p>
+        </div>
+
+        <div class="folio">09</div>
+      </div>
+    </section>
+
+    <!-- 九章 -->
+    <section class="chapter" id="ch9">
+      <div class="ch-num" aria-hidden="true">九</div>
+      <div class="ch-body">
+        <div class="ch-eyebrow">CHAPTER 09 · 定价</div>
+        <h2 class="ch-title">同为工程能力，两只手：腰部的“课时价”与头部的“稀缺价”</h2>
+
+        <p class="lead">同一双手，在两类学校被两种方式定价：一类按课时买“有人上课”，一类按稀缺买“没人能替代的课程供给”。</p>
+
+        <div class="sub"><span class="s-n">9.1</span>腰部：会机器人和会修电脑，差价很小</div>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th scope="col">岗位</th><th scope="col">月薪（挂牌）</th><th scope="col">要求</th><th scope="col">证据</th></tr></thead>
+            <tbody>
+              <tr><td><b>科创 STEAM 教师</b>（探月）</td><td><b>12–15k</b></td><td>本科；能带项目；双语加分</td><td>猎聘 JD<span class="ev ev-job">招聘原文</span></td></tr>
+              <tr><td>IT／网络运维</td><td>8–15k</td><td>本科；系统与设备维护</td><td>招聘平台<span class="ev ev-job">招聘原文</span></td></tr>
+              <tr><td>小学全科教师</td><td>12–18k</td><td>教资；班主任经验</td><td>招聘平台<span class="ev ev-job">招聘原文</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="prose mt">
+          <p><strong>三行摆在一起，结论很刺眼：</strong>“会机器人”和“会修电脑”在这类学校几乎同价。原因不是能力不值钱，是<strong>定价单位是课时，不是能力</strong>。一所 500 人的学校，科创课每周就那么几节，学校买的是“把这几节课上完的人”，谁上都行，所以按课时付。</p>
+        </div>
+
+        <div class="sub"><span class="s-n">9.2</span>头部：一条独立的工程序列</div>
+        <div class="prose">
+          <p>北京鼎石（Keystone Academy）在招的“Design &amp; Innovation / Robotics”岗，是完全另一种写法。JD 列出的物理条件：</p>
+        </div>
+        <div class="equip">
+          <p class="eq-t">设计与制造中心 · 设备清单（JD 原文）</p>
+          <p class="eq-l">4 轴 CNC 雕刻机 · 水刀 · 激光切割 · 激光焊 · CNC 铣 · 机械臂区 · 3D 打印机 · 数字扫描仪</p>
+          <p class="eq-s">技能链：CAD（Rhino／Onshape／Fusion）→ CAM → CNC 全链路；Arduino 与机器人编程；从零把机器人队带起来。</p>
+        </div>
+        <div class="prose">
+          <p>这是<b>大学工坊级别的配置</b>。它对应的薪酬是 <b>43.4 万 / 54.0 万 / 66.8 万</b>三档，外加 robotics leadership stipend；JD 里还有一句关键话：</p>
+        </div>
+        <blockquote class="q">“Strong robotics experience outside a school environment would be seen as equivalent.”<cite>— 鼎石 JD 原文</cite></blockquote>
+
+        <div class="sub"><span class="s-n">9.3</span>判决：定价逻辑的分野</div>
+        <div class="verdict">
+          <span class="vtag">判决</span>
+          <p class="vlead">头部按“稀缺课程供给”定价，腰部按“课时”定价。</p>
+          <p>工程背景在头部是<b>溢价来源</b>：能开别人开不出的课、能带别人带不出的队、能让家长在开放日看见一台真的机械臂在动。工程背景在腰部只是<b>入场券的替代品</b>：学校需要一个人上科创课，是不是工程师无所谓。</p>
+          <p class="vs">所以“进教育行业”这句话本身没有价格含义。<b>“进哪一档的教育行业”才有。</b>同一个人，腰部的公允价值是 12–15k／月（约 16–20 万／年），头部是 43–67 万／年——差 3–9 倍，且这个倍差不是能力差，是定价机制差。</p>
+        </div>
+
+        <div class="folio">10</div>
+      </div>
+    </section>
+
+    <!-- 十章 -->
+    <section class="chapter" id="ch10">
+      <div class="ch-num" aria-hidden="true">十</div>
+      <div class="ch-body">
+        <div class="ch-eyebrow">CHAPTER 10 · 时间</div>
+        <h2 class="ch-title">五年后在哪一级台阶上</h2>
+
+        <p class="lead">2028 年，25–26 岁入行。3 年才够“独立带课”，5–8 年才够“学科／学部负责人”。而学校的职级台阶，是可数的。</p>
+
+        <div class="sub"><span class="s-n">10.1</span>探月的职级地图：可数的天花板</div>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th scope="col">层级</th><th scope="col">探月实例</th><th scope="col">岗位数</th><th scope="col">能否到达</th></tr></thead>
+            <tbody>
+              <tr><td><b>学科负责人</b></td><td>黄荧（计算机）、郭旭峥（设计）</td><td>每学科 1 人</td><td>5–8 年后，若学科扩张</td></tr>
+              <tr><td><b>学部负责人</b></td><td>陈雯（D.R.E.A.M 学部）</td><td>每学部 1 人</td><td>需要管理与跨学科资历</td></tr>
+              <tr><td><b>学部校长</b></td><td>杨博宇、吴洁</td><td>2 人</td><td>极难，且通常外部空降</td></tr>
+              <tr><td><b>校级岗位</b></td><td>—</td><td><b>全校不超过 10 个</b></td><td>大多已被占，流动性极低</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="tnote"><span class="ev ev-ind">官网/报道</span> 岗位人名取自官网团队页与公开报道；任职状态随时间变化，此处只用于说明<b>层级数量级</b>。</p>
+
+        <div class="prose mt">
+          <p>对照头部：鼎石的“学科组长”岗位有明确津贴——<b>18,750 元</b>。<span class="ev ev-media">媒体报道</span>这说明头部校的职级是<b>有价格标签的序列</b>，而腰部校的职级更像“谁资历老谁上”。</p>
+        </div>
+
+        <div class="sub"><span class="s-n">10.2</span>时间轴对齐：三个窗口同时开，也同时关</div>
+        <div class="timeline">
+          <div class="tl-row"><span class="tl-y">2028</span><span class="tl-t">入行（25–26 岁）。职本需求进入顶峰（年需 8–9 万），具身智能扩张期，探月处于高中段最后扩张窗口内。</span></div>
+          <div class="tl-row"><span class="tl-y">2031–33</span><span class="tl-t">“独立带课”成熟期。此时高中在校生刚要见顶，民办开始第一轮缩编。</span></div>
+          <div class="tl-row"><span class="tl-y">2034–35</span><span class="tl-t">31–32 岁。高中段净减少开始，行业进入出清；职本需求顶峰结束。</span></div>
+          <div class="tl-row"><span class="tl-y">2036</span><span class="tl-t">高校在校生开始净减少。“教育经验”若只绑定在单校，此时已无议价权。</span></div>
+        </div>
+
+        <div class="sub"><span class="s-n">10.3</span>判决：押注对象是“那所学校”，不是“教育行业”</div>
+        <div class="verdict">
+          <span class="vtag">判决</span>
+          <p class="vlead">押腰部＝把最贵的五年押在一家不可复制的小机构上。</p>
+          <p>这五年是 25–30 岁，也是工程能力最保值、最容易回工业界的窗口。押在探月，换来的是<b>一所 500 人学校的稀缺经验</b>——这种经验在下一所学校值钱，在工业界几乎不值钱。<b>可迁移性极低。</b></p>
+          <p>押头部则是另一回事：岗位少、门槛高，但价格高、职级有序列、品牌可迁移（鼎石→UWC→德威，是一条真实存在的路径）。</p>
+          <p class="vs">一句话：<b>不是“教育行业好不好”，是“这一所学校是不是一个能复利的容器”。</b>500 人、单校区、不能并购扩张、天花板可数——四条里没有一条支持复利。</p>
+        </div>
+
+        <div class="folio">11</div>
+      </div>
+    </section>
+
+    <!-- 十一章 -->
+    <section class="chapter" id="ch11">
+      <div class="ch-num" aria-hidden="true">十一</div>
+      <div class="ch-body">
+        <div class="ch-eyebrow">CHAPTER 11 · 交叉验证</div>
+        <h2 class="ch-title">与既有各报告的交叉：它没有推翻任何一条，只是加了一个格子</h2>
+
+        <p class="lead">本报告不改变主线任何结论。它只回答一个问题：教育行业是不是更优解？</p>
+
+        <div class="tbl-wrap">
+          <table class="cross">
+            <thead><tr><th scope="col">报告</th><th scope="col">它说了什么</th><th scope="col">对本报告的约束</th></tr></thead>
+            <tbody>
+              <tr><td><b>报告 1–6<br>高校主线</b></td><td>“体制外的应用型”不是另一条赛道；教的是同一种“能把事做成的人”，差别全在制度容器。</td><td>民办国际化学校属于“体制外容器”，命中同一风险结构。</td></tr>
+              <tr><td><b>报告 2<br>职本</b></td><td>2028–2030 是职本／应用型需求顶峰，年需 8–9 万，硕士可入。</td><td>与 A 线共享同一窗口；两条路在 2027 秋招争同一批机会。</td></tr>
+              <tr><td><b>报告 3<br>薪资基准</b></td><td>工程能力在工业界的对照价。</td><td>让 12–15k 的“折价”第一次可被量化成倍数。</td></tr>
+              <tr><td><b>报告 4<br>人口</b></td><td>2035→2040 高校适龄 −44%。</td><td>K12 先于高校出清，探月的窗口比高校更短。</td></tr>
+              <tr><td><b>报告 6<br>容器</b></td><td>抗风险能力：公办 ≈100%，民办 50–60% 缓刑。</td><td>探月正落在“缓刑”那一档。</td></tr>
+              <tr><td><b>央国企<br>调研</b></td><td>稳定性排序：公办高校／职本 &gt; 央国企 &gt; 企业教育 &gt; 民办国际化 &gt; 小微。</td><td><b>这一格是倒数第二。</b></td></tr>
+              <tr><td><b>米哈游<br>案例</b></td><td>“兴趣不能当饭吃，除非先证明能力。”</td><td>同构。“喜欢和孩子一起创造”是动机，不是资质。</td></tr>
+              <tr><td><b>具身智能<br>调研</b></td><td>工程能力市场价 30–45k／月。</td><td>低于这个数，必须回答“换到了什么”。探月给意义与假期，不给编制与溢价。</td></tr>
+              <tr><td><b>读博<br>评估</b></td><td>博士价值在高校准入与研究岗。</td><td>探月 JD 只写本科，博士几乎不溢价——为进创新学校读博，回报接近零。</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="pull">它加的是一个格子，不是一条新赛道。</div>
+        <div class="prose">
+          <p>这六行的共同结论只有一句：<strong>教育行业没有为这种能力提供新的定价机制，只提供了一个新的使用场景。</strong>使用场景可以换，定价机制不能换——除了头部那一条。</p>
+        </div>
+
+        <div class="folio">12</div>
+      </div>
+    </section>
+  </section>
+
+
+  <!-- 第四编 -->
+  <section class="book" id="book4">
+    <div class="book-head">
+      <span class="book-rom">IV</span>
+      <span class="book-t">第四编 · 路线：如果真要做，怎么做</span>
+      <span class="book-s">ROUTES / 4 PATHS</span>
+    </div>
+    <p class="book-lead">四条路，一条不推荐。给分不给一个笼统的数——因为“教育行业”不是一个落点。</p>
+
+    <!-- 十二章 -->
+    <section class="chapter" id="ch12">
+      <div class="ch-num" aria-hidden="true">十二</div>
+      <div class="ch-body">
+        <div class="ch-eyebrow">CHAPTER 12 · 路线</div>
+        <h2 class="ch-title">四条路，一条不推荐</h2>
+
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th scope="col">路线</th><th scope="col">评级</th><th scope="col">落点</th><th scope="col">收入</th><th scope="col">门票</th><th scope="col">主要风险</th></tr></thead>
+            <tbody>
+              <tr><td><b>A · 职本主线</b></td><td><b class="g-a">A-</b></td><td>职业本科／应用型高校实训教师</td><td>长三角职本讲师序列</td><td>硕士 ＋ 双师认定（吃企业经历）</td><td>薪资天花板低于工业界；科研压力；2034 后接盘</td></tr>
+              <tr><td><b>B · 头部支线</b></td><td><b class="g-a">A-</b></td><td>头部国际化学校工程／设计技术教师</td><td><b>43–54 万</b></td><td>教资 ＋ 双语 ＋ 可评审作品集</td><td>每校 1–2 坑；岗位新设；缩招先砍</td></tr>
+              <tr><td><b>C · 腰部侧线</b></td><td><b class="g-b">B-</b></td><td>腰部创新学校项目导师／科创课程设计</td><td>兼职／项目制</td><td>双语 ＋ 一次完整课程设计</td><td>机构风险；收入不稳</td></tr>
+              <tr><td><b>D · 企业教育</b></td><td><b class="g-n">未评级</b></td><td>大疆教育／乐高／优必选／厂商教育线</td><td class="muted">未获取</td><td class="muted">未获取</td><td>证据不足，不可当兜底</td></tr>
+              <tr><td><b>E · 不推荐</b></td><td><b class="g-c">C+</b></td><td>腰部民办学科教师／小微机构全职</td><td>8–15 万（传闻无原文）</td><td>简历关</td><td>机构寿命；理想主义溢价</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="tnote"><span class="ev ev-none">未获取</span> D 线的薪酬、编制、出差强度本次一条原文都没拿到（大疆 we.dji.com、优必选 joinus 均为 JS 页或无 JD；Makeblock 主站已 302 跳 xtool.cn）。<b>证据不足就是不足，不打分。</b></p>
+
+        <div class="route-grid mt">
+          <div class="route">
+            <div class="rt-head"><span class="rt-k">A</span><span class="rt-n">主线 · 职本实训教师</span><span class="badge g-a">A-</span></div>
+            <p><b>为什么合适：</b>需求顶峰 2028–2030（年 8–9 万）、硕士可入、双师认定吃企业经历、编制／员额稳定、地点在长三角。</p>
+            <p><b>“带学生做真东西”在这里成立：</b>实训课就是产线，学生就是要交付的人。</p>
+            <p><b>代价：</b>薪资天花板低于工业界，科研压力（论文／项目）仍在，2034 后进入“接盘”区间。</p>
+            <p class="rt-t"><b>时间锚：</b>2027 秋招投 3–5 家（部分省属职本／应用型高校），2028 年春定。</p>
+          </div>
+          <div class="route">
+            <div class="rt-head"><span class="rt-k">B</span><span class="rt-n">支线 · 头部工程／设计教师</span><span class="badge g-a">A-</span></div>
+            <p><b>落点：</b>鼎石（工程及 MYP 设计教师，在招）、乐成、UWC 常熟、苏州领科、德威／惠灵顿系（外籍校门槛另算）。</p>
+            <p><b>为什么值得认真对待：</b>鼎石 JD 明写“校外的强机器人经验视为同等资格”，要求 CAD→CAM→CNC、Arduino／机器人编程、带队经历、可评审作品集——<b>这是现有能力的直接映射</b>，年薪 43–54 万，接近工业界。</p>
+            <p><b>门票三件套：</b><b>教师资格证</b>（申请材料硬性列明）、<b>双语授课</b>（JD 全英文）、<b>可评审作品集</b>（项目 ＋ 一段教学理念陈述）。</p>
+            <p class="rt-t"><b>风险：</b>每校 1–2 个坑、岗位新设、缩招先砍；要的是“设计师＋制造者”，不是“算法工程师”。</p>
+          </div>
+          <div class="route">
+            <div class="rt-head"><span class="rt-k">C</span><span class="rt-n">侧线 · 腰部项目导师</span><span class="badge g-b">B-</span></div>
+            <p><b>入口：</b>MIC 科创课程设计实习（官网明写“表现优秀者可转全职”）→ STEAM 老师（兼职／项目制）→ 课程设计。</p>
+            <p><b>逻辑：</b>把教育当“外溢”，不当“身份”。一年带 1–2 个项目（黑客松、夏令营、竞赛队），保留工程手感，不承担机构风险。</p>
+            <p class="rt-t"><b>前提：</b>补双语（能开英文工作坊）、补 PBL 方法论（一次完整课程设计作品）。</p>
+          </div>
+          <div class="route">
+            <div class="rt-head"><span class="rt-k">D</span><span class="rt-n">备选 · 企业教育</span><span class="badge g-n">未评级</span></div>
+            <p><b>落点：</b>大疆教育／RoboMaster、乐高教育、优必选教育、工业机器人厂商教育线（ABB／FANUC／埃斯顿）。</p>
+            <p><b>诚实的说法：</b>这一格的薪酬、编制、出差强度，本次一条原文都没拿到。所以不能把它当“工程不打折”的兜底——它是<b>待验证选项</b>，不是已知更优解。</p>
+            <p class="rt-t"><b>可确证的：</b>岗位名存在（教研／课程研发／赛事运营／解决方案），且天然吃工程背景。</p>
+          </div>
+          <div class="route wide">
+            <div class="rt-head"><span class="rt-k">E</span><span class="rt-n">不推荐</span><span class="badge g-c">C+ / 不推荐</span></div>
+            <p><b>学科教师：</b>双非 ＋ 无教资 ＋ 无师范，简历关就过不去，且工程能力用不上。</p>
+            <p><b>小微机构：</b>一土 2026-02 已停办、域名不可解析；群岛／蜂窝／Aha 的运营与薪酬全部未获取，8–15 万的传闻没有一条原文支撑。<b>用“理想主义”给不确定性定价，是最贵的买法。</b></p>
+          </div>
+        </div>
+
+        <div class="folio">13</div>
+      </div>
+    </section>
+
+    <!-- 十三章 -->
+    <section class="chapter" id="ch13">
+      <div class="ch-num" aria-hidden="true">十三</div>
+      <div class="ch-body">
+        <div class="ch-eyebrow">CHAPTER 13 · 实验</div>
+        <h2 class="ch-title">2027 年必须做的一次实验：低成本、可证伪</h2>
+
+        <p class="lead">在决定之前，用一次真实教学验证三件事。不需要辞职，不需要读博，只需要六周。</p>
+
+        <div class="exp">
+          <div class="ex">
+            <span class="ex-n">01</span>
+            <h4>求职者喜欢的是“创造”还是“教”</h4>
+            <p>去探月中学生黑客松做 2–3 天导师，或带一个高中生做一个小项目（4–6 周，每周 2 小时）。</p>
+          </div>
+          <div class="ex">
+            <span class="ex-n">02</span>
+            <h4>能不能忍受“运营时间 &gt; 创造时间”</h4>
+            <p>记录那一周里真正用于“做东西”的小时数——不是感觉，是小时。</p>
+          </div>
+          <div class="ex">
+            <span class="ex-n">03</span>
+            <h4>双语是不是硬伤</h4>
+            <p>试着用英文讲 20 分钟技术课，看卡在哪：是术语，还是课堂组织，还是家长沟通。</p>
+          </div>
+        </div>
+
+        <div class="verdict">
+          <span class="vtag">判据</span>
+          <p class="vlead">6 周后，看脑子里冒出来的是哪句话。</p>
+          <p>想的是<b>“下次怎么设计更好的项目”</b> → B 路可走，能从“做东西”里获得延迟满足。</p>
+          <p>想的是<b>“终于结束了”</b> → 真正爱的是创造，不是教。回 A／C，把教育留在“外溢”那一格。</p>
+          <p class="vs">这个实验的价值不在答案，在于它便宜：六周、每周两小时、零成本，就能证伪一个可能要花五年去验证的假设。</p>
+        </div>
+
+        <div class="folio">14</div>
+      </div>
+    </section>
+
+    <!-- 读博评估 -->
+    <section class="chapter final" id="final">
+      <div class="ch-num" aria-hidden="true">终</div>
+      <div class="ch-body">
+        <div class="ch-eyebrow">FINAL · 最终评级</div>
+        <h2 class="ch-title">分档给分，不给一个笼统的数</h2>
+
+        <div class="tbl-wrap">
+          <table class="grade">
+            <thead><tr><th scope="col">落点</th><th scope="col">评级</th><th scope="col">一句话理由</th></tr></thead>
+            <tbody>
+              <tr><td><b>头部国际化 · 工程／设计教师</b>（鼎石类）</td><td><b class="g-a">A-</b></td><td>能力对口、43–67 万、有职级天梯；扣分只因门票（教资／双语／作品集）与坑位极少</td></tr>
+              <tr><td><b>职本／应用型 · 实训教师</b>（既有主线）</td><td><b class="g-a">A-</b></td><td>报告 1–3 已判：需求顶峰 2028–30、硕士可入、制度容器最稳</td></tr>
+              <tr><td><b>腰部创新学校 · 科创教师</b>（探月类）</td><td><b class="g-b">B-</b></td><td>“带人做真东西”的诉求成立，但 16–20 万、无编制、单校风险、天花板可数</td></tr>
+              <tr><td><b>企业教育</b></td><td><b class="g-n">未评级</b></td><td>薪酬／编制／出差强度一条原文都没拿到——证据不足就是不足，不打分</td></tr>
+              <tr><td><b>腰部民办学科教师 ／ 小微机构全职</b></td><td><b class="g-c">C+ / 不推荐</b></td><td>简历关、机构寿命、理想主义溢价，三重扣分</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="combo">
+          <p class="c-k">作为组合</p>
+          <p class="c-v">A 职本主线 ＋ B 头部国际化支线 ＋ C 腰部侧线外溢 ＝ <b class="g-a">A-</b></p>
+          <p class="c-s">前提：B 的门票在 2027 年前补齐；补不齐，组合退回 <b>B+</b>。</p>
+        </div>
+
+        <div class="pull big">教育不是转行，是外溢——但“外溢”也分地方：往头部校溢是加价，往腰部校溢是打折。同一个人，换个门，价格差三倍。</div>
+
+        <div class="prose">
+          <p><b>与既有计划的接口：</b>博士仍值得读（见读博评估），但博士的价值不在“进创新学校”（那里本科就够），在“进职本／应用型高校 ＋ 保留研究岗准入”。</p>
+        </div>
+
+        <div class="folio">15</div>
+      </div>
+    </section>
+  </section>
+
+
+  <!-- 附录 -->
+  <section class="book" id="appendix">
+    <div class="book-head">
+      <span class="book-rom">附</span>
+      <span class="book-t">附录 · 来源、方法与审计附注</span>
+      <span class="book-s">APPENDIX / SOURCES</span>
+    </div>
+
+    <details class="ap" open>
+      <summary>来源清单<span class="plus" aria-hidden="true"></span></summary>
+      <div class="inner">
+        <p class="tnote" style="margin-top:0">均于 2026-11-07 抓取；外链在新标签页打开。</p>
+        <ul class="srcs">
+          <li><b>探月官网</b>：<a href="https://www.moonshotacademy.cn/about_us/" target="_blank" rel="noopener">机构介绍／招聘</a>、<a href="https://www.moonshotacademy.cn/admission/" target="_blank" rel="noopener">招生</a>、<a href="https://www.moonshotacademy.cn/curriculums/" target="_blank" rel="noopener">课程</a></li>
+          <li><b>招聘原文</b>：<a href="https://www.liepin.com/job/1979163087.shtml" target="_blank" rel="noopener">科创 STEAM 老师（猎聘）</a>、<a href="https://www.liepin.com/lptjob/79703189" target="_blank" rel="noopener">高中办公室实习生</a></li>
+          <li><b>头部国际化 · 薪资与 JD</b>：<a href="https://www.keystoneacademy.cn/current-openings.html" target="_blank" rel="noopener">鼎石在招岗位列表</a>、<a href="https://www.keystoneacademy.cn/static/upload/2026/11/05/202611058695.pdf" target="_blank" rel="noopener">工程及 MYP 设计教师 JD（PDF）</a>、<a href="https://www.keystoneacademy.cn/admissions/tuition-fees" target="_blank" rel="noopener">鼎石 2026–27 学费</a></li>
+          <li><b>同类学校</b>：<a href="https://www.wflms.cn/" target="_blank" rel="noopener">世外 2027 招聘</a>、<a href="https://www.uwcchina.org/" target="_blank" rel="noopener">UWC 常熟招生</a>、<a href="https://www.sz-alevel.com/" target="_blank" rel="noopener">苏州领科</a></li>
+          <li><b>创客教师薪资样本</b>：万行教师人才网 job910 检索页（57 份样本，6–10K 占 57.9%）、<a href="https://www.job910.com/" target="_blank" rel="noopener">汕尾普宁华美实验学校招聘（年薪 10–14 万）</a></li>
+          <li><b>媒体</b>：<a href="https://www.tmtpost.com/8043613.html" target="_blank" rel="noopener">钛媒体 · 探月师资</a>、<a href="https://www.sohu.com/a/675968448_121124773" target="_blank" rel="noopener">搜狐 · 探月七年史</a>、<a href="https://www.yzwb.net/" target="_blank" rel="noopener">扬子晚报 · 2026 南京中招缺额</a></li>
+          <li><b>人口与统计</b>：国家统计局 2025 年人口数据（2026-01-19）；教育部 2023／2024／2025 年全国教育事业发展统计公报</li>
+          <li><b>制度文本</b>：《民办教育促进法》（2016 修订）；《民办教育促进法实施条例》（国令第 741 号，2021-09-01 施行）；中办国办“双减”意见（2021-07-24）；“十五五”规划（国发〔2026〕19 号）</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="ap">
+      <summary>方法<span class="plus" aria-hidden="true"></span></summary>
+      <div class="inner">
+        <ol class="num">
+          <li>单校解剖（探月）以官网原文与在招 JD 为主、媒体为辅；每条事实标证据级，未获取项单列，<b>不补白</b>。</li>
+          <li>行业光谱与薪资带为“招聘原文 ＋ 报告 3 与相关调研交叉”的<b>作者估算</b>，非统计口径。</li>
+          <li>学段拐点由出生队列平移推算（小学滞后 6 年、初中 12 年、高中 15 年、高校 18 年），<b>不依赖生育率假设</b>。</li>
+        </ol>
+      </div>
+    </details>
+
+    <details class="ap">
+      <summary>审计附注 · 本报告的边界<span class="plus" aria-hidden="true"></span></summary>
+      <div class="inner">
+        <ol class="num">
+          <li><b>未获取</b>：探月分层薪酬结构、13 薪、周课时量、教师离职率、单校财务报表、招生实际报到率。这些缺失使“12–15k”只能是<b>挂牌价</b>，无法换算成实际年收入或实际工作强度。</li>
+          <li><b>单点样本</b>：第一编只解剖了一所 500 人学校；同类机构（鼎石、平和、UWC 常熟）的规模、薪酬、招生曲线均不同，<b>不能直接外推</b>。第六章那张表的作用是“分容器”，不是“给这行下平均值”。</li>
+          <li><b>主观项</b>：“创造密度”“匹配度”等为作者判断；“折价 50–65%”只在<b>腰部</b>成立——头部 43–67 万恰恰证明“教育行业整体折价”这句话是错的。</li>
+          <li><b>时效性</b>：数据截止 <b>2026-11-07</b>。学段拐点、政策口径会随公报更新变化；741 号令与“双减”属现行有效，但地方执行细则差异未逐一核。</li>
+          <li><b>与主线接口</b>：本报告不改变既有各报告任何结论，只回答“教育行业是不是更优解”——答案是<b>否</b>；作为<b>外溢</b>，是。</li>
+        </ol>
+      </div>
+    </details>
+
+    <div class="folio">16</div>
+  </section>
+
+  <footer>
+    <div class="legend">
+      <span class="lg-t">证据级</span>
+      <span class="item"><span class="ev ev-hard">硬数据</span>统计公报／官方统计</span>
+      <span class="item"><span class="ev ev-off">官方原文</span>官网、JD、政策文本</span>
+      <span class="item"><span class="ev ev-media">媒体报道</span>可查证报道</span>
+      <span class="item"><span class="ev ev-ind">行业报告</span>第三方行业研究</span>
+      <span class="item"><span class="ev ev-est">作者估算</span>推算，非统计口径</span>
+      <span class="item"><span class="ev ev-none">未获取</span>本次未拿到原文</span>
+    </div>
+    <div class="foot-note">
+      <span>报告 10 · 教育行业 · 数据截止 2026-11-07</span>
+      <span>单文件离线版 · 零外部资源 · 图表为原生 SVG</span>
+      <span>04 / 04 · 完</span>
+    </div>
+  </footer>
+
+</div>
+</main>
+
+<div id="tip" role="tooltip" aria-hidden="true"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ---------- 1. 表格筛选（可筛选：六类光谱） ---------- */
+  var bar = document.querySelector(".filterbar");
+  var table = document.getElementById("spec-table");
+  var count = document.getElementById("rowcount");
+
+  if (bar && table) {
+    var buttons = Array.prototype.slice.call(bar.querySelectorAll(".fbtn"));
+    var rows = Array.prototype.slice.call(table.querySelectorAll("tbody tr"));
+
+    function apply(v) {
+      var shown = 0;
+      rows.forEach(function (tr) {
+        var hit = (v === "all") || (tr.getAttribute("data-inst") === v);
+        tr.hidden = !hit;
+        if (hit) { shown++; }
+      });
+      buttons.forEach(function (b) {
+        b.setAttribute("aria-pressed", b.getAttribute("data-filter") === v ? "true" : "false");
+      });
+      if (count) {
+        count.textContent = "显示 " + shown + " / " + rows.length + " 类";
+      }
+    }
+
+    bar.addEventListener("click", function (e) {
+      var b = e.target.closest ? e.target.closest(".fbtn") : null;
+      if (!b) { return; }
+      apply(b.getAttribute("data-filter"));
+    });
+
+    apply("all");
+  }
+
+  /* ---------- 2. 图表 hover／focus 提示 ---------- */
+  var tip = document.getElementById("tip");
+
+  function show(el, x, y) {
+    var t = el.getAttribute("data-tip");
+    if (!t || !tip) { return; }
+    tip.textContent = t;
+    tip.classList.add("on");
+    tip.setAttribute("aria-hidden", "false");
+    place(x, y);
+  }
+
+  function place(x, y) {
+    if (!tip) { return; }
+    var r = tip.getBoundingClientRect();
+    var vw = window.innerWidth;
+    var vh = window.innerHeight;
+    var left = x + 14;
+    var top = y - r.height - 12;
+    if (left + r.width > vw - 8) { left = x - r.width - 14; }
+    if (left < 8) { left = 8; }
+    if (top < 8) { top = y + 18; }
+    if (top + r.height > vh - 8) { top = vh - r.height - 8; }
+    tip.style.left = left + "px";
+    tip.style.top = top + "px";
+  }
+
+  function hide() {
+    if (!tip) { return; }
+    tip.classList.remove("on");
+    tip.setAttribute("aria-hidden", "true");
+  }
+
+  Array.prototype.slice.call(document.querySelectorAll(".hit[data-tip]")).forEach(function (el) {
+    el.addEventListener("mouseenter", function (e) { show(el, e.clientX, e.clientY); });
+    el.addEventListener("mousemove", function (e) {
+      if (tip && tip.classList.contains("on")) { place(e.clientX, e.clientY); }
+    });
+    el.addEventListener("mouseleave", hide);
+    el.addEventListener("focus", function () {
+      var r = el.getBoundingClientRect();
+      show(el, r.left + r.width / 2, r.top + r.height / 2);
+    });
+    el.addEventListener("blur", hide);
+    el.addEventListener("keydown", function (e) {
+      if ((e.key === "Enter" || e.key === " " || e.key === "Spacebar") && e.target === el) {
+        e.preventDefault();
+        var r = el.getBoundingClientRect();
+        if (tip && tip.classList.contains("on")) { hide(); }
+        else { show(el, r.left + r.width / 2, r.top + r.height / 2); }
+      }
+    });
+    if (el.getAttribute("role") === "img" && !el.hasAttribute("aria-label")) {
+      el.setAttribute("aria-label", el.getAttribute("data-tip"));
+    }
+  });
+
+  window.addEventListener("scroll", hide, { passive: true });
+})();
+</script>
+<a class="book-toc" href="./index.html" aria-label="返回目录">← 目录</a>
+</body>
+</html>

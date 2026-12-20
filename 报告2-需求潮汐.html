@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>应用型本科教师岗位需求潮汐测算（2026–2040）</title>
+<style>
+:root{
+  --paper:#FFF1E5;        /* FT pink-cream */
+  --paper-deep:#F2E2DA;
+  --ink:#33302E;
+  --ink-soft:#66605B;
+  --teal:#0D7680;
+  --claret:#990F3D;
+  --oxford:#0F5499;
+  --amber:#EE8B31;
+  --olive:#707570;
+  --rule:#CEC6BA;
+  --retire:#0D7680;       /* 退休替换 */
+  --expand:#0F5499;       /* 扩容净增 */
+  --dual:#EE8B31;         /* 双师置换 */
+  --decline:#990F3D;      /* 生源负项 */
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--paper)}
+body{
+  font-family:"Helvetica Neue",Helvetica,Arial,"PingFang SC","Microsoft YaHei",sans-serif;
+  color:var(--ink);background:var(--paper);
+  line-height:1.7;font-size:17px;
+}
+.serif{font-family:Georgia,"Times New Roman","Songti SC","SimSun",serif}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px 80px}
+/* top bar */
+.ftbar{height:8px;background:var(--claret)}
+.kicker{margin-top:28px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--claret);font-weight:700}
+h1{font-family:Georgia,"Songti SC","SimSun",serif;font-size:40px;line-height:1.25;font-weight:700;margin:10px 0 6px}
+.deck{font-family:Georgia,"Songti SC",serif;font-size:21px;color:var(--ink-soft);margin-bottom:6px;font-style:italic}
+.byline{font-size:13px;color:var(--ink-soft);margin-bottom:18px}
+.rule{height:1px;background:var(--rule);margin:18px 0}
+/* verdict */
+.verdict{
+  background:var(--paper-deep);
+  border-top:4px solid var(--claret);
+  padding:26px 28px;margin:26px 0 8px;
+}
+.verdict .tag{font-size:12px;letter-spacing:.18em;color:var(--claret);font-weight:700;margin-bottom:10px}
+.verdict p.serif{font-size:20px;line-height:1.65}
+.verdict strong{color:var(--claret)}
+.timeline-strip{display:flex;margin:14px 0 4px;border-radius:3px;overflow:hidden;font-size:12.5px;color:#fff;text-align:center}
+.timeline-strip div{padding:6px 4px;font-weight:700}
+.ts-a{background:var(--teal);flex:3.4}
+.ts-b{background:var(--amber);flex:2.4}
+.ts-c{background:var(--claret);flex:4.2}
+.ts-note{display:flex;font-size:12px;color:var(--ink-soft);margin-bottom:4px}
+.ts-note span{flex:1;text-align:center}
+/* article */
+h2{font-family:Georgia,"Songti SC",serif;font-size:27px;margin:46px 0 4px;scroll-margin-top:20px}
+h2 .num{color:var(--claret);margin-right:8px}
+h3{font-size:17.5px;margin:26px 0 6px;color:var(--ink)}
+p{margin:12px 0}
+p a{color:var(--teal);text-decoration:underline;text-underline-offset:3px}
+blockquote{border-left:3px solid var(--claret);padding:4px 0 4px 16px;margin:16px 0;color:var(--ink-soft);font-size:16px}
+strong{color:var(--ink)}
+ul{margin:10px 0 10px 22px}
+li{margin:6px 0}
+/* chart frame */
+.chart{background:#fff;border:1px solid var(--rule);padding:18px 18px 12px;margin:22px 0}
+.chart h4{font-family:Georgia,"Songti SC",serif;font-size:18px;margin-bottom:2px}
+.chart .sub{font-size:13px;color:var(--ink-soft);margin-bottom:12px}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;margin:8px 0 2px;color:var(--ink-soft)}
+.legend .key{display:inline-block;width:14px;height:10px;margin-right:5px;vertical-align:-1px}
+.chart .src{font-size:11.5px;color:var(--ink-soft);border-top:1px solid var(--rule);margin-top:10px;padding-top:6px}
+svg text{font-family:"Helvetica Neue",Arial,"PingFang SC",sans-serif}
+/* tooltip */
+#tip{
+  position:fixed;pointer-events:none;display:none;z-index:50;
+  background:var(--ink);color:#fff;padding:8px 11px;border-radius:4px;
+  font-size:12.5px;line-height:1.55;max-width:240px;box-shadow:0 2px 8px rgba(0,0,0,.3);
+}
+#tip b{color:#F2DFCE}
+#tip .neg{color:#F5A0B4}
+table{border-collapse:collapse;width:100%;font-size:13.5px;margin:14px 0}
+th,td{border-bottom:1px solid var(--rule);padding:7px 9px;text-align:right}
+th{font-size:12.5px;color:var(--ink-soft);border-bottom:2px solid var(--ink)}
+td:first-child,th:first-child{text-align:left}
+.toc{font-size:13.5px;color:var(--ink-soft);margin:10px 0 0}
+.toc a{color:var(--teal);text-decoration:none;border-bottom:1px solid var(--rule)}
+.foot{font-size:12px;color:var(--ink-soft);border-top:1px solid var(--rule);margin-top:48px;padding-top:12px}
+@media(max-width:640px){h1{font-size:30px}.verdict p.serif{font-size:17px}body{font-size:16px}}
+</style>
+<style id="book-toc-pill">.book-toc{position:fixed;right:16px;bottom:16px;z-index:2147483000;font:500 13px/1.4 "Noto Serif SC","Songti SC","SimSun",serif;letter-spacing:.14em;color:#f4ecd8;background:rgba(24,22,20,.78);border:1px solid rgba(244,236,216,.28);border-radius:999px;padding:8px 15px 8px 13px;text-decoration:none;box-shadow:0 2px 10px rgba(0,0,0,.22);backdrop-filter:blur(4px);transition:opacity .2s}.book-toc:hover{background:rgba(24,22,20,.95);color:#fff}@media print{.book-toc{display:none}}</style>
+</head>
+<body>
+<div class="ftbar"></div>
+<div class="wrap">
+
+<p class="kicker">劳动力市场分析 · 2026年10月</p>
+<h1>应用型本科教师岗位需求潮汐测算（2026–2040）</h1>
+<p class="deck">——缺的不是人，是&ldquo;便宜的合格博士&rdquo;：一份供需账</p>
+<p class="byline">数据来源：教育部统计公报、麦可思研究（胡咏梅/赵平、任增元预测）等 · 单位见各图</p>
+<div class="rule"></div>
+
+<div class="verdict">
+  <div class="tag">摘要判决 SUMMARY VERDICT</div>
+  <p class="serif">应用型本科/职业本科教师岗位在总量上确实还有一波真实需求潮，但<strong>2026–2030年见顶，2032–2033年拐点，2036–2038年净需求转负</strong>。真实缺口不是"教师数量"，而是"愿意去应用型高校、能承担实训与产教融合、且接受员额/合同制与下降中安家费的合格博士"。</p>
+  <div class="timeline-strip">
+    <div class="ts-a">红利窗口 · 至2030年</div>
+    <div class="ts-b">末班车 · 2031–2033</div>
+    <div class="ts-c">接盘区 · 2034年后</div>
+  </div>
+  <div class="ts-note"><span>2030年前上车</span><span>2032年后买缩水资产</span><span>2035年后上车基本是接盘</span></div>
+</div>
+
+<p class="toc">目录：<a href="#s1">一、需求侧：潮从哪来</a> · <a href="#s2">二、供给侧：竞争比的真实算法</a> · <a href="#s3">三、岗位结构</a> · <a href="#s4">四、前途判决与窗口期</a> · <a href="#s5">数据来源与审计附注</a></p>
+
+<h2 id="s1"><span class="num">一</span>需求侧：潮从哪来——四个分量的叠加</h2>
+
+<div class="chart" id="c1">
+  <h4>① 需求潮汐曲线：四个分量的叠加（2026–2040）</h4>
+  <div class="sub">应用型本科+职业本科板块，年招聘需求估算（万人/年），模型估算±30% · 悬停查看各年分量</div>
+  <div id="tidal"></div>
+  <div class="legend">
+    <span><span class="key" style="background:var(--retire)"></span>退休替换</span>
+    <span><span class="key" style="background:var(--expand)"></span>扩容净增</span>
+    <span><span class="key" style="background:var(--dual)"></span>双师置换</span>
+    <span><span class="key" style="background:var(--decline)"></span>生源负项（向下）</span>
+    <span><span class="key" style="background:#33302E"></span>合计</span>
+  </div>
+  <div class="src">背景色带：■ 红利（–2030） / ■ 末班车（2031–33） / ■ 接盘（2034–）。拐点2032–33，净需求转负约2036–38。</div>
+</div>
+
+<h3>1.1 退休潮：最大但最被误解的分量</h3>
+<p>全国普通高等学校专任教师已达222.36万人（普通本科143.18万、职业本科7.49万、高职70.35万），五年净增33.84万（<a href="https://www.163.com/dy/article/L1OEIF2H05218435_pdya11y.html">麦可思研究</a>）。这支队伍的年龄结构由两次事件决定：<strong>1962–1975年出生高峰</strong>，以及<strong>1999年扩招</strong>带来的大规模进人。1970–1975年出生者是扩招进人主力，2025–2040年间陆续到60岁退休；1962–1969年出生者2022–2029年集中退休。</p>
+<ul>
+  <li><strong>2025–2035年约60–68万专任教师退休，年均5.5–6.5万，峰值2027–2032年（约6–8万/年）</strong>；</li>
+  <li>应用型本科和高职是重灾区：<strong>退休释放中约60%以上（年均3.5–4.5万）落在应用型/职业类院校</strong>；</li>
+  <li>2033–2040年退休量缓慢回落到年均4–5万，退潮但不枯竭。</li>
+</ul>
+<blockquote>注意：退休释放的是<strong>岗位空缺</strong>，不等于净增需求。它保证的是"替换性招聘"的水位——未来十五年应用型招聘公告的主体。</blockquote>
+
+<h3>1.2 职业本科扩容：真实但体量有限的新增潮</h3>
+<p>职业本科是增长最陡的板块：2021年专任教师仅2.56万，2025年增至7.49万；院校从2025年87所增至2026年124所。按《本科层次职业学校设置标准》，<strong>每所新升格校需一次性补进200–400名专任教师</strong>。按每年新增30–40所、叠加存量校扩招：</p>
+<ul>
+  <li><strong>2026–2029年：每年新增需求约1.5–2.5万人</strong>（新校补配+评估冲刺）；</li>
+  <li>2030–2033年放缓至年均1–1.5万（政策目标约350所封顶，槽位渐满）；</li>
+  <li>2034年后基本归零，转入存量替换。</li>
+</ul>
+<p>任增元等人的预测显示，非研究型本科院校教师总需求将从2026年的127.85万增至2035年的176.07万（净增48.22万）；高职从99.09万增至134.71万——应用型板块十五年总盘子年均约8万净增。但这是<strong>模型需求</strong>，不是已获财政编制的招聘量，实际兑现率通常只有六到七成。</p>
+
+<h3>1.3 &ldquo;双师型50%&rdquo;补课：置换型需求，不是净增</h3>
+<p>政策要求职业院校"双师型"教师占专业课教师比例不低于50%。按职业本科7.49万+高职70.35万的盘子，保守估计有<strong>8–12万名"需转型或被置换"的纯理论型岗</strong>，以每年约0.8–1.2万的速度转化为"招聘一名双师博士、替代一名老讲师"的置换需求。它不出现在净增数里，却决定了招聘公告里"企业经历优先""双师证优先"的措辞。</p>
+
+<h3>1.4 生源下降：哪一年需求转负</h3>
+<p>高等教育学龄人口<strong>2032年达峰</strong>；胡咏梅等测算2030年18–22岁学龄人口约8938万、比2025年多1233万。达峰之后是出生人口下行的直接传导：高考生源2033年起加速收缩，2035–2040年累计缩水约25–30%。<strong>净需求拐点约2033–2035年显现，2036–2038年整体转负</strong>——届时"退休释放5万/年"只够抵消"院校收缩减员"，招聘水位回到纯替换。</p>
+
+<h3>1.5 叠加结果</h3>
+<table>
+  <tr><th>年段</th><th>退休替换</th><th>扩容净增</th><th>双师置换</th><th>生源负项</th><th>合计/趋势</th></tr>
+  <tr><td>2026–2027</td><td>4.5–5.5</td><td>2–2.5</td><td>1.0</td><td>0</td><td><strong>~8万/年，顶峰平台</strong></td></tr>
+  <tr><td>2028–2030</td><td>5.5–6.5</td><td>1.5–2</td><td>1.0</td><td>0</td><td><strong>~8–9万/年，全周期峰值</strong></td></tr>
+  <tr><td>2031–2033</td><td>5.5–6</td><td>1–1.5</td><td>1.0</td><td>−0.5起</td><td>~7万/年，<strong>拐点区（2032–33）</strong></td></tr>
+  <tr><td>2034–2036</td><td>4.5–5</td><td>0.5</td><td>0.8</td><td>−1.5</td><td>~5万/年，加速下行</td></tr>
+  <tr><td>2037–2040</td><td>4–4.5</td><td>~0</td><td>0.5</td><td>−2.5</td><td><strong>~3万/年，净需求趋零转负</strong></td></tr>
+</table>
+<p>全国口径与之呼应：胡咏梅、赵平预测"十五五"（2026–2030）全国需补充专任教师188.2万、其中博士61.9万（年均20.6万博士）；"十六五"（2031–2035）需177.9万、博士62.3万——<strong>补充需求峰在十五五，十六五回落5.5%，2035年后进入更陡的下行</strong>。</p>
+<p><strong>结论：需求顶峰2028–2030年，拐点2032–2033年（学龄达峰年），净需求转负约2036–2038年。</strong></p>
+
+<h2 id="s2"><span class="num">二</span>供给侧：人从哪来——竞争比的真实算法</h2>
+
+<h3>2.1 供给总量</h3>
+<ul>
+  <li><strong>本土博士</strong>：年毕业约9.5万，招生超15万/年，2030年前后爬升至约13万、2035年约15万；</li>
+  <li><strong>海归博士</strong>：约2.5–3.5万/年，且相当比例瞄准教职；</li>
+  <li><strong>存量积压</strong>：博后出站、往届未上岸、企业转求职者，约10–15万人的流动池。</li>
+</ul>
+<p>到2030年，<strong>年供给约13万本土毕业+3万海归+存量释放，合计16–20万博士求职者/年</strong>。</p>
+
+<div class="chart" id="c2">
+  <h4>② 供需竞争比：三个口径（2030年前后）</h4>
+  <div class="sub">条长=需求，圆点=偏好加权后真实流向该板块的供给（万人/年）；右侧标注竞争比</div>
+  <div id="ratio"></div>
+  <div class="src">口径一（全国岗位vs博士供给）：20.6万岗位 vs 12–16万供给，0.7–0.8个博士追1个岗位——"缺人"宣讲的依据。口径二（偏好加权）：愿流向应用型的合格博士仅6–8万/年 vs 需求7–9万，紧平衡。口径三（分学科）：工学师资年均新增需求17.11万居首且被企业争夺，真缺的是工科双师博士；文学已在负增长（15.85万→15.81万），文史哲是纯买方市场。</div>
+</div>
+
+<h3>2.2 2030/2035推演</h3>
+<p>供给升到16–20万/年且偏好随学术市场恶化进一步下沉，需求却从8万降到5万再到3万——<strong>2030年应用型竞争比约2:1（加权后），2035年约4:1</strong>，且逐年向"普通博士也能进"滑落。今天985博后进不去的应用型岗位，2033年海归博士会带着三篇论文来竞争。</p>
+
+<h3>2.3 批量招聘公告的真相</h3>
+<div class="chart" id="c3">
+  <h4>③ 一次"招100名博士"公告的拆解（part-to-whole）</h4>
+  <div class="sub">以山东华宇工学院2026年博士招聘100人为代表的批量公告，成分拆解（占比中值）</div>
+  <div id="donut"></div>
+  <div class="src">① 补退休缺口50–60%：替换性进人，编制/员额有真实预算；② 补评估指标约30%：本科合格评估/职业本科设置标准的"博士占比""生师比"硬指标驱动——先按员额/人事代理招入，评估过后预算收紧时最先冻结续聘；③ 真扩张≤15%：新专业、实训中心、产业学院净增岗。</div>
+</div>
+<p>所以"应用型大学缺人"的准确表述是：<strong>缺的是能通过评估指标、愿意接受本地薪资和实训工作量、且不把学校当跳板的博士——即"便宜的合格博士"。数量缺口是真的，但它是价格性缺口，不是数量性缺口：只要安家费再降10万、编制再改成合同制，缺口立刻消失。</strong></p>
+
+<h2 id="s3"><span class="num">三</span>岗位结构：什么在消失，什么在增加</h2>
+<h3>3.1 消失中的岗位</h3>
+<ul>
+  <li><strong>纯理论课教师</strong>（文史哲、公共数学/大学英语等）：退休不补、合同不续、AI压缩课时，十年内存量收缩30%以上；</li>
+  <li>无行业经历的"从校门到校门"博士，适配度持续贬值；</li>
+  <li>低科研产出的纯教学岗，被合并、转岗为教学辅助。</li>
+</ul>
+<h3>3.2 增加中的岗位</h3>
+<ul>
+  <li><strong>实训/实验教师、产业学院项目导师</strong>：双高二期、市域产教联合体批量立项；</li>
+  <li><strong>工科应用学科教师</strong>：工学新增需求全学科第一；</li>
+  <li><strong>"博士+行业履历"复合岗</strong>："有企业两年以上经历者优先"从加分项变成门槛。</li>
+</ul>
+<h3>3.3 用工形态与待遇演变</h3>
+<ul>
+  <li><strong>编制占比持续下降</strong>：新进教师中传统事业编已不足四成，员额制/备案制成主流，合同制在东部快速铺开——多校已官宣"有编制也要非升即走"；</li>
+  <li><strong>安家费正在消失</strong>（三联生活周刊"消失的几十万高校安家费"）：2026–2030年头部应用型还能维持30–60万名义安家费（分5–8年发放、考核未达标追回），2030年后名义值停滞、兑现率下降，<strong>2035年后中西部将普遍"零安家费+合同制"</strong>；</li>
+  <li>总趋势：名义工资缓涨、绩效权重加大、课时与横向项目压力上升——总包确定性下降、波动性上升。</li>
+</ul>
+
+<h2 id="s4"><span class="num">四</span>前途判决：2030年入职长三角应用型本科的那位博士</h2>
+<p>设一位博士2030年入职长三角某应用型本科（大概率员额制或"准聘-长聘"改造版）：</p>
+<ul>
+  <li><strong>2030–2035（30–35岁）</strong>：赶上退休替换高峰的尾巴，课时饱满、非升即走考核（6年两轮）压顶；同期红牌专业停招，基础课同事先被分流；</li>
+  <li><strong>2035–2040（35–40岁）</strong>：学龄下行传导到位，招生缩水、专业结构调整加速——新进者处于<strong>"最后一批、考核最严、身份最弱"</strong>的位置：长聘通过率取决于学校财政，而学费+地方补贴+产教融合收入三条线2035年后同时承压；</li>
+  <li><strong>2040年（40岁）</strong>：不至失业，但大概率是"长聘=长期合同"而非铁饭碗。判决：<strong>稳定与内卷之间，偏向"制度化的内卷"；合同工化是基准情形。</strong></li>
+</ul>
+
+<div class="chart" id="c4">
+  <h4>④ 窗口期判断：三段色带</h4>
+  <div class="sub">同一潮汐曲线的时间轴标注——上车时点决定买到的是红利还是负债</div>
+  <div id="window"></div>
+  <div class="src">2026–2030上车=红利：赶上需求顶峰，编制/员额尚可谈，安家费还有名义规模。2031–2033上车=末班车：岗位仍在但议价权已转移，安家费缩水、考核前置，挑校能力归零。2034年后上车=接盘：用最高竞争比、最弱身份、最不确定的待遇，对冲2036年后净需求转负的市场。</div>
+</div>
+
+<p><strong>最终结论：应用型本科教师是"最后一班红利车"，不是"未来20年还能干的职业"。它还有一个约4–5年的真窗口（至2030年），窗口内上车且能在2035年前拿到长聘/员额转正的人，可以安稳干到退休；2032年后才上车者，本质是用博士学历置换一份边际递减的合同工。</strong></p>
+
+<h2 id="s5">数据来源与审计附注</h2>
+<ul>
+  <li><a href="https://www.163.com/dy/article/L1OEIF2H05218435_pdya11y.html">教育部《2025年全国教育事业发展统计公报》数据/麦可思研究：高校专任教师五年增长近34万</a></li>
+  <li><a href="https://www.163.com/dy/article/L9SFEMVI05218435.html">麦可思研究："十六五"时期需补充177.9万高校专任教师（胡咏梅/赵平、任增元预测）</a></li>
+  <li><a href="https://www.eol.cn:10443/news/yaowen/202506/t20250611_2674061.shtml">教育部：2024年全国教育事业发展统计公报（研究生招生135.68万）</a></li>
+  <li><a href="https://www.sqyx.edu.cn/__local/E/88/96/B2D0466D4CF4132CD65CCF0A7E_3F7E81BA_27926.pdf">本科层次职业学校设置标准（试行）</a></li>
+  <li><a href="http://beta.lifeweek.com.cn/h5/article/detail.do?artId=258119">三联生活周刊：消失的几十万高校安家费</a></li>
+  <li><a href="http://m.zgsydw.com/shandong/20260130/1486292_1.html">山东华宇工学院2026年博士人才招聘100人公告（批量招聘样本）</a></li>
+  <li><a href="https://zhijiao.eol.cn/detail/2025/10/15/1760510531_26553.html">职教"双师型"教师队伍建设相关报道</a></li>
+</ul>
+<p><em>注：退休分量、双师置换分量、竞争比加权为作者基于公开年龄结构数据的模型估算；胡咏梅/任增元的需求预测为模型值，非财政已落实招聘量，实际兑现率按六至七成折算。所有"万人/年"数字应视为±30%的量级判断。</em></p>
+<p><em>审计附注（核验）：硬数据为专任教师222.36万及构成、职本教师2.56万→7.49万、职本院校87→124所、博士年毕业约9.5万与招生15万+、学龄人口2032达峰。模型估算（量级可信、精度有限）：退休分量、双师置换8–12万、竞争比加权。与宏观判决书交叉验证一致：需求顶点2028–2030 ↔ 宏观判"岗位数量顶点2026–2030"；拐点2032–33 ↔ 学龄达峰2032；两份报告独立测算得到同构时间线，互证成立。</em></p>
+
+<div class="foot">FT数据新闻风格 · 单文件离线HTML · 原生SVG图表 · 数据忠实《报告2-微观：应用型教师需求潮汐测算2026-2040》</div>
+</div>
+<div id="tip"></div>
+
+<script>
+(function(){
+"use strict";
+var YEARS=[]; for(var y=2026;y<=2040;y++)YEARS.push(y);
+// 年度分量估算（万人/年），由原报告1.5节年段表中值线性内插；±30%量级
+var RETIRE =[5.0,5.4,5.7,6.0,6.2,5.9,5.7,5.5,4.8,4.6,4.4,4.2,4.1,4.0,4.0];
+var EXPAND =[2.2,2.4,2.0,1.7,1.5,1.3,1.1,1.0,0.5,0.4,0.2,0.0,0.0,0.0,0.0];
+var DUAL   =[1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.9,0.8,0.6,0.5,0.5,0.5,0.5];
+var DECLINE=[0.0,0.0,0.0,0.0,0.0,-0.2,-0.4,-0.6,-1.2,-1.5,-1.8,-2.1,-2.4,-2.5,-2.5];
+var TOTAL=YEARS.map(function(_,i){return RETIRE[i]+EXPAND[i]+DUAL[i]+DECLINE[i];});
+var C={retire:"#0D7680",expand:"#0F5499",dual:"#EE8B31",decline:"#990F3D",ink:"#33302E",soft:"#66605B",rule:"#CEC6BA",winA:"#0D7680",winB:"#EE8B31",winC:"#990F3D"};
+function el(n,a){var e=document.createElementNS("http://www.w3.org/2000/svg",n);for(var k in a)e.setAttribute(k,a[k]);return e;}
+var tip=document.getElementById("tip");
+function showTip(evt,html){tip.innerHTML=html;tip.style.display="block";moveTip(evt);}
+function moveTip(evt){var x=evt.clientX+14,y=evt.clientY+12;var w=tip.offsetWidth,h=tip.offsetHeight;if(x+w>window.innerWidth-8)x=evt.clientX-w-14;if(y+h>window.innerHeight-8)y=evt.clientY-h-12;tip.style.left=x+"px";tip.style.top=y+"px";}
+function hideTip(){tip.style.display="none";}
+
+/* ---------- shared tidal renderer ---------- */
+// mode "area": stacked area w/ negative layer; mode "window": window-band version
+function renderTidal(containerId, opts){
+  var W=opts.w||900,H=opts.h||380;
+  var mL=46,mR=16,mT=26,mB=44;
+  var pw=W-mL-mR,ph=H-mT-mB;
+  var ymax=9.6,ymin=-3.2;
+  function X(i){return mL+pw*i/(YEARS.length-1);}
+  function Y(v){return mT+ph*(ymax-v)/(ymax-ymin);}
+  var y0=Y(0);
+  var svg=el("svg",{viewBox:"0 0 "+W+" "+H,width:"100%",style:"display:block"});
+  // window bands
+  var bands=[[0,4,"#0D7680",.10],[5,7,"#EE8B31",.12],[8,14,"#990F3D",.10]];
+  if(!opts.hideBands){bands.forEach(function(b){
+    var x1=X(b[0]),x2=X(b[1]);
+    svg.appendChild(el("rect",{x:x1,y:mT,width:x2-x1,height:ph,fill:b[2],"fill-opacity":b[3]}));
+    var lbl=el("text",{x:(x1+x2)/2,y:mT-8,"text-anchor":"middle","font-size":"12","font-weight":"700",fill:b[2]});
+    lbl.textContent=opts.bandLabels?opts.bandLabels[bands.indexOf(b)]:(["红利窗口","末班车","接盘区"][bands.indexOf(b)]);
+    svg.appendChild(lbl);
+  });}
+  // gridlines + y labels
+  for(var v=0;v<=9;v+=3){var yy=Y(v);
+    svg.appendChild(el("line",{x1:mL,y1:yy,x2:W-mR,y2:yy,stroke:v===0?C.ink:C.rule,"stroke-width":v===0?1:1}));
+    var t=el("text",{x:mL-6,y:yy+4,"text-anchor":"end","font-size":"11",fill:C.soft});t.textContent=v;svg.appendChild(t);}
+  var yu=el("text",{x:mL-6,y:mT-6,"text-anchor":"end","font-size":"10.5",fill:C.soft});yu.textContent="万人/年";svg.appendChild(yu);
+  // stacked positive layers: retire (bottom), expand, dual
+  function layer(arr,base){
+    var top=[],bot=[];
+    for(var i=0;i<YEARS.length;i++){bot.push(base[i]);top.push(base[i]+arr[i]);}
+    var d="M"+X(0)+","+Y(bot[0]);
+    for(var i=0;i<YEARS.length;i++)d+=" L"+X(i)+","+Y(top[i]);
+    for(var i=YEARS.length-1;i>=0;i--)d+=" L"+X(i)+","+Y(bot[i]);
+    return d+" Z";
+  }
+  var base1=YEARS.map(function(){return 0;});
+  var base2=YEARS.map(function(_,i){return RETIRE[i];});
+  var base3=YEARS.map(function(_,i){return RETIRE[i]+EXPAND[i];});
+  svg.appendChild(el("path",{d:layer(RETIRE,base1),fill:C.retire,"fill-opacity":".92"}));
+  svg.appendChild(el("path",{d:layer(EXPAND,base2),fill:C.expand,"fill-opacity":".92"}));
+  svg.appendChild(el("path",{d:layer(DUAL,base3),fill:C.dual,"fill-opacity":".92"}));
+  // negative layer (decline) drawn downward from zero
+  (function(){
+    var d="M"+X(0)+","+y0;
+    for(var i=0;i<YEARS.length;i++)d+=" L"+X(i)+","+Y(DECLINE[i]);
+    for(var i=YEARS.length-1;i>=0;i--)d+=" L"+X(i)+","+y0;
+    svg.appendChild(el("path",{d:d+" Z",fill:C.decline,"fill-opacity":".92"}));
+  })();
+  // total line (net)
+  var dl="";for(var i=0;i<YEARS.length;i++)dl+=(i?" L":"M")+X(i)+","+Y(TOTAL[i]);
+  svg.appendChild(el("path",{d:dl,fill:"none",stroke:C.ink,"stroke-width":"2.5"}));
+  // annotations
+  function note(x,txt,anchor){
+    var i0=Math.floor(x),i1=Math.min(i0+1,TOTAL.length-1),v=TOTAL[i0]+(TOTAL[i1]-TOTAL[i0])*(x-i0);
+    var t=el("text",{x:X(x),y:Y(v)-12,"text-anchor":anchor||"middle","font-size":"12","font-weight":"700",fill:C.ink});
+    t.textContent=txt;svg.appendChild(t);}
+  note(4,"峰值 ~8–9万/年","middle");
+  note(6.5,"拐点 2032–33","middle");
+  note(13,"净需求趋零转负","middle");
+  // x labels
+  YEARS.forEach(function(yr,i){if(i%2===0||yr===2040){var t=el("text",{x:X(i),y:H-mB+18,"text-anchor":"middle","font-size":"11",fill:C.soft});t.textContent=yr;svg.appendChild(t);}});
+  // interaction: transparent columns
+  var gi=el("g",{});
+  YEARS.forEach(function(yr,i){
+    var r=el("rect",{x:X(i)-pw/(YEARS.length-1)/2,y:mT,width:pw/(YEARS.length-1),height:ph,fill:"transparent"});
+    var html="<b>"+yr+"年</b><br>退休替换 "+RETIRE[i].toFixed(1)+"<br>扩容净增 "+EXPAND[i].toFixed(1)+"<br>双师置换 "+DUAL[i].toFixed(1)+"<br><span class='neg'>生源负项 "+DECLINE[i].toFixed(1)+"</span><br>合计 <b>"+TOTAL[i].toFixed(1)+" 万人/年</b>";
+    r.addEventListener("mousemove",function(e){showTip(e,html);if(hl)hl.setAttribute("x",X(i)-pw/(YEARS.length-1)/2);});
+    r.addEventListener("mouseleave",hideTip);
+    gi.appendChild(r);
+  });
+  var hl=el("rect",{x:-99,y:mT,width:pw/(YEARS.length-1),height:ph,fill:"#33302E","fill-opacity":".06","pointer-events":"none"});
+  svg.appendChild(hl);svg.appendChild(gi);
+  document.getElementById(containerId).appendChild(svg);
+}
+renderTidal("tidal",{});
+renderTidal("window",{h:330});
+
+/* ---------- chart 2: competition ratio ---------- */
+(function(){
+  var W=900,H=300,mL=250,mR=120,mT=24,mB=58,pw=W-mL-mR,ph=H-mT-mB;
+  var xmax=22;
+  function X(v){return mL+pw*v/xmax;}
+  var svg=el("svg",{viewBox:"0 0 "+W+" "+H,width:"100%",style:"display:block"});
+  for(var v=0;v<=20;v+=5){svg.appendChild(el("line",{x1:X(v),y1:mT,x2:X(v),y2:H-mB,stroke:v===0?C.ink:C.rule}));
+    var t=el("text",{x:X(v),y:H-mB+16,"text-anchor":"middle","font-size":"11",fill:C.soft});t.textContent=v;svg.appendChild(t);}
+  var rows=[
+    {label:"口径一 全国岗位 vs 博士供给",need:20.6,eff:14,color:C.expand,ratio:"0.7–0.8 博士/岗 · 表面供不应求"},
+    {label:"口径二 偏好加权：应用型板块",need:8,eff:7,color:C.retire,ratio:"≈1:1（紧平衡）"},
+    {label:"口径三 分学科：工学双师博士",need:17.1,eff:9,color:C.dual,ratio:"结构性短缺（被企业争夺）"}
+  ];
+  var rowH=ph/rows.length;
+  rows.forEach(function(r,i){
+    var y=mT+rowH*i+rowH/2;
+    var lab=el("text",{x:mL-10,y:y-6,"text-anchor":"end","font-size":"12.5","font-weight":"700",fill:C.ink});lab.textContent=r.label;svg.appendChild(lab);
+    var sub=el("text",{x:mL-10,y:y+10,"text-anchor":"end","font-size":"10.5",fill:C.soft});sub.textContent=r.ratio.split("·")[0].trim();svg.appendChild(sub);
+    // need bar
+    svg.appendChild(el("rect",{x:mL,y:y-14,width:X(r.need)-mL,height:12,fill:r.color,"fill-opacity":".28"}));
+    var nt=el("text",{x:X(r.need)+6,y:y-4,"font-size":"11",fill:C.soft});nt.textContent="需求 "+r.need+"万";svg.appendChild(nt);
+    // effective supply dot
+    svg.appendChild(el("line",{x1:X(r.eff),y1:y-2,x2:X(r.eff),y2:y+16,stroke:r.color,"stroke-width":2}));
+    svg.appendChild(el("circle",{cx:X(r.eff),cy:y+16,r:6,fill:r.color}));
+    var et=el("text",{x:X(r.eff)+10,y:y+34,"font-size":"11","font-weight":"700",fill:r.color});et.textContent="加权供给 ~"+r.eff+"万";svg.appendChild(et);
+  });
+  var xt=el("text",{x:mL,y:H-mB+34,"font-size":"10.5",fill:C.soft});xt.textContent="万人/年（2030年前后，十五五年均值口径）";svg.appendChild(xt);
+  document.getElementById("ratio").appendChild(svg);
+})();
+
+/* ---------- chart 3: part-to-whole ---------- */
+(function(){
+  var W=900,H=230;
+  var svg=el("svg",{viewBox:"0 0 "+W+" "+H,width:"100%",style:"display:block"});
+  var cx=125,cy=118,R=80,r=46;
+  var segs=[{v:55,color:C.retire,lab:"补退休缺口 50–60%"},{v:30,color:C.dual,lab:"补评估指标 ~30%"},{v:15,color:C.expand,lab:"真扩张 ≤15%"}];
+  var tot=100,a0=-Math.PI/2;
+  segs.forEach(function(s){
+    var a1=a0-Math.PI*2*s.v/tot;
+    var large=(a1-a0)>Math.PI?1:0;
+    var x0=cx+R*Math.cos(a0),y0=cy+R*Math.sin(a0),x1=cx+R*Math.cos(a1),y1=cy+R*Math.sin(a1);
+    var xi=cx+r*Math.cos(a1),yi=cy+r*Math.sin(a1),xi0=cx+r*Math.cos(a0),yi0=cy+r*Math.sin(a0);
+    var d="M"+x0+","+y0+" A"+R+","+R+" 0 "+large+" 1 "+x1+","+y1+" L"+xi+","+yi+" A"+r+","+r+" 0 "+large+" 0 "+xi0+","+yi0+" Z";
+    var p=el("path",{d:d,fill:s.color,stroke:"#fff","stroke-width":"2"});
+    var pct=el("text",{x:cx+(R+14)*Math.cos((a0+a1)/2),y:cy+(R+14)*Math.sin((a0+a1)/2)+5,"text-anchor":"middle","font-size":"14","font-weight":"700",fill:s.color});
+    pct.textContent=s.v+"%";svg.appendChild(pct);
+    p.addEventListener("mousemove",function(e){showTip(e,"<b>"+s.lab+"</b><br>"+({0:"替换性进人，编制/员额有真实预算",1:"评估硬指标驱动；评估过后预算收紧时最先冻结续聘",2:"新专业、实训中心、产业学院净增岗"}[segs.indexOf(s)]));});
+    p.addEventListener("mouseleave",hideTip);
+    svg.appendChild(p);a0=a1;
+  });
+  var t=el("text",{x:cx,y:cy-4,"text-anchor":"middle","font-size":"13","font-weight":"700",fill:C.ink});t.textContent="招100名博士";svg.appendChild(t);
+  var t2=el("text",{x:cx,y:cy+14,"text-anchor":"middle","font-size":"11",fill:C.soft});t2.textContent="成分拆解";svg.appendChild(t2);
+  // stacked bar version
+  var bx=290,bw=W-bx-30,by=70,bh=46;
+  var acc=0;
+  segs.forEach(function(s){
+    var w=bw*s.v/100;
+    svg.appendChild(el("rect",{x:bx+acc,y:by,width:w,height:bh,fill:s.color}));
+    var pt=el("text",{x:bx+acc+w/2,y:by+bh/2-6,"text-anchor":"middle","font-size":"13","font-weight":"700",fill:"#fff"});pt.textContent=s.v+"%";svg.appendChild(pt);
+    var lt=el("text",{x:bx+acc+w/2,y:by+bh+18,"text-anchor":"middle","font-size":"11",fill:C.ink});lt.textContent=s.lab.split(" ")[0];svg.appendChild(lt);
+    var d=el("text",{x:bx+acc+w/2,y:by+bh+34,"text-anchor":"middle","font-size":"10",fill:C.soft});d.textContent=s.lab.split(" ").slice(1).join(" ");svg.appendChild(d);
+    acc+=w;
+  });
+  var note=el("text",{x:bx,y:by-12,"font-size":"11.5","font-weight":"700",fill:C.soft});note.textContent="点状注释：评估指标岗位——先招进来、后冻结续聘——价格性缺口而非数量性缺口";svg.appendChild(note);
+  document.getElementById("donut").appendChild(svg);
+})();
+})();
+</script>
+<a class="book-toc" href="./index.html" aria-label="返回目录">← 目录</a>
+</body>
+</html>

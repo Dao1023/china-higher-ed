@@ -1,0 +1,1384 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>中国 beta：增量在哪里｜三份五年规划对照 · 指标仪表盘</title>
+<meta name="description" content="十三五、十四五、十五五三份五年规划纲要的结构、词频与二十项指标对照，按约束性指标寻找增量。">
+<style>
+:root{
+  --paper:#F4F1EA;
+  --paper-2:#EDE8DB;
+  --paper-3:#E6E0D2;
+  --ink:#1B1A17;
+  --ink-2:#49453C;
+  --muted:#7B7568;
+  --rule:rgba(27,26,23,.30);
+  --rule-2:rgba(27,26,23,.14);
+  --rule-3:rgba(27,26,23,.07);
+  --gold:#A98A4B;
+  --green:#2F6B4B;
+  --red:#B03A2E;
+  --gray:#8A8578;
+  --serif:"Songti SC","Source Han Serif SC","Noto Serif CJK SC","STSong","SimSun",Georgia,"Times New Roman",serif;
+  --sans:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Segoe UI",system-ui,-apple-system,sans-serif;
+  --mono:"Cascadia Mono","SFMono-Regular","SF Mono",Consolas,"Liberation Mono",Menlo,monospace;
+  --maxw:1240px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:16px;
+  line-height:1.7;
+  font-variant-numeric:tabular-nums;
+  font-feature-settings:"tnum" 1;
+  overflow-wrap:break-word;
+  -webkit-font-smoothing:antialiased;
+}
+::selection{background:rgba(169,138,75,.28)}
+a{color:var(--ink);text-decoration:none}
+a:focus-visible,button:focus-visible,[tabindex]:focus-visible{
+  outline:2px solid var(--ink);
+  outline-offset:3px;
+}
+.skip{
+  position:absolute;left:-9999px;top:0;z-index:99;
+  background:var(--ink);color:var(--paper);
+  padding:10px 16px;font-size:13px;
+}
+.skip:focus{left:12px;top:12px}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.n{font-family:var(--mono);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.miss{color:var(--gray);border-bottom:1px dotted var(--gray);white-space:nowrap}
+
+/* ---------- masthead ---------- */
+.masthead{border-bottom:1px solid var(--ink);background:var(--paper)}
+.masthead-inner{
+  max-width:var(--maxw);margin:0 auto;padding:9px 40px;
+  display:flex;align-items:baseline;justify-content:space-between;gap:10px 28px;flex-wrap:wrap;
+  font-family:var(--mono);font-size:10px;letter-spacing:.13em;color:var(--muted);
+  text-transform:uppercase;
+}
+.masthead-inner b{color:var(--ink);font-weight:600;letter-spacing:.16em}
+.masthead-inner .mh-r{display:flex;gap:10px 22px;flex-wrap:wrap}
+
+/* ---------- shell ---------- */
+.shell{
+  max-width:var(--maxw);margin:0 auto;padding:0 40px;
+  display:grid;grid-template-columns:168px minmax(0,1fr);gap:56px;align-items:start;
+}
+.toc{position:sticky;top:0;align-self:start;padding:48px 0 20px;z-index:5}
+.toc-label{
+  margin:0 0 10px;font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;
+  color:var(--muted);text-transform:uppercase;
+}
+.toc ol{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+.toc li{border-bottom:1px solid var(--rule-2)}
+.toc a{
+  position:relative;display:flex;gap:9px;align-items:baseline;
+  padding:8px 2px;font-size:12.5px;color:var(--ink-2);line-height:1.4;
+}
+.toc a .no{font-family:var(--mono);font-size:9.5px;color:var(--muted);letter-spacing:.06em;min-width:16px}
+.toc a:hover{color:var(--ink);background:rgba(27,26,23,.035)}
+.toc a[aria-current="true"]{color:var(--ink);font-weight:600}
+.toc a[aria-current="true"]::before{
+  content:"";position:absolute;left:-10px;top:50%;transform:translateY(-50%);
+  width:3px;height:13px;background:var(--gold);
+}
+.toc a[aria-current="true"] .no{color:var(--ink)}
+.toc-foot{
+  margin:14px 0 0;font-family:var(--mono);font-size:9px;line-height:1.9;
+  letter-spacing:.06em;color:var(--muted);
+}
+
+main{min-width:0}
+
+/* ---------- hero ---------- */
+.hero{padding:56px 0 48px}
+.hero-kicker{
+  margin:0;font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;
+  color:var(--muted);text-transform:uppercase;
+}
+.hero-kicker span{color:var(--ink)}
+h1{
+  font-family:var(--serif);font-weight:600;
+  font-size:clamp(38px,5vw,66px);line-height:1.12;letter-spacing:.01em;
+  margin:16px 0 22px;
+}
+h1 .lat{font-style:italic;letter-spacing:.02em}
+.nw{white-space:nowrap}
+.br-m{display:none}
+.only-m{display:none}
+.sm{display:none}
+.lede{
+  font-family:var(--serif);font-size:clamp(19px,2.1vw,26px);line-height:1.55;
+  margin:0;max-width:34em;padding-bottom:16px;border-bottom:1px solid var(--gold);
+}
+.lede b{font-weight:600}
+.hero-sub{font-size:14px;line-height:1.8;color:var(--ink-2);max-width:50em;margin:18px 0 0}
+.hero-sub em{font-style:normal;color:var(--ink)}
+
+.figures{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);
+  margin-top:38px;
+}
+.fig{padding:22px 20px 18px;border-right:1px solid var(--rule-2);min-width:0}
+.fig:last-child{border-right:none}
+.fig .v{
+  font-family:var(--mono);font-size:clamp(32px,3.4vw,46px);font-weight:500;
+  line-height:1;letter-spacing:-.03em;
+}
+.fig .u{font-family:var(--sans);font-size:11.5px;color:var(--muted);margin-left:6px;letter-spacing:.04em}
+.fig .k{font-size:12.5px;line-height:1.65;color:var(--ink-2);margin-top:11px}
+.fig .s{font-family:var(--mono);font-size:9.5px;color:var(--muted);margin-top:6px;letter-spacing:.04em;line-height:1.6}
+.fig .s strong{color:var(--gold);font-weight:600}
+
+.tickrow{display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap;margin-top:16px}
+.ticks{display:flex;gap:4px;flex-wrap:wrap;max-width:100%}
+.tick{width:18px;height:9px;border:1px solid var(--rule);background:transparent}
+.tick.c{background:var(--gold);border-color:var(--gold)}
+.tick-note{font-family:var(--mono);font-size:9.5px;letter-spacing:.05em;color:var(--muted)}
+
+.hero-meta{
+  display:flex;align-items:flex-end;justify-content:space-between;gap:18px 30px;flex-wrap:wrap;
+  margin-top:24px;
+}
+.hero-meta p{margin:0;font-family:var(--mono);font-size:10px;line-height:1.9;letter-spacing:.05em;color:var(--muted)}
+.hero-meta strong{color:var(--ink);font-weight:500}
+.stamp{
+  flex:0 0 auto;border:1.5px solid rgba(176,58,46,.6);color:var(--red);
+  font-family:var(--serif);font-size:10.5px;letter-spacing:.28em;line-height:1.5;
+  padding:5px 6px 5px 8px;transform:rotate(-3.5deg);text-align:center;
+}
+
+/* ---------- section head ---------- */
+.screen{padding:64px 0 58px;border-top:1px solid var(--rule);scroll-margin-top:20px}
+.sec-head{
+  display:grid;grid-template-columns:46px minmax(0,1fr) 176px;gap:18px;align-items:start;
+  padding-bottom:16px;border-bottom:1px solid var(--ink);margin-bottom:32px;
+}
+.sec-no{
+  font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:.08em;padding-top:7px;
+}
+.sec-no::before{content:"";display:block;width:20px;height:2px;background:var(--ink);margin-bottom:9px}
+.kicker{
+  margin:0;font-family:var(--mono);font-size:9.5px;letter-spacing:.18em;
+  color:var(--muted);text-transform:uppercase;
+}
+h2{
+  font-family:var(--serif);font-weight:600;font-size:clamp(24px,2.6vw,33px);
+  line-height:1.28;margin:7px 0 0;letter-spacing:.01em;
+}
+.sec-note{
+  margin:0;font-family:var(--mono);font-size:9.5px;line-height:1.9;letter-spacing:.05em;
+  color:var(--muted);text-align:right;padding-top:6px;
+}
+.lead{font-size:14.5px;line-height:1.85;color:var(--ink-2);margin:0 0 26px;max-width:62em}
+.lead b{color:var(--ink);font-weight:600}
+
+/* ---------- verdicts ---------- */
+.verdicts{border-top:1px solid var(--ink);counter-reset:v}
+.verdicts .v{
+  display:grid;grid-template-columns:48px minmax(0,1fr) 92px;gap:20px;
+  padding:24px 0;border-bottom:1px solid var(--rule-2);
+}
+.v-no{font-family:var(--mono);font-size:11.5px;color:var(--muted);padding-top:5px;letter-spacing:.04em}
+.v h3{
+  font-family:var(--serif);font-size:clamp(18px,1.9vw,21px);font-weight:600;line-height:1.5;
+  margin:0 0 9px;
+}
+.v p{margin:0;font-size:14px;line-height:1.8;color:var(--ink-2);max-width:56em}
+.v p + p{margin-top:6px}
+.v-tag{
+  font-family:var(--mono);font-size:9.5px;line-height:1.9;letter-spacing:.06em;
+  color:var(--muted);text-align:right;padding-top:6px;
+}
+.v-tag b{display:block;color:var(--ink);font-weight:500}
+
+/* ---------- generic table ---------- */
+.table-wrap{
+  width:100%;overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;
+  border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);
+}
+.table-wrap:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+table{border-collapse:collapse;width:100%;font-size:13.5px;line-height:1.55}
+.tcap{
+  font-size:11.5px;line-height:1.7;color:var(--muted);
+  margin:0 0 10px;font-family:var(--sans);
+}
+th{
+  text-align:left;font-family:var(--mono);font-size:9.5px;font-weight:500;
+  letter-spacing:.12em;text-transform:uppercase;color:var(--muted);
+  padding:9px 12px;border-bottom:1px solid var(--rule);white-space:nowrap;vertical-align:bottom;
+}
+th.r,td.r{text-align:right}
+td{padding:11px 12px;border-bottom:1px solid var(--rule-2);vertical-align:top}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover td{background:rgba(27,26,23,.022)}
+td .t{display:block;font-family:var(--mono);font-size:14.5px;color:var(--ink);white-space:nowrap}
+td .a{display:block;font-family:var(--mono);font-size:10.5px;color:var(--muted);margin-top:2px;white-space:nowrap}
+td .a .miss{font-size:10.5px}
+
+/* ---------- frequency matrix ---------- */
+.freq-legend{
+  display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;
+  font-family:var(--mono);font-size:9.5px;letter-spacing:.05em;color:var(--muted);
+  margin:0 0 14px;
+}
+.freq-legend span{display:inline-flex;align-items:center;gap:7px}
+.sw{width:14px;height:9px;display:inline-block;border:1px solid var(--rule)}
+.sw-dark{background:var(--ink);border-color:var(--ink)}
+.sw-red{background:rgba(176,58,46,.1);border-color:rgba(176,58,46,.45)}
+.matrix{min-width:820px;table-layout:fixed}
+.matrix .w{font-family:var(--serif);font-size:16px;font-weight:600;white-space:nowrap}
+.matrix .w small{display:block;font-family:var(--sans);font-size:9.5px;color:var(--muted);font-weight:400;margin-top:1px;letter-spacing:.02em}
+.matrix th.c,.matrix td.c{text-align:center}
+.matrix td.c{width:132px;padding:10px 8px}
+.matrix td.read{font-size:12px;color:var(--ink-2);line-height:1.65;min-width:190px}
+.freq{display:inline-flex;align-items:center;gap:9px}
+.cnt{font-family:var(--mono);font-size:23px;line-height:1;font-weight:500;min-width:20px;text-align:right}
+.dots{display:inline-flex;gap:3px}
+.dot{width:5px;height:15px;border:1px solid var(--rule);background:transparent}
+.dot.on{background:var(--ink);border-color:var(--ink)}
+.hot{background:var(--ink)!important}
+.hot .cnt{color:var(--paper)}
+.hot .dot{border-color:rgba(244,241,234,.35)}
+.hot .dot.on{background:var(--paper);border-color:var(--paper)}
+.hot .d{color:rgba(244,241,234,.78)}
+.zero-out{background:rgba(176,58,46,.055)!important}
+.zero-out .cnt{color:var(--red)}
+.zero-out .d{color:var(--red)}
+.zero-out .x{font-family:var(--sans);color:var(--red);font-size:12px;margin-right:2px}
+.d{font-family:var(--mono);font-size:9px;letter-spacing:0;color:var(--muted);margin-left:2px;white-space:nowrap}
+.matrix .d{display:block;margin:3px 0 0;text-align:center}
+.dim .cnt{color:var(--muted);font-size:19px}
+
+/* ---------- indicator table ---------- */
+.ind{min-width:880px}
+.ind .no{width:34px;font-family:var(--mono);font-size:10.5px;color:var(--muted);text-align:right;padding-right:6px}
+.ind .name{font-size:13.5px;min-width:210px}
+.ind .name b{font-weight:600}
+.ind .num{width:148px}
+.ind .attr{width:104px}
+.tag{
+  display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);
+  font-size:10px;letter-spacing:.04em;color:var(--muted);white-space:nowrap;
+}
+.tag i{width:7px;height:7px;border:1px solid var(--gray);display:inline-block}
+.tag.c{color:var(--gold)}
+.tag.c i{background:var(--gold);border-color:var(--gold)}
+tr.row-c{background:rgba(169,138,75,.055)}
+tr.row-c:hover td{background:rgba(169,138,75,.09)}
+tr.row-c .name{box-shadow:inset 2px 0 0 var(--gold)}
+.attr-note{font-size:11.5px;line-height:1.8;color:var(--muted);margin:12px 0 0;max-width:66em}
+.attr-note b{color:var(--ink-2);font-weight:500}
+
+/* ---------- mapping ---------- */
+.map{border-top:1px solid var(--ink)}
+.map-row{
+  display:grid;grid-template-columns:minmax(0,1fr) 104px minmax(0,1fr);gap:16px;
+  padding:20px 0;border-bottom:1px solid var(--rule-2);align-items:center;
+}
+.mp-l .src{font-family:var(--mono);font-size:9px;letter-spacing:.1em;color:var(--muted);text-transform:uppercase}
+.mp-l h4{font-family:var(--serif);font-size:16.5px;line-height:1.5;font-weight:600;margin:3px 0 0}
+.mp-l .val{font-family:var(--mono);font-size:12.5px;color:var(--red);margin-top:4px;line-height:1.6}
+.mp-l .val span{color:var(--muted)}
+.conn{display:flex;flex-direction:column;align-items:center;gap:5px}
+.conn .arrow{font-size:19px;line-height:1;color:var(--ink);font-family:var(--sans)}
+.chip{
+  font-family:var(--mono);font-size:9px;letter-spacing:.04em;padding:2px 6px;
+  border:1px solid var(--rule);white-space:nowrap;background:var(--paper);color:var(--ink-2);
+}
+.chip-down{border-color:rgba(176,58,46,.5);color:var(--red)}
+.chip-swap{border-color:rgba(138,133,120,.55);color:var(--gray)}
+.chip-press{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.mp-r{font-size:13.5px;line-height:1.7;color:var(--ink-2)}
+.mp-r b{color:var(--ink);font-weight:600}
+.half{
+  border:1px solid var(--ink);background:var(--paper-2);
+  display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px 26px;align-items:center;
+  padding:20px 22px;margin-top:26px;
+}
+.half .tiles{display:flex;gap:5px}
+.half .tile{width:15px;height:26px;border:1px solid var(--rule);background:transparent}
+.half .tile.g{background:var(--gold);border-color:var(--gold)}
+.half p{margin:0;font-size:13px;line-height:1.75;color:var(--ink-2)}
+.half p b{font-family:var(--serif);font-size:16px;color:var(--ink);display:block;margin-bottom:2px}
+.caution{
+  margin:16px 0 0;padding:4px 0 4px 14px;border-left:2px solid var(--red);
+  font-size:12.5px;line-height:1.8;color:var(--ink-2);
+}
+.caution b{color:var(--red);font-weight:600}
+
+/* ---------- tiers ---------- */
+.tiers{border-top:1px solid var(--ink)}
+.tier{
+  display:grid;grid-template-columns:196px minmax(0,1fr);gap:24px;
+  padding:24px 20px;border-bottom:1px solid var(--ink);
+}
+.tier-1{background:#EFE6D0}
+.tier-2{background:#E9E4D7}
+.tier-3{
+  background:#E2DED3;
+  background-image:repeating-linear-gradient(135deg,rgba(27,26,23,.05) 0 1px,transparent 1px 7px);
+}
+.t-head .tno{font-family:var(--mono);font-size:9.5px;letter-spacing:.13em;color:var(--muted);text-transform:uppercase}
+.t-head h3{font-family:var(--serif);font-size:20px;font-weight:600;line-height:1.4;margin:4px 0 8px}
+.t-head p{font-size:11.5px;line-height:1.7;color:var(--ink-2);margin:0}
+.t-head .money{
+  display:block;margin-top:10px;font-family:var(--mono);font-size:9.5px;line-height:1.7;
+  letter-spacing:.03em;color:var(--muted);border-top:1px solid rgba(27,26,23,.2);padding-top:8px;
+}
+.t-items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 26px}
+.t-items.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.item{padding:10px 0 11px;border-top:1px solid rgba(27,26,23,.16)}
+.item:first-child,.item:nth-child(2){border-top:none}
+.item h4{font-family:var(--serif);font-size:15px;font-weight:600;line-height:1.5;margin:0 0 4px}
+.item p{margin:0;font-size:12.5px;line-height:1.7;color:var(--ink-2)}
+.item .money{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.03em;color:var(--muted);margin-top:5px}
+.quote{font-family:var(--serif);font-size:13px;line-height:1.7;color:var(--ink)}
+.tier-strip{
+  display:flex;flex-wrap:wrap;gap:6px 22px;border-top:1px solid var(--ink);
+  padding:11px 20px;font-family:var(--mono);font-size:9.5px;letter-spacing:.04em;color:var(--muted);
+}
+.tier-strip b{color:var(--ink);font-weight:500}
+
+/* ---------- local table ---------- */
+.local{min-width:800px}
+.local .city{width:76px;font-family:var(--serif);font-size:17px;font-weight:600;white-space:nowrap}
+.local .city small{display:block;font-family:var(--mono);font-size:9px;color:var(--muted);font-weight:400;letter-spacing:.06em;margin-top:2px}
+.kv{display:flex;justify-content:space-between;gap:14px;align-items:baseline;border-bottom:1px dotted var(--rule-2);padding:3px 0}
+.kv:last-child{border-bottom:none}
+.kv .k{font-size:12px;color:var(--ink-2);white-space:nowrap}
+.kv .v{font-family:var(--mono);font-size:13px;color:var(--ink);white-space:nowrap;text-align:right}
+.kv .v.miss{color:var(--gray);font-size:12px}
+.local .read{font-size:12px;line-height:1.7;color:var(--ink-2);min-width:150px}
+.local .ev{width:56px;font-family:var(--mono);font-size:10px;color:var(--muted);text-align:center;white-space:nowrap}
+.ev b{display:block;color:var(--ink);font-weight:500;font-size:12px}
+.ev.d b{color:var(--red)}
+
+/* ---------- projects ---------- */
+.bar{display:flex;height:76px;border:1px solid var(--ink);margin:6px 0 0;background:var(--paper)}
+.seg{
+  display:flex;flex-direction:column;justify-content:center;align-items:center;gap:1px;
+  font-family:var(--mono);font-size:19px;line-height:1.1;border-right:2px solid var(--paper);
+  min-width:0;overflow:hidden;
+}
+.seg:last-child{border-right:none}
+.seg .sn{font-family:var(--sans);font-size:9px;letter-spacing:.02em;line-height:1.2;text-align:center;opacity:.85}
+.seg-1{background:#1B1A17;color:var(--paper)}
+.seg-2{background:#3F3B32;color:var(--paper)}
+.seg-3{background:#6E6759;color:var(--paper)}
+.seg-4{background:#A98A4B;color:#1B1A17}
+.seg-5{background:#C6B68C;color:#1B1A17}
+.seg-6{background:#E0D6BE;color:#1B1A17}
+.bar-scale{
+  display:flex;justify-content:space-between;font-family:var(--mono);font-size:9px;
+  color:var(--muted);margin-top:5px;letter-spacing:.05em;
+}
+.legend-grid{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 28px;
+  border-top:1px solid var(--rule);margin-top:22px;
+}
+.lg{padding:13px 0 14px;border-bottom:1px solid var(--rule-2);display:grid;grid-template-columns:10px auto 1fr;gap:10px;align-items:baseline}
+.lg .sw2{width:9px;height:9px;align-self:center;display:block}
+.lg .num{font-family:var(--mono);font-size:24px;line-height:1}
+.lg .txt{font-size:11.5px;line-height:1.5;color:var(--ink-2)}
+.lg .txt span{display:block;font-family:var(--mono);font-size:9px;color:var(--muted);letter-spacing:.04em}
+.money-box{margin-top:26px;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);padding:14px 0}
+.money-box h3{font-family:var(--serif);font-size:15px;font-weight:600;margin:0 0 8px}
+.money-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px 20px}
+.mg .mv{font-family:var(--mono);font-size:16px;display:block;line-height:1.3}
+.mg .mk{font-size:10.5px;color:var(--muted);line-height:1.5}
+.money-note{font-size:11.5px;color:var(--muted);margin:10px 0 0;line-height:1.7}
+
+/* ---------- acts ---------- */
+.acts{border-top:1px solid var(--ink)}
+.act{display:grid;grid-template-columns:48px minmax(0,1fr);gap:20px;padding:24px 0;border-bottom:1px solid var(--rule-2)}
+.act .no{font-family:var(--mono);font-size:11px;color:var(--muted);padding-top:5px}
+.act h3{font-family:var(--serif);font-size:clamp(17px,1.8vw,20px);font-weight:600;line-height:1.5;margin:0 0 8px}
+.act p{margin:0;font-size:13.5px;line-height:1.8;color:var(--ink-2);max-width:56em}
+.act p + p{margin-top:5px}
+.rebut{
+  margin-top:11px;border-left:2px solid var(--red);background:rgba(176,58,46,.045);
+  padding:8px 12px;font-size:12px;line-height:1.75;color:var(--ink-2);
+}
+.rebut b{
+  display:block;font-family:var(--mono);font-size:9px;letter-spacing:.14em;
+  color:var(--red);margin-bottom:3px;font-weight:500;
+}
+.coda{
+  font-family:var(--serif);font-size:clamp(21px,2.5vw,29px);line-height:1.55;
+  margin:38px 0 0;padding-top:22px;border-top:1px solid var(--ink);
+}
+.coda span{color:var(--muted);font-size:.62em;font-family:var(--mono);letter-spacing:.08em;display:block;margin-bottom:8px}
+
+/* ---------- footer ---------- */
+.foot{
+  border-top:1px solid var(--ink);margin-top:8px;padding:22px 0 56px;
+  font-size:11.5px;line-height:1.85;color:var(--muted);
+}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:10px 36px}
+.foot p{margin:0 0 6px}
+.foot b{color:var(--ink-2);font-weight:500}
+.foot .fl{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;color:var(--muted);text-transform:uppercase;margin-bottom:3px}
+.foot .grade{margin-top:12px;font-family:var(--mono);font-size:9.5px;letter-spacing:.03em;line-height:1.9}
+.foot .grade b{color:var(--gold)}
+
+/* ---------- responsive ---------- */
+@media (max-width:940px){
+  .shell{grid-template-columns:1fr;gap:0;padding:0 26px}
+  .toc{position:static;padding:20px 0 0}
+  .toc-label{display:none}
+  .toc ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--ink);border-left:1px solid var(--rule-2)}
+  .toc li{border-bottom:1px solid var(--rule-2);border-right:1px solid var(--rule-2)}
+  .toc a{padding:7px 8px;font-size:11.5px}
+  .toc a[aria-current="true"]::before{left:0;top:0;transform:none;width:100%;height:2px}
+  .toc a[aria-current="true"]{background:rgba(169,138,75,.1)}
+  .toc-foot{display:none}
+  .sec-head{grid-template-columns:36px minmax(0,1fr) 150px}
+  .screen{padding:48px 0 44px}
+  .hero{padding:40px 0 40px}
+  .half{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr}
+}
+@media (max-width:720px){
+  .shell{padding:0 18px}
+  .masthead-inner{padding:8px 18px;font-size:9px;letter-spacing:.08em}
+  .masthead-inner .mh-r{gap:4px 14px}
+  .sec-head{grid-template-columns:32px minmax(0,1fr);gap:12px}
+  .sec-note{grid-column:2;text-align:left;max-width:none;padding-top:2px}
+  .lead{font-size:13.5px}
+  .verdicts .v{grid-template-columns:36px minmax(0,1fr);gap:12px;padding:20px 0}
+  .v-tag{grid-column:2;text-align:left;padding-top:4px;display:flex;gap:14px}
+  .v-tag b{display:inline}
+  .figures{grid-template-columns:1fr}
+  .fig{border-right:none;border-bottom:1px solid var(--rule-2);padding:18px 2px 15px}
+  .fig:last-child{border-bottom:none}
+  .fig .v{font-size:38px}
+  .map-row{grid-template-columns:1fr;gap:8px;padding:18px 0}
+  .conn{flex-direction:row;justify-content:flex-start;gap:8px}
+  .conn .arrow{transform:rotate(90deg)}
+  .tier{grid-template-columns:1fr;gap:12px;padding:20px 16px}
+  .t-items,.t-items.three{grid-template-columns:1fr}
+  .item:nth-child(2){border-top:1px solid rgba(27,26,23,.16)}
+  .legend-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .money-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .act{grid-template-columns:34px minmax(0,1fr);gap:12px}
+  .half{padding:16px}
+  .hero-meta{flex-direction:column;align-items:flex-start}
+  .tick{width:11px;height:8px}
+  .ticks{gap:3px}
+  .br-m{display:inline}
+  .only-m{display:inline}
+  .lg{display:none}
+  .sm{display:inline}
+  .tcap{font-size:10.5px}
+  .ind{table-layout:fixed;width:640px;min-width:640px}
+  .ind .no{display:none}
+  .ind .name{position:sticky;left:0;z-index:2;background:var(--paper);width:200px;min-width:0}
+  .ind .num{width:112px}
+  .ind .attr{width:104px}
+  .ind thead th.name{z-index:3}
+  .local{min-width:520px}
+  .matrix tbody th{position:sticky;left:0;z-index:2;background:var(--paper)}
+  .matrix thead th:first-child{position:sticky;left:0;z-index:3;background:var(--paper)}
+  .local .city{position:sticky;left:0;z-index:2;background:var(--paper)}
+  .local thead th:first-child{position:sticky;left:0;z-index:3;background:var(--paper)}
+  .stamp{align-self:flex-start}
+  .bar{height:60px}
+  .seg{font-size:15px}
+  .seg .sn{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+}
+@media print{
+  @page{size:A4;margin:14mm 12mm}
+  body{background:#fff;color:#000;font-size:10.5pt}
+  .masthead,.toc,.skip,.stamp{display:none!important}
+  .shell{display:block;max-width:none;padding:0}
+  main{min-width:0}
+  .hero{padding:0 0 12pt}
+  h1{font-size:26pt}
+  .screen{border-top:1px solid #999;padding:14pt 0;page-break-inside:auto}
+  .sec-head{grid-template-columns:26pt 1fr;gap:8pt}
+  .sec-note{grid-column:2;text-align:left}
+  .table-wrap{overflow:visible!important;border-color:#666}
+  table{min-width:0!important;font-size:8.2pt}
+  th{font-size:7pt;padding:4pt 5pt}
+  td{padding:4pt 5pt}
+  .matrix td.read{font-size:7.5pt}
+  .figures{border-color:#000}
+  .fig .v{font-size:20pt}
+  .tier,.v,.map-row,.act,.half{page-break-inside:avoid}
+  .tier-1,.tier-2,.tier-3,.half,tr.row-c{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .bar{height:40pt;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .coda{font-size:15pt}
+  a{color:#000;text-decoration:none}
+}
+</style>
+<style id="book-toc-pill">.book-toc{position:fixed;right:16px;bottom:16px;z-index:2147483000;font:500 13px/1.4 "Noto Serif SC","Songti SC","SimSun",serif;letter-spacing:.14em;color:#f4ecd8;background:rgba(24,22,20,.78);border:1px solid rgba(244,236,216,.28);border-radius:999px;padding:8px 15px 8px 13px;text-decoration:none;box-shadow:0 2px 10px rgba(0,0,0,.22);backdrop-filter:blur(4px);transition:opacity .2s}.book-toc:hover{background:rgba(24,22,20,.95);color:#fff}@media print{.book-toc{display:none}}</style>
+</head>
+<body>
+<a class="skip" href="#s1">跳至正文</a>
+
+<header class="masthead">
+  <div class="masthead-inner">
+    <span><b>规划评审 · 工作底稿</b></span>
+    <span>三份五年规划对照 / 指标仪表盘</span>
+    <span class="mh-r">
+      <span>WP-12.7</span>
+      <span>数据截止 2026-12-08</span>
+      <span>内部 · 非官方</span>
+    </span>
+  </div>
+</header>
+
+<div class="shell">
+  <nav class="toc" aria-label="页面导航">
+    <p class="toc-label">目录 / Contents</p>
+    <ol>
+      <li><a href="#s1"><span class="no">01</span>首屏</a></li>
+      <li><a href="#s2"><span class="no">02</span>五条判决</a></li>
+      <li><a href="#s3"><span class="no">03</span>词频差异</a></li>
+      <li><a href="#s4"><span class="no">04</span>二十项指标</a></li>
+      <li><a href="#s5"><span class="no">05</span>欠账映射</a></li>
+      <li><a href="#s6"><span class="no">06</span>三档市场</a></li>
+      <li><a href="#s7"><span class="no">07</span>地方对照</a></li>
+      <li><a href="#s8"><span class="no">08</span>重大工程</a></li>
+      <li><a href="#s9"><span class="no">09</span>行动与反证</a></li>
+    </ol>
+    <p class="toc-foot">9 屏 · 单文件<br>零外部依赖 · 可离线</p>
+  </nav>
+
+  <main id="main">
+
+    <!-- ================= s1 ================= -->
+    <section class="hero" id="s1" aria-labelledby="s1h">
+      <p class="hero-kicker">中国 beta 研究 · 第 12.7 号 <span>/ 2026-12-08</span></p>
+      <h1 id="s1h"><span class="nw">中国 <span class="lat">beta</span>：</span><br class="br-m">增量在哪里</h1>
+      <p class="lede">beta 不在行业名，<br class="br-m">在<b>约束性指标</b>对应的采购单。</p>
+      <p class="hero-sub">把十三五、十四五、十五五三份纲要的篇章节、全文词频与二十项主要指标摆在同一张桌上，只看一件事：<em>哪些数字是必须完成的，钱又写在哪个科目里。</em></p>
+
+      <div class="figures">
+        <div class="fig">
+          <div class="v">18<span class="u">篇</span></div>
+          <div class="k">62 章 · 23 个专栏</div>
+          <div class="s">十四五：19 篇 / 65 章 / 19 专栏</div>
+        </div>
+        <div class="fig">
+          <div class="v">109<span class="u">项</span></div>
+          <div class="k">六方面重大工程</div>
+          <div class="s">十四五：102 项｜十五五净增 7 项</div>
+        </div>
+        <div class="fig">
+          <div class="v">20<span class="u">项</span></div>
+          <div class="k">主要指标，其中 <strong>8 项约束性</strong></div>
+          <div class="s">专栏 1 第 9、14–20 项</div>
+        </div>
+      </div>
+
+      <div class="tickrow">
+        <div class="ticks" aria-hidden="true">
+          <span class="tick"></span><span class="tick"></span><span class="tick"></span><span class="tick"></span>
+          <span class="tick"></span><span class="tick"></span><span class="tick"></span><span class="tick"></span>
+          <span class="tick c"></span><span class="tick"></span><span class="tick"></span><span class="tick"></span>
+          <span class="tick"></span><span class="tick c"></span><span class="tick c"></span><span class="tick c"></span>
+          <span class="tick c"></span><span class="tick c"></span><span class="tick c"></span><span class="tick c"></span>
+        </div>
+        <span class="tick-note">8 约束性（金）／12 预期性</span>
+      </div>
+
+      <div class="hero-meta">
+        <p><strong>版本 1.0</strong>｜证据等级 A–D｜口径与未获取见文末<br>数字取自《报告12.7-中国beta.md》，缺项一律标【未获取】</p>
+        <div class="stamp" aria-hidden="true">内部校核</div>
+      </div>
+    </section>
+
+    <!-- ================= s2 ================= -->
+    <section class="screen" id="s2" aria-labelledby="s2h">
+      <header class="sec-head">
+        <span class="sec-no">02</span>
+        <div>
+          <p class="kicker">Verdict / 先给结论</p>
+          <h2 id="s2h">五条判决</h2>
+        </div>
+        <p class="sec-note">S.02<br>证据：纲要原文 A 级</p>
+      </header>
+
+      <p class="lead">五条判决按“文本 → 指标 → 钱”的顺序排。前四条是事实，第五条是用法。</p>
+
+      <div class="verdicts">
+        <article class="v">
+          <div class="v-no">01</div>
+          <div>
+            <h3>增量不在“新词”多，在“<span class="nw">约束性指标</span>”少而硬。</h3>
+            <p>二十项主要指标里，约束性只有 <b class="n">8</b> 项（第 9、14–20 项）：劳动年龄人口平均受教育年限、碳强度、非化石能源、PM2.5、地表水、森林覆盖率、粮食产能、能源产能。<b>约束性＝必须完成、必须花钱、必须考核。</b></p>
+            <p>这八项对应的产业，是未来五年最确定的需求。</p>
+          </div>
+          <div class="v-tag"><b>A 级</b>专栏 1</div>
+        </article>
+
+        <article class="v">
+          <div class="v-no">02</div>
+          <div>
+            <h3>人口从民生升格为战略篇。</h3>
+            <p>十一篇独立成篇，下辖生育友好、教育、健康中国、应对老龄化四章；“银发经济”从十四五 <b class="n">1</b> 次升到 <b class="n">4</b> 次，“生育支持” <b class="n">3</b> 次。</p>
+            <p>配套的钱已写进预算：育儿补贴 <b class="n">3,600</b> 元／孩·年、约 <b class="n">1,000</b> 亿元、惠及 <b class="n">3,000</b> 多万婴幼儿；护理型床位 <b class="n">68%→73%</b>。这是全篇唯一“目标＋补贴＋考核”三件齐全的方向。</p>
+          </div>
+          <div class="v-tag"><b>A 级</b>十一篇 / 预算报告</div>
+        </article>
+
+        <article class="v">
+          <div class="v-no">03</div>
+          <div>
+            <h3>产业增量写在两个清单里，不在口号里。</h3>
+            <p><b>未来产业清单</b>（第五章第二节）：量子科技、生物制造、氢能和核聚变能、脑机接口、具身智能、第六代移动通信——“成为新的经济增长点”。十四五对应表述只是“前瞻谋划未来产业”，<b>没有具体清单</b>。</p>
+            <p>另一张是<b>“人工智能+”</b>：第十三章＋国发〔2025〕11 号，2027 与 2030 分阶段普及率目标。</p>
+          </div>
+          <div class="v-tag"><b>A 级</b>第五章 / 第十三章</div>
+        </article>
+
+        <article class="v">
+          <div class="v-no">04</div>
+          <div>
+            <h3>城镇化从“篇”降为“章”，指标却上调。</h3>
+            <p>独立篇消失，并入第九篇“优化区域经济布局”第三十一章——战略地位降级。但常住人口城镇化率从 <b class="n">67.9%</b> 上调到 <b class="n">71%</b>（＋3.1pp，约 <b class="n">4,300</b> 万人进城）。</p>
+            <p>读法：钱跟着“人往哪去”走，而不是跟着“城镇化”这个词走。</p>
+          </div>
+          <div class="v-tag"><b>A 级</b>目录 / 第三十一章</div>
+        </article>
+
+        <article class="v">
+          <div class="v-no">05</div>
+          <div>
+            <h3>别追只有一句话的赛道。</h3>
+            <p>低空经济全文只有“推进低空经济健康有序发展”一句，<b>未进未来产业清单</b>；商业航天 <b class="n">0</b> 次（“航天”仅 2 次）；量子归入未来产业，但民用产业化仍远。</p>
+            <p>词频不等于订单。判断一个方向是不是真 beta，只问一句：它对应哪条约束性指标，钱从哪个科目出。</p>
+          </div>
+          <div class="v-tag"><b>A 级</b>全文词频</div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================= s3 ================= -->
+    <section class="screen" id="s3" aria-labelledby="s3h">
+      <header class="sec-head">
+        <span class="sec-no">03</span>
+        <div>
+          <p class="kicker">Text diff / 全文词频</p>
+          <h2 id="s3h">三份纲要摆在一起：词频是注意力的代理变量</h2>
+        </div>
+        <p class="sec-note">S.03<br>三份纲要全文计数 · A 级</p>
+      </header>
+
+      <p class="lead">同一批词，在十三五、十四五、十五五全文里各出现多少次。格子越深＝十五五突增；打红叉＝归零。一个词从 0 到 8，说明它从“提法”变成了“篇名”。</p>
+
+      <p class="freq-legend">
+        <span><i class="sw sw-dark"></i>十五五突增</span>
+        <span><i class="sw sw-red"></i>归零（红叉）</span>
+        <span>短条：1 格＝1 次</span>
+      </p>
+
+      <p class="tcap">八个政策词在三份纲要全文中的出现次数（单位：次）<span class="only-m"> · 表可横滑</span>。</p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="十三五、十四五、十五五全文词频对照表，可横向滚动">
+        <table class="matrix">
+          <colgroup><col style="width:24%"><col span="3" style="width:14.5%"><col style="width:32.5%"></colgroup>
+          <thead>
+            <tr>
+              <th scope="col">词</th>
+              <th scope="col" class="c">十三五<br>2016</th>
+              <th scope="col" class="c">十四五<br>2021</th>
+              <th scope="col" class="c">十五五<br>2026</th>
+              <th scope="col">读法</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row" class="w">新质生产力<small>2023 年提出</small></th>
+              <td class="c dim"><span class="freq"><span class="cnt">0</span></span></td>
+              <td class="c dim"><span class="freq"><span class="cnt">0</span></span></td>
+              <td class="c hot">
+                <span class="freq"><span class="cnt">8</span>
+                  <span class="dots" aria-hidden="true"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span></span>
+                </span>
+                <span class="d">Δ ＋8</span>
+              </td>
+              <td class="read">直接进第三篇篇名“引领发展新质生产力”。</td>
+            </tr>
+            <tr>
+              <th scope="row" class="w">全国统一大市场<small>高标准市场体系</small></th>
+              <td class="c dim"><span class="freq"><span class="cnt">0</span></span></td>
+              <td class="c dim"><span class="freq"><span class="cnt">0</span></span></td>
+              <td class="c hot">
+                <span class="freq"><span class="cnt">9</span>
+                  <span class="dots" aria-hidden="true"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span></span>
+                </span>
+                <span class="d">Δ ＋9</span>
+              </td>
+              <td class="read">从“高标准市场体系”升为独立章（第十七章）。</td>
+            </tr>
+            <tr>
+              <th scope="row" class="w">银发经济<small>第四十章专节</small></th>
+              <td class="c dim"><span class="freq"><span class="cnt">0</span></span></td>
+              <td class="c"><span class="freq"><span class="cnt">1</span><span class="dots" aria-hidden="true"><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span></td>
+              <td class="c hot">
+                <span class="freq"><span class="cnt">4</span>
+                  <span class="dots" aria-hidden="true"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span>
+                </span>
+                <span class="d">Δ ＋3</span>
+              </td>
+              <td class="read">“大力发展银发经济”，配龙头企业与品牌。</td>
+            </tr>
+            <tr>
+              <th scope="row" class="w">具身智能<small>未来产业清单</small></th>
+              <td class="c dim"><span class="freq"><span class="cnt">0</span></span></td>
+              <td class="c dim"><span class="freq"><span class="cnt">0</span></span></td>
+              <td class="c hot">
+                <span class="freq"><span class="cnt">2</span>
+                  <span class="dots" aria-hidden="true"><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span>
+                </span>
+                <span class="d">Δ ＋2</span>
+              </td>
+              <td class="read">进未来产业清单，是这份纲要里最直接的一条。</td>
+            </tr>
+            <tr>
+              <th scope="row" class="w">低空经济<small>仅一句实质表述</small></th>
+              <td class="c dim"><span class="freq"><span class="cnt">0</span></span></td>
+              <td class="c dim"><span class="freq"><span class="cnt">0</span></span></td>
+              <td class="c"><span class="freq"><span class="cnt">2</span><span class="dots" aria-hidden="true"><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span></td>
+              <td class="read">未进未来产业清单，与“航空航天”并列于新兴产业。</td>
+            </tr>
+            <tr>
+              <th scope="row" class="w">商业航天<small>“航天”仅 2 次</small></th>
+              <td class="c dim"><span class="freq"><span class="cnt">0</span></span></td>
+              <td class="c"><span class="freq"><span class="cnt">1</span><span class="dots" aria-hidden="true"><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span></td>
+              <td class="c zero-out">
+                <span class="freq"><span class="x">×</span><span class="cnt">0</span></span>
+                <span class="d">Δ −1 归零</span>
+              </td>
+              <td class="read">政策注意力退潮，未单列。</td>
+            </tr>
+            <tr>
+              <th scope="row" class="w">量子<small>归入未来产业</small></th>
+              <td class="c"><span class="freq"><span class="cnt">1</span><span class="dots" aria-hidden="true"><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span></td>
+              <td class="c"><span class="freq"><span class="cnt">7</span><span class="dots" aria-hidden="true"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></span></td>
+              <td class="c"><span class="freq"><span class="cnt">2</span><span class="dots" aria-hidden="true"><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span>
+                <span class="d">Δ −5</span>
+              </td>
+              <td class="read">降频，但“量子科技”写进未来产业清单。</td>
+            </tr>
+            <tr>
+              <th scope="row" class="w">军民融合<small>改“一体化战略体系”</small></th>
+              <td class="c"><span class="freq"><span class="cnt">8</span><span class="dots" aria-hidden="true"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span></span></span></td>
+              <td class="c dim"><span class="freq"><span class="cnt">0</span></span></td>
+              <td class="c zero-out">
+                <span class="freq"><span class="x">×</span><span class="cnt">0</span></span>
+                <span class="d">Δ 0 未恢复</span>
+              </td>
+              <td class="read">表述整体改为“一体化国家战略体系和能力”。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="attr-note"><b>注意：</b>词频只代表政策注意力，不代表资源。十五五全文“具身智能”仅 2 次，但它同时出现在未来产业清单里——<b>清单是资源入口，词频只是音量。</b></p>
+    </section>
+
+    <!-- ================= s4 ================= -->
+    <section class="screen" id="s4" aria-labelledby="s4h">
+      <header class="sec-head">
+        <span class="sec-no">04</span>
+        <div>
+          <p class="kicker">Indicators / 专栏 1</p>
+          <h2 id="s4h">二十项指标：哪些是硬承诺</h2>
+        </div>
+        <p class="sec-note">S.04<br>摘 15 项 · 属性以专栏 1 为准</p>
+      </header>
+
+      <p class="lead">每格上行是目标，下行是实际或最新值。标【未获取】的，是底稿没有从 A 级源拿到原文——不估算，不留白，也不编。<b class="n">8</b> 项约束性全部落在资源环境与安全，没有一条是“高科技”。</p>
+
+      <p class="tcap">指标值：十三五为 2020 目标／实际，十四五为 2025 目标／实际，十五五为 2030 目标。金标＝约束性<span class="only-m"> · 表可横滑</span>。</p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="三份五年规划主要指标对照表，可横向滚动">
+        <table class="ind">
+          <thead>
+            <tr>
+              <th scope="col" class="no">#</th>
+              <th scope="col" class="name">指标</th>
+              <th scope="col" class="num"><span class="lg">十三五（2016–2020）</span><span class="sm">十三五</span></th>
+              <th scope="col" class="num"><span class="lg">十四五（2021–2025）</span><span class="sm">十四五</span></th>
+              <th scope="col" class="num"><span class="lg">十五五（2026–2030）</span><span class="sm">十五五</span></th>
+              <th scope="col" class="attr">属性</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="no">01</td>
+              <td class="name">常住人口城镇化率</td>
+              <td class="num"><span class="t">60%</span><span class="a">实际 63.89%</span></td>
+              <td class="num"><span class="t">65%</span><span class="a">实际 67.89%</span></td>
+              <td class="num"><span class="t">71%</span><span class="a">约 ＋4,300 万人</span></td>
+              <td class="attr"><span class="tag"><i></i>预期性</span></td>
+            </tr>
+            <tr class="row-c">
+              <td class="no">02</td>
+              <td class="name">单位 GDP 二氧化碳排放降低</td>
+              <td class="num"><span class="t">−18%</span><span class="a">实际 −18.8%</span></td>
+              <td class="num"><span class="t">−18%</span><span class="a"><span class="miss">【未获取】</span></span></td>
+              <td class="num"><span class="t">−17%</span><span class="a">五年累计</span></td>
+              <td class="attr"><span class="tag c"><i></i>约束性</span></td>
+            </tr>
+            <tr class="row-c">
+              <td class="no">03</td>
+              <td class="name">非化石能源占能源消费比重</td>
+              <td class="num"><span class="t">—</span><span class="a">纲要未设</span></td>
+              <td class="num"><span class="t">—</span><span class="a">2025 基数 21.7%</span></td>
+              <td class="num"><span class="t">25%</span><span class="a">＋3.3pp</span></td>
+              <td class="attr"><span class="tag c"><i></i>约束性</span></td>
+            </tr>
+            <tr class="row-c">
+              <td class="no">04</td>
+              <td class="name">能源综合生产能力</td>
+              <td class="num"><span class="t">40 亿吨标煤</span><span class="a">实际 40.2 亿吨</span></td>
+              <td class="num"><span class="t">46 亿吨标煤</span><span class="a"><span class="miss">【未获取】</span></span></td>
+              <td class="num"><span class="t">58 亿吨标煤</span><span class="a">＋11.7 亿吨</span></td>
+              <td class="attr"><span class="tag c"><i></i>约束性</span></td>
+            </tr>
+            <tr class="row-c">
+              <td class="no">05</td>
+              <td class="name">粮食综合生产能力</td>
+              <td class="num"><span class="t">1.1 万亿斤</span><span class="a">实际 1.339 万亿斤</span></td>
+              <td class="num"><span class="t">1.3 万亿斤</span><span class="a">产量 1.43 万亿斤</span></td>
+              <td class="num"><span class="t">1.45 万亿斤</span><span class="a">左右</span></td>
+              <td class="attr"><span class="tag c"><i></i>约束性</span></td>
+            </tr>
+            <tr>
+              <td class="no">06</td>
+              <td class="name">养老机构护理型床位占比</td>
+              <td class="num"><span class="t">—</span><span class="a">纲要未设</span></td>
+              <td class="num"><span class="t">—</span><span class="a">2025 基数 68%</span></td>
+              <td class="num"><span class="t">73%</span><span class="a">＋5pp</span></td>
+              <td class="attr"><span class="tag"><i></i>预期性</span></td>
+            </tr>
+            <tr>
+              <td class="no">07</td>
+              <td class="name">R&amp;D 经费投入强度</td>
+              <td class="num"><span class="t">2.5%</span><span class="a">实际 2.40%</span></td>
+              <td class="num"><span class="t">高于 2.40%</span><span class="a">实际 2.80%</span></td>
+              <td class="num"><span class="t"><span class="miss">【未获取】</span></span><span class="a">年均投入增长 &gt;7%</span></td>
+              <td class="attr"><span class="tag"><i></i>预期性</span></td>
+            </tr>
+            <tr>
+              <td class="no">08</td>
+              <td class="name">每千人口执业医师／注册护士</td>
+              <td class="num"><span class="t">2.5 人</span><span class="a">实际 2.90 人</span></td>
+              <td class="num"><span class="t">3.2 人</span><span class="a"><span class="miss">【未获取】</span></span></td>
+              <td class="num"><span class="t"><span class="miss">【未获取】</span></span><span class="a">口径改“医护人员数”</span></td>
+              <td class="attr"><span class="tag"><i></i>预期性</span></td>
+            </tr>
+            <tr class="row-c">
+              <td class="no">09</td>
+              <td class="name">劳动年龄人口平均受教育年限</td>
+              <td class="num"><span class="t">10.8 年</span><span class="a">实际 10.8 年</span></td>
+              <td class="num"><span class="t">11.3 年</span><span class="a">实际 11.3 年</span></td>
+              <td class="num"><span class="t">11.7 年</span><span class="a">＋0.4 年</span></td>
+              <td class="attr"><span class="tag c"><i></i>约束性</span></td>
+            </tr>
+            <tr>
+              <td class="no">10</td>
+              <td class="name">人均预期寿命</td>
+              <td class="num"><span class="t">77.3 岁</span><span class="a">实际 77.3 岁</span></td>
+              <td class="num"><span class="t">提高 1 岁</span><span class="a">实际 79.25 岁</span></td>
+              <td class="num"><span class="t">80 岁</span><span class="a">＋0.75 岁</span></td>
+              <td class="attr"><span class="tag"><i></i>预期性</span></td>
+            </tr>
+            <tr class="row-c">
+              <td class="no">11</td>
+              <td class="name">PM2.5 浓度</td>
+              <td class="num"><span class="t">—</span><span class="a">纲要未设</span></td>
+              <td class="num"><span class="t">—</span><span class="a">2025 基数 28 μg/m³</span></td>
+              <td class="num"><span class="t">&lt;27 μg/m³</span><span class="a">较 2025 下降</span></td>
+              <td class="attr"><span class="tag c"><i></i>约束性</span></td>
+            </tr>
+            <tr class="row-c">
+              <td class="no">12</td>
+              <td class="name">地表水达到或好于Ⅲ类比例</td>
+              <td class="num"><span class="t">70% 以上</span><span class="a">实际 83.4%</span></td>
+              <td class="num"><span class="t">85%</span><span class="a">实际 91.4%</span></td>
+              <td class="num"><span class="t">85%</span><span class="a">优良水体比例</span></td>
+              <td class="attr"><span class="tag c"><i></i>约束性</span></td>
+            </tr>
+            <tr class="row-c">
+              <td class="no">13</td>
+              <td class="name">森林覆盖率</td>
+              <td class="num"><span class="t">23.04%</span><span class="a">实际 23% 以上</span></td>
+              <td class="num"><span class="t">24.1%</span><span class="a">实际 25% 以上</span></td>
+              <td class="num"><span class="t">25.8%</span><span class="a">＋0.8pp</span></td>
+              <td class="attr"><span class="tag c"><i></i>约束性</span></td>
+            </tr>
+            <tr>
+              <td class="no">14</td>
+              <td class="name">数字经济核心产业增加值占 GDP</td>
+              <td class="num"><span class="t">—</span><span class="a">纲要未设</span></td>
+              <td class="num"><span class="t">10%</span><span class="a">实际 10.5% 以上</span></td>
+              <td class="num"><span class="t">12.5%</span><span class="a">预期性</span></td>
+              <td class="attr"><span class="tag"><i></i>预期性</span></td>
+            </tr>
+            <tr>
+              <td class="no">15</td>
+              <td class="name">城镇调查失业率</td>
+              <td class="num"><span class="t">5% 以内</span><span class="a">—</span></td>
+              <td class="num"><span class="t">5.5% 以内</span><span class="a">实际 5.2%</span></td>
+              <td class="num"><span class="t">&lt;5.5%</span><span class="a">—</span></td>
+              <td class="attr"><span class="tag"><i></i>预期性</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="attr-note"><b>属性说明：</b>8 项约束性＝专栏 1 第 9、14–20 项，含受教育年限、碳强度、非化石能源、PM2.5、地表水、森林、粮食、能源产能。<b>城镇化率为预期性（第 2 项），不计入这 8 项。</b>其余 5 项（GDP、劳动生产率、高价值专利、居民收入、入托率）见报告第 2 节。</p>
+      <p class="attr-note"><b>缺口：</b>R&amp;D 强度、每千人医师数、十五五城镇化率等目标值在官方文本里以图片表格呈现，底稿未取得可检索原文，按【未获取】处理。</p>
+    </section>
+
+    <!-- ================= s5 ================= -->
+    <section class="screen" id="s5" aria-labelledby="s5h">
+      <header class="sec-head">
+        <span class="sec-no">05</span>
+        <div>
+          <p class="kicker">Deficit → Binding / 欠账即订单</p>
+          <h2 id="s5h">十三五、十四五的欠账，<span class="nw">十五五</span>怎么接</h2>
+        </div>
+        <p class="sec-note">S.05<br>中期评估 + 收官报告 · A 级</p>
+      </header>
+
+      <p class="lead">规划的逻辑不是“什么新做什么”，而是“什么没做到，下一个五年用约束性指标压着做”。箭头旁的三个词，是三种接法：<b>下调目标 / 换口径 / 继续压</b>。</p>
+
+      <div class="map">
+        <div class="map-row">
+          <div class="mp-l">
+            <div class="src">十三五 · 欠账</div>
+            <h4>GDP 年均增速</h4>
+            <div class="val">5.7% <span>／目标 6.5% 以上</span></div>
+          </div>
+          <div class="conn"><span class="arrow" aria-hidden="true">→</span><span class="chip chip-swap">换口径</span></div>
+          <div class="mp-r">十五五不设数字目标：“保持在合理区间、各年度视情提出”，锚定 2035 年人均 GDP 比 2020 年翻一番。</div>
+        </div>
+
+        <div class="map-row">
+          <div class="mp-l">
+            <div class="src">十三五 · 欠账</div>
+            <h4>R&amp;D 经费投入强度</h4>
+            <div class="val">2.40% <span>／目标 2.5%</span></div>
+          </div>
+          <div class="conn"><span class="arrow" aria-hidden="true">→</span><span class="chip chip-press">继续压</span></div>
+          <div class="mp-r">年均投入增长 <b>&gt;7%</b>，与十四五同口径；强度目标<b>【未获取】</b>，不再给死数。</div>
+        </div>
+
+        <div class="map-row">
+          <div class="mp-l">
+            <div class="src">十三五 · 欠账</div>
+            <h4>居民人均可支配收入</h4>
+            <div class="val">年均 5.6% <span>／目标 6.5% 以上</span></div>
+          </div>
+          <div class="conn"><span class="arrow" aria-hidden="true">→</span><span class="chip chip-swap">换口径</span></div>
+          <div class="mp-r">“居民收入增长和经济增长同步、劳动报酬提高和劳动生产率提高同步”——从数字目标改为同步关系。</div>
+        </div>
+
+        <div class="map-row">
+          <div class="mp-l">
+            <div class="src">十三五 · 欠账</div>
+            <h4>单位 GDP 能耗降低</h4>
+            <div class="val">−13.2% <span>／目标 −15%</span></div>
+          </div>
+          <div class="conn"><span class="arrow" aria-hidden="true">→</span><span class="chip chip-down">下调目标</span></div>
+          <div class="mp-r">目标从十四五 <b>−13.5%</b> 下调到 <b>−10% 左右</b>。这是全篇最重要的一条反例。</div>
+        </div>
+
+        <div class="map-row">
+          <div class="mp-l">
+            <div class="src">十四五 · 滞后</div>
+            <h4>每千人口托位数</h4>
+            <div class="val">目标 4.5 个 <span>／中期评估列滞后</span></div>
+          </div>
+          <div class="conn"><span class="arrow" aria-hidden="true">→</span><span class="chip chip-swap">换口径</span></div>
+          <div class="mp-r">改“3 岁以下入托率提高〔6〕个百分点”，并配 <b>3,600 元／孩·年</b>育儿补贴。</div>
+        </div>
+
+        <div class="map-row">
+          <div class="mp-l">
+            <div class="src">十四五 · 滞后</div>
+            <h4>单位 GDP 能耗</h4>
+            <div class="val"><span>五年累计值【未获取】／中期评估列滞后</span></div>
+          </div>
+          <div class="conn"><span class="arrow" aria-hidden="true">→</span><span class="chip chip-swap">换口径</span></div>
+          <div class="mp-r">不再单设能耗强度，改设非化石能源 <b>21.7%→25%</b> 与能源产能 <b>51.3→58 亿吨标煤</b>。</div>
+        </div>
+
+        <div class="map-row">
+          <div class="mp-l">
+            <div class="src">十四五 · 滞后</div>
+            <h4>单位 GDP 二氧化碳排放</h4>
+            <div class="val"><span>目标 −18% ／累计值【未获取】／中期评估列滞后</span></div>
+          </div>
+          <div class="conn"><span class="arrow" aria-hidden="true">→</span><span class="chip chip-press">继续压</span></div>
+          <div class="mp-r">直接进约束性：<b>−17%</b>，与碳达峰口径绑定。</div>
+        </div>
+      </div>
+
+      <div class="half">
+        <div class="tiles" aria-hidden="true">
+          <span class="tile g"></span><span class="tile g"></span><span class="tile g"></span><span class="tile g"></span>
+          <span class="tile"></span><span class="tile"></span><span class="tile"></span><span class="tile"></span>
+        </div>
+        <p><b>8 项约束性里，约一半直接对应十四五欠账。</b>欠账 → 约束性指标 → 财政科目 → 订单，这是 beta 最可靠的一条链条。</p>
+      </div>
+
+      <p class="caution"><b>反例：</b>十四五“能耗强度”的接法是下调目标（−13.5% → −10% 左右），不是加倍投入。当指标与增长冲突时，规划会改指标，而不是改增长。所以“约束性”也要看它是<strong>加码</strong>还是<strong>换算法</strong>。</p>
+    </section>
+
+    <!-- ================= s6 ================= -->
+    <section class="screen" id="s6" aria-labelledby="s6h">
+      <header class="sec-head">
+        <span class="sec-no">06</span>
+        <div>
+          <p class="kicker">Three tiers / 按钱排序</p>
+          <h2 id="s6h">三档增量市场：钱写进预算了吗</h2>
+        </div>
+        <p class="sec-note">S.06<br>按“目标＋补贴＋考核”完整度排序</p>
+      </header>
+
+      <p class="lead">同一份纲要里，方向与方向不一样：有的三件齐全，有的只有清单，有的只有一句话。分档的唯一标准是<strong>钱有没有写进预算、有没有考核口径</strong>。</p>
+
+      <div class="tiers">
+        <div class="tier tier-1">
+          <div class="t-head">
+            <div class="tno">Tier 01</div>
+            <h3>目标＋补贴＋考核</h3>
+            <p>三件齐全。政府买单、按指标考核、订单可预期。</p>
+            <span class="money">确定性 beta｜主仓</span>
+          </div>
+          <div class="t-items">
+            <div class="item">
+              <h4>育儿／托育</h4>
+              <p><b class="n">3,600</b> 元／孩·年、约 <b class="n">1,000</b> 亿元、<b class="n">3,000</b> 多万婴幼儿；入托率提高〔6〕pp。</p>
+              <span class="money">A｜2026 预算报告，国家基础标准，地方可上浮</span>
+            </div>
+            <div class="item">
+              <h4>养老／银发</h4>
+              <p>护理型床位 <b class="n">68%→73%</b>；实施中度以上失能老年人养老服务消费补贴。</p>
+              <span class="money">A｜2026 政府工作报告</span>
+            </div>
+            <div class="item">
+              <h4>能源转型</h4>
+              <p>非化石 <b class="n">21.7%→25%</b>；能源产能 <b class="n">51.3→58</b> 亿吨标煤；2025 装机 38.9 亿千瓦。</p>
+              <span class="money">A｜纲要 + 统计公报</span>
+            </div>
+            <div class="item">
+              <h4>核电</h4>
+              <p>2025-04-27 一次核准 <b class="n">10</b> 台；单台约 <b class="n">200</b> 亿元；本次超 <b class="n">2,000</b> 亿元。</p>
+              <span class="money">B｜国务院常务会议，媒体口径</span>
+            </div>
+          </div>
+        </div>
+        <div class="tier-strip">
+          <span>同档另有：<b>环保</b> 18 项工程（碳 −17%、PM2.5 &lt;27、地表水 85%、森林 25.8%）</span>
+          <span><b>粮食</b> 1.39→1.45 万亿斤，粮食能源安全 6 项工程</span>
+        </div>
+
+        <div class="tier tier-2">
+          <div class="t-head">
+            <div class="tno">Tier 02</div>
+            <h3>有清单、有文件，钱未明示</h3>
+            <p>方向被确认，但没有补贴科目；靠地方先导区与行业应用落地。</p>
+            <span class="money">产业 beta｜观察仓</span>
+          </div>
+          <div class="t-items">
+            <div class="item">
+              <h4>具身智能／机器人</h4>
+              <p>未来产业清单原文含“具身智能”，全文 <b class="n">2</b> 次；国发给 2027／2030 普及率目标，未给补贴。</p>
+              <span class="money">钱：未明示｜A</span>
+            </div>
+            <div class="item">
+              <h4>“人工智能+”</h4>
+              <p>第十三章“全面实施”；词频 <b class="n">2</b> 次；数字经济核心产业 <b class="n">10.5%→12.5%</b>（预期性）。</p>
+              <span class="money">钱：靠市场｜A</span>
+            </div>
+            <div class="item">
+              <h4>银发经济产业园</h4>
+              <p>国办发〔2024〕1 号：京津冀、长三角、粤港澳、成渝布局 <b class="n">10</b> 个左右。</p>
+              <span class="money">规模口径【未获取】｜A</span>
+            </div>
+            <div class="item">
+              <h4>统一大市场／物流</h4>
+              <p>词频 <b class="n">9</b> 次，独立成章（第十七章）；无量化目标。</p>
+              <span class="money">钱：未明示｜A</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="tier tier-3">
+          <div class="t-head">
+            <div class="tno">Tier 03</div>
+            <h3>只有一句话</h3>
+            <p>词频有，清单没有，预算没有。追它等于追新闻。</p>
+            <span class="money">叙事 beta｜不建仓</span>
+          </div>
+          <div class="t-items three">
+            <div class="item">
+              <h4>低空经济</h4>
+              <p class="quote">“推进低空经济健康有序发展。”</p>
+              <span class="money">全文一句，未进未来产业清单</span>
+            </div>
+            <div class="item">
+              <h4>商业航天</h4>
+              <p>词频 <b class="n">0</b> 次（十四五 1 次）；“航天”仅 2 次。</p>
+              <span class="money">未单列，政策注意力退潮</span>
+            </div>
+            <div class="item">
+              <h4>量子（民用）</h4>
+              <p>词频 1／7／<b class="n">2</b>；归入未来产业。</p>
+              <span class="money">科研属性强，产业化远</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= s7 ================= -->
+    <section class="screen" id="s7" aria-labelledby="s7h">
+      <header class="sec-head">
+        <span class="sec-no">07</span>
+        <div>
+          <p class="kicker">Local plans / 钱跟着省走</p>
+          <h2 id="s7h">地方版：指标写死的地方，岗位才密集</h2>
+        </div>
+        <p class="sec-note">S.07<br>已取到原文的 3 省 1 市</p>
+      </header>
+
+      <p class="lead">上海与浙江把“AI 核心产业营收”“数字经济占比”写成了可考核的数字——<b>这两个地方的政策执行力最强，岗位也最集中。</b>江苏、广东未取到原文，不做推断。</p>
+
+      <p class="tcap">各地 2030 年量化目标（纲要原文）。证据列：A＝纲要原文；D＝转述<span class="only-m"> · 表可横滑</span>。</p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="地方十五五规划量化目标对照表，可横向滚动">
+        <table class="local">
+          <thead>
+            <tr>
+              <th scope="col">省市</th>
+              <th scope="col">2030 关键量化目标</th>
+              <th scope="col" class="ev">证据</th>
+              <th scope="col">对他的意义</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="city">上海<small>SHANGHAI</small></td>
+              <td>
+                <div class="kv"><span class="k">R&amp;D 强度</span><span class="v">5% 以上</span></div>
+                <div class="kv"><span class="k">数字经济核心产业占 GDP</span><span class="v">20% 以上</span></div>
+                <div class="kv"><span class="k">金融市场交易总额</span><span class="v">4,500 万亿以上</span></div>
+                <div class="kv"><span class="k">服务贸易进出口</span><span class="v">3,000 亿美元</span></div>
+              </td>
+              <td class="ev"><b>A</b>纲要</td>
+              <td class="read">长三角最高强度；具身／AI 岗位密度最高。</td>
+            </tr>
+            <tr>
+              <td class="city">浙江<small>ZHEJIANG</small></td>
+              <td>
+                <div class="kv"><span class="k">R&amp;D 强度</span><span class="v">3.5% 以上</span></div>
+                <div class="kv"><span class="k">规上 AI 核心产业营收</span><span class="v">1.2 万亿</span></div>
+                <div class="kv"><span class="k">未来产业先导区</span><span class="v">60 个</span></div>
+                <div class="kv"><span class="k">“415X”集群营收</span><span class="v">13 万亿</span></div>
+              </td>
+              <td class="ev"><b>A</b>纲要</td>
+              <td class="read">民营机器人／具身公司多。</td>
+            </tr>
+            <tr>
+              <td class="city">四川<small>SICHUAN</small></td>
+              <td>
+                <div class="kv"><span class="k">智能体应用普及率</span><span class="v">90%</span></div>
+                <div class="kv"><span class="k">养老护理型床位占比</span><span class="v">75%</span></div>
+                <div class="kv"><span class="k">农村自来水普及率</span><span class="v">97.5%</span></div>
+              </td>
+              <td class="ev"><b>A</b>纲要</td>
+              <td class="read">内陆成本优势。</td>
+            </tr>
+            <tr>
+              <td class="city">江苏<small>JIANGSU</small></td>
+              <td>
+                <div class="kv"><span class="k">量化目标</span><span class="v miss">【未获取】</span></div>
+                <div class="kv"><span class="k">原因</span><span class="v miss">正文页 JS 渲染</span></div>
+              </td>
+              <td class="ev">—</td>
+              <td class="read">常州／苏州制造业底子厚。</td>
+            </tr>
+            <tr>
+              <td class="city">广东<small>GUANGDONG</small></td>
+              <td>
+                <div class="kv"><span class="k">全域智算规模</span><span class="v">4,000 EFlops</span></div>
+                <div class="kv"><span class="k">出处</span><span class="v miss">未见原文</span></div>
+              </td>
+              <td class="ev d"><b>D</b>转述</td>
+              <td class="read">深圳机器人集群。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="attr-note">上海另有：生活垃圾回收利用率 50%、单位 GDP 生产安全事故死亡率 &lt;0.006 人／亿元。浙江另有：全员劳动生产率 30 万元／人、服务业占 GDP 60%、金种子企业 3 万家。江苏仅取得文号（苏政发〔2026〕29 号）。</p>
+    </section>
+
+    <!-- ================= s8 ================= -->
+    <section class="screen" id="s8" aria-labelledby="s8h">
+      <header class="sec-head">
+        <span class="sec-no">08</span>
+        <div>
+          <p class="kicker">109 projects / 六方面</p>
+          <h2 id="s8h">109 项重大工程：最大的一块是产业</h2>
+        </div>
+        <p class="sec-note">S.08<br>发改委解读稿 · A 级</p>
+      </header>
+
+      <p class="lead">十四五 102 项，十五五 109 项，净增 7 项。六方面里“产业基础与竞争力／新产业新赛道／前沿科技攻关／创新基础”合计 <b class="n">28</b> 项，是最大的一块——具身智能就落在这里。</p>
+
+      <div class="bar" role="img" aria-label="109 项重大工程构成：产业与创新 28 项，基础设施 23 项，城镇化与农业农村 9 项，一老一小民生 25 项，生态 18 项，粮食能源安全 6 项">
+        <div class="seg seg-1" style="flex:28 1 0"><span>28</span><span class="sn">产业与创新</span></div>
+        <div class="seg seg-2" style="flex:23 1 0"><span>23</span><span class="sn">基础设施</span></div>
+        <div class="seg seg-3" style="flex:9 1 0"><span>9</span><span class="sn">城镇化</span></div>
+        <div class="seg seg-4" style="flex:25 1 0"><span>25</span><span class="sn">一老一小</span></div>
+        <div class="seg seg-5" style="flex:18 1 0"><span>18</span><span class="sn">生态</span></div>
+        <div class="seg seg-6" style="flex:6 1 0"><span>6</span><span class="sn">安全</span></div>
+      </div>
+      <div class="bar-scale"><span>0</span><span>合计 109 项</span><span>109</span></div>
+
+      <div class="legend-grid">
+        <div class="lg"><span class="sw2" style="background:#1B1A17"></span><span class="num">28</span><span class="txt">产业基础与竞争力／新产业新赛道／前沿科技攻关／创新基础<span>25.7% · 六方面最大</span></span></div>
+        <div class="lg"><span class="sw2" style="background:#3F3B32"></span><span class="num">23</span><span class="txt">综合立体交通网／新型能源体系／新型基础设施／对外开放平台<span>21.1%</span></span></div>
+        <div class="lg"><span class="sw2" style="background:#6E6759"></span><span class="num">9</span><span class="txt">新型城镇化与农业农村现代化<span>8.3%</span></span></div>
+        <div class="lg"><span class="sw2" style="background:#A98A4B"></span><span class="num">25</span><span class="txt">文化教育健康“一老一小”社会关爱<span>22.9%</span></span></div>
+        <div class="lg"><span class="sw2" style="background:#C6B68C"></span><span class="num">18</span><span class="txt">碳达峰碳中和环境生态<span>16.5%</span></span></div>
+        <div class="lg"><span class="sw2" style="background:#E0D6BE;border:1px solid #C9B98F"></span><span class="num">6</span><span class="txt">粮食能源安全<span>5.5%</span></span></div>
+      </div>
+
+      <div class="money-box">
+        <h3>钱的入口：两重两新</h3>
+        <div class="money-grid">
+          <div class="mg"><span class="mv">1.3 万亿</span><span class="mk">2026 超长期特别国债</span></div>
+          <div class="mg"><span class="mv">8,000 亿</span><span class="mk">“两重”建设</span></div>
+          <div class="mg"><span class="mv">2,500 亿</span><span class="mk">以旧换新（2025 为 3,000 亿）</span></div>
+          <div class="mg"><span class="mv">2,000 亿</span><span class="mk">设备更新</span></div>
+        </div>
+        <p class="money-note">2025 年“两新”带动销售额超 2.6 万亿元、设备购置投资 ＋11.8%。2026 年国债总规模不变，结构从“扩围”转向“精准”。</p>
+      </div>
+    </section>
+
+    <!-- ================= s9 ================= -->
+    <section class="screen" id="s9" aria-labelledby="s9h">
+      <header class="sec-head">
+        <span class="sec-no">09</span>
+        <div>
+          <p class="kicker">Position / 对他意味着什么</p>
+          <h2 id="s9h">四条动作，和四条反证</h2>
+        </div>
+        <p class="sec-note">S.09<br>可执行 · 可被证伪</p>
+      </header>
+
+      <p class="lead">前四条是动作，红框里是反证条件。一条判断如果写不出“什么情况下它是错的”，它就只是态度。</p>
+
+      <div class="acts">
+        <article class="act">
+          <div class="no">01</div>
+          <div>
+            <h3>具身智能进清单，是“确认”，不是“补贴”。</h3>
+            <p>清单给的是注意力和地方先导区的由头，别指望政策直接发钱；真正的钱在“人工智能+”的行业应用与地方采购。他的技能（工业视觉／具身交付）正落在“产业基础 28 项＋具身清单＋职教约束性”的交集。</p>
+            <p class="rebut"><b>反证条件</b>若 2028 年前地方仍无实质采购——无限价订单、无场景招标、无先导区专项——则“清单→订单”的链条不成立。</p>
+          </div>
+        </article>
+
+        <article class="act">
+          <div class="no">02</div>
+          <div>
+            <h3>地域优先：上海、浙江、江苏。</h3>
+            <p>上海 R&amp;D 5%、数字经济 20%；浙江 AI 核心产业 1.2 万亿、60 个先导区；江苏制造业底子（量化目标未获取）。这三地是“指标＋产业”双密集区，地域选择比行业选择更重要。</p>
+            <p class="rebut"><b>反证条件</b>三地 2027 年前具身／AI 岗位净增为负，或指标不分解到项目与岗位，则“指标密集＝岗位密集”不成立。</p>
+          </div>
+        </article>
+
+        <article class="act">
+          <div class="no">03</div>
+          <div>
+            <h3>别追第三档。</h3>
+            <p>低空只有一句，商业航天 0 次，量子民用仍远。追它等于追新闻，不是追订单。第三档的正确用法是“记录”，不是“下注”。</p>
+            <p class="rebut"><b>反证条件</b>出现国家级集群、专项资金、量化目标三者之一，才把它从第三档移到第二档。</p>
+          </div>
+        </article>
+
+        <article class="act">
+          <div class="no">04</div>
+          <div>
+            <h3>beta 的判据是“约束性指标带预算”。</h3>
+            <p>一条方向要同时答出三问：对应哪条约束性指标、钱从哪个科目出、地方有没有分解。答不出，就只是词频。养老床位、非化石装机、环保改造、粮食产能、职业教育——这些是政府必须买的东西；数字经济 12.5%、R&amp;D 年均 &gt;7% 是预期性，是努力方向，不保证订单。</p>
+            <p class="rebut"><b>反证条件</b>连续两年在预算科目里查不到对应支出，则该方向只是叙事，不是 beta。</p>
+          </div>
+        </article>
+      </div>
+
+      <p class="coda"><span>一句话</span>先找指标，再找科目，最后才看行业名。</p>
+    </section>
+
+    <footer class="foot">
+      <div class="foot-grid">
+        <div>
+          <p class="fl">数据与来源</p>
+          <p><b>数据截止 2026-12-08</b>｜版本 1.0｜证据等级 A–D</p>
+          <p>来源：三份五年规划纲要全文（gov.cn）、2026 年预算报告、国办发〔2024〕1 号、地方纲要；辅以 2026 年政府工作报告、2025 年统计公报。</p>
+          <p>口径与未获取清单见《报告12.7-中国beta.md》附录 8.1；本页数字均取自该文。</p>
+        </div>
+        <div>
+          <p class="fl">口径</p>
+          <p>A＝纲要／文件原文｜B＝权威媒体｜C＝机构测算｜D＝转述｜<span class="miss">【未获取】</span>＝未取得 A 级原文，不估算。</p>
+          <p>词频为三份纲要全文计数；指标值 2025 栏为基数或最新实际值。</p>
+          <p>本页为个人研究底稿，非官方文件。</p>
+        </div>
+      </div>
+      <p class="grade"><b>约束性</b> 金色标记仅用于约束性指标（8 项）。<b>状态色</b>：达标绿 #2F6B4B｜欠账红 #B03A2E｜未获取灰 #8A8578。</p>
+    </footer>
+
+  </main>
+</div>
+
+<script>
+(function () {
+  var links = Array.prototype.slice.call(document.querySelectorAll('.toc a'));
+  var secs = links.map(function (a) {
+    return document.querySelector(a.getAttribute('href'));
+  });
+  function activate(index) {
+    links.forEach(function (a, i) {
+      if (i === index) { a.setAttribute('aria-current', 'true'); }
+      else { a.removeAttribute('aria-current'); }
+    });
+  }
+  links.forEach(function (a, i) {
+    a.addEventListener('click', function () { activate(i); });
+  });
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          var i = secs.indexOf(entry.target);
+          if (i > -1) { activate(i); }
+        }
+      });
+    }, { rootMargin: '-42% 0px -52% 0px', threshold: 0 });
+    secs.forEach(function (s) { if (s) { io.observe(s); } });
+  }
+})();
+</script>
+<a class="book-toc" href="./index.html" aria-label="返回目录">← 目录</a>
+</body>
+</html>

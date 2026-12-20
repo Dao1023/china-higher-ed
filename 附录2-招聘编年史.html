@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>附录2 · 招聘公告编年史 2018–2026（12校样本）</title>
+<style>
+:root{
+  --paper:#fffdf7; --ink:#1a1a1a; --rule:#e5e0d3; --accent:#b5462a; --accent2:#7a2e1c;
+  --muted:#8a8578; --band:#0f2a43; --gold:#c9a227; --card:#ffffff;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:"Source Han Serif SC","Noto Serif SC","Microsoft YaHei",Georgia,serif;
+  background:var(--paper); color:var(--ink); line-height:1.75; font-size:15px; padding:40px 16px 80px;
+}
+.wrap{max-width:960px;margin:0 auto}
+header{border-bottom:3px double var(--ink);padding-bottom:20px;margin-bottom:36px}
+.kicker{font-size:12px;letter-spacing:.3em;color:var(--accent);font-weight:700;text-transform:uppercase}
+h1{font-size:27px;font-weight:900;line-height:1.4;margin:10px 0 8px;max-width:40ch}
+.lede{color:#4a463c;max-width:72ch;font-size:14.5px}
+.meta{margin-top:10px;font-size:12px;color:var(--muted)}
+section{margin-top:48px}
+h2{font-size:20px;font-weight:900;border-left:5px solid var(--accent);padding-left:12px;margin-bottom:20px}
+h2 small{font-weight:400;font-size:12.5px;color:var(--muted);margin-left:8px}
+
+/* ── 时间轴 ── */
+.timeline{position:relative;padding-left:26px}
+.timeline::before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:var(--rule)}
+.year{position:relative;margin-bottom:10px}
+.year::before{content:"";position:absolute;left:-26px;top:20px;width:12px;height:12px;border-radius:50%;background:var(--paper);border:3px solid var(--accent)}
+.year.major::before{background:var(--accent)}
+.year-btn{
+  width:100%;text-align:left;background:var(--card);border:1px solid var(--rule);border-radius:8px;
+  padding:13px 16px;cursor:pointer;font-family:inherit;font-size:15px;display:flex;align-items:center;gap:14px;
+  transition:box-shadow .15s;
+}
+.year-btn:hover{box-shadow:0 2px 10px rgba(0,0,0,.07)}
+.yr{font-size:19px;font-weight:900;color:var(--accent);min-width:64px;font-family:Georgia,serif}
+.policy{flex:1;color:#3c3830;font-size:14px}
+.policy b{color:var(--ink)}
+.badge{flex:none;font-size:11px;color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:1px 10px;letter-spacing:.05em}
+.caret{flex:none;color:var(--muted);transition:transform .2s;font-size:12px}
+.year.open .caret{transform:rotate(90deg)}
+.year-body{display:none;background:var(--card);border:1px solid var(--rule);border-top:none;border-radius:0 0 8px 8px;padding:16px 18px 14px;margin-bottom:14px}
+.year.open .year-body{display:block}
+.year.open .year-btn{border-radius:8px 8px 0 0;background:#fbf8f0}
+.ev{margin-bottom:12px}
+.ev .lbl{display:inline-block;font-size:11px;font-weight:700;color:#fff;background:var(--band);border-radius:4px;padding:1px 8px;margin-right:8px;letter-spacing:.08em}
+.ev .lbl.doc{background:var(--accent)}
+.ev p{display:inline;font-size:13.5px;color:#3c3830}
+.samples{margin-top:12px}
+.sample{border:1px solid var(--rule);border-left:3px solid var(--gold);border-radius:6px;padding:10px 14px;margin-bottom:8px;background:#fffef9;font-size:13.5px}
+.sample b{color:var(--accent2)}
+.sample a{color:var(--accent);text-decoration:none;border-bottom:1px dotted var(--accent)}
+.sample a:hover{border-bottom-style:solid}
+
+/* ── 门槛梯度表 ── */
+.tablewrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;background:var(--card);font-size:13px;border:1px solid var(--rule)}
+th,td{border:1px solid var(--rule);padding:9px 12px;text-align:left;vertical-align:top;line-height:1.55}
+th{background:var(--band);color:#f3ead2;font-weight:700;font-size:12.5px;letter-spacing:.05em;white-space:nowrap}
+td:first-child{background:#f6f2e6;font-weight:700;white-space:nowrap;color:var(--accent2)}
+tbody tr:nth-child(even) td{background:#fbf9f2}
+tbody tr:nth-child(even) td:first-child{background:#f0ead8}
+
+/* ── 门槛通胀对照 ── */
+.inflation{display:grid;grid-template-columns:1fr auto 1fr;gap:0;align-items:stretch;margin-top:6px}
+.side{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:20px 22px}
+.side.old{border-top:4px solid #3e7c5b}
+.side.new{border-top:4px solid var(--accent)}
+.side h3{font-size:15px;font-weight:900;margin-bottom:2px}
+.side .sub{font-size:12px;color:var(--muted);margin-bottom:14px}
+.side li{list-style:none;font-size:13.5px;padding:8px 0;border-top:1px dashed var(--rule);display:flex;gap:8px}
+.side li:first-of-type{border-top:none}
+.side li .k{flex:none;font-size:11px;font-weight:700;border-radius:4px;padding:1px 7px;margin-top:2px;height:fit-content}
+.old .k{background:#e5efe9;color:#2f6349}
+.new .k{background:#f7e3dc;color:var(--accent)}
+.mid{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 18px}
+.arrow-line{font-size:26px;color:var(--accent);font-weight:900}
+.arrow-cap{font-size:11px;color:var(--muted);letter-spacing:.15em;writing-mode:horizontal-tb;margin-top:4px;text-align:center}
+.footnote{margin-top:28px;font-size:12px;color:var(--muted);border-top:1px solid var(--rule);padding-top:12px;line-height:1.7}
+.footnote a{color:var(--accent)}
+@media(max-width:760px){
+  .inflation{grid-template-columns:1fr}
+  .mid{padding:14px 0}
+  .year-btn{flex-wrap:wrap}
+}
+</style>
+<style id="book-toc-pill">.book-toc{position:fixed;right:16px;bottom:16px;z-index:2147483000;font:500 13px/1.4 "Noto Serif SC","Songti SC","SimSun",serif;letter-spacing:.14em;color:#f4ecd8;background:rgba(24,22,20,.78);border:1px solid rgba(244,236,216,.28);border-radius:999px;padding:8px 15px 8px 13px;text-decoration:none;box-shadow:0 2px 10px rgba(0,0,0,.22);backdrop-filter:blur(4px);transition:opacity .2s}.book-toc:hover{background:rgba(24,22,20,.95);color:#fff}@media print{.book-toc{display:none}}</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="kicker">档案 · Evidence Archive</div>
+  <h1>从"硕士可入"到"博士＋双师"：应用型本科与职业本科教师招聘门槛变迁（2018–2026）</h1>
+  <p class="lede">基于2018–2026年真实招聘公告的编年史档案（样本覆盖江苏、浙江、广东及中西部共12所以上院校）。点击任一年份节点，展开当年的政策事件与公告证据卡片。</p>
+  <p class="meta">撰写时间：2026年10月 ｜ 数据忠实于原文公告，引用链接均可点击溯源</p>
+</header>
+
+<section>
+  <h2>政策编年史 <small>2018–2026 · 逐年可展开</small></h2>
+  <div class="timeline">
+
+    <div class="year" data-y>
+      <button class="year-btn" onclick="toggle(this)">
+        <span class="yr">2018</span>
+        <span class="policy">应用型转型铺开</span>
+        <span class="badge">1条公告证据</span><span class="caret">▶</span>
+      </button>
+      <div class="year-body">
+        <div class="ev"><span class="lbl">公告证据</span><p><b>衢州学院</b>2018-2019学年专任教师招聘：<a href="https://www.91wllm.cn/campusUnion/view/id/601997/" target="_blank">原文</a>——硕士可报、月薪约1.05–1.5万、事业编，<b>无企业经历要求</b>。应用型本科 baseline。</p></div>
+      </div>
+    </div>
+
+    <div class="year major" data-y>
+      <button class="year-btn" onclick="toggle(this)">
+        <span class="yr">2019</span>
+        <span class="policy"><b>职教20条</b>（国发〔2019〕4号）：双师型占比超一半；职业本科试点；专业教师原则上从有3年以上企业工作经历者中招聘</span>
+        <span class="badge">转折点</span><span class="caret">▶</span>
+      </button>
+      <div class="year-body">
+        <div class="ev"><span class="lbl doc">政策</span><p>双师型占比超一半；职业本科试点；专业教师原则上从有3年以上企业工作经历者中招聘（<a href="https://hudong.moe.gov.cn/fbh/live/2019/51475/mtbd/201910/t20191018_404215.html" target="_blank">中国教育报</a>、<a href="http://zqb.cyol.com/html/2019-02/25/nw.D110000zgqnb_20190225_1-06.htm" target="_blank">中青报</a>）。</p></div>
+        <div class="samples">
+          <div class="sample"><b>招聘信号：</b>职业本科试点校开始出现"企业经历优先/必备"条款。</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="year" data-y>
+      <button class="year-btn" onclick="toggle(this)">
+        <span class="yr">2020</span>
+        <span class="policy">职教本科扩容、各省双师认定起步</span>
+        <span class="caret">▶</span>
+      </button>
+      <div class="year-body">
+        <div class="ev"><span class="lbl">招聘信号</span><p>高职/职本招聘出现<b>"博士/副高岗＋高技能人才岗（高级工程师＋硕士）"双通道</b>；安家费升至15–30万。</p></div>
+      </div>
+    </div>
+
+    <div class="year" data-y>
+      <button class="year-btn" onclick="toggle(this)">
+        <span class="yr">2021</span>
+        <span class="policy"><b>中办国办《意见》</b>：职教本科招生不低于高职10%、双师型占专业课教师超50%</span>
+        <span class="caret">▶</span>
+      </button>
+      <div class="year-body">
+        <div class="ev"><span class="lbl doc">政策</span><p><a href="https://www.beijing.gov.cn/zhengce/zhengcefagui/202110/t20211013_2511221.html" target="_blank">全文</a>——职教本科10%目标＋双师50%目标。</p></div>
+        <div class="samples">
+          <div class="sample"><b>招聘信号：</b>公办职本博士岗占比上升；独立学院转设高峰，仍以硕士为主但加"双师优先"。</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="year major" data-y>
+      <button class="year-btn" onclick="toggle(this)">
+        <span class="yr">2022</span>
+        <span class="policy"><b>新《职业教育法》施行</b>；教师厅〔2022〕2号国家双师基本标准：省级认定、分级、5年复核、课时费高于同级教师</span>
+        <span class="badge">法律确认</span><span class="caret">▶</span>
+      </button>
+      <div class="year-body">
+        <div class="ev"><span class="lbl doc">政策</span><p>新职教法以法律确认本科层次职业教育（<a href="http://www.npc.gov.cn/c2/c30834/202204/t20220429_317700.html" target="_blank">npc.gov.cn</a>）；双师国家基本标准（<a href="https://www.gov.cn/zhengce/zhengceku/2022-10/28/content_5722314.htm" target="_blank">gov.cn</a>）。</p></div>
+        <div class="samples">
+          <div class="sample"><b>招聘信号：</b>公办职本"博士入编＋双师优先"定型；民办职本出现双师补贴制度化。</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="year" data-y>
+      <button class="year-btn" onclick="toggle(this)">
+        <span class="yr">2023</span>
+        <span class="policy">职教本科持续扩容、省级认定细则落地</span>
+        <span class="caret">▶</span>
+      </button>
+      <div class="year-body">
+        <div class="ev"><span class="lbl">招聘信号</span><p>东部公办应用型热门专业<b>"仅博士"</b>；员额制/备案制扩散。</p></div>
+      </div>
+    </div>
+
+    <div class="year" data-y>
+      <button class="year-btn" onclick="toggle(this)">
+        <span class="yr">2024</span>
+        <span class="policy">"双高"二期、办学达标评估强化师资指标</span>
+        <span class="caret">▶</span>
+      </button>
+      <div class="year-body">
+        <div class="ev"><span class="lbl">招聘信号</span><p>民办职本"博士化"标志性：<b>广东工商职业技术大学启动222人博士/博士后计划</b>。</p></div>
+      </div>
+    </div>
+
+    <div class="year" data-y>
+      <button class="year-btn" onclick="toggle(this)">
+        <span class="yr">2025</span>
+        <span class="policy">职业本科破百所；新双高（2025–2029）启动</span>
+        <span class="badge">4条公告证据</span><span class="caret">▶</span>
+      </button>
+      <div class="year-body">
+        <div class="ev"><span class="lbl doc">政策</span><p>职业本科破百所；新双高（2025–2029）启动。</p></div>
+        <div class="samples">
+          <div class="sample"><b>南京工业职业技术大学</b>2025高层次人才公告（<a href="http://jshrss.jiangsu.gov.cn/art/2025/5/9/art_78506_11560574.html" target="_blank">原文</a>）：全国首家公办职本，博士≤35周岁、副高博士≤40、正高博士≤45，事业编聘用合同、最低服务3年。</div>
+          <div class="sample"><b>苏州工学院（原常熟理工）</b>专任教师岗（<a href="https://www.100zp.com/job/138595.html" target="_blank">原文</a>）：<b>全部要求博士及以上</b>，博士A类≤40岁安家补贴40–60万、B类≤35岁≤40万，科研启动费10–20万，事业编制。</div>
+          <div class="sample"><b>成都工业学院</b>2025考核招聘高层次人才，含博士辅导员（<a href="http://edu.sc.gov.cn/scedu/c100495/2025/3/14/b9a3ce38c33e4dd79212dd24b1b712e8.shtml" target="_blank">原文</a>）。</div>
+          <div class="sample"><b>广东工商职业技术大学</b>2025博士公告（<a href="https://zhaopin.91boshi.net/html/gdbtu/job8.html" target="_blank">原文</a>）：民办职本招博士/博士后222人，博士25–30万/年、博士后30–35万、安家费10万、双师型月补贴300/500/800元。</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="year major" data-y>
+      <button class="year-btn" onclick="toggle(this)">
+        <span class="yr">2026</span>
+        <span class="policy">职业本科约124所；员额制＋预聘-长聘制入场</span>
+        <span class="badge">6条公告证据</span><span class="caret">▶</span>
+      </button>
+      <div class="year-body">
+        <div class="ev"><span class="lbl doc">政策</span><p>全国职业本科大学约<b>124所</b>（截至2026年5月）。</p></div>
+        <div class="samples">
+          <div class="sample"><b>深圳职业技术大学</b>2026年第二批滚动招聘（<a href="https://www.szpu.edu.cn/info/1025/23714.htm" target="_blank">原文</a>）：教师岗全部"博士或副高以上"选聘，<b>员额制＋预聘-长聘制</b>，硕士仅剩行政教辅岗。</div>
+          <div class="sample"><b>无锡职业技术大学</b>2026招聘43人（<a href="http://m.offcn.com/sydw/2026/0804/1170230.html" target="_blank">原文</a>）：专任教师岗要求博士、纳入编制，博士≤38/副高≤45/正高≤50，第一学历全日制本科（双一流优先）；另设高技能通道（高级工程师＋硕士＋企业项目经理经历＋省级项目或一作发明专利可入编）。</div>
+          <div class="sample"><b>金华职业技术大学</b>2026年度高层次人才招聘（<a href="https://www.jhc.edu.cn/2026/0209/c3939a190159/page.htm" target="_blank">原文</a>）：博士、年薪15–30万。</div>
+          <div class="sample"><b>江苏理工学院</b>2025第二批64人（<a href="http://m.offcn.com/jiaoshi/2025/1104/757247.html" target="_blank">原文</a>）：博士≤40/副高≤45/正高≤50，事业编聘用合同。</div>
+          <div class="sample"><b>郑州铁路职业技术学院</b>2026（<a href="http://career.csu.edu.cn/campus/view/id/586723" target="_blank">原文</a>）：仅招博士20人，月薪1.75–2万（中西部公办高职对照样本）。</div>
+          <div class="sample"><b>苏州科技大学天平学院</b>2026专任教师招聘（<a href="https://tpxy.usts.edu.cn/njxq/info/1011/1335.htm" target="_blank">原文</a>）：<b>硕士及以上即可</b>——独立学院门槛现状详见专节；硕士可入、博士与双师为区分性稀缺资源、全员合同制、待遇低且地域下沉（南京高淳新校区，无安家费承诺，副高可放宽至65岁）。</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section>
+  <h2>四类学校门槛梯度对比 <small>2025–2026 · 五维</small></h2>
+  <div class="tablewrap">
+  <table>
+    <thead><tr>
+      <th>维度</th><th>公办职业本科<br><small style="font-weight:400">深职大/南工职大/无锡/金职大</small></th>
+      <th>公办应用型本科<br><small style="font-weight:400">苏州工学院/江苏理工/成都工业学院</small></th>
+      <th>民办职业本科<br><small style="font-weight:400">广东工商/运城</small></th>
+      <th>独立学院/民办本科<br><small style="font-weight:400">天平学院/上财浙江</small></th>
+    </tr></thead>
+    <tbody>
+      <tr><td>学历</td><td>博士为底线（仅高技能通道例外）</td><td>博士为底线（苏州工学院已全覆盖）</td><td>博士单列高薪，硕士仍可在非热门岗</td><td>硕士可入，博士是稀缺加分项</td></tr>
+      <tr><td>编制</td><td>事业编（江苏）或员额制＋预聘长聘（深职大）</td><td>事业编/备案制</td><td>劳动合同制</td><td>劳动合同制</td></tr>
+      <tr><td>年龄</td><td>35–38岁为主流红线</td><td>35–40岁</td><td>45–50岁</td><td>65岁（返聘）</td></tr>
+      <tr><td>安家费</td><td>编内隐性福利＋省人才政策，个别30万+</td><td>20–60万（苏州工学院A类）</td><td>10万＋高年薪（25–35万/年）</td><td>基本无</td></tr>
+      <tr><td>企业/双师</td><td>高技能人才通道制度化</td><td>应用型学科导向、成果导向</td><td>双师补贴货币化</td><td>仅"优先条款"</td></tr>
+      <tr><td>考核</td><td>选聘/试讲面试，直聘教授通道</td><td>试讲＋面试＋成果复审</td><td>面试为主</td><td>15分钟试讲＋答辩</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section>
+  <h2>"门槛通胀"八年对照 <small>2018 衢州学院 vs 2026 苏州工学院</small></h2>
+  <div class="inflation">
+    <div class="side old">
+      <h3>2018 · 衢州学院</h3>
+      <p class="sub">应用型本科 baseline（<a style="color:var(--accent)" href="https://www.91wllm.cn/campusUnion/view/id/601997/" target="_blank">公告原文</a>）</p>
+      <ul>
+        <li><span class="k">学历</span>硕士可报</li>
+        <li><span class="k">编制</span>事业编</li>
+        <li><span class="k">待遇</span>月薪约 1.05–1.5 万</li>
+        <li><span class="k">要求</span>无企业经历要求</li>
+      </ul>
+    </div>
+    <div class="mid">
+      <div class="arrow-line">⟶</div>
+      <div class="arrow-cap">8 年<br>门槛通胀</div>
+    </div>
+    <div class="side new">
+      <h3>2026 · 苏州工学院（原常熟理工）</h3>
+      <p class="sub">公办应用型本科（<a style="color:var(--accent)" href="https://www.100zp.com/job/138595.html" target="_blank">岗位原文</a>）</p>
+      <ul>
+        <li><span class="k">学历</span>专任教师岗 100% 要求博士及以上</li>
+        <li><span class="k">编制</span>事业编制，可协议年薪、直聘教授</li>
+        <li><span class="k">待遇</span>安家补贴 A类40–60万 / B类≤40万＋科研启动10–20万＋过渡房</li>
+        <li><span class="k">年龄</span>博士B类≤35 / A类≤40，正高≤50；2024年获硕士点、博士近750人</li>
+      </ul>
+    </div>
+  </div>
+  <p class="footnote" style="margin-top:16px"><b>通胀证据链（忠实原文第五、七节）：</b>①公办职本全面博士化（无锡、南工职大、深职大、金职大，甚至中西部郑州铁路高职仅招博士）；②博士后化下沉民办（广东工商博士后30–35万档）；③苏州工学院专任教师岗已100%要求博士，证明博士化已溢出职教口；④年龄红线从45岁普遍收紧至35–38岁；⑤编制向员额制/预聘长聘演化（深职大）。"双师≥50%"落地不均衡：双高校基本达标，民办与独立学院因应届硕士为主而缺口大——正是其"双师优先招聘＋双师补贴"条款的市场化映射。<br><br>*注：个别民办校（如三江学院、广州城市理工）公告原文因反爬限制未能全文核验，故未纳入总表细节；引用时以学校人事处原文为准。全部来源列表见原报告（gov.cn 双师认定通知、新职教法、深职大/南工职大/无锡/金职大/苏州工学院/江苏理工/成都工业学院/郑州铁路/广东工商/运城/天平学院/上财浙江/衢州学院公告链接等）。*</p>
+</section>
+
+</div>
+<script>
+function toggle(btn){
+  var y = btn.parentElement;
+  var open = y.classList.contains('open');
+  // 手风琴：同一时间只展开一个年份
+  document.querySelectorAll('.year.open').forEach(function(e){e.classList.remove('open')});
+  if(!open) y.classList.add('open');
+}
+// 默认展开最新年份 2026
+document.querySelectorAll('.year').forEach(function(e,i,arr){
+  if(i===arr.length-1) e.classList.add('open');
+});
+</script>
+<a class="book-toc" href="./index.html" aria-label="返回目录">← 目录</a>
+</body>
+</html>

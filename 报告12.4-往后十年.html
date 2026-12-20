@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="报告 12.4 往后十年：什么变贵、什么变便宜、什么会消失。五条判决、24 样东西的价目表、八个关机键。">
+<link rel="icon" href="data:,">
+<title>往后十年：什么变贵、什么变便宜、什么会消失 · 报告 12.4</title>
+<style>
+:root{
+  --paper:#F7F5F0; --ink:#14171A; --red:#B03A2E; --green:#2F6B4F;
+  --gray:#6B6B6B; --muted:#5F5D58; --line:#D9D4C8; --line-strong:#BDB6A6;
+  --card:#FCFAF5; --red-tint:#F7E8E4; --green-tint:#E8EFE9;
+  --head:56px;
+  --serif:Georgia,"Songti SC","SimSun","Noto Serif CJK SC",serif;
+  --sans:"Microsoft YaHei","PingFang SC","Hiragino Sans GB","Noto Sans CJK SC",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--head) + 18px);-webkit-text-size-adjust:100%}
+html.lock{overflow:hidden}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.85;text-rendering:optimizeLegibility}
+[hidden]{display:none!important}
+::selection{background:#E7D7C4;color:var(--ink)}
+a{color:inherit;text-decoration-color:var(--line-strong);text-underline-offset:3px}
+strong{font-weight:700}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.skip{position:absolute;left:0;top:-60px;background:var(--ink);color:var(--paper);padding:8px 14px;z-index:200}
+.skip:focus{top:8px;left:8px}
+
+/* ---------- masthead ---------- */
+.site-head{position:sticky;top:0;z-index:60;height:var(--head);background:var(--paper);border-bottom:1px solid var(--ink)}
+.masthead{max-width:1180px;height:100%;margin:0 auto;padding:0 24px;display:flex;align-items:center;gap:26px}
+.brand{font-family:var(--serif);font-weight:700;font-size:16px;letter-spacing:.04em;text-decoration:none;white-space:nowrap}
+.brand .brand-sub{font-family:var(--sans);font-size:11px;color:var(--muted);letter-spacing:.14em;margin-left:8px;font-weight:400}
+.nav{margin-left:auto;min-width:0;overflow-x:auto;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav ul{display:flex;gap:20px;list-style:none;margin:0;padding:0}
+.nav a{display:block;font-size:13px;line-height:var(--head);color:#3E3C38;text-decoration:none;border-bottom:2px solid transparent;white-space:nowrap}
+.nav a:hover{color:var(--red)}
+.nav a.on{color:var(--red);border-bottom-color:var(--red)}
+.progress{position:absolute;left:0;right:0;bottom:-1px;height:2px;background:transparent}
+.progress i{display:block;width:0;height:100%;background:var(--red)}
+
+/* ---------- hero ---------- */
+.hero{max-width:1180px;margin:0 auto;padding:62px 24px 34px}
+.kicker{display:flex;align-items:center;gap:12px;margin:0;font-size:11.5px;letter-spacing:.14em;color:var(--muted)}
+.kicker::before{content:"";width:34px;height:1px;background:var(--red);display:inline-block}
+h1{margin:20px 0 0;font-family:var(--serif);font-weight:700}
+.h1-kicker{display:block;font-family:var(--sans);font-size:clamp(15px,1.7vw,19px);letter-spacing:.32em;color:var(--muted);font-weight:400;margin-bottom:14px}
+.h1-main{display:block;font-size:clamp(34px,5.3vw,66px);line-height:1.16;letter-spacing:-.015em}
+.h1-main .nw{white-space:nowrap}
+.m-only{display:none}
+.dek{max-width:760px;margin:22px 0 0;font-size:16.5px;line-height:1.9;color:#3A3833}
+.dek strong{color:var(--ink);box-shadow:inset 0 -6px 0 #EAD9C8}
+.double-rule{margin:34px 0 22px;border-top:3px double var(--ink);height:0}
+.three-label{margin:0 0 12px;font-size:11.5px;letter-spacing:.2em;color:var(--muted)}
+.triad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.tcard{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--ink);padding:20px 20px 18px;display:flex;flex-direction:column;min-height:250px}
+.tcard.up{border-top-color:var(--red)}
+.tcard.down{border-top-color:var(--green)}
+.tcard.gone{border-top-color:var(--ink)}
+.tcard .card-top{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.tcard .no{font-family:var(--serif);font-size:12px;letter-spacing:.16em;color:var(--muted)}
+.tcard .dir{font-size:12px;font-weight:700;letter-spacing:.1em}
+.tcard.up .dir{color:var(--red)}
+.tcard.down .dir{color:var(--green)}
+.tcard.gone .dir{color:var(--ink)}
+.tcard .big{font-family:var(--serif);font-size:clamp(23px,2.5vw,31px);line-height:1.32;margin:14px 0 10px;font-weight:700}
+.tcard.up .big{color:var(--red)}
+.tcard.down .big{color:var(--green)}
+.tcard.gone .big{color:var(--ink)}
+.tcard .body{margin:0;font-size:13.5px;line-height:1.85;color:#3A3833}
+.tcard .eg{margin:auto 0 0;padding-top:12px;border-top:1px dotted var(--line-strong);font-size:11.5px;letter-spacing:.06em;color:var(--muted)}
+.hint{display:flex;align-items:flex-start;gap:9px;margin:16px 0 0;font-size:12.5px;line-height:1.7;color:var(--muted)}
+.hint .arw{color:var(--red);font-weight:700}
+.hint strong{color:var(--red)}
+
+/* ---------- sections ---------- */
+.section{max-width:1180px;margin:0 auto;padding:52px 24px 4px;scroll-margin-top:calc(var(--head) + 14px)}
+.sec-head{display:flex;align-items:baseline;gap:16px;border-top:2px solid var(--ink);padding-top:13px}
+.sec-no{font-family:var(--serif);font-size:12px;letter-spacing:.2em;color:var(--red);white-space:nowrap}
+h2{font-family:var(--serif);font-size:clamp(25px,3.2vw,37px);line-height:1.3;letter-spacing:-.01em;margin:0;font-weight:700}
+.sec-sub{max-width:820px;margin:10px 0 26px;font-size:13.5px;line-height:1.85;color:var(--muted)}
+.sec-sub strong{color:var(--ink)}
+
+/* ---------- judgments ---------- */
+.judgment{border-top:1px solid var(--line-strong);padding:26px 0 28px}
+.judgment:first-of-type{border-top:0;padding-top:8px}
+.j-head{display:flex;align-items:baseline;gap:14px;margin:0 0 14px;flex-wrap:wrap}
+.j-no{flex:none;font-size:11.5px;letter-spacing:.12em;color:var(--red);border:1px solid var(--red);padding:2px 7px;line-height:1.5}
+.j-head h3{font-family:var(--serif);font-size:clamp(20px,2.3vw,26px);line-height:1.5;margin:0;font-weight:700}
+.beat{display:grid;grid-template-columns:92px minmax(0,1fr);gap:18px;padding:11px 0;border-top:1px dotted var(--line)}
+.judgment .beat:first-of-type{border-top:0}
+.beat .lab{font-size:11.5px;letter-spacing:.1em;color:var(--muted);padding-top:5px;white-space:nowrap}
+.beat .txt{min-width:0}
+.beat p{margin:0}
+.beat p + p{margin-top:10px}
+.beat ul.tight{margin:8px 0 0;padding-left:1.2em}
+.beat li{margin:4px 0}
+.beat.before p{color:var(--muted)}
+.beat.now p{color:var(--ink)}
+.beat.after p{font-weight:700;font-size:17px;line-height:1.85}
+.beat.wrong{margin-top:14px;padding:14px 16px;background:var(--red-tint);border:1px solid #E0BDB3;border-left:4px solid var(--red);grid-template-columns:92px minmax(0,1fr)}
+.beat.wrong .lab{color:var(--red);font-weight:700}
+.beat.wrong p{color:#8E2F24}
+
+/* ---------- price tables ---------- */
+.price-note{margin:0 0 8px;font-size:13.5px;color:var(--muted)}
+.price-note strong{color:var(--red)}
+.filters{position:sticky;top:var(--head);z-index:40;display:flex;align-items:center;gap:9px;padding:10px 0;margin:4px 0 24px;background:var(--paper);border-top:1px solid var(--ink);border-bottom:1px solid var(--line-strong)}
+.filters .flab{font-size:11.5px;letter-spacing:.12em;color:var(--muted);white-space:nowrap;margin-right:2px}
+.fbtns{display:flex;gap:7px;min-width:0}
+.fbtn{appearance:none;border:1px solid var(--line-strong);background:transparent;color:var(--ink);padding:5px 13px;font:inherit;font-size:13px;line-height:1.5;border-radius:999px;cursor:pointer;white-space:nowrap;font-variant-numeric:tabular-nums}
+.fbtn .n{font-size:11.5px;color:var(--muted);margin-left:5px}
+.fbtn:hover{border-color:var(--ink)}
+.fbtn[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.fbtn[aria-pressed="true"] .n{color:#D8D3C7}
+.fbtn.up[aria-pressed="true"]{background:var(--red);border-color:var(--red)}
+.fbtn.down[aria-pressed="true"]{background:var(--green);border-color:var(--green)}
+.fbtn.gone[aria-pressed="true"]{background:var(--ink);border-color:var(--ink)}
+.fcount{margin-left:auto;font-size:11.5px;color:var(--muted);white-space:nowrap;letter-spacing:.04em}
+.table-block{margin:0 0 38px}
+.table-title{display:flex;align-items:center;gap:12px;margin:0 0 10px}
+.stamp{flex:none;width:34px;height:34px;display:grid;place-items:center;border:2px solid currentColor;font-family:var(--serif);font-size:18px;line-height:1;transform:rotate(-3deg)}
+.stamp.up{color:var(--red)}
+.stamp.down{color:var(--green)}
+.stamp.gone{color:var(--ink)}
+.table-title h3{font-family:var(--serif);font-size:20px;line-height:1.4;margin:0;font-weight:700}
+.table-title .cnt{margin-left:auto;font-size:11.5px;letter-spacing:.06em;color:var(--muted);white-space:nowrap}
+.table-wrap{width:100%;max-width:100%;overflow-x:auto;border:1px solid var(--line-strong);background:var(--card);scrollbar-color:var(--line-strong) transparent}
+table{width:100%;min-width:1000px;border-collapse:separate;border-spacing:0;table-layout:fixed;font-size:13px;line-height:1.7;font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1}
+th,td{padding:12px 13px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);overflow-wrap:break-word}
+thead th{background:#EFEBE1;color:#3A3833;font-size:11px;letter-spacing:.08em;font-weight:700;border-bottom:1px solid var(--line-strong)}
+th:nth-child(1){width:13%}
+th:nth-child(2){width:25%}
+th:nth-child(3){width:9.5%}
+th:nth-child(4){width:18.5%}
+th:nth-child(5){width:19%}
+th:nth-child(6){width:15%}
+th:first-child,td:first-child{position:sticky;left:0;z-index:2;background:var(--card);border-right:1px solid var(--line-strong);box-shadow:1px 0 0 var(--line)}
+thead th:first-child{z-index:3;background:#EFEBE1}
+tbody tr:last-child td{border-bottom:0}
+.price-row{cursor:pointer}
+.price-row:hover td{background:#F1EDE3}
+.price-row:hover td:first-child{background:#F1EDE3}
+.price-row:hover td.wrong-cell{background:#F3DCD5}
+.row-open{all:unset;display:flex;align-items:baseline;justify-content:space-between;gap:8px;width:100%;cursor:pointer;font-weight:700;font-size:14px;line-height:1.6;color:var(--ink)}
+.row-open:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.row-open .plus{flex:none;width:17px;height:17px;border:1px solid var(--line-strong);border-radius:50%;font-size:12px;line-height:15px;text-align:center;color:var(--muted);font-weight:400;transform:translateY(1px)}
+.price-row:hover .plus{border-color:var(--red);color:var(--red)}
+.c-when .when{display:inline-block;border:1px solid var(--line-strong);padding:0 6px;font-size:11.5px;line-height:1.75;white-space:nowrap;color:#3A3833}
+.wrong-h{background:#F3DDD6!important;color:#8E2F24!important;border-left:1px solid #E0BDB3}
+.wrong-cell{background:var(--red-tint);border-left:1px solid #E0BDB3;color:#8E2F24;font-weight:700}
+.wc{display:block;font-size:9.5px;letter-spacing:.2em;color:var(--red);font-weight:700;margin-bottom:2px}
+.table-hint{margin:8px 0 0;font-size:11.5px;color:var(--muted)}
+
+/* ---------- myths ---------- */
+.myth{border-top:1px solid var(--line-strong);padding:22px 0 24px;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);gap:26px}
+.myth:first-of-type{border-top:1px solid var(--ink)}
+.myth .m-left{display:flex;gap:12px;align-items:baseline}
+.myth .m-no{font-family:var(--serif);font-size:12px;color:var(--muted);letter-spacing:.12em;white-space:nowrap}
+.myth .m-assume{margin:0;font-size:14px;line-height:1.8;color:var(--muted)}
+.myth .m-assume span{display:block;font-size:10.5px;letter-spacing:.18em;color:var(--gray);margin-bottom:4px}
+.myth .m-real{margin:0;font-size:15.5px;line-height:1.95}
+.myth .m-real span.rl{display:block;font-size:10.5px;letter-spacing:.18em;color:var(--red);margin-bottom:4px;font-weight:700}
+.myth .m-real strong{box-shadow:inset 0 -7px 0 #EAD9C8}
+
+/* ---------- kill keys ---------- */
+.void-note{margin:0 0 22px;padding:12px 15px;border:1px solid var(--red);border-left:4px solid var(--red);background:var(--red-tint);font-size:13.5px;line-height:1.8;color:#7F2A20}
+.void-note strong{color:var(--red)}
+.keys{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--ink);border-left:1px solid var(--line-strong)}
+.key{display:grid;grid-template-columns:52px minmax(0,1fr);gap:10px;padding:20px 20px 18px;border-right:1px solid var(--line-strong);border-bottom:1px solid var(--line-strong);background:var(--card)}
+.key .kn{font-family:var(--serif);font-size:30px;line-height:1;color:var(--red);font-weight:700}
+.key h3{font-family:var(--sans);font-size:14.5px;line-height:1.6;margin:0 0 4px;font-weight:700}
+.key p{margin:0;font-size:13px;line-height:1.8;color:#3A3833}
+.key .kill{display:inline-block;margin-top:8px;font-size:11px;letter-spacing:.06em;color:var(--red)}
+
+/* ---------- you ---------- */
+.you-item{border-top:1px solid var(--line-strong);padding:22px 0;display:grid;grid-template-columns:44px minmax(0,1fr);gap:16px}
+.you-item:first-of-type{border-top:1px solid var(--ink)}
+.you-item .yn{font-family:var(--serif);font-size:22px;line-height:1.3;color:var(--red)}
+.you-item h3{font-family:var(--serif);font-size:19px;line-height:1.6;margin:0 0 6px;font-weight:700}
+.you-item p{margin:0;font-size:15px;line-height:1.9}
+.you-item .map{margin-top:9px;font-size:11.5px;letter-spacing:.04em;color:var(--muted)}
+.you-item .map::before{content:"↳ ";color:var(--red)}
+
+/* ---------- appendix ---------- */
+.appendix{border-top:1px solid var(--ink)}
+.appendix details{border-bottom:1px solid var(--line-strong)}
+.appendix summary{display:flex;align-items:baseline;gap:12px;padding:15px 0;cursor:pointer;list-style:none;font-family:var(--serif);font-size:19px;font-weight:700;line-height:1.5}
+.appendix summary::-webkit-details-marker{display:none}
+.appendix summary .sum-no{font-family:var(--sans);font-size:11px;letter-spacing:.14em;color:var(--red);border:1px solid var(--red);padding:2px 6px;flex:none}
+.appendix summary .sum-cnt{margin-left:auto;font-family:var(--sans);font-size:11px;color:var(--muted);font-weight:400;white-space:nowrap}
+.appendix summary .sign{font-family:var(--sans);font-size:18px;color:var(--red);font-weight:400;width:14px;text-align:center}
+.appendix .ap-body{padding:0 0 20px 0;max-width:900px}
+.appendix .ap-body p{margin:0 0 9px;font-size:14px;line-height:1.9;color:#2C2A26}
+.appendix .ap-body ol,.appendix .ap-body ul{margin:0;padding-left:1.4em}
+.appendix .ap-body li{margin:7px 0;font-size:14px;line-height:1.9;color:#2C2A26}
+.grade{display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.grade div{padding:10px 13px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.grade b{display:block;font-size:12.5px;letter-spacing:.06em;color:var(--red);margin-bottom:2px}
+.grade span{font-size:13px;line-height:1.75;color:#3A3833}
+
+/* ---------- footer ---------- */
+.foot{max-width:1180px;margin:48px auto 0;padding:22px 24px 64px;border-top:2px solid var(--ink);display:flex;gap:20px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap}
+.foot p{margin:0;font-size:12px;line-height:1.9;color:var(--muted)}
+.foot .end{font-family:var(--serif);font-size:14px;color:var(--ink)}
+.foot a{color:var(--muted)}
+
+/* ---------- drawer ---------- */
+.backdrop{position:fixed;inset:0;z-index:80;background:rgba(20,23,26,.38);opacity:0;pointer-events:none;transition:opacity .22s ease}
+.backdrop.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;z-index:90;width:min(560px,100%);height:100%;display:flex;flex-direction:column;background:#FFFCF6;border-left:1px solid var(--ink);box-shadow:-16px 0 46px rgba(0,0,0,.14);transform:translateX(102%);visibility:hidden;transition:transform .24s ease,visibility 0s linear .24s}
+.drawer.on{transform:none;visibility:visible;transition:transform .24s ease,visibility 0s}
+.drawer-head{display:flex;align-items:flex-start;gap:12px;padding:18px 22px 14px;border-bottom:1px solid var(--line-strong)}
+.drawer-head h3{font-family:var(--serif);font-size:22px;line-height:1.5;margin:2px 0 0;font-weight:700}
+.d-kind{display:inline-block;font-size:10.5px;letter-spacing:.16em;padding:1px 7px;border:1px solid currentColor;line-height:1.7}
+.d-kind.up{color:var(--red)}
+.d-kind.down{color:var(--green)}
+.d-kind.gone{color:var(--ink)}
+.drawer-close{all:unset;margin-left:auto;flex:none;width:34px;height:34px;display:grid;place-items:center;font-size:22px;line-height:1;color:var(--muted);cursor:pointer;border:1px solid transparent}
+.drawer-close:hover{color:var(--red);border-color:var(--red)}
+.drawer-close:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.drawer-body{padding:18px 22px 34px;overflow-y:auto;font-size:14px;line-height:1.85}
+.d-lab{margin:0 0 9px;font-size:10.5px;letter-spacing:.2em;color:var(--red);font-weight:700}
+.ev-item{margin:0 0 14px;padding:0 0 0 13px;border-left:3px solid var(--red)}
+.ev-item p{margin:0;color:#26292C}
+.ev-item .ev-src{display:block;margin-top:4px;font-size:11px;color:var(--muted);letter-spacing:.03em}
+.ev-note{margin:16px 0 0;padding:11px 13px;background:#F2EEE2;border:1px solid var(--line)}
+.ev-note span{display:block;font-size:10.5px;letter-spacing:.18em;color:var(--muted);margin-bottom:3px}
+.ev-note p{margin:0;font-size:13px;line-height:1.8;color:#2C2A26}
+.ev-refs{margin:18px 0 0;padding-top:12px;border-top:1px dotted var(--line-strong)}
+.ev-refs span{display:block;font-size:10.5px;letter-spacing:.18em;color:var(--muted);margin-bottom:5px}
+.ev-refs p{margin:0;display:flex;flex-wrap:wrap;gap:6px 14px}
+.ev-refs a{font-size:12.5px;color:var(--red);text-decoration:none;border-bottom:1px solid #E0BDB3}
+.drawer-foot{padding:10px 22px;border-top:1px solid var(--line);font-size:11px;color:var(--muted);letter-spacing:.03em}
+
+/* ---------- responsive ---------- */
+@media(max-width:900px){
+  .three{gap:10px}
+  .tcard{padding:16px}
+  .myth{grid-template-columns:1fr;gap:8px}
+  .keys{grid-template-columns:1fr}
+  .grade{grid-template-columns:1fr}
+}
+@media(max-width:720px){
+  :root{--head:50px}
+  .masthead{padding:0 16px;gap:14px}
+  .brand{font-size:14px}
+  .brand .brand-sub{display:none}
+  .nav ul{gap:14px}
+  .nav a{font-size:12.5px}
+  .hero{padding:38px 18px 26px}
+  .h1-main{font-size:clamp(29px,8.6vw,40px)}
+  .m-only{display:inline}
+  .dek{font-size:15px;margin-top:16px}
+  .triad{grid-template-columns:1fr}
+  .tcard{min-height:0;padding:16px 17px 14px}
+  .tcard .big{font-size:25px;margin:10px 0 8px}
+  .section{padding:38px 18px 4px}
+  .sec-head{gap:10px}
+  h2{font-size:25px}
+  .beat{grid-template-columns:1fr;gap:1px;padding:10px 0}
+  .beat .lab{padding-top:0;font-size:10.5px}
+  .beat.wrong{grid-template-columns:1fr;padding:12px 13px}
+  .beat.after p{font-size:16px}
+  .filters{gap:8px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+  .filters::-webkit-scrollbar{display:none}
+  .filters .flab{display:none}
+  .fcount{display:none}
+  .table-title h3{font-size:17px}
+  .stamp{width:30px;height:30px;font-size:16px}
+  table{min-width:920px;font-size:12.5px}
+  th,td{padding:10px 11px}
+  .row-open{font-size:13px}
+  .key{padding:16px}
+  .key .kn{font-size:26px}
+  .you-item{grid-template-columns:32px minmax(0,1fr);gap:10px}
+  .you-item h3{font-size:17.5px}
+  .you-item p{font-size:14px}
+  .appendix summary{font-size:17px}
+  .foot{padding:20px 18px 52px}
+  .drawer{top:auto;bottom:0;height:auto;max-height:84vh;width:100%;border-left:0;border-top:1px solid var(--ink);transform:translateY(102%);box-shadow:0 -14px 40px rgba(0,0,0,.16)}
+  .drawer.on{transform:none}
+  .drawer-head{padding:14px 18px 12px}
+  .drawer-head h3{font-size:19px}
+  .drawer-body{padding:14px 18px 26px}
+}
+@media(max-width:380px){
+  .nav ul{gap:11px}
+  .h1-main{font-size:28px}
+  .fbtn{padding:5px 10px;font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none!important;animation:none!important}
+}
+
+/* ---------- print ---------- */
+.print-head{display:none}
+@media print{
+  @page{size:A4;margin:14mm 12mm}
+  html,body{background:#fff;color:#000}
+  body{font-size:10pt;line-height:1.62}
+  .site-head,.filters,.hint,.backdrop,.drawer,.skip{display:none!important}
+  .print-head{display:block;font-size:8pt;letter-spacing:.12em;color:#333;border-bottom:1px solid #000;padding-bottom:3mm;margin-bottom:6mm}
+  .hero{max-width:none;padding:0 0 7mm}
+  .kicker{color:#333}
+  .h1-main{font-size:25pt}
+  .h1-kicker{font-size:10pt}
+  .dek{font-size:10pt;color:#111}
+  .double-rule{display:none}
+  .triad{grid-template-columns:repeat(3,1fr);gap:3mm}
+  .tcard{min-height:0;padding:3mm;background:#fff;border:1px solid #999;border-top-width:3px}
+  .tcard .big{font-size:14pt;margin:2mm 0 1.5mm}
+  .tcard .body,.tcard .eg{font-size:8pt}
+  .section{max-width:none;padding:6mm 0 0;scroll-margin-top:0}
+  .sec-head{padding-top:2mm;break-after:avoid;break-inside:avoid}
+  h2{font-size:18pt}
+  .sec-sub{font-size:9pt;margin-bottom:3mm;break-after:avoid}
+  .judgment{break-inside:avoid;padding:4mm 0}
+  .j-head h3{font-size:13pt}
+  .beat{grid-template-columns:22mm 1fr;padding:1.6mm 0}
+  .beat p,.beat li{font-size:9pt}
+  .beat.after p{font-size:10pt}
+  .beat.wrong{background:#F7E8E4!important;padding:2mm 2.5mm;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  .table-block{break-inside:auto;margin-bottom:5mm}
+  .stamp{width:7mm;height:7mm;font-size:10pt}
+  .table-title h3{font-size:12pt}
+  .table-wrap{overflow:visible;border:0;background:#fff}
+  table{min-width:0;width:100%;table-layout:fixed;font-size:8pt;line-height:1.45;border-top:1px solid #666}
+  th,td{padding:1.5mm 1.3mm}
+  thead{display:table-header-group}
+  thead th{background:#eee!important;color:#000;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  tr{break-inside:avoid}
+  th:first-child,td:first-child{position:static;box-shadow:none;min-width:0;background:#fff}
+  .price-row:hover td{background:transparent}
+  .wrong-cell{background:#F7E8E4!important;color:#7F2A20!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  .wrong-h{background:#F3DDD6!important;color:#7F2A20!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  .row-open{font-size:8.5pt}
+  .row-open .plus{display:none}
+  .table-hint{display:none}
+  .myth{grid-template-columns:.7fr 1.6fr;gap:5mm;padding:3mm 0;break-inside:avoid}
+  .myth .m-real{font-size:9.5pt}
+  .myth .m-assume{font-size:8.5pt}
+  .void-note{background:#F7E8E4!important;print-color-adjust:exact;-webkit-print-color-adjust:exact;font-size:9pt;padding:2mm 3mm}
+  .keys{grid-template-columns:1fr 1fr;border-left:1px solid #999;border-bottom:0;break-inside:avoid}
+  .key{break-inside:avoid;padding:3mm;background:#fff;border-right:1px solid #999;border-bottom:1px solid #999}
+  .key .kn{font-size:18pt}
+  .key p{font-size:8.5pt}
+  .you-item{break-inside:avoid;padding:3mm 0}
+  .you-item h3{font-size:11pt}
+  .you-item p{font-size:9pt}
+  .appendix{border-top:1px solid #000}
+  .appendix details{border-bottom:1px solid #999;break-inside:auto}
+  .appendix summary{font-size:12pt;padding:1.2mm 0}
+  .appendix summary .sign{display:none}
+  .appendix .ap-body{padding-bottom:1mm}
+  .appendix .ap-body p,.appendix .ap-body li{font-size:8pt;line-height:1.42;margin:1px 0}
+  .grade{grid-template-columns:1fr 1fr}
+  .grade div{padding:1.2mm 2mm}
+  .grade span{font-size:8pt}
+  .foot{max-width:none;margin-top:0;padding:1.5mm 0 0;border-top:2px solid #000}
+  .foot p{font-size:8pt}
+  a{color:#000;text-decoration:none}
+}
+</style>
+<style id="book-toc-pill">.book-toc{position:fixed;right:16px;bottom:16px;z-index:2147483000;font:500 13px/1.4 "Noto Serif SC","Songti SC","SimSun",serif;letter-spacing:.14em;color:#f4ecd8;background:rgba(24,22,20,.78);border:1px solid rgba(244,236,216,.28);border-radius:999px;padding:8px 15px 8px 13px;text-decoration:none;box-shadow:0 2px 10px rgba(0,0,0,.22);backdrop-filter:blur(4px);transition:opacity .2s}.book-toc:hover{background:rgba(24,22,20,.95);color:#fff}@media print{.book-toc{display:none}}</style>
+</head>
+<body>
+
+<a class="skip" href="#main">跳到正文</a>
+<div class="print-head">12.4 往后十年 · 判断书 · 版本 2.0 · 数据截止 2026-11-17</div>
+
+<header class="site-head">
+  <div class="masthead">
+    <a class="brand" href="#top">12.4<span class="brand-sub">往后十年</span></a>
+    <nav class="nav" aria-label="页内目录">
+      <ul>
+        <li><a href="#judgments">判决</a></li>
+        <li><a href="#prices">价目表</a></li>
+        <li><a href="#myths">反共识</a></li>
+        <li><a href="#keys">关机键</a></li>
+        <li><a href="#person">普通人</a></li>
+        <li><a href="#appendix">附录</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <p class="kicker">报告 12.4 ／ 版本 2.0 ／ 数据截止 2026-11-17</p>
+    <h1>
+      <span class="h1-kicker">往后十年</span>
+      <span class="h1-main"><span class="nw">什么变贵、</span><br class="m-only"><span class="nw">什么变便宜、</span><br>什么会消失</span>
+    </h1>
+    <p class="dek">12.3 讲“日子是怎么变的”，这一本讲“那接下来什么东西会涨价、什么东西会跌价、什么会没有”。判断都用大白话写：以前什么样 → 现在什么样 → 往后什么样 → 判断可能错在哪。<strong>这是判断，不是预言。先读“判断错的条件”，它比结论有用。</strong></p>
+
+    <div class="double-rule"></div>
+    <p class="three-label">三句话读懂</p>
+    <div class="triad">
+      <article class="tcard up">
+        <div class="card-top"><span class="no">01</span><span class="dir">↑ 变贵</span></div>
+        <p class="big">人跑不掉的事</p>
+        <p class="body">要签字、要负责、要在现场、要有人陪。机器替不掉的那一段，会越来越贵。</p>
+        <p class="eg">编制 · 护理 · 照护 · 合规</p>
+      </article>
+      <article class="tcard down">
+        <div class="card-top"><span class="no">02</span><span class="dir">↓ 变便宜</span></div>
+        <p class="big">能复制的事</p>
+        <p class="body">流程、知识、中介、可复制的生产。能标准化，就能被压价。</p>
+        <p class="eg">入口岗 · 学历 · 产能 · 制作</p>
+      </article>
+      <article class="tcard gone">
+        <div class="card-top"><span class="no">03</span><span class="dir">→ 会消失</span></div>
+        <p class="big">卖“知道”的中间商</p>
+        <p class="body">你知道的我早知道，那这门生意就没了。</p>
+        <p class="eg">大卖场 · 网点 · 撮合 · 门店</p>
+      </article>
+    </div>
+    <p class="hint"><span class="arw">↓</span><span>先看每张表的<strong>“判断错的条件”</strong>——哪天它成立，同一行“该做什么”就立刻反过来做，不用等下一版。</span></p>
+  </section>
+
+  <section class="section" id="judgments">
+    <div class="sec-head"><span class="sec-no">一</span><h2>五条判决</h2></div>
+    <p class="sec-sub">每条四段：以前什么样 → 现在什么样 → 往后什么样 → 判断可能错在哪。最后一段是红框，它不是补充，是这条判决的作废开关。</p>
+    <article class="judgment" id="j1"><div class="j-head"><span class="j-no">判决一</span><h3>稳定变成了要花钱买的东西，而且开始分楼层</h3></div><div class="beat before"><div class="lab">以前</div><div class="txt"><p>稳定是默认值。进单位、进厂、进银行，干到退休，中间不用想“会不会被裁”。稳定不要钱，因为大家都有。</p></div></div><div class="beat now"><div class="lab">现在</div><div class="txt"><p>稳定要靠竞争比来买，而且价格分楼层：</p><ul class="tight"><li>国考过审 341.6 万（2025 年度）→ 371.8 万（2026 年度，98:1）→ <strong>345.0 万</strong>（2027 年度，97:1），招录 3.57 万人、比上年减 2,400 人【硬数据】；</li><li>上海事业单位 2025 年最高岗位 <strong>826:1</strong>，云南怒江州同年 24:1【机构测算/硬数据】；</li><li>同一年，城镇非私营单位年均工资 129,441 元、私营 71,590 元，前者是后者的 1.81 倍【媒体转述/作者估算】。</li></ul></div></div><div class="beat after"><div class="lab">往后</div><div class="txt"><p>稳定的溢价不再均摊给“体制内”，而是集中在<strong>有执法权、有收费权、有编制存量</strong>的岗位上；剩下的人买到的是“稳定感”——不裁人，但也不涨薪、不升职、不给资源。</p></div></div><div class="beat wrong"><div class="lab">判断可能错在哪</div><div class="txt"><p>如果 2027 年度之后招录回升到 6 万人以上，或者民间就业真的回暖（私营单位就业人数连续两年正增长），“稀缺定价”就作废——<strong>外面有活干，考编的机会成本才会上升。</strong></p></div></div></article><article class="judgment" id="j2"><div class="j-head"><span class="j-no">判决二</span><h3>只做流程的白领，价格在系统性往下走</h3></div><div class="beat before"><div class="lab">以前</div><div class="txt"><p>白领是身份。坐办公室、穿衬衫、用电脑，就比车间高一档。学历是门票，进门就有一层保护。</p></div></div><div class="beat now"><div class="lab">现在</div><div class="txt"><p>保护拆了。2025 年平台均值：客服专员 <strong>5,939 元</strong>、会计助理 <strong>6,887 元</strong>、运营专员 <strong>7,870 元</strong>，都低于城镇非私营单位月均 10,787 元【机构测算/作者估算】。</p><p>供给那边还在加：2026 届毕业生 1,270 万人，比 2020 届多 45.3%，每年多 43–48 万人【作者估算/媒体转述】。</p></div></div><div class="beat after"><div class="lab">往后</div><div class="txt"><p>掉价的不是“白领”这个身份，是“<strong>只做流程、不签字、不背责</strong>”的那一段。它会先被 AI 压薄，再被更便宜的人接走。能站住的，是三种人：要签字的（合规、结算、审计）、要背责的（设备、产线、安全）、要到现场的（安装、调试、运维）。</p></div></div><div class="beat wrong"><div class="lab">判断可能错在哪</div><div class="txt"><p>如果 AI 没替代、只是让人均产出变高，且入口岗工资开始年涨 8% 以上，这条就错。另一个反向条件：私营单位工资增速连续两年高于非私营——那说明市场在重新给“非体制”定价。</p></div></div></article><article class="judgment" id="j3"><div class="j-head"><span class="j-no">判决三</span><h3>照顾人的事越来越贵，贵在“人”，不在“技术”</h3></div><div class="beat before"><div class="lab">以前</div><div class="txt"><p>照护是家里的事，不算钱。老人卧床，儿女轮班；孩子小，老人带。市场价很低，因为供给几乎无限（家里的女性）。</p></div></div><div class="beat now"><div class="lab">现在</div><div class="txt"><p>它变成了市场服务，而且价格在涨：上海养老护理员 2024 年月均 5,605 元（+4.9%），高级证 7,062 元、初级 5,505 元；中心城区 6,234 元、远郊 5,028 元【硬数据】。</p><p>这是“鲍莫尔成本病”的中国版本：美国 1990–2025 年，医疗服务价格涨到 3.56 倍、大学学费涨到 5.07 倍，而全部 CPI 只涨到 2.46 倍【硬数据】。<strong>凡是必须“一个人对一个人”完成的服务，价格只能跟着工资走，而工资被别处的高生产率拖着涨。</strong></p></div></div><div class="beat after"><div class="lab">往后</div><div class="txt"><p>照护、康复、月嫂、临终关怀，价格继续涨，而且分层：中心城区贵且要排队，郊区便宜但远，农村靠邻里互助。真正的瓶颈不是技术，是<strong>有没有人愿意干</strong>——3,500 万失能老人对 50 万持证护理员（约 70:1），长护险待遇享受率只有 0.62%【硬数据/作者估算】。</p></div></div><div class="beat wrong"><div class="lab">判断可能错在哪</div><div class="txt"><p>如果护理机器人把单床全成本打到当地护理员年薪的三分之一以下、且进了医保，这条作废；或者外劳配额放到每年 50 万人以上，价格路径也会变。</p></div></div></article><article class="judgment" id="j4"><div class="j-head"><span class="j-no">判决四</span><h3>让人“感觉好一点”的生意在涨，但客单价两头分</h3></div><div class="beat before"><div class="lab">以前</div><div class="txt"><p>钱花在“看得见的东西”上：家电、衣服、请客吃饭。消费是给别人看的。</p></div></div><div class="beat now"><div class="lab">现在</div><div class="txt"><p>钱花在“感觉”上：微短剧 2024 年 504 亿元 → 2025 年破千亿、上线 3.3 万部；谷子经济 1,689 亿 → 预计 2,400 亿；城镇犬猫消费 3,002 亿元（+7.5%）；心理咨询市场约 638 亿元【机构测算/媒体转述】。</p><p>同一批需求里，价格两极：塔罗单问 99 元、包年 1,800 元；宠物临终 500–1,500 元一次；心理咨询资深档 800–2,000 元一次【媒体转述】。</p></div></div><div class="beat after"><div class="lab">往后</div><div class="txt"><p>扩张发生在“低单价、高频次”，钱赚在“帮人处理一次具体的崩溃”。<strong>这不是消费降级，是支付对象从“身份”换成了“感受”</strong>——同样一笔钱，买包变成买陪伴。</p></div></div><div class="beat wrong"><div class="lab">判断可能错在哪</div><div class="txt"><p>如果这类消费的客单价整体下移、复购率掉下来，说明它只是“穷开心”，不是新品类。</p></div></div></article><article class="judgment" id="j5"><div class="j-head"><span class="j-no">判决五</span><h3>一批“卖知道”的中介在消失，是替代，不是周期</h3></div><div class="beat before"><div class="lab">以前</div><div class="txt"><p>买房子找中介，因为你知道的我不全知道；转账去网点，因为只有柜台能办；买家电去大卖场，因为只有那里有货。</p></div></div><div class="beat now"><div class="lab">现在</div><div class="txt"><p>三组数量事实：</p><ul class="tight"><li>家乐福中国 2024 年 6 月只剩 <strong>4 家</strong>，2019 年 200 多家【媒体转述】；</li><li>银行网点 2024 年退出 2,483 家、2025 上半年 2,677 家；ATM 从 2019 年约 110 万台降到 2025 年 5 月的 <strong>80.27 万台</strong>【硬数据】；</li><li>学而思北京 2021 年 9 月只剩 26 个校区，原 155 个【硬数据】。</li></ul></div></div><div class="beat after"><div class="lab">往后</div><div class="txt"><p>费率是第二条线索，但它只证明定价权，不单独证明替代：房产中介费率，上海 2021 年从 2% 上调到 3%，北京 2023 年 10 月从 2.7% 降到 2%（双边各 1%）【硬数据】。费率降也可能只是成交萎缩下的让价。</p><p><strong>所以本文把“替代”判在数量上，不判在费率上。</strong> 门店、网点、机具的减少，是业态退场，不是“生意变小”。</p></div></div><div class="beat wrong"><div class="lab">判断可能错在哪</div><div class="txt"><p>如果 2028 年家乐福回到 50 家以上、银行网点净增 500 家以上，或者中介费率重回 3% 且成交不降，这条就要改写。</p></div></div></article>
+  </section>
+
+  <section class="section" id="prices">
+    <div class="sec-head"><span class="sec-no">二</span><h2>三张价目表，24 样东西</h2></div>
+    <p class="sec-sub">表一 9 样变贵、表二 9 样变便宜、表三 6 样会消失。用法只有一句：<strong>先看“判断错的条件”这一列</strong>。</p>
+    <p class="price-note">点任意一行，展开<strong>完整证据与口径</strong>；点右上角“反证”列，不展开也能读。</p>
+
+    <div class="filters" role="group" aria-label="按价格方向筛选">
+      <span class="flab">筛选</span>
+      <div class="fbtns">
+        <button class="fbtn" type="button" data-filter="all" aria-pressed="true">全部<span class="n">24</span></button>
+        <button class="fbtn up" type="button" data-filter="up" aria-pressed="false">变贵<span class="n">9</span></button>
+        <button class="fbtn down" type="button" data-filter="down" aria-pressed="false">变便宜<span class="n">9</span></button>
+        <button class="fbtn gone" type="button" data-filter="gone" aria-pressed="false">消失<span class="n">6</span></button>
+      </div>
+      <span class="fcount" id="fcount" aria-live="polite">当前 24 行</span>
+    </div>
+
+    <div class="table-block" id="t1" data-kind="up"><div class="table-title"><span class="stamp 涨" aria-hidden="true">涨</span><h3>表一 · 变贵</h3><span class="cnt">9 行</span></div><div class="table-wrap"><table><thead><tr><th scope="col">东西</th><th scope="col">怎么变</th><th scope="col">大概什么时候</th><th scope="col">会在哪先看到</th><th scope="col" class="wrong-h">判断错的条件</th><th scope="col">该做什么</th></tr></thead><tbody><tr class="price-row" data-kind="up" data-id="up-1"><td class="c-name"><button type="button" class="row-open" aria-expanded="false" aria-controls="evDrawer" aria-label="编制：查看完整证据"><span>编制</span><span class="plus" aria-hidden="true">＋</span></button></td><td>竞争比 97:1，招录 3.57 万、比上年少 2,400 人</td><td class="c-when"><span class="when">2030 前</span></td><td>岗位表里“限应届”“限专业”越来越多；街道岗挤爆</td><td class="wrong-cell"><span class="wc">反证</span>2029 年竞争比跌破 60:1，或招录升到 6 万人以上</td><td>用应届身份在 2027 年前打完一次国考或省考，<strong>不二战</strong></td></tr><tr class="price-row" data-kind="up" data-id="up-2"><td class="c-name"><button type="button" class="row-open" aria-expanded="false" aria-controls="evDrawer" aria-label="养老护理员工资：查看完整证据"><span>养老护理员工资</span><span class="plus" aria-hidden="true">＋</span></button></td><td>2024 年月均 5,605 元，比 2023 年涨 4.9%</td><td class="c-when"><span class="when">2030 前</span></td><td>机构门口常年招人、介绍费越给越高</td><td class="wrong-cell"><span class="wc">反证</span>2028 年同口径跌破 5,300 元，或连续两年负增长</td><td>2027 年前考到高级证，只投中心城区（6,234 vs 远郊 5,028）</td></tr><tr class="price-row" data-kind="up" data-id="up-3"><td class="c-name"><button type="button" class="row-open" aria-expanded="false" aria-controls="evDrawer" aria-label="月嫂 / 住家照护：查看完整证据"><span>月嫂 / 住家照护</span><span class="plus" aria-hidden="true">＋</span></button></td><td>挂牌 10,000–19,880 元/月，26 天一单（单年挂牌价，无成交价）</td><td class="c-when"><span class="when">2027</span></td><td>熟人之间开始互相“抢阿姨”</td><td class="wrong-cell"><span class="wc">反证</span>成交中位数跌破 8,000 元/月</td><td>只接 26 天整单，不接钟点单（钟点单被平台压价）</td></tr><tr class="price-row" data-kind="up" data-id="up-4"><td class="c-name"><button type="button" class="row-open" aria-expanded="false" aria-controls="evDrawer" aria-label="心理咨询（社会机构）：查看完整证据"><span>心理咨询（社会机构）</span><span class="plus" aria-hidden="true">＋</span></button></td><td>初级 200–400 元/次，资深 800–2,000 元/次（50 分钟）</td><td class="c-when"><span class="when">2030 前</span></td><td>公司 EAP 从“发券”变成“排队”</td><td class="wrong-cell"><span class="wc">反证</span>一线城市成交中位数跌破 200 元/次</td><td>2027 年前锁定一位 500 元/次以下的咨询师，按年预付</td></tr><tr class="price-row" data-kind="up" data-id="up-5"><td class="c-name"><button type="button" class="row-open" aria-expanded="false" aria-controls="evDrawer" aria-label="双语 / 国际学校学费：查看完整证据"><span>双语 / 国际学校学费</span><span class="plus" aria-hidden="true">＋</span></button></td><td>乐成高中 26.9 万/年、鼎石小学约 26 万/年（2025–26 学年）</td><td class="c-when"><span class="when">2030 前</span></td><td>学费涨幅开始跑过房租涨幅</td><td class="wrong-cell"><span class="wc">反证</span>北京同类校学费下调，或首次出现“报名即可录”</td><td>2027 年前决定走不走国际线；走，就在当期入学锁学费</td></tr><tr class="price-row" data-kind="up" data-id="up-6"><td class="c-name"><button type="button" class="row-open" aria-expanded="false" aria-controls="evDrawer" aria-label="数据合规与等保：查看完整证据"><span>数据合规与等保</span><span class="plus" aria-hidden="true">＋</span></button></td><td>数据合规岗月均 19,743 元；等保三级测评 15–35 万/次</td><td class="c-when"><span class="when">2027</span></td><td>甲方开始要求乙方“出具测评报告”才付款</td><td class="wrong-cell"><span class="wc">反证</span>等保三级单价跌破 8 万/次</td><td>2027 年前拿测评师或 CISP，挂一家有资质的测评机构</td></tr><tr class="price-row" data-kind="up" data-id="up-7"><td class="c-name"><button type="button" class="row-open" aria-expanded="false" aria-controls="evDrawer" aria-label="月子中心（一线 28 天）：查看完整证据"><span>月子中心（一线 28 天）</span><span class="plus" aria-hidden="true">＋</span></button></td><td>6 万元+/月，深圳爱帝宫 4 万元起/月</td><td class="c-when"><span class="when">2030 前</span></td><td>销售从“送产康”变成“只能送天数”</td><td class="wrong-cell"><span class="wc">反证</span>28 天套餐中位数跌破 3 万元</td><td>只买“护理天数”，不买打包的产康与摄影</td></tr><tr class="price-row" data-kind="up" data-id="up-8"><td class="c-name"><button type="button" class="row-open" aria-expanded="false" aria-controls="evDrawer" aria-label="宠物临终服务：查看完整证据"><span>宠物临终服务</span><span class="plus" aria-hidden="true">＋</span></button></td><td>家庭式 800–1,500 元/次，集体火化 300–600 元（单年挂牌价）</td><td class="c-when"><span class="when">2030 前</span></td><td>小区群里开始有人问“哪里能做”</td><td class="wrong-cell"><span class="wc">反证</span>全国连锁把家庭式打到 500 元以下</td><td>不做单店，做“上门+火化”的区域联营</td></tr><tr class="price-row" data-kind="up" data-id="up-9"><td class="c-name"><button type="button" class="row-open" aria-expanded="false" aria-controls="evDrawer" aria-label="持证技能溢价（护理 / 康复）：查看完整证据"><span>持证技能溢价（护理 / 康复）</span><span class="plus" aria-hidden="true">＋</span></button></td><td>上海高级 7,062 元 vs 初级 5,505 元，差 1,557 元</td><td class="c-when"><span class="when">2030 前</span></td><td>招聘启事开始写“持证优先”而不是“经验优先”</td><td class="wrong-cell"><span class="wc">反证</span>高级与初级差值缩到 500 元以内</td><td>2027 年前把证考到高级，不考通用管理类证书</td></tr></tbody></table></div></div>
+    <div class="table-block" id="t2" data-kind="down"><div class="table-title"><span class="stamp 跌" aria-hidden="true">跌</span><h3>表二 · 变便宜</h3><span class="cnt">9 行</span></div><div class="table-wrap"><table><thead><tr><th scope="col">东西</th><th scope="col">怎么变</th><th scope="col">大概什么时候</th><th scope="col">会在哪先看到</th><th scope="col" class="wrong-h">判断错的条件</th><th scope="col">该做什么</th></tr></thead><tbody><tr class="price-row" data-kind="down" data-id="down-1"><td class="c-name"><button type="button" class="row-open" aria-expanded="false" aria-controls="evDrawer" aria-label="经营性墓穴：查看完整证据"><span>经营性墓穴</span><span class="plus" aria-hidden="true">＋</span></button></td><td>福寿园 2025H1 均价 6.34 万/个（2024H1 是 12.06 万，−47.4%）；全国均价 2026-03 已降 20%</td><td class="c-when"><span class="when">2027</span></td><td>陵园开始推“分期”和“以旧换新”</td><td class="wrong-cell"><span class="wc">反证</span>福寿园半年均价回到 9 万以上，或全国均价转正</td><td>不买投资型墓位；刚需选树葬（常州 15,888 元）</td></tr><tr class="price-row" data-kind="down" data-id="down-2"><td class="c-name"><button type="button" class="row-open" aria-expanded="false" aria-controls="evDrawer" aria-label="种植牙：查看完整证据"><span>种植牙</span><span class="plus" aria-hidden="true">＋</span></button></td><td>集采后 3,630 元/颗起，集采前常见 1–1.5 万/颗</td><td class="c-when"><span class="when">2027</span></td><td>诊所广告从“进口品牌”改成“集采价”</td><td class="wrong-cell"><span class="wc">反证</span>单颗全包价回到 8,000 元以上</td><td>2027 年前把该做的做完，<strong>不要等更低价</strong></td></tr><tr class="price-row" data-kind="down" data-id="down-3"><td class="c-name"><button type="button" class="row-open" aria-expanded="false" aria-controls="evDrawer" aria-label="光伏组件：查看完整证据"><span>光伏组件</span><span class="plus" aria-hidden="true">＋</span></button></td><td>N 型 585W 均价 0.685 元/W（2025-12），2023 年约 1.0 元/W</td><td class="c-when"><span class="when">2030 前</span></td><td>安装商开始“送支架”“送并网”</td><td class="wrong-cell"><span class="wc">反证</span>均价回到 0.9 元/W 且维持四个季度</td><td>装屋顶光伏，按 0.7 元/W 以下锁合同</td></tr><tr class="price-row" data-kind="down" data-id="down-4"><td class="c-name"><button type="button" class="row-open" aria-expanded="false" aria-controls="evDrawer" aria-label="入口型白领岗：查看完整证据"><span>入口型白领岗</span><span class="plus" aria-hidden="true">＋</span></button></td><td>客服 5,939 / 会计助理 6,887 / 运营 7,870 元，都低于非私营月均 10,787 元</td><td class="c-when"><span class="when">2030 前</span></td><td>招聘要求从“本科”变成“能上夜班”</td><td class="wrong-cell"><span class="wc">反证</span>客服岗平台均值连续两年涨幅超 8%</td><td>2027 年前转到要签字或要背责的岗（合规、结算、设备）</td></tr><tr class="price-row" data-kind="down" data-id="down-5"><td class="c-name"><button type="button" class="row-open" aria-expanded="false" aria-controls="evDrawer" aria-label="硕士学历溢价：查看完整证据"><span>硕士学历溢价</span><span class="plus" aria-hidden="true">＋</span></button></td><td>2025 春招本科 7,000、硕士 9,000，差 2,000 元/月；考研报名 343 万（−45 万）</td><td class="c-when"><span class="when">2030 前</span></td><td>HR 开始问“你会什么”而不是“你什么学历”</td><td class="wrong-cell"><span class="wc">反证</span>硕士与本科起薪差回到 3,500 元/月以上</td><td>不读“只为文凭”的硕士，只读带执业资格的项目</td></tr><tr class="price-row" data-kind="down" data-id="down-6"><td class="c-name"><button type="button" class="row-open" aria-expanded="false" aria-controls="evDrawer" aria-label="二手住宅（非核心地段）：查看完整证据"><span>二手住宅（非核心地段）</span><span class="plus" aria-hidden="true">＋</span></button></td><td>2026-10 70 城二手环比上涨城市只有 9 个</td><td class="c-when"><span class="when">2027</span></td><td>中介从“劝你等等”变成“劝你让价”</td><td class="wrong-cell"><span class="wc">反证</span>70 城环比上涨城市连续 6 个月超 30 个</td><td>挂出非自住老破小，按同小区最低成交价再让 5%</td></tr><tr class="price-row" data-kind="down" data-id="down-7"><td class="c-name"><button type="button" class="row-open" aria-expanded="false" aria-controls="evDrawer" aria-label="甲级写字楼：查看完整证据"><span>甲级写字楼</span><span class="plus" aria-hidden="true">＋</span></button></td><td>2025Q4 上海租金约 5.0 元/㎡/天，空置率 23.6%</td><td class="c-when"><span class="when">2030 前</span></td><td>业主开始“免租 3 个月”</td><td class="wrong-cell"><span class="wc">反证</span>上海甲级空置率跌破 15%</td><td>租约改 2 年短约+扩租优先权，不签 5 年</td></tr><tr class="price-row" data-kind="down" data-id="down-8"><td class="c-name"><button type="button" class="row-open" aria-expanded="false" aria-controls="evDrawer" aria-label="燃油车产能：查看完整证据"><span>燃油车产能</span><span class="plus" aria-hidden="true">＋</span></button></td><td>2024 年全行业产能利用率 72.2%</td><td class="c-when"><span class="when">2027</span></td><td>合资厂开始“做一休一”</td><td class="wrong-cell"><span class="wc">反证</span>合资燃油产能利用率回到 85% 以上</td><td>不接燃油产线长期岗；要接只接出口订单线</td></tr><tr class="price-row" data-kind="down" data-id="down-9"><td class="c-name"><button type="button" class="row-open" aria-expanded="false" aria-controls="evDrawer" aria-label="短剧制作：查看完整证据"><span>短剧制作</span><span class="plus" aria-hidden="true">＋</span></button></td><td>AI 短剧 3,000 元/部；每 100 元流水里制作只占 7.5 元</td><td class="c-when"><span class="when">2027</span></td><td>制作报价从“按部”变成“按条”</td><td class="wrong-cell"><span class="wc">反证</span>单部制作成本回到 5 万元以上</td><td>把制作能力按条计价卖给投流方，不按项目计价</td></tr></tbody></table></div></div>
+    <div class="table-block" id="t3" data-kind="gone"><div class="table-title"><span class="stamp 退" aria-hidden="true">退</span><h3>表三 · 会消失</h3><span class="cnt">6 行</span></div><div class="table-wrap"><table><thead><tr><th scope="col">东西</th><th scope="col">怎么变</th><th scope="col">大概什么时候</th><th scope="col">会在哪先看到</th><th scope="col" class="wrong-h">判断错的条件</th><th scope="col">该做什么</th></tr></thead><tbody><tr class="price-row" data-kind="gone" data-id="gone-1"><td class="c-name"><button type="button" class="row-open" aria-expanded="false" aria-controls="evDrawer" aria-label="大卖场（家乐福中国）：查看完整证据"><span>大卖场（家乐福中国）</span><span class="plus" aria-hidden="true">＋</span></button></td><td>2024-06 只剩 4 家（2019 年 200 多家）</td><td class="c-when"><span class="when">2027</span></td><td>门店改成“仓储店”或直接关店</td><td class="wrong-cell"><span class="wc">反证</span>2028 年回到 50 家以上</td><td>不接大卖场渠道的账期生意，只做现款</td></tr><tr class="price-row" data-kind="gone" data-id="gone-2"><td class="c-name"><button type="button" class="row-open" aria-expanded="false" aria-controls="evDrawer" aria-label="银行物理网点：查看完整证据"><span>银行物理网点</span><span class="plus" aria-hidden="true">＋</span></button></td><td>2024 年退出 2,483 家、2025H1 2,677 家；ATM 110 万→80.27 万台</td><td class="c-when"><span class="when">2030 前</span></td><td>办业务被引导“去 App”</td><td class="wrong-cell"><span class="wc">反证</span>2028 年网点净增超 500 家</td><td>2027 年前把“跑网点”的经验换成远程开户与风控运营</td></tr><tr class="price-row" data-kind="gone" data-id="gone-3"><td class="c-name"><button type="button" class="row-open" aria-expanded="false" aria-controls="evDrawer" aria-label="K12 学科培训网点：查看完整证据"><span>K12 学科培训网点</span><span class="plus" aria-hidden="true">＋</span></button></td><td>2021 年压减超九成；学而思北京 155→26 个校区</td><td class="c-when"><span class="when">2027</span></td><td>校区改招牌做“素质教育”</td><td class="wrong-cell"><span class="wc">反证</span>学科类线下审批重新放开</td><td>不加盟任何“素质教育”品牌的学科变体</td></tr><tr class="price-row" data-kind="gone" data-id="gone-4"><td class="c-name"><button type="button" class="row-open" aria-expanded="false" aria-controls="evDrawer" aria-label="信息撮合型房产中介：查看完整证据"><span>信息撮合型房产中介</span><span class="plus" aria-hidden="true">＋</span></button></td><td>北京费率 2.7%→2%（双边各 1%，2023-10）</td><td class="c-when"><span class="when">2030 前</span></td><td>佣金被拆成“带看/过户/贷款”三项</td><td class="wrong-cell"><span class="wc">反证</span>主流城市费率重回 3% 且成交不降</td><td>把佣金拆成三项分别计价</td></tr><tr class="price-row" data-kind="gone" data-id="gone-5"><td class="c-name"><button type="button" class="row-open" aria-expanded="false" aria-controls="evDrawer" aria-label="郑州手机代工产线：查看完整证据"><span>郑州手机代工产线</span><span class="plus" aria-hidden="true">＋</span></button></td><td>2024H1 河南手机出口 1,395.1 万台，−47.4%</td><td class="c-when"><span class="when">2027</span></td><td>招工从“常年招”变成“只招旺季”</td><td class="wrong-cell"><span class="wc">反证</span>2028 年河南手机出口量同比转正</td><td>不在单一客户代工线上做 3 年以上规划</td></tr><tr class="price-row" data-kind="gone" data-id="gone-6"><td class="c-name"><button type="button" class="row-open" aria-expanded="false" aria-controls="evDrawer" aria-label="景区门票（重点寺庙 / 景区）：查看完整证据"><span>景区门票（重点寺庙 / 景区）</span><span class="plus" aria-hidden="true">＋</span></button></td><td>灵隐寺 2024 年约 1,100 万人次、门票约 3.3 亿元，2025-12-01 起免票</td><td class="c-when"><span class="when">2027</span></td><td>门票经济改成“园内消费”</td><td class="wrong-cell"><span class="wc">反证</span>2028 年 5 家以上 5A 景区恢复门票并涨价</td><td>不做门票分成，做景区内二次消费</td></tr></tbody></table></div></div>
+    <p class="table-hint">数字照抄原文，不重算、不改口径；带【】的是原文的证据等级。</p>
+  </section>
+
+  <section class="section" id="myths">
+    <div class="sec-head"><span class="sec-no">三</span><h2>五个“多数人以为”</h2></div>
+    <p class="sec-sub">每一条都把“以为”和“其实”并排放。左边是直觉，右边是同一年份下的另一组数。</p>
+    <div class="myth"><div class="m-left"><span class="m-no">一</span><p class="m-assume"><span>多数人以为</span>考编热到顶了，稳定就便宜了。</p></div><p class="m-real"><span class="rl">其实</span>2027 年度过审 345 万人，比上一年少 7.2%——这是第一年回落；同年招录从 3.81 万降到 3.57 万（−6.3%）。人少 7.2%，岗少 6.3%，竞争比只从 98:1 挪到 97:1。<strong>见顶的是排队人数，不是稀缺度。</strong></p></div><div class="myth"><div class="m-left"><span class="m-no">二</span><p class="m-assume"><span>多数人以为</span>学历贬值是 AI 干的。</p></div><p class="m-real"><span class="rl">其实</span>美国大学/高中学历周薪比，2000 年 76.7%、2024 年 74.5%，二十四年几乎没动；同期大学学费涨到 5.07 倍。<strong>AI 商用始于 2023 年，而溢价见顶在 2000 年。</strong> 打掉溢价的是排队的人，AI 只是把队列拍得更整齐。（AI 在 2026 年后是否再压一段，本文没有证据，不下结论。）</p></div><div class="myth"><div class="m-left"><span class="m-no">三</span><p class="m-assume"><span>多数人以为</span>年轻人不花钱了。</p></div><p class="m-real"><span class="rl">其实</span>犬猫消费 3,002 亿、微短剧破千亿、谷子 1,689 亿，同时结婚登记从 2013 年 1,346.93 万对掉到 2024 年 610.6 万对、一人户占 25.4%。钱没有变少，是从“给下一代”挪到“给当下的自己”。<strong>看总额像降级，看支付对象才知道是迁移。</strong></p></div><div class="myth"><div class="m-left"><span class="m-no">四</span><p class="m-assume"><span>多数人以为</span>消失的中间层是工厂。</p></div><p class="m-real"><span class="rl">其实</span>工厂是搬家（河南手机出口 −47.4%，产能去了别处）；中介是退场（家乐福 200 多家→4 家、网点两年退 5,160 家、ATM 少 30 万台）。<strong>搬家的还会回来，退场的不回来。</strong></p></div><div class="myth"><div class="m-left"><span class="m-no">五</span><p class="m-assume"><span>多数人以为</span>老龄化就是“量价齐升”。</p></div><p class="m-real"><span class="rl">其实</span>福寿园 2025H1 营收 −44.5%、亏损 2.614 亿，上市 13 年首亏，墓穴均价 6.34 万（−47.4%），销量从 15,129 个（2021）掉到 6,253 个（2025H1）。<strong>老人变多，付钱的却在减少支出。</strong></p></div>
+  </section>
+
+  <section class="section" id="keys">
+    <div class="sec-head"><span class="sec-no">四</span><h2>八个关机键</h2></div>
+    <p class="sec-sub">这不是“风险提示”，是判决的作废条件。下面任一条成立，对应的那一段判决就整段作废，不是打折扣。</p>
+    <div class="void-note"><strong>整段作废。</strong> 不是“影响有限”，不是“还需观察”——条件成立，那一段就不用再读了。</div>
+    <div class="keys">
+      <div class="key"><span class="kn">1</span><div><h3>居民端大规模发钱。</h3><p>中央对居民年度转移支付超 2 万亿元，或住户存款年增额从 2025 年的 14.64 万亿转为连续两年负增长 → 判决二、四作废。</p><span class="kill">→ 对应那段判决整段作废</span></div></div><div class="key"><span class="kn">2</span><div><h3>AI 把照护单价打下来。</h3><p>单床护理机器人全成本低于当地护理员年薪的三分之一、且进医保 → 判决三作废。</p><span class="kill">→ 对应那段判决整段作废</span></div></div><div class="key"><span class="kn">3</span><div><h3>外劳 / 移民放开。</h3><p>养老护理外籍劳工年度配额超 50 万人 → 判决三的价格路径作废。</p><span class="kill">→ 对应那段判决整段作废</span></div></div><div class="key"><span class="kn">4</span><div><h3>房地产重新加杠杆。</h3><p>一线二手住宅环比连涨 12 个月，且住户中长期贷款年增额连续两年高于 4 万亿元（2025 年 1.28 万亿）→ 表二“二手住宅变便宜”作废。</p><span class="kill">→ 对应那段判决整段作废</span></div></div><div class="key"><span class="kn">5</span><div><h3>编制扩招。</h3><p>国考招录从 3.57 万人升到 6 万人以上 → 判决一的稀缺定价作废。</p><span class="kill">→ 对应那段判决整段作废</span></div></div><div class="key"><span class="kn">6</span><div><h3>平台投流被管制。</h3><p>短剧投流占流水比从 70–80% 降到 40% 以下 → 表二“短剧制作变便宜”要反过来。</p><span class="kill">→ 对应那段判决整段作废</span></div></div><div class="key"><span class="kn">7</span><div><h3>通缩变成工资同步上涨的再通胀。</h3><p>城镇私营单位工资增速连续两年高于非私营 → 判决二作废。</p><span class="kill">→ 对应那段判决整段作废</span></div></div><div class="key"><span class="kn">8</span><div><h3>民间就业回暖。</h3><p>私营单位就业人数连续两年正增长，且私营/非私营工资比连续两年上升 → 判决一作废。<strong>外面有活干，考编的机会成本才会上升。</strong></p><span class="kill">→ 对应那段判决整段作废</span></div></div>
+    </div>
+  </section>
+
+  <section class="section" id="person">
+    <div class="sec-head"><span class="sec-no">五</span><h2>对普通人意味着什么</h2></div>
+    <p class="sec-sub">只写四条，每条对应价目表里的一行。不是建议人“努力”，是告诉普通人价格信号指向哪一边。</p>
+    <div class="you-item"><span class="yn">一</span><div><h3>如果收入来自“流程型白领”（客服、会计助理、运营、初级开发）。</h3><p>2027 年前把岗位换成<strong>要签字或要背责</strong>的那类：合规、结算、设备运维、等保测评。数据合规岗月均 19,743 元，是入口岗的两三倍——<strong>差价就是方向。</strong></p><p class="map">对应：表一「数据合规与等保」</p></div></div><div class="you-item"><span class="yn">二</span><div><h3>如果收入来自“撮合”（房产、留学、婚介、招聘）。</h3><p>把收费从“成交佣金”改成“过程服务费”，按带看、过户、贷款分项计价。北京中介费率已经降到 2%，<strong>单笔大佣金养不活门店</strong>；改不了计价方式的，2027 年前离场。</p><p class="map">对应：表三「信息撮合型房产中介」</p></div></div><div class="you-item"><span class="yn">三</span><div><h3>如果收入来自“学历本身”（在读、准备读博、二战考研）。</h3><p>2030 年前只投<strong>带执业资格或带牌照</strong>的项目，不投纯文凭。硕士与本科起薪差 2,000 元/月，考研报名从 474 万掉到 343 万——<strong>文凭在跌价，资格在涨价</strong>（高级护理员比初级高 1,557 元）。</p><p class="map">对应：表二「硕士学历溢价」</p></div></div><div class="you-item"><span class="yn">四</span><div><h3>如果资产在“非核心地段住宅、商铺、写字楼”。</h3><p>2027 年前把非自住那套挂出，按同小区最低成交价再让 5%；办公室租约改 2 年短约。2026 年 10 月，70 城二手环比上涨城市只有 9 个，上海甲级写字楼空置率 23.6%。<strong>等一等不会更好。</strong></p><p class="map">对应：表二「二手住宅（非核心地段）」</p></div></div>
+  </section>
+
+  <section class="section" id="appendix">
+    <div class="sec-head"><span class="sec-no">附</span><h2>附录</h2></div>
+    <p class="sec-sub">证据等级、没拿到的数、口径说明、以及这一版改了哪些地方。四组都可折叠。</p>
+    <div class="appendix">
+      <details id="ap-a" open>
+        <summary><span class="sum-no">A</span>证据分级<span class="sum-cnt">6 级</span><span class="sign" aria-hidden="true">−</span></summary>
+        <div class="ap-body">
+          <div class="grade"><div><b>硬数据</b><span>官方统计、官方定价、上市公司披露，能取到原始表或公告。</span></div><div><b>机构测算</b><span>券商/研究机构/招聘平台的口径，非官方。</span></div><div><b>媒体转述</b><span>报道里的话，未见原始表——本文用它时都写明“媒体转述”。</span></div><div><b>作者估算</b><span>由本文计算，标注了算式。</span></div><div><b>官方模型</b><span>部委的预测或规划指标。</span></div><div><b>未获取</b><span>查了但没查到的，不填记忆值。</span></div></div>
+        </div>
+      </details>
+      <details id="ap-b" open>
+        <summary><span class="sum-no">B</span>查了但没拿到的<span class="sum-cnt">3 条</span><span class="sign" aria-hidden="true">−</span></summary>
+        <div class="ap-body"><ol><li>中介/网点从业人数的时间序列——只有门店数，没有人数，所以本文只判“业态退场”，不判“多少人失业”。</li><li>各城市墓位成交单价——只有呼和浩特公示了 74 个可折算墓位（2,269–119,959 元/㎡，中位 63,571 元/㎡），上海北京没有单价。</li><li>灵活就业的官方口径至今不统一（2 亿/2.8 亿并存），本文只用“2 亿（2021，官方）”。</li></ol></div>
+      </details>
+      <details id="ap-c" open>
+        <summary><span class="sum-no">C</span>口径说明<span class="sum-cnt">3 条</span><span class="sign" aria-hidden="true">−</span></summary>
+        <div class="ap-body"><ol><li>“月嫂 10,000–19,880 元”是挂牌价，不是成交价，没有基期，只能看方向。</li><li>国考“345 万”是通过资格审查人数，同篇另有报名 393.5 万、注册 423 万，三个数不能混用。</li><li>福寿园 2021 年销量 15,129 个是反推值（由营收与均价倒算），标【作者估算】。</li></ol></div>
+      </details>
+      <details id="ap-d" open>
+        <summary><span class="sum-no">D</span>审计附注<span class="sum-cnt">8 条</span><span class="sign" aria-hidden="true">−</span></summary>
+        <div class="ap-body"><ol><li>删掉了“居民杠杆率 59.4%”——底稿标【未获取】，不能给一个看着精确的数。</li><li>“5,160 家”是 2,483+2,677 的加总，标【作者估算】，不是披露值。</li><li>判决五的“费率下降”只作同向证据，不单独证明替代——<strong>判在数量上</strong>。</li><li>关机键由旧版增至 <strong>8 条</strong>（新增“民间就业回暖”），全文计数已对齐。</li><li>离婚“冷静期让登记转法院”只作同向证据，不证因果。</li><li>学历溢价“被供给打掉”是判断：AI 商用 2023 年，解释不了 2000 年就开始的见顶。</li><li>生育率争议（推迟 vs 意愿下降）不可判，故只写“结婚与初婚人数在降”。</li><li>本版为叙事重写（v2.0）：结构从“清单”改为“以前/现在/往后/判断错在哪”，数字与结论未改，改动都在表达；原 v1.0 归档于审计/报告12.4-v1.0-重定价清单-归档.md。</li></ol></div>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <p class="end">判断不是预言。先读“判断错的条件”。</p>
+  <p>报告 12.4 ／ 版本 2.0（2026-11-18 重写）／ 数据截止 2026-11-17<br><a href="#top">回到顶部</a></p>
+</footer>
+
+<div class="backdrop" id="backdrop"></div>
+<aside class="drawer" id="evDrawer" role="dialog" aria-modal="true" aria-labelledby="evTitle" aria-hidden="true">
+  <div class="drawer-head">
+    <div><span class="d-kind" id="evKind"></span><h3 id="evTitle"></h3></div>
+    <button class="drawer-close" id="evClose" type="button" aria-label="关闭证据面板">×</button>
+  </div>
+  <div class="drawer-body" id="evBody"></div>
+  <div class="drawer-foot">Esc 或点空白处关闭 · 表格里的“判断错的条件”优先</div>
+</aside>
+
+<noscript><p style="max-width:1180px;margin:0 auto;padding:0 24px 40px;font-size:13px;color:#5F5D58">筛选和证据面板需要 JavaScript；上方三张表的 24 行内容本身完整可读。</p></noscript>
+
+<script>
+(function(){
+  "use strict";
+  var root = document.documentElement;
+  var bar = document.getElementById("progressBar");
+  function paintProgress(){
+    var max = root.scrollHeight - window.innerHeight;
+    var p = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+    bar.style.width = (p * 100).toFixed(2) + "%";
+  }
+  window.addEventListener("scroll", paintProgress, {passive:true});
+  window.addEventListener("resize", paintProgress);
+  paintProgress();
+
+  /* filter */
+  var btns = Array.prototype.slice.call(document.querySelectorAll(".fbtn"));
+  var rows = Array.prototype.slice.call(document.querySelectorAll("tr.price-row"));
+  var blocks = Array.prototype.slice.call(document.querySelectorAll(".table-block"));
+  var countEl = document.getElementById("fcount");
+  function applyFilter(f){
+    var n = 0;
+    rows.forEach(function(r){
+      var ok = (f === "all" || r.getAttribute("data-kind") === f);
+      r.hidden = !ok;
+      if (ok) n++;
+    });
+    blocks.forEach(function(b){
+      var any = b.querySelectorAll("tr.price-row:not([hidden])").length > 0;
+      b.hidden = !any;
+    });
+    btns.forEach(function(b){
+      b.setAttribute("aria-pressed", b.getAttribute("data-filter") === f ? "true" : "false");
+    });
+    countEl.textContent = "当前 " + n + " 行";
+  }
+  btns.forEach(function(b){
+    b.addEventListener("click", function(){ applyFilter(b.getAttribute("data-filter")); });
+  });
+  applyFilter("all");
+
+  /* evidence drawer */
+  var DATA = {"up-1": {"name": "编制", "kindLabel": "变贵", "kindClass": "up", "evidence": [["国考过审 341.6 万（2025 年度）→ 371.8 万（2026 年度，98:1）→ 345.0 万（2027 年度，97:1），招录 3.57 万人、比上年减 2,400 人【硬数据】。", "判决一 · 现在"], ["2027 年度过审 345 万人，比上一年少 7.2%——这是第一年回落；同年招录从 3.81 万降到 3.57 万（−6.3%）。人少 7.2%，岗少 6.3%，竞争比只从 98:1 挪到 97:1。", "反共识一"]], "note": "国考“345 万”是通过资格审查人数，同篇另有报名 393.5 万、注册 423 万，三个数不能混用。", "refs": [["判决一", "#j1"], ["反共识一", "#myths"], ["附录 C · 口径", "#ap-c"]]}, "up-2": {"name": "养老护理员工资", "kindLabel": "变贵", "kindClass": "up", "evidence": [["上海养老护理员 2024 年月均 5,605 元（+4.9%），高级证 7,062 元、初级 5,505 元；中心城区 6,234 元、远郊 5,028 元【硬数据】。", "判决三 · 现在"]], "note": null, "refs": [["判决三", "#j3"], ["表一", "#t1"]]}, "up-3": {"name": "月嫂 / 住家照护", "kindLabel": "变贵", "kindClass": "up", "evidence": [["挂牌 10,000–19,880 元/月，26 天一单（单年挂牌价，无成交价）。", "表一 · 原行"]], "note": "“月嫂 10,000–19,880 元”是挂牌价，不是成交价，没有基期，只能看方向。", "refs": [["附录 C1 · 口径", "#ap-c"], ["表一", "#t1"]]}, "up-4": {"name": "心理咨询（社会机构）", "kindLabel": "变贵", "kindClass": "up", "evidence": [["城镇犬猫消费 3,002 亿元（+7.5%）；心理咨询市场约 638 亿元【机构测算/媒体转述】。", "判决四 · 现在"], ["塔罗单问 99 元、包年 1,800 元；宠物临终 500–1,500 元一次；心理咨询资深档 800–2,000 元一次【媒体转述】。", "判决四 · 现在"]], "note": null, "refs": [["判决四", "#j4"], ["表一", "#t1"]]}, "up-5": {"name": "双语 / 国际学校学费", "kindLabel": "变贵", "kindClass": "up", "evidence": [["美国 1990–2025 年，医疗服务价格涨到 3.56 倍、大学学费涨到 5.07 倍，而全部 CPI 只涨到 2.46 倍【硬数据】。", "判决三 · 现在"], ["美国大学/高中学历周薪比，2000 年 76.7%、2024 年 74.5%，二十四年几乎没动；同期大学学费涨到 5.07 倍。", "反共识二"]], "note": null, "refs": [["判决三", "#j3"], ["反共识二", "#myths"], ["表一", "#t1"]]}, "up-6": {"name": "数据合规与等保", "kindLabel": "变贵", "kindClass": "up", "evidence": [["数据合规岗月均 19,743 元；等保三级测评 15–35 万/次。", "表一 · 原行"], ["数据合规岗月均 19,743 元，是入口岗的两三倍——差价就是方向。", "普通人 · 一"]], "note": null, "refs": [["表一", "#t1"], ["普通人 · 一", "#person"]]}, "up-7": {"name": "月子中心（一线 28 天）", "kindLabel": "变贵", "kindClass": "up", "evidence": [["月子中心（一线 28 天）6 万元+/月，深圳爱帝宫 4 万元起/月。", "表一 · 原行"]], "note": null, "refs": [["表一", "#t1"]]}, "up-8": {"name": "宠物临终服务", "kindLabel": "变贵", "kindClass": "up", "evidence": [["宠物临终 500–1,500 元一次【媒体转述】。", "判决四 · 现在"], ["家庭式 800–1,500 元/次，集体火化 300–600 元（单年挂牌价）。", "表一 · 原行"]], "note": null, "refs": [["判决四", "#j4"], ["表一", "#t1"]]}, "up-9": {"name": "持证技能溢价（护理 / 康复）", "kindLabel": "变贵", "kindClass": "up", "evidence": [["上海高级 7,062 元 vs 初级 5,505 元，差 1,557 元。", "表一 · 原行"], ["高级护理员比初级高 1,557 元。", "普通人 · 三"]], "note": null, "refs": [["表一", "#t1"], ["判决三", "#j3"]]}, "down-1": {"name": "经营性墓穴", "kindLabel": "变便宜", "kindClass": "down", "evidence": [["福寿园 2025H1 营收 −44.5%、亏损 2.614 亿，上市 13 年首亏，墓穴均价 6.34 万（−47.4%），销量从 15,129 个（2021）掉到 6,253 个（2025H1）。", "反共识五"]], "note": "福寿园 2021 年销量 15,129 个是反推值（由营收与均价倒算），标【作者估算】。", "refs": [["反共识五", "#myths"], ["附录 C3 · 口径", "#ap-c"]]}, "down-2": {"name": "种植牙", "kindLabel": "变便宜", "kindClass": "down", "evidence": [["集采后 3,630 元/颗起，集采前常见 1–1.5 万/颗。", "表二 · 原行"]], "note": null, "refs": [["表二", "#t2"]]}, "down-3": {"name": "光伏组件", "kindLabel": "变便宜", "kindClass": "down", "evidence": [["N 型 585W 均价 0.685 元/W（2025-12），2023 年约 1.0 元/W。", "表二 · 原行"]], "note": null, "refs": [["表二", "#t2"]]}, "down-4": {"name": "入口型白领岗", "kindLabel": "变便宜", "kindClass": "down", "evidence": [["2025 年平台均值：客服专员 5,939 元、会计助理 6,887 元、运营专员 7,870 元，都低于城镇非私营单位月均 10,787 元【机构测算/作者估算】。", "判决二 · 现在"], ["2026 届毕业生 1,270 万人，比 2020 届多 45.3%，每年多 43–48 万人。", "判决二 · 现在"]], "note": null, "refs": [["判决二", "#j2"], ["表二", "#t2"]]}, "down-5": {"name": "硕士学历溢价", "kindLabel": "变便宜", "kindClass": "down", "evidence": [["2025 春招本科 7,000、硕士 9,000，差 2,000 元/月；考研报名 343 万（−45 万）。", "表二 · 原行"], ["硕士与本科起薪差 2,000 元/月，考研报名从 474 万掉到 343 万——文凭在跌价，资格在涨价。", "普通人 · 三"]], "note": null, "refs": [["表二", "#t2"], ["普通人 · 三", "#person"]]}, "down-6": {"name": "二手住宅（非核心地段）", "kindLabel": "变便宜", "kindClass": "down", "evidence": [["2026-10 70 城二手环比上涨城市只有 9 个。", "表二 · 原行"], ["2026 年 10 月，70 城二手环比上涨城市只有 9 个。", "普通人 · 四"]], "note": null, "refs": [["表二", "#t2"], ["普通人 · 四", "#person"]]}, "down-7": {"name": "甲级写字楼", "kindLabel": "变便宜", "kindClass": "down", "evidence": [["2025Q4 上海租金约 5.0 元/㎡/天，空置率 23.6%。", "表二 · 原行"]], "note": null, "refs": [["表二", "#t2"], ["普通人 · 四", "#person"]]}, "down-8": {"name": "燃油车产能", "kindLabel": "变便宜", "kindClass": "down", "evidence": [["2024 年全行业产能利用率 72.2%。", "表二 · 原行"]], "note": null, "refs": [["表二", "#t2"]]}, "down-9": {"name": "短剧制作", "kindLabel": "变便宜", "kindClass": "down", "evidence": [["AI 短剧 3,000 元/部；每 100 元流水里制作只占 7.5 元。", "表二 · 原行"], ["微短剧 2024 年 504 亿元 → 2025 年破千亿、上线 3.3 万部。", "判决四 · 现在"]], "note": "投流占流水 70–80%；若被管到 40% 以下，这一行要反过来（关机键 6）。", "refs": [["表二", "#t2"], ["判决四", "#j4"], ["关机键 6", "#keys"]]}, "gone-1": {"name": "大卖场（家乐福中国）", "kindLabel": "会消失", "kindClass": "gone", "evidence": [["家乐福中国 2024 年 6 月只剩 4 家，2019 年 200 多家【媒体转述】。", "判决五 · 现在"]], "note": null, "refs": [["判决五", "#j5"], ["反共识四", "#myths"]]}, "gone-2": {"name": "银行物理网点", "kindLabel": "会消失", "kindClass": "gone", "evidence": [["银行网点 2024 年退出 2,483 家、2025 上半年 2,677 家；ATM 从 2019 年约 110 万台降到 2025 年 5 月的 80.27 万台【硬数据】。", "判决五 · 现在"]], "note": "“5,160 家”是 2,483+2,677 的加总，标【作者估算】，不是披露值。", "refs": [["判决五", "#j5"], ["反共识四", "#myths"], ["附录 D2 · 审计", "#ap-d"]]}, "gone-3": {"name": "K12 学科培训网点", "kindLabel": "会消失", "kindClass": "gone", "evidence": [["学而思北京 2021 年 9 月只剩 26 个校区，原 155 个【硬数据】。", "判决五 · 现在"], ["2021 年压减超九成。", "表三 · 原行"]], "note": null, "refs": [["判决五", "#j5"], ["表三", "#t3"]]}, "gone-4": {"name": "信息撮合型房产中介", "kindLabel": "会消失", "kindClass": "gone", "evidence": [["房产中介费率，上海 2021 年从 2% 上调到 3%，北京 2023 年 10 月从 2.7% 降到 2%（双边各 1%）【硬数据】。", "判决五 · 现在"]], "note": "费率下降只作同向证据，不单独证明替代——判在数量上。", "refs": [["判决五", "#j5"], ["附录 D3 · 审计", "#ap-d"]]}, "gone-5": {"name": "郑州手机代工产线", "kindLabel": "会消失", "kindClass": "gone", "evidence": [["河南手机出口 −47.4%，产能去了别处。", "反共识四"], ["2024H1 河南手机出口 1,395.1 万台，−47.4%。", "表三 · 原行"]], "note": null, "refs": [["反共识四", "#myths"], ["表三", "#t3"]]}, "gone-6": {"name": "景区门票（重点寺庙 / 景区）", "kindLabel": "会消失", "kindClass": "gone", "evidence": [["灵隐寺 2024 年约 1,100 万人次、门票约 3.3 亿元，2025-12-01 起免票。", "表三 · 原行"]], "note": null, "refs": [["表三", "#t3"]]}};
+  var drawer = document.getElementById("evDrawer");
+  var backdrop = document.getElementById("backdrop");
+  var kindEl = document.getElementById("evKind");
+  var titleEl = document.getElementById("evTitle");
+  var bodyEl = document.getElementById("evBody");
+  var closeBtn = document.getElementById("evClose");
+  var lastFocus = null;
+
+  function mk(tag, cls, text){
+    var el = document.createElement(tag);
+    if (cls) el.className = cls;
+    if (text !== undefined) el.textContent = text;
+    return el;
+  }
+  function render(d){
+    kindEl.textContent = d.kindLabel;
+    kindEl.className = "d-kind " + d.kindClass;
+    titleEl.textContent = d.name;
+    bodyEl.innerHTML = "";
+    bodyEl.appendChild(mk("p", "d-lab", "完整证据"));
+    d.evidence.forEach(function(q){
+      var item = mk("div", "ev-item");
+      item.appendChild(mk("p", "", q[0]));
+      item.appendChild(mk("span", "ev-src", "—— " + q[1]));
+      bodyEl.appendChild(item);
+    });
+    if (d.note) {
+      var note = mk("div", "ev-note");
+      note.appendChild(mk("span", "", "口径 / 边界"));
+      note.appendChild(mk("p", "", d.note));
+      bodyEl.appendChild(note);
+    }
+    if (d.refs && d.refs.length) {
+      var refs = mk("div", "ev-refs");
+      refs.appendChild(mk("span", "", "原文位置"));
+      var p = mk("p", "");
+      d.refs.forEach(function(r){
+        var a = mk("a", "", r[0]);
+        a.href = r[1];
+        p.appendChild(a);
+      });
+      refs.appendChild(p);
+      bodyEl.appendChild(refs);
+    }
+    bodyEl.scrollTop = 0;
+  }
+  function openRow(id, trigger){
+    var d = DATA[id];
+    if (!d) return;
+    lastFocus = trigger || document.activeElement;
+    render(d);
+    drawer.classList.add("on");
+    backdrop.classList.add("on");
+    drawer.setAttribute("aria-hidden", "false");
+    root.classList.add("lock");
+    if (trigger) trigger.setAttribute("aria-expanded", "true");
+    requestAnimationFrame(function(){ closeBtn.focus(); });
+  }
+  function closeDrawer(restore){
+    drawer.classList.remove("on");
+    backdrop.classList.remove("on");
+    drawer.setAttribute("aria-hidden", "true");
+    root.classList.remove("lock");
+    document.querySelectorAll('.row-open[aria-expanded="true"]').forEach(function(b){
+      b.setAttribute("aria-expanded", "false");
+    });
+    if (restore !== false && lastFocus && document.contains(lastFocus)) lastFocus.focus();
+  }
+  rows.forEach(function(r){
+    r.addEventListener("click", function(e){
+      if (e.target.closest("a")) return;
+      openRow(r.getAttribute("data-id"), r.querySelector(".row-open"));
+    });
+  });
+  closeBtn.addEventListener("click", function(){ closeDrawer(true); });
+  backdrop.addEventListener("click", function(){ closeDrawer(true); });
+  document.addEventListener("keydown", function(e){
+    if (e.key === "Escape" && drawer.classList.contains("on")) closeDrawer(true);
+    if (e.key === "Tab" && drawer.classList.contains("on")) {
+      var f = drawer.querySelectorAll('button,[href],input,select,textarea,[tabindex]:not([tabindex="-1"])');
+      if (!f.length) return;
+      var first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  });
+  bodyEl.addEventListener("click", function(e){
+    var a = e.target.closest('a[href^="#"]');
+    if (!a) return;
+    e.preventDefault();
+    var target = document.querySelector(a.getAttribute("href"));
+    closeDrawer(false);
+    if (target) {
+      history.pushState(null, "", a.getAttribute("href"));
+      target.scrollIntoView({block:"start", behavior:"smooth"});
+    }
+  });
+
+  /* section spy */
+  var links = Array.prototype.slice.call(document.querySelectorAll('.nav a[href^="#"]'));
+  var secs = links.map(function(a){ return document.querySelector(a.getAttribute("href")); }).filter(Boolean);
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (!en.isIntersecting) return;
+        links.forEach(function(a){
+          a.classList.toggle("on", a.getAttribute("href") === "#" + en.target.id);
+        });
+      });
+    }, {rootMargin:"-45% 0px -50% 0px", threshold:0});
+    secs.forEach(function(s){ io.observe(s); });
+  }
+})();
+</script>
+<a class="book-toc" href="./index.html" aria-label="返回目录">← 目录</a>
+</body>
+</html>

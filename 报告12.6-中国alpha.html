@@ -1,0 +1,1215 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>中国 alpha：复苏会在什么时候发生 · 报告 12.6</title>
+<meta name="description" content="报告12.6：海外预测与国内实测的双源对账。四层阶梯、预测修正史、信用与需求、四轮对照、三个价格门槛与三种路径。">
+<style>
+:root{
+  --paper:#F1F1EE;
+  --ink:#16181A;
+  --ink2:#33363A;
+  --mute:#5F6360;
+  --faint:#8A8D88;
+  --rule:rgba(22,24,26,.14);
+  --rule2:rgba(22,24,26,.30);
+  --fc:#2F4C7A;
+  --act:#A8442C;
+  --bronze:#6E6A4E;
+  --ok:#4C6B4F;
+  --warn:#8E6F2C;
+  --serif:Georgia,"Songti SC","Source Han Serif SC","Noto Serif CJK SC","Noto Serif SC",SimSun,serif;
+  --sans:system-ui,-apple-system,"Segoe UI","Microsoft YaHei","PingFang SC","Hiragino Sans GB",sans-serif;
+  --mono:"SFMono-Regular",Menlo,Consolas,"Liberation Mono","Courier New",monospace;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{background:var(--paper);scroll-behavior:smooth;scroll-padding-top:64px;-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--sans);font-size:15px;line-height:1.72;
+  font-variant-numeric:tabular-nums;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:600;margin:0;letter-spacing:.01em}
+p{margin:0}
+a{color:inherit}
+img,svg{max-width:100%}
+:focus-visible{outline:2px solid var(--fc);outline-offset:3px}
+.num,.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.skip{position:absolute;left:0;top:0;transform:translateY(-240%);z-index:99;background:var(--ink);color:var(--paper);padding:9px 16px;font-size:12.5px;text-decoration:none}
+.skip:focus{transform:translateY(0)}
+.wrap{width:100%;max-width:1240px;margin:0 auto;padding:0 40px}
+
+/* ---------- top bar ---------- */
+.top{position:sticky;top:0;z-index:40;background:var(--paper);border-bottom:1px solid var(--rule2)}
+.top-in{display:flex;align-items:center;gap:24px;height:58px;max-width:1240px;margin:0 auto;padding:0 40px}
+.brand{display:flex;align-items:baseline;gap:10px;flex:0 0 auto;white-space:nowrap}
+.brand .r{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;color:var(--bronze)}
+.brand .t{font-family:var(--serif);font-size:14px;letter-spacing:.06em}
+.nav{margin-left:auto;display:flex;min-width:0;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none}
+.nav::-webkit-scrollbar{display:none}
+.nav a{
+  flex:0 0 auto;display:block;font-family:var(--mono);font-size:11px;letter-spacing:.04em;
+  color:var(--mute);text-decoration:none;padding:0 10px;height:57px;line-height:57px;
+  border-bottom:2px solid transparent;white-space:nowrap;
+}
+.nav a b{font-weight:400;color:var(--bronze);margin-right:5px}
+.nav a:hover{color:var(--ink)}
+.nav a[aria-current]{color:var(--ink);border-bottom-color:var(--ink)}
+
+/* ---------- hero ---------- */
+.hero{padding:66px 0 54px;min-height:calc(100vh - 58px);display:flex;flex-direction:column;justify-content:center;scroll-margin-top:58px}
+.kicker{display:flex;flex-wrap:wrap;gap:6px 14px;font-family:var(--mono);font-size:10px;letter-spacing:.2em;color:var(--faint);text-transform:uppercase}
+.kicker .sep{color:var(--rule2)}
+h1{font-size:clamp(30px,5.2vw,66px);line-height:1.12;margin:22px 0 0;letter-spacing:.015em}
+.claim{font-family:var(--serif);font-size:clamp(19px,2.35vw,29px);line-height:1.55;margin:24px 0 0;max-width:26em}
+.claim .no{color:var(--act);border-bottom:1px solid rgba(168,68,44,.35)}
+.claim-sub{font-size:13px;color:var(--mute);margin-top:14px;max-width:52em;line-height:1.8}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:52px;border-top:2px solid var(--ink)}
+.hn{padding:18px 26px 8px 0;border-right:1px solid var(--rule);min-width:0}
+.hn:last-child{border-right:0;padding-right:0}
+.hn .lb{font-family:var(--mono);font-size:10px;letter-spacing:.13em;color:var(--mute);line-height:1.6}
+.hn .v{font-family:var(--mono);font-size:clamp(25px,3.1vw,39px);line-height:1.25;letter-spacing:-.02em;margin-top:5px}
+.hn .nt{font-size:12px;color:var(--mute);margin-top:5px;line-height:1.65}
+.hn.act .v{color:var(--act)}
+
+/* ---------- reconciliation strip ---------- */
+.rec{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--rule2);border-bottom:1px solid var(--rule2);margin-top:38px}
+.rec>div{padding:14px 24px 15px 0;min-width:0}
+.rec>div+div{border-left:1px solid var(--rule);padding-left:24px;padding-right:0}
+.rec .lb{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:9.5px;letter-spacing:.18em;color:var(--mute)}
+.rec .lb i{width:8px;height:8px;display:inline-block;flex:0 0 auto}
+.rec .fc .lb i{background:var(--fc)}
+.rec .ac .lb i{background:var(--act)}
+.rec .fc .lb{color:var(--fc)}
+.rec .ac .lb{color:var(--act)}
+.rec p{font-size:12.5px;line-height:1.72;margin-top:6px;color:var(--ink2)}
+
+/* ---------- section ---------- */
+.sec{padding:84px 0 76px;border-top:1px solid var(--rule2);scroll-margin-top:58px}
+.sec-head{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:18px;align-items:start;margin-bottom:14px}
+.sec-head .no{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--bronze);padding-top:10px}
+h2{font-size:clamp(23px,3vw,36px);line-height:1.26;letter-spacing:.02em}
+.sec-head .meta{font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--faint);text-align:right;padding-top:11px;max-width:16em;line-height:1.7}
+.lede{margin:0 0 36px 70px;max-width:960px;font-size:14px;line-height:1.85;color:var(--ink2)}
+.readnote{margin:22px 0 0 70px;max-width:960px;font-size:12.8px;line-height:1.85;color:var(--mute)}
+
+/* ---------- verdict ---------- */
+.jd{border-top:2px solid var(--ink);margin-top:6px}
+.jd-item{display:grid;grid-template-columns:76px minmax(0,1fr);gap:22px;padding:25px 0 23px;border-bottom:1px solid var(--rule)}
+.jd-item .n{font-family:var(--mono);font-size:12px;letter-spacing:.12em;color:var(--bronze);padding-top:7px}
+.jd-item h3{font-size:clamp(16.5px,1.75vw,20px);line-height:1.5;font-weight:600}
+.jd-item .ln{font-size:13.4px;color:var(--mute);line-height:1.8;margin-top:6px;max-width:82ch}
+.jd-item b{font-weight:600;color:var(--ink)}
+
+/* ---------- figure ---------- */
+.fig{border:1px solid var(--rule2);padding:20px 22px 14px;margin:0;min-width:0}
+.fig figcaption{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:var(--faint);margin-bottom:10px}
+.fig figcaption b{color:var(--ink2);font-weight:400;letter-spacing:.04em}
+.legend{display:flex;flex-wrap:wrap;gap:8px 22px;font-family:var(--mono);font-size:10px;color:var(--mute);margin-top:6px;padding-top:10px;border-top:1px solid var(--rule)}
+.legend span{display:flex;align-items:center;gap:7px}
+.sw{display:inline-block;width:22px;height:0;border-top:2px solid var(--ink)}
+.sw.dash{border-top:1.5px dashed var(--fc)}
+.sw.dash2{border-top:1.5px dashed var(--bronze)}
+.sw.dot{width:8px;height:8px;border:0;background:var(--bronze);transform:rotate(45deg)}
+.sw.dotdash{border-top:2px dotted var(--fc)}
+svg{display:block;width:100%;height:auto}
+.ax{font-family:var(--mono);font-size:10px;fill:var(--faint)}
+.axl{font-family:var(--mono);font-size:11px;fill:var(--ink)}
+.fcl{font-family:var(--mono);font-size:10.5px;fill:var(--fc)}
+.bzl{font-family:var(--mono);font-size:10px;fill:var(--bronze)}
+
+/* ---------- tables ---------- */
+.scrollx{overflow-x:auto;-webkit-overflow-scrolling:touch;min-width:0}
+#s8 table th:first-child,#s8 table td:first-child{width:168px;white-space:nowrap}
+table{width:100%;min-width:720px;border-collapse:collapse;font-size:13px;line-height:1.6}
+caption{text-align:left;font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--faint);padding-bottom:9px}
+th{font-family:var(--mono);font-weight:400;font-size:10px;letter-spacing:.08em;color:var(--mute);text-align:left;padding:0 14px 8px 0;border-bottom:1px solid var(--rule2);white-space:nowrap;vertical-align:bottom}
+td{padding:10px 14px 10px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+th:last-child,td:last-child{padding-right:0}
+td.n,th.n{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.hi td{background:rgba(168,68,44,.045)}
+tr.hi td:first-child{box-shadow:inset 2px 0 0 var(--act)}
+.swipe{display:none}
+.tag{display:inline-block;font-family:var(--mono);font-size:9.5px;letter-spacing:.06em;border:1px solid var(--rule2);padding:0 5px;line-height:1.6;color:var(--mute);white-space:nowrap}
+.tag.a{color:var(--fc);border-color:rgba(47,76,122,.45)}
+.tag.c{color:var(--bronze);border-color:rgba(110,106,78,.5)}
+.tag.na{color:var(--act);border-color:rgba(168,68,44,.4)}
+
+/* ---------- callout ---------- */
+.callout{border-left:2px solid var(--fc);background:rgba(47,76,122,.035);padding:18px 22px 16px;margin-top:26px}
+.callout.act{border-left-color:var(--act);background:rgba(168,68,44,.035)}
+.co-h{font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--fc);margin-bottom:10px}
+.callout.act .co-h{color:var(--act)}
+.co-list{list-style:none;margin:0;padding:0}
+.co-list li{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;font-size:12.8px;line-height:1.75;padding:7px 0;border-top:1px solid var(--rule)}
+.co-list li:first-child{border-top:0}
+.co-list .d{font-family:var(--mono);font-size:10.5px;color:var(--mute);padding-top:3px}
+
+/* ---------- ladder ---------- */
+.ladder{position:relative;border-top:2px solid var(--ink)}
+.tier{position:relative;display:grid;grid-template-columns:40px 180px minmax(0,1fr) auto;gap:20px;padding:22px 0 20px;border-bottom:1px solid var(--rule);align-items:start}
+.tier::before{content:"";position:absolute;left:13px;top:0;bottom:0;width:1px;background:var(--rule);z-index:0}
+.tier:first-child::before{top:22px}
+.tier:last-child::before{bottom:auto;height:22px}
+.tier .node{position:relative;z-index:1;width:11px;height:11px;margin:8px 0 0 8px;background:var(--paper);border:1px solid var(--rule2)}
+.tier.yes .node{background:var(--ok);border-color:var(--ok)}
+.tier.half .node{background:var(--warn);border-color:var(--warn)}
+.tier.no .node{background:var(--act);border-color:var(--act)}
+.th{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;padding-top:2px}
+.th h3{font-size:clamp(19px,2vw,24px);letter-spacing:.06em}
+.th .st{font-family:var(--mono);font-size:11px;letter-spacing:.06em;border:1px solid;padding:1px 7px;line-height:1.55}
+.st.yes{color:var(--ok);border-color:rgba(76,107,79,.5)}
+.st.half{color:var(--warn);border-color:rgba(142,111,44,.5)}
+.st.no{color:var(--act);border-color:rgba(168,68,44,.45)}
+.td{font-size:13px;line-height:1.8;color:var(--mute);padding-top:4px;max-width:560px}
+.kpis{display:flex;gap:30px;justify-content:flex-end;text-align:right;flex-wrap:wrap;padding-top:2px}
+.kpi .v{font-family:var(--mono);font-size:clamp(17px,1.9vw,22px);line-height:1.3;letter-spacing:-.01em;white-space:nowrap}
+.kpi .k{font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;color:var(--faint);margin-top:2px;white-space:nowrap}
+.tier.no .kpi .v{color:var(--act)}
+
+/* ---------- ppi layout ---------- */
+.split{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:0;border:1px solid var(--rule2)}
+.split>.fig{border:0;border-right:1px solid var(--rule2)}
+.anchors{display:flex;flex-direction:column;justify-content:center;padding:6px 0}
+.anchors .row{display:grid;grid-template-columns:72px 1fr auto;gap:10px;align-items:baseline;padding:9px 18px;border-top:1px solid var(--rule)}
+.anchors .row:first-child{border-top:0}
+.anchors .d{font-family:var(--mono);font-size:10px;color:var(--mute)}
+.anchors .t{font-size:11.5px;color:var(--mute)}
+.anchors .v{font-family:var(--mono);font-size:15px;letter-spacing:-.01em}
+.anchors .row.neg .v{color:var(--act)}
+
+/* ---------- strip ---------- */
+.strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--rule2);border-bottom:1px solid var(--rule2);margin-top:26px}
+.strip .it{padding:14px 20px 14px 0;border-right:1px solid var(--rule);min-width:0}
+.strip .it:last-child{border-right:0;padding-right:0}
+.strip .lab{font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--mute)}
+.strip .val{font-family:var(--mono);font-size:clamp(16px,1.8vw,21px);margin-top:3px}
+.strip .bar{height:3px;background:rgba(22,24,26,.1);margin-top:9px;position:relative}
+.strip .bar i{position:absolute;left:0;top:0;bottom:0;background:var(--act)}
+.strip .neg .val{color:var(--act)}
+
+/* ---------- bars ---------- */
+.bars{display:flex;flex-direction:column;gap:0;border-top:1px solid var(--rule2);margin-top:8px}
+.bar-row{display:grid;grid-template-columns:112px minmax(0,1fr) 78px;gap:16px;align-items:center;padding:10px 0;border-bottom:1px solid var(--rule)}
+.bar-row .lab{font-size:12.5px;color:var(--ink2)}
+.bar-row .track{position:relative;height:14px;background:rgba(22,24,26,.055)}
+.bar-row .fill{position:absolute;top:0;bottom:0;background:var(--act)}
+.bar-row .zero{position:absolute;top:-3px;bottom:-3px;width:1px;background:var(--rule2)}
+.bar-row .val{font-family:var(--mono);font-size:14px;text-align:right;white-space:nowrap}
+.bar-row .val.neg{color:var(--act)}
+.bar-note{font-family:var(--mono);font-size:9.5px;color:var(--faint);margin-top:8px;letter-spacing:.05em}
+
+/* ---------- credit ---------- */
+.cgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:2px solid var(--ink);border-bottom:1px solid var(--rule2)}
+.cblk{padding:18px 24px 20px 0;border-right:1px solid var(--rule);min-width:0}
+.cblk:last-child{border-right:0;padding-right:0}
+.cblk .h{font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:var(--mute);margin-bottom:12px}
+.cblk .big{font-family:var(--mono);font-size:clamp(21px,2.5vw,30px);line-height:1.25;letter-spacing:-.02em}
+.cblk .big .ar{color:var(--faint);font-size:.62em;margin:0 8px;vertical-align:1px}
+.cblk .big em{font-style:normal;color:var(--act)}
+.cblk .cap{font-size:11.5px;color:var(--mute);margin-top:7px;line-height:1.65}
+.mini{display:flex;flex-direction:column;gap:7px}
+.mini .mr{display:grid;grid-template-columns:52px minmax(0,1fr) 56px;gap:9px;align-items:center}
+.mini .md{font-family:var(--mono);font-size:9.5px;color:var(--faint)}
+.mini .mt{height:5px;background:rgba(22,24,26,.07);position:relative}
+.mini .mt i{position:absolute;left:0;top:0;bottom:0;background:var(--ink)}
+.mini .mv{font-family:var(--mono);font-size:11px;text-align:right;white-space:nowrap}
+
+/* ---------- flows ---------- */
+.flows{display:grid;grid-template-columns:118px minmax(0,1fr);border-top:1px solid var(--rule2);margin-top:30px}
+.fsrc{grid-row:1 / span 3;border-right:1px solid var(--rule2);display:flex;flex-direction:column;justify-content:center;padding-right:18px}
+.fsrc .big{font-family:var(--serif);font-size:30px;line-height:1}
+.fsrc .cap{font-family:var(--mono);font-size:9.5px;color:var(--faint);margin-top:8px;line-height:1.6}
+.frow{display:grid;grid-template-columns:104px minmax(0,1fr) 74px;gap:16px;align-items:center;padding:13px 0;border-bottom:1px solid var(--rule);min-width:0}
+.frow:last-child{border-bottom:0}
+.fline{position:relative;height:100%;min-height:16px}
+.fline::before{content:"";position:absolute;left:0;right:7px;top:50%;height:1px;background:var(--rule2)}
+.fline::after{content:"";position:absolute;right:0;top:calc(50% - 4px);border-left:7px solid var(--ink2);border-top:4px solid transparent;border-bottom:4px solid transparent}
+.frow .dest{min-width:0}
+.frow .dest .t{font-size:13.5px}
+.frow .dest .s{font-family:var(--mono);font-size:10px;color:var(--faint);margin-top:2px}
+.fst{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-align:right;white-space:nowrap}
+.fst.open{color:var(--ok)}
+.fst.idle{color:var(--warn)}
+.fst.block{color:var(--act)}
+
+/* ---------- demand ---------- */
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:2px solid var(--ink);border-bottom:1px solid var(--rule2)}
+.trio .t{padding:18px 24px 18px 0;border-right:1px solid var(--rule);min-width:0}
+.trio .t:last-child{border-right:0;padding-right:0}
+.trio .k{font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:var(--mute)}
+.trio .v{font-family:var(--mono);font-size:clamp(26px,3.4vw,42px);line-height:1.2;letter-spacing:-.025em;margin-top:4px}
+.trio .s{font-size:11.5px;color:var(--mute);margin-top:5px;line-height:1.65}
+.trio .neg .v,.trio .t.neg .v{color:var(--act)}
+.prop{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:24px;padding-top:16px;border-top:1px solid var(--rule)}
+.prop .lab{font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--mute)}
+.prop .v{font-family:var(--mono);font-size:15px}
+.prop .v em{font-style:normal;color:var(--act)}
+.spark{width:104px;height:34px;flex:0 0 auto}
+.spark svg{width:104px;height:34px}
+
+/* ---------- compare ---------- */
+.cmp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--rule2);border-bottom:1px solid var(--rule2);margin-top:22px}
+.cmp .c{padding:14px 24px 14px 0;border-right:1px solid var(--rule)}
+.cmp .c:last-child{border-right:0;padding-right:0;padding-left:24px}
+.cmp .k{font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--mute)}
+.cmp .v{font-family:var(--mono);font-size:clamp(22px,2.6vw,30px);margin-top:3px}
+.cmp .v small{font-family:var(--sans);font-size:11px;color:var(--mute);margin-left:6px;letter-spacing:0}
+.cmp .c.hot .v{color:var(--act)}
+
+/* ---------- rounds ---------- */
+.roundbars{margin-top:26px;border-top:1px solid var(--rule2);padding-top:18px}
+.rb{display:grid;grid-template-columns:132px minmax(0,1fr);gap:18px;padding:8px 0;align-items:center}
+.rb .lab{font-family:var(--mono);font-size:11.5px;color:var(--ink2);white-space:nowrap}
+.rb .pair{display:flex;flex-direction:column;gap:5px;min-width:0}
+.rb .line{display:grid;grid-template-columns:minmax(0,1fr) 74px;gap:10px;align-items:center}
+.rb .track{background:rgba(22,24,26,.055);height:11px;position:relative}
+.rb .fill{position:absolute;left:0;top:0;bottom:0}
+.rb .fill.a{background:var(--act)}
+.rb .fill.b{background:var(--bronze)}
+.rb .val{font-family:var(--mono);font-size:12.5px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--ink);text-align:right}
+.rb .val i{font-style:normal;font-weight:400;font-size:9.5px;letter-spacing:.04em;color:var(--faint);margin-right:7px}
+.pull{font-family:var(--serif);font-size:clamp(19px,2.5vw,29px);line-height:1.5;margin-top:34px;padding-top:22px;border-top:2px solid var(--ink)}
+.pull b{font-weight:600}
+
+/* ---------- estate ---------- */
+.est{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:2px solid var(--ink);border-bottom:1px solid var(--rule2)}
+.est .e{padding:16px 20px 16px 0;border-right:1px solid var(--rule);min-width:0}
+.est .e:last-child{border-right:0}
+.est .k{font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;color:var(--mute);line-height:1.6}
+.est .v{font-family:var(--mono);font-size:clamp(19px,2.2vw,26px);margin-top:4px;letter-spacing:-.01em}
+.est .s{font-size:11px;color:var(--mute);margin-top:3px;line-height:1.55}
+.est .e.neg .v{color:var(--act)}
+.duo{margin:16px 0 0;border-top:1px solid var(--rule2)}
+.duo .plot{position:relative;height:210px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-bottom:1px solid var(--rule2);margin-top:14px}
+.duo .gl{position:absolute;left:0;right:0;height:1px;background:var(--rule);z-index:0}
+.duo .gl span{position:absolute;left:0;top:-8px;font-family:var(--mono);font-size:9px;color:var(--faint);background:var(--paper);padding-right:6px}
+.duo .col{position:relative;display:flex;align-items:flex-end;justify-content:center;min-width:0;z-index:1}
+.duo .col+.col{border-left:1px solid var(--rule2)}
+.duo .bar{width:46%;max-width:170px;border-top:2px solid var(--ink)}
+.duo .bar.old{background:rgba(22,24,26,.16)}
+.duo .bar.new{background:rgba(168,68,44,.82);border-top-color:var(--act)}
+.duo .caprow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.duo .cap{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;justify-content:center;text-align:center;padding:12px 0 14px}
+.duo .cap+.cap{border-left:1px solid var(--rule2)}
+.duo .cap .v{font-family:var(--mono);font-size:22px}
+.duo .cap .l{font-size:12px;color:var(--mute)}
+.duo .cap .d{font-family:var(--mono);font-size:10px;color:var(--act)}
+.duo .col.plain .cap .d{color:var(--mute)}
+
+/* ---------- gates & paths ---------- */
+.gates{border-top:2px solid var(--ink)}
+.gate{display:grid;grid-template-columns:40px 250px minmax(0,1fr) 150px;gap:18px;padding:17px 0;border-bottom:1px solid var(--rule);align-items:baseline}
+.gate .n{font-family:var(--mono);font-size:14px;color:var(--bronze);letter-spacing:.06em}
+.gate .nm{font-size:14.5px;font-weight:600;line-height:1.6}
+.gate .cur{font-family:var(--mono);font-size:12px;color:var(--mute);line-height:1.7}
+.gate .cur b{color:var(--act);font-weight:400}
+.gate .st{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-align:right;white-space:nowrap}
+.subh{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-top:52px;padding-top:22px;border-top:2px solid var(--ink)}
+.subh .t{font-family:var(--serif);font-size:20px;letter-spacing:.04em}
+.subh .s{font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--faint)}
+.paths{margin-top:6px;border-top:0}
+.path{display:grid;grid-template-columns:52px 190px minmax(0,1fr) 62px;gap:18px;padding:18px 0;border-bottom:1px solid var(--rule);align-items:start}
+.path .id{font-family:var(--serif);font-size:26px;line-height:1;color:var(--bronze)}
+.path .nm{font-size:14.5px;font-weight:600;line-height:1.6}
+.path .nm span{display:block;font-family:var(--mono);font-size:9.5px;font-weight:400;color:var(--faint);letter-spacing:.08em;margin-top:3px}
+.path .body{min-width:0}
+.path .body .crit{font-size:11.8px;color:var(--mute);line-height:1.75;margin-top:4px}
+.path .pct{font-family:var(--mono);font-size:22px;text-align:right;line-height:1.2}
+.path .pbar{grid-column:2 / 5;height:6px;background:rgba(22,24,26,.07);position:relative;margin-top:2px}
+.path .pbar i{position:absolute;left:0;top:0;bottom:0;background:var(--fc)}
+.path.b .pbar i,.path.c .pbar i{background:var(--fc)}
+.path.a .pct{color:var(--fc)}
+
+/* ---------- footer ---------- */
+footer{border-top:1px solid var(--rule2);padding:30px 0 40px;margin-top:0}
+.foot{display:flex;flex-wrap:wrap;gap:10px 30px;justify-content:space-between;align-items:baseline}
+.foot .l{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;color:var(--faint);line-height:1.9;max-width:62em}
+.foot .r{font-family:var(--mono);font-size:9.5px;color:var(--faint);letter-spacing:.1em;white-space:nowrap}
+
+/* ---------- responsive ---------- */
+@media(max-width:1080px){
+  .split{grid-template-columns:minmax(0,1fr)}
+  .split>.fig{border-right:0;border-bottom:1px solid var(--rule2)}
+  .anchors{flex-direction:row;flex-wrap:wrap}
+  .anchors .row{flex:1 1 160px;border-top:0;border-left:1px solid var(--rule)}
+  .anchors .row:first-child{border-left:0}
+}
+@media(max-width:900px){
+  .wrap,.top-in{padding-left:24px;padding-right:24px}
+  .sec{padding:64px 0 58px}
+  .sec-head{grid-template-columns:36px minmax(0,1fr)}
+  .sec-head .meta{grid-column:2;text-align:left;padding-top:4px;max-width:none}
+  .lede{margin-left:54px}
+  .tier{grid-template-columns:30px minmax(0,1fr);gap:0 16px}
+  .tier .th,.tier .td,.tier .kpis{grid-column:2}
+  .tier .kpis{justify-content:flex-start;text-align:left;gap:26px;margin-top:10px}
+  .tier::before{left:8px}
+  .tier .node{margin-left:3px}
+  .cgrid{grid-template-columns:minmax(0,1fr)}
+  .cblk{border-right:0;border-bottom:1px solid var(--rule);padding-right:0}
+  .cblk:last-child{border-bottom:0}
+  .est{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .est .e:nth-child(2){border-right:0}
+  .est .e:nth-child(3){border-top:1px solid var(--rule)}
+  .est .e:nth-child(4){border-top:1px solid var(--rule);border-right:0}
+  .gate{grid-template-columns:28px minmax(0,1fr);gap:4px 14px}
+  .gate .cur,.gate .st{grid-column:2;text-align:left}
+  .path{grid-template-columns:40px minmax(0,1fr) 62px;gap:4px 14px}
+  .path .body{grid-column:2/3}
+  .path .pbar{grid-column:2/4}
+  .path .pct{grid-row:1;grid-column:3}
+  .path .nm{grid-column:2}
+}
+@media(max-width:760px){
+  .nav a{padding:0 8px}
+  .brand .t{display:none}
+  .nums{grid-template-columns:minmax(0,1fr);border-top-width:2px}
+  .hn{border-right:0;border-top:1px solid var(--rule);padding:14px 0 12px}
+  .hn:first-child{border-top:0}
+  .hn .v{font-size:28px}
+  .rec{grid-template-columns:minmax(0,1fr)}
+  .rec>div+div{border-left:0;border-top:1px solid var(--rule);padding-left:0}
+  .jd-item{grid-template-columns:44px minmax(0,1fr);gap:14px}
+  .trio,.strip{grid-template-columns:minmax(0,1fr)}
+  .trio .t,.strip .it{border-right:0;border-top:1px solid var(--rule);padding:13px 0}
+  .trio .t:first-child,.strip .it:first-child{border-top:0}
+  .trio .v{font-size:32px}
+  .cmp{grid-template-columns:minmax(0,1fr)}
+  .cmp .c,.cmp .c:last-child{border-right:0;border-top:1px solid var(--rule);padding:12px 0}
+  .cmp .c:first-child{border-top:0}
+  .flows{grid-template-columns:minmax(0,1fr)}
+  .fsrc{grid-row:auto;border-right:0;border-bottom:1px solid var(--rule2);padding:10px 0;flex-direction:row;align-items:baseline;justify-content:flex-start;gap:12px}
+  .fsrc .cap{margin-top:0}
+  .frow{grid-template-columns:26px minmax(0,1fr) 54px;gap:10px}
+  .duo .plot{height:170px}
+  .duo .bar{width:60%}
+  .duo .cap{padding:12px 12px 12px 0;gap:6px}
+  .duo .cap+.cap{padding-left:12px}
+  .duo .cap .v{font-size:18px}
+  .swipe{display:inline;font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;color:var(--faint)}
+  .rb{grid-template-columns:minmax(0,1fr);gap:6px}
+  .rb .lab{padding-top:4px}
+  .bar-row{grid-template-columns:88px minmax(0,1fr) 66px;gap:10px}
+  .pull{font-size:20px}
+  .only-wide{display:none!important}
+  .only-narrow{display:block}
+}
+@media(min-width:761px){.only-narrow{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* ---------- print ---------- */
+@media print{
+  @page{margin:14mm 12mm}
+  html,body{background:#fff;color:#000;font-size:10.2pt}
+  .top,.nav,.skip{display:none!important}
+  .wrap{max-width:none;padding:0}
+  .hero{min-height:0;padding:0 0 18pt}
+  .sec{border-top:1px solid #999;padding:16pt 0 10pt;break-inside:auto}
+  .fig,.callout,.tier,.gate,.path,.cblk,.duo{break-inside:avoid}
+  .only-wide{display:block!important}
+  .only-narrow{display:none!important}
+  table{min-width:0}
+  .scrollx{overflow:hidden}
+  main{overflow-x:clip}
+  a{text-decoration:none;color:#000}
+  .muted,.lede,.td,.jd-item .ln{color:#333}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+<style id="book-toc-pill">.book-toc{position:fixed;right:16px;bottom:16px;z-index:2147483000;font:500 13px/1.4 "Noto Serif SC","Songti SC","SimSun",serif;letter-spacing:.14em;color:#f4ecd8;background:rgba(24,22,20,.78);border:1px solid rgba(244,236,216,.28);border-radius:999px;padding:8px 15px 8px 13px;text-decoration:none;box-shadow:0 2px 10px rgba(0,0,0,.22);backdrop-filter:blur(4px);transition:opacity .2s}.book-toc:hover{background:rgba(24,22,20,.95);color:#fff}@media print{.book-toc{display:none}}</style>
+</head>
+<body>
+<a class="skip" href="#s1">跳到正文</a>
+
+<header class="top">
+  <div class="top-in">
+    <div class="brand"><span class="r">R12.6</span><span class="t">中国 alpha · 预测—实测对账</span></div>
+    <nav class="nav" aria-label="页内导航">
+      <a href="#s1"><b>01</b>首屏</a>
+      <a href="#s2"><b>02</b>判决</a>
+      <a href="#s3"><b>03</b>修正史</a>
+      <a href="#s4"><b>04</b>四层</a>
+      <a href="#s5"><b>05</b>通胀</a>
+      <a href="#s6"><b>06</b>信用</a>
+      <a href="#s7"><b>07</b>需求</a>
+      <a href="#s8"><b>08</b>四轮</a>
+      <a href="#s9"><b>09</b>地产</a>
+      <a href="#s10"><b>10</b>门槛</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<!-- ============ s1 ============ -->
+<section id="s1" class="hero">
+  <div class="wrap">
+    <div class="kicker"><span>REPORT 12.6</span><span class="sep">/</span><span>预测 vs 实测</span><span class="sep">/</span><span>数据截止 2026-12-08</span></div>
+    <h1>中国 alpha：<br>复苏会在什么时候发生</h1>
+    <p class="claim">价格与利润已经复苏了，<span class="no">居民资产负债表没有。</span></p>
+    <p class="claim-sub">这不是一份预测报告，是一次对账：把海外机构给出的年份判断，逐条压到国内四层数据上，看哪些兑现、哪些改口、哪些从未发生。</p>
+
+    <div class="nums">
+      <div class="hn">
+        <div class="lb">PPI 同比 · 2026-03 转正</div>
+        <div class="v">+0.5%</div>
+        <div class="nt">由 2025-07 的 −3.6% 回升；2026-10 已达 +5.7%，环比连涨 8 个月</div>
+      </div>
+      <div class="hn">
+        <div class="lb">GDP 平减指数 · 2026Q2</div>
+        <div class="v">+0.70%</div>
+        <div class="nt">连负 12 个季度后转正；2026 年 1–3Q 累计 +0.99%</div>
+      </div>
+      <div class="hn act">
+        <div class="lb">住户中长期贷款 · 同比</div>
+        <div class="v">−0.05%</div>
+        <div class="nt">存量 62.82 万亿，<b>首次转负</b>——房贷余额第一次比一年前少</div>
+      </div>
+    </div>
+
+    <div class="rec">
+      <div class="fc">
+        <div class="lb"><i></i>预测 · 高盛</div>
+        <p>全国实际房价「最早 2027 年见底」，此前还有约 10% 跌幅；PPI 同比「2027 年初转正」。</p>
+      </div>
+      <div class="ac">
+        <div class="lb"><i></i>实测 · 统计局</div>
+        <p>PPI 已在 2026-03 转正，比预测早约一年；房价未止跌，70 城二手环比上涨城市 2026-03 为 13 城。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ s2 ============ -->
+<section id="s2" class="sec">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="no">02</div>
+      <h2>判决五条</h2>
+      <div class="meta">先给结论<br>再给账</div>
+    </div>
+    <p class="lede">五条判决对应五处对不上的地方：时点、共识、方向、门槛、alpha。</p>
+
+    <div class="jd">
+      <div class="jd-item">
+        <div class="n">01</div>
+        <div>
+          <h3>不是「何时复苏」，是「哪一层先动」。</h3>
+          <p class="ln">GDP 已在（前三季 +4.6%），价格已转正（PPI +5.7%），信用半通，需求未起。</p>
+          <p class="ln">把「复苏」当成一个时点来问，永远对不上账；四层各有自己的时钟。</p>
+        </div>
+      </div>
+
+      <div class="jd-item">
+        <div class="n">02</div>
+        <div>
+          <h3>海外没有共识时点，只有高盛的两个年份。</h3>
+          <p class="ln">十份材料里能落到具体年份的只有两条：实际房价最早 2027 年见底、PPI 2027 年初转正。</p>
+          <p class="ln">IMF、世行、UN、BIS 给的是条件句与区间，不是时点——「外资共识 2027 复苏」不存在。</p>
+        </div>
+      </div>
+
+      <div class="jd-item">
+        <div class="n">03</div>
+        <div>
+          <h3>2026 预测两次反转，上调靠出口不是内需。</h3>
+          <p class="ln">IMF 路径 4.2 → 4.4 → 4.6 → 4.5；上调的理由是出口，2026 实际出口 +8.5%、名义 +22.9%。</p>
+          <p class="ln">10 月回吐 0.1pp，原因是美国加息与关税，不是中国数据变差——前三季 4.6% 是达标的。</p>
+        </div>
+      </div>
+
+      <div class="jd-item">
+        <div class="n">04</div>
+        <div>
+          <h3>三个价格门槛决定体感。</h3>
+          <p class="ln">PPI 生活资料转正（现 −0.1%）、一线二手房价环比连 6 个月为正、住户中长贷年增额由负转正。</p>
+          <p class="ln">前两个正在改善，第三个还没开始——所以数据看 PPI，体感看房贷。</p>
+        </div>
+      </div>
+
+      <div class="jd-item">
+        <div class="n">05</div>
+        <div>
+          <h3>alpha 在「复苏时谁的价格能涨」。</h3>
+          <p class="ln">若 2027 年是 GDP 4.5%、CPI 1%、PPI 2–3% 的组合，指数级的机会没有。</p>
+          <p class="ln">结构性机会集中在能涨价的一侧：有定价权的装备、材料、高端制造与交付服务，而不是宽泛顺周期。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ s3 ============ -->
+<section id="s3" class="sec">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="no">03</div>
+      <h2>预测修正史</h2>
+      <div class="meta">2025-10 → 2026-11<br>A 级一手</div>
+    </div>
+    <p class="lede">把十份材料按发布日排开，会看到两条曲线：一条是机构改口的曲线，一条是中国数据实际走出的曲线。两者在 2026 年下半年分开。</p>
+
+    <figure class="fig only-wide">
+      <figcaption><b>中国 GDP 同比 · 预测线与实现线（%）</b><span>横轴：发布/数据时点</span></figcaption>
+      <svg viewBox="0 0 1080 360" role="img" aria-label="中国GDP同比预测修正折线图：IMF 4.2 升至 4.6 后回落 4.5，高盛 4.8 降至 4.6，实际 2025 年 5.0、2026 前三季 4.6">
+        <!-- grid -->
+        <g stroke="rgba(22,24,26,.10)" stroke-width="1">
+          <line x1="84" y1="96.7" x2="1010" y2="96.7"/>
+          <line x1="84" y1="137.3" x2="1010" y2="137.3"/>
+          <line x1="84" y1="178" x2="1010" y2="178"/>
+          <line x1="84" y1="218.7" x2="1010" y2="218.7"/>
+          <line x1="84" y1="259.3" x2="1010" y2="259.3"/>
+        </g>
+        <line x1="84" y1="300" x2="1010" y2="300" stroke="rgba(22,24,26,.35)" stroke-width="1"/>
+        <!-- y labels -->
+        <g class="ax" text-anchor="end">
+          <text x="72" y="100">5.0</text>
+          <text x="72" y="141">4.8</text>
+          <text x="72" y="182">4.6</text>
+          <text x="72" y="222">4.4</text>
+          <text x="72" y="263">4.2</text>
+          <text x="72" y="304">4.0</text>
+        </g>
+        <!-- x labels -->
+        <g class="ax" text-anchor="middle">
+          <text x="173.5" y="322">2025-10</text>
+          <text x="359.5" y="322">2026-01</text>
+          <text x="545.2" y="322">2026-04</text>
+          <text x="717.9" y="322">2026-07</text>
+          <text x="913.1" y="322">2026-10</text>
+        </g>
+        <!-- IMF forecast -->
+        <path d="M173.5,259.3 L545.2,218.7 L717.9,178 L913.1,198.3" fill="none" stroke="#2F4C7A" stroke-width="1.8" stroke-dasharray="7 4"/>
+        <g fill="#2F4C7A" stroke="#F1F1EE" stroke-width="2">
+          <circle cx="173.5" cy="259.3" r="4"/>
+          <circle cx="545.2" cy="218.7" r="4"/>
+          <circle cx="717.9" cy="178" r="4"/>
+          <circle cx="913.1" cy="198.3" r="4"/>
+        </g>
+        <g class="fcl" text-anchor="middle">
+          <text x="173.5" y="276">4.2</text>
+          <text x="545.2" y="236">4.4</text>
+          <text x="717.9" y="195">4.6</text>
+          <text x="913.1" y="215">4.5</text>
+        </g>
+        <!-- Goldman forecast -->
+        <path d="M250.7,137.3 L1008.1,178" fill="none" stroke="#2F4C7A" stroke-width="1.4" stroke-dasharray="2 4" opacity=".85"/>
+        <g fill="#2F4C7A" stroke="#F1F1EE" stroke-width="2">
+          <circle cx="250.7" cy="137.3" r="3.6"/>
+          <circle cx="1008.1" cy="178" r="3.6"/>
+        </g>
+        <g class="fcl">
+          <text x="250.7" y="127" text-anchor="middle">4.8</text>
+          <text x="1008" y="197" text-anchor="end">4.6</text>
+          <text x="1008" y="216" text-anchor="end">2027：4.5</text>
+        </g>
+        <!-- World Bank -->
+        <path d="M670.4,211.7 l6.4,7 -6.4,7 -6.4,-7 z" fill="#6E6A4E"/>
+        <text x="684" y="226" class="bzl">世行 4.4</text>
+        <text x="684" y="240" class="bzl">2027 4.3 / 2028 4.2</text>
+        <!-- realized -->
+        <path d="M269.2,96.7 L824.8,178" fill="none" stroke="#F1F1EE" stroke-width="7"/>
+        <path d="M269.2,96.7 L824.8,178" fill="none" stroke="#16181A" stroke-width="2.6"/>
+        <rect x="264.7" y="92.2" width="9" height="9" fill="#16181A" stroke="#F1F1EE" stroke-width="2"/>
+        <rect x="820.3" y="173.5" width="9" height="9" fill="#16181A" stroke="#F1F1EE" stroke-width="2"/>
+        <g class="axl">
+          <text x="264" y="78" text-anchor="middle">5.0</text>
+          <text x="800" y="163" text-anchor="end">4.6</text>
+        </g>
+        <!-- start note -->
+        <text x="84" y="52" class="ax">2024-11-11 高盛「8 万亿可趋稳」→ 2026-01 改口：no sign of a bottom yet</text>
+      </svg>
+      <div class="legend">
+        <span><i class="sw"></i>已实现</span>
+        <span><i class="sw dash"></i>IMF 预测</span>
+        <span><i class="sw dotdash"></i>高盛预测（点划）</span>
+        <span><i class="sw dot"></i>世行</span>
+      </div>
+    </figure>
+
+    <div class="only-narrow" style="margin-bottom:26px">
+      <div class="callout">
+        <div class="co-h">两条曲线 · 移动端读数</div>
+        <ul class="co-list">
+          <li><span class="d">已实现</span><span>2025 全年 <b>5.0%</b> → 2026 前三季 <b>4.6%</b>（IMF 与高盛均在上半年低估了 2025）</span></li>
+          <li><span class="d">IMF</span><span>4.2（2025-10）→ 4.4（2026-04）→ 4.6（2026-07）→ 4.5（2026-10）</span></li>
+          <li><span class="d">高盛</span><span>4.8（2025-11）→ 4.6（2026-11）；世行为 4.4</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="scrollx" style="margin-top:30px">
+      <table>
+        <caption>增速预测修正表 · 2026 / 2027 年，% <span class="swipe">← 横滑</span></caption>
+        <thead>
+          <tr><th>机构</th><th>发布日</th><th class="n">2026</th><th class="n">2027</th><th>相对上一期</th><th>等级</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>IMF</td><td class="n">2025-10-14</td><td class="n">4.2</td><td class="n">—</td><td>基准</td><td><span class="tag a">A</span></td></tr>
+          <tr><td>IMF</td><td class="n">2026-04-14</td><td class="n">4.4</td><td class="n">4.0</td><td>上调 0.2</td><td><span class="tag a">A</span></td></tr>
+          <tr><td>IMF</td><td class="n">2026-07-08</td><td class="n">4.6</td><td class="n">4.1</td><td>再上调 0.2</td><td><span class="tag a">A</span></td></tr>
+          <tr><td>IMF</td><td class="n">2026-10-13</td><td class="n">4.5</td><td class="n">4.0</td><td>各下调 0.1</td><td><span class="tag a">A</span></td></tr>
+          <tr><td>世行</td><td class="n">2026-06</td><td class="n">4.4</td><td class="n">4.3</td><td>2028：4.2；唯一期别</td><td><span class="tag a">A</span></td></tr>
+          <tr><td>UN DESA</td><td class="n">2026-01</td><td class="n">4.6</td><td class="n">—</td><td>东亚由 4.9 降至 4.4</td><td><span class="tag a">A</span></td></tr>
+          <tr><td>高盛</td><td class="n">2025-11-21</td><td class="n">4.8</td><td class="n">4.7</td><td>上调 0.5 / 0.7</td><td><span class="tag a">A</span></td></tr>
+          <tr><td>高盛</td><td class="n">2026-11-30</td><td class="n">4.6</td><td class="n">4.5</td><td>下调 0.2</td><td><span class="tag a">A</span></td></tr>
+          <tr><td>OECD / ADB</td><td class="n">2026</td><td class="n">【未获取】</td><td class="n">【未获取】</td><td>全站 403</td><td><span class="tag na">—</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="readnote">读法：IMF 的 4.2→4.6→4.5 与高盛的 4.8→4.6 方向一致——上半年乐观、下半年收回。收回的原因不是中国数据变差（前三季 4.6% 是达标的），是外部条件变差。</p>
+
+    <div class="callout">
+      <div class="co-h">同一家投行的两次改口 · 地产与 PPI</div>
+      <ul class="co-list">
+        <li><span class="d">2024-11-11</span><span>房价「可能趋稳」（无年份）——前提是约 <b>8 万亿 RMB</b> 刺激与收储到位。<b>未兑现</b>，后来自己改口。</span></li>
+        <li><span class="d">2026-01-08</span><span>「no sign of the property market reaching a bottom yet」；预计房价再跌约 <b>10%</b>，全国实际房价<b>最早 2027 年见底</b>；PPI <b>2027 年初</b>转正。</span></li>
+        <li><span class="d">2026-11-30</span><span>「property prices have yet to bottom」；地产对 GDP 拖累 2026 <b>1.8pp</b> → 2027 <b>1.3pp</b>。</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ s4 ============ -->
+<section id="s4" class="sec">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="no">04</div>
+      <h2>四层阶梯：哪一层先动</h2>
+      <div class="meta">层 01—04<br>绿已 / 黄半 / 红未</div>
+    </div>
+    <p class="lede">同一份「复苏」叙事，拆成四层之后，每一层的时间戳都不一样。价格在最上面，需求在最下面。</p>
+
+    <div class="ladder">
+      <div class="tier yes">
+        <div class="node" aria-hidden="true"></div>
+        <div class="th"><h3>价格</h3><span class="st yes">已</span></div>
+        <div class="td">PPI 2026-03 转正，10 月 +5.7%；平减 2026Q2 +0.70%，连负 12 个季度后转正。但涨的是上游。</div>
+        <div class="kpis">
+          <div class="kpi"><div class="v">+5.7%</div><div class="k">PPI 2026-10</div></div>
+          <div class="kpi"><div class="v">−0.1%</div><div class="k">生活资料</div></div>
+          <div class="kpi"><div class="v">−0.2%</div><div class="k">服务价格</div></div>
+        </div>
+      </div>
+
+      <div class="tier yes">
+        <div class="node" aria-hidden="true"></div>
+        <div class="th"><h3>利润</h3><span class="st yes">已</span></div>
+        <div class="td">规上工业利润 1–10 月 +16.0%，营收利润率 5.69%；修复集中在上游与中游，下游劳动密集环节仍在 5% 上下。</div>
+        <div class="kpis">
+          <div class="kpi"><div class="v">+16.0%</div><div class="k">利润 1–10 月</div></div>
+          <div class="kpi"><div class="v">5.69%</div><div class="k">营收利润率</div></div>
+        </div>
+      </div>
+
+      <div class="tier half">
+        <div class="node" aria-hidden="true"></div>
+        <div class="th"><h3>信用</h3><span class="st half">半</span></div>
+        <div class="td">活钱回来了：M1 由 −7.4% 修复至 +4.4%，剪刀差从 −14.2pp 收窄到 −2.7pp；但住户中长贷存量同比转负。</div>
+        <div class="kpis">
+          <div class="kpi"><div class="v">+4.4%</div><div class="k">M1 2026-10</div></div>
+          <div class="kpi"><div class="v">−2.7pp</div><div class="k">剪刀差</div></div>
+          <div class="kpi"><div class="v">−0.05%</div><div class="k">住户中长贷</div></div>
+        </div>
+      </div>
+
+      <div class="tier no">
+        <div class="node" aria-hidden="true"></div>
+        <div class="th"><h3>需求</h3><span class="st no">未</span></div>
+        <div class="td">三驾马车里两架还在负：社零 +0.4%、固投 −8.1%、民间 −11.4%。出口是唯一确定性强的正项。</div>
+        <div class="kpis">
+          <div class="kpi"><div class="v">+0.4%</div><div class="k">社零 2026-10</div></div>
+          <div class="kpi"><div class="v">−8.1%</div><div class="k">固投 1–10 月</div></div>
+          <div class="kpi"><div class="v">−11.4%</div><div class="k">民间投资</div></div>
+        </div>
+      </div>
+    </div>
+
+    <p class="pull">四层里只有第一层是「已经在复苏」；第二层是靠减产与成本推上去的复苏；第三、四层没有证据。<b>所以最可能出现的不是「复苏」，而是「名义复苏、体感不复苏」。</b></p>
+  </div>
+</section>
+
+<!-- ============ s5 ============ -->
+<section id="s5" class="sec">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="no">05</div>
+      <h2>通胀账：越上游越猛，越近消费越涨不动</h2>
+      <div class="meta">PPI / CPI / 核心<br>2021-10 → 2026-10</div>
+    </div>
+    <p class="lede">PPI 的 +5.7% 是成本推上来的，不是需求拉上来的。判断能不能传导到体感，只看一个分项：生活资料。</p>
+
+    <div class="split">
+      <figure class="fig only-wide">
+        <figcaption><b>PPI 同比路径（%）</b><span>峰值 → 第一谷 → 本轮谷 → 转正 → 最新</span></figcaption>
+        <svg viewBox="0 0 900 340" role="img" aria-label="PPI同比路径：2021年10月13.5%，2023年6月-5.4%，2025年7月-3.6%，2026年3月转正0.5%，2026年10月5.7%">
+          <line x1="60" y1="201" x2="870" y2="201" stroke="#A8442C" stroke-width="1" stroke-dasharray="4 4" opacity=".7"/>
+          <text x="52" y="205" class="ax" text-anchor="end">0</text>
+          <g stroke="rgba(22,24,26,.08)" stroke-width="1">
+            <line x1="60" y1="40" x2="870" y2="40"/>
+            <line x1="60" y1="150" x2="870" y2="150"/>
+            <line x1="60" y1="270" x2="870" y2="270"/>
+          </g>
+          <line x1="60" y1="270" x2="870" y2="270" stroke="rgba(22,24,26,.3)"/>
+          <g class="ax" text-anchor="end">
+            <text x="52" y="44">+14</text>
+            <text x="52" y="154">+6</text>
+            <text x="52" y="274">−6</text>
+          </g>
+          <line x1="775.5" y1="40" x2="775.5" y2="270" stroke="#A8442C" stroke-width="1" stroke-dasharray="3 4" opacity=".45"/>
+          <text x="775.5" y="32" class="ax" text-anchor="middle" fill="#A8442C">转正 2026-03</text>
+
+          <path d="M60,45.8 L330,263.1 L667.5,242.4 L775.5,195.3 L870,135.5" fill="none" stroke="#16181A" stroke-width="2.2"/>
+          <path d="M60,45.8 L330,263.1 L667.5,242.4 L775.5,195.3 L870,135.5" fill="none" stroke="#A8442C" stroke-width="2.2" opacity="0"/>
+
+          <g fill="#16181A" stroke="#F1F1EE" stroke-width="2">
+            <circle cx="60" cy="45.8" r="4.4"/>
+            <circle cx="330" cy="263.1" r="4.4"/>
+            <circle cx="667.5" cy="242.4" r="4.4"/>
+            <circle cx="775.5" cy="195.3" r="4.4"/>
+            <circle cx="870" cy="135.5" r="4.4"/>
+          </g>
+          <circle cx="775.5" cy="195.3" r="8" fill="none" stroke="#A8442C" stroke-width="1.2"/>
+          <circle cx="870" cy="135.5" r="8" fill="none" stroke="#A8442C" stroke-width="1.2"/>
+
+          <g class="axl">
+            <text x="72" y="52" text-anchor="start">+13.5</text>
+            <text x="330" y="283" text-anchor="middle">−5.4</text>
+            <text x="667.5" y="262" text-anchor="middle">−3.6</text>
+            <text x="775.5" y="184" text-anchor="middle">+0.5</text>
+            <text x="856" y="128" text-anchor="end">+5.7</text>
+          </g>
+          <g class="ax" text-anchor="middle">
+            <text x="100.5" y="300">2022</text>
+            <text x="262.5" y="300">2023</text>
+            <text x="424.5" y="300">2024</text>
+            <text x="586.5" y="300">2025</text>
+            <text x="748.5" y="300">2026</text>
+          </g>
+        </svg>
+        <div class="legend">
+          <span><i class="sw"></i>PPI 同比</span>
+          <span><i class="sw" style="border-top-style:dashed;border-top-color:#A8442C"></i>零线</span>
+          <span>峰值 +13.5% 为 C 级转引</span>
+        </div>
+      </figure>
+
+      <div class="anchors" aria-label="PPI 五个时点">
+        <div class="row"><span class="d">2021-10</span><span class="t">峰值</span><span class="v">+13.5%</span></div>
+        <div class="row neg"><span class="d">2023-06</span><span class="t">第一谷</span><span class="v">−5.4%</span></div>
+        <div class="row neg"><span class="d">2025-07</span><span class="t">本轮谷</span><span class="v">−3.6%</span></div>
+        <div class="row"><span class="d">2026-03</span><span class="t">转正</span><span class="v">+0.5%</span></div>
+        <div class="row"><span class="d">2026-10</span><span class="t">最新</span><span class="v">+5.7%</span></div>
+      </div>
+    </div>
+
+    <div class="strip">
+      <div class="it"><div class="lab">生产资料 · 采掘</div><div class="val">+27.9%</div><div class="bar"><i style="width:100%"></i></div></div>
+      <div class="it"><div class="lab">生产资料 · 原材料</div><div class="val">+11.6%</div><div class="bar"><i style="width:41.6%"></i></div></div>
+      <div class="it"><div class="lab">生产资料 · 加工</div><div class="val">+3.5%</div><div class="bar"><i style="width:12.5%"></i></div></div>
+      <div class="it neg"><div class="lab">生活资料</div><div class="val">−0.1%</div><div class="bar"><i style="width:1.5%"></i></div></div>
+    </div>
+    <p class="bar-note">2026-10 同比；条形按 +27.9% 归一。生活资料仍为负——成本没有传到消费端。</p>
+
+    <div class="rec" style="margin-top:30px">
+      <div class="fc">
+        <div class="lb"><i></i>预测 · 高盛 2026-01-08</div>
+        <p>2026 全年 PPI <b>−0.7%</b>，2027 年初转正；CPI 全年低于 1%。</p>
+      </div>
+      <div class="ac">
+        <div class="lb"><i></i>实测 · 统计局</div>
+        <p>2026-03 已转正 <b>+0.5%</b>，10 月 <b>+5.7%</b>，比预测早约一年——但高盛指的是「可持续的转正」。</p>
+      </div>
+    </div>
+
+    <div style="margin-top:34px">
+      <div class="bar-note" style="margin-bottom:10px">CPI 与核心 CPI · 2026-10 同比，%　｜　标尺 0—2%，右端为 2% 目标</div>
+      <div class="bars">
+        <div class="bar-row">
+          <div class="lab">CPI 同比</div>
+          <div class="track"><div class="zero" style="left:12%"></div><div class="fill" style="left:12%;width:30.8%"></div></div>
+          <div class="val">+0.7%</div>
+        </div>
+        <div class="bar-row">
+          <div class="lab">核心 CPI</div>
+          <div class="track"><div class="zero" style="left:12%"></div><div class="fill" style="left:12%;width:35.2%"></div></div>
+          <div class="val">+0.8%</div>
+        </div>
+        <div class="bar-row">
+          <div class="lab">服务价格</div>
+          <div class="track"><div class="zero" style="left:12%"></div><div class="fill" style="left:3.2%;width:8.8%"></div></div>
+          <div class="val neg">−0.2%</div>
+        </div>
+      </div>
+      <p class="bar-note">CPI 距离 2% 目标仍有 1.3pp；高盛给 2027 年 CPI 0.5%，比 2026 更低。核心一直为正，跌到负的是服务与食品能源——跟收入预期直接挂钩的部分。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ s6 ============ -->
+<section id="s6" class="sec">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="no">06</div>
+      <h2>信用账：钱在，但不进资产负债表</h2>
+      <div class="meta">M1 / M2 / 贷款<br>2024-09 → 2026-10</div>
+    </div>
+    <p class="lede">这张表是整份报告里最硬的一张：活钱回来了，但房贷余额第一次比一年前少。前者是「愿意动」，后者是「不愿意背 20 年债」。</p>
+
+    <div class="cgrid">
+      <div class="cblk">
+        <div class="h">M1 同比 · 谷 → 最新</div>
+        <div class="big">−7.4%<span class="ar">→</span><em>+4.4%</em></div>
+        <div class="cap">谷 2024-09 → 2026-10；峰值 2025-09 +7.2%，现值 116.90 万亿。M2 +7.1%（359.06 万亿）。</div>
+      </div>
+
+      <div class="cblk">
+        <div class="h">M1 − M2 剪刀差</div>
+        <div class="mini">
+          <div class="mr"><span class="md">2024-09</span><span class="mt"><i style="width:100%"></i></span><span class="mv">−14.2pp</span></div>
+          <div class="mr"><span class="md">2025-09</span><span class="mt"><i style="width:8.5%"></i></span><span class="mv">−1.2pp</span></div>
+          <div class="mr"><span class="md">2026-10</span><span class="mt"><i style="width:19%"></i></span><span class="mv">−2.7pp</span></div>
+        </div>
+        <div class="cap">最阔 −14.2pp → 最窄 −1.2pp → 又走阔到 −2.7pp。收窄是真的，转向还没发生。</div>
+      </div>
+
+      <div class="cblk">
+        <div class="h">住户中长期贷款</div>
+        <div class="big"><em>−0.05%</em></div>
+        <div class="cap">存量 <b>62.82 万亿</b>，2024-12 为 61.65、2025-12 为 62.88——<b>存量首次转负</b>。同期票据融资 17.31 万亿、<b>+10.3%</b>，银行用票据补规模。</div>
+      </div>
+    </div>
+
+    <div class="flows">
+      <div class="fsrc"><div class="big">钱</div><div class="cap">M2 359.06 万亿<br>+7.1%</div></div>
+      <div class="frow">
+        <div class="fline" aria-hidden="true"></div>
+        <div class="dest"><div class="t">进了活期 · M1</div><div class="s">+4.4%　116.90 万亿</div></div>
+        <div class="fst open">通</div>
+      </div>
+      <div class="frow">
+        <div class="fline" aria-hidden="true"></div>
+        <div class="dest"><div class="t">进了票据 · 冲量</div><div class="s">+10.3%　17.31 万亿</div></div>
+        <div class="fst idle">空转</div>
+      </div>
+      <div class="frow">
+        <div class="fline" aria-hidden="true"></div>
+        <div class="dest"><div class="t">进了房贷 · 住户中长贷</div><div class="s">−0.05%　62.82 万亿</div></div>
+        <div class="fst block">堵</div>
+      </div>
+    </div>
+    <p class="bar-note">同一笔钱的三条去向：活期是「愿意动」，票据是「空转」，房贷是「不愿意背债」。堵点不在货币端。</p>
+  </div>
+</section>
+
+<!-- ============ s7 ============ -->
+<section id="s7" class="sec">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="no">07</div>
+      <h2>需求三驾马车</h2>
+      <div class="meta">社零 / 固投 / 出口<br>2026-10 与 1–11 月</div>
+    </div>
+    <p class="lede">国内需求侧是明确的：社零 +0.4%、固投 −8.1%、民间 −11.4%。出口是唯一确定性强的正项，而且强到不正常。</p>
+
+    <div class="trio">
+      <div class="t">
+        <div class="k">社零 · 当月同比 2026-10</div>
+        <div class="v">+0.4%</div>
+        <div class="s">46,463 亿元；1–10 累计 +1.0%。2025 全年 +3.7%、2024 年 +3.5%。</div>
+      </div>
+      <div class="t neg">
+        <div class="k">固投 · 累计同比 1–10 月</div>
+        <div class="v">−8.1%</div>
+        <div class="s">364,824 亿元；制造 −2.9%、基建 −5.1%、民间 −11.4%、地产 −21.6%。</div>
+      </div>
+      <div class="t">
+        <div class="k">出口 · 1–11 月累计</div>
+        <div class="v">+23.4%</div>
+        <div class="s">11 月单月 +30.2%，进口 +41.8%。<span class="tag c">C 级转引 · 海关</span></div>
+      </div>
+    </div>
+
+    <div class="prop">
+      <span class="lab">居民消费倾向</span>
+      <span class="v">67.9% → 65.3%</span>
+      <span class="spark" aria-hidden="true">
+        <svg viewBox="0 0 104 34">
+          <line x1="6" y1="10" x2="94" y2="26" stroke="#A8442C" stroke-width="1.6"/>
+          <circle cx="6" cy="10" r="3" fill="#A8442C"/>
+          <circle cx="94" cy="26" r="3" fill="#A8442C"/>
+        </svg>
+      </span>
+      <span class="lab" style="font-family:var(--sans);letter-spacing:0;font-size:12px;color:var(--mute)">收入实际增速前三季 4.4%，支出意愿在降</span>
+    </div>
+
+    <div class="callout act" style="margin-top:30px">
+      <div class="co-h">出口的两种解释 · 结论只能留一个待核</div>
+      <p style="font-size:13px;line-height:1.85">累计 +23.4%、11 月单月 +30.2%，在世界贸易增速 2–3% 的背景下只有两种解释：份额继续抢，或者价格在跌（量增价减）。海关的出口价格指数本轮【未获取】，所以这一点<b>不能下结论，只能列为待核</b>。</p>
+      <p class="bar-note">SCFI 综合指数 2026-12-04 为 3,606.44（上期 3,569.54）。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ s8 ============ -->
+<section id="s8" class="sec">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="no">08</div>
+      <h2>四轮对照：最快的一次，也是最怪的一次</h2>
+      <div class="meta">1998 → 2026<br>谷→正 / 政策→正</div>
+    </div>
+    <p class="lede">同样是「见底→转正」，四轮用了四种机制。把月数排开，会看到两个方向相反的不对称。</p>
+
+    <div class="scrollx">
+      <table>
+        <caption>四轮「见底 → 转正」对照 · 月数</caption>
+        <thead>
+          <tr><th>轮次</th><th>政策起点</th><th>指标谷值</th><th>转正</th><th class="n">谷→正</th><th class="n">政策→正</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><b>①</b> 1998–2002 通缩</td>
+            <td>1998-07 房改；1998-08 增发 1,000 亿（累计 6,600 亿）；2001-12 入世</td>
+            <td>CPI 1999 −1.4%（年度）</td>
+            <td>2000 +0.4%</td>
+            <td class="n">12 个月<br><span class="tag">年度口径 · D 级</span></td>
+            <td class="n">约 20 个月</td>
+          </tr>
+          <tr>
+            <td><b>②</b> 2008–2010 四万亿</td>
+            <td>2008-11-09 公布四万亿；2009 家电/汽车下乡；全年新增贷款 9.59 万亿</td>
+            <td>PPI 2009-07 −8.22%（CPI −1.81%）</td>
+            <td>PPI 2009-12；CPI 2009-11</td>
+            <td class="n">5 个月<br><span class="tag">CPI 4 个月</span></td>
+            <td class="n">13 个月</td>
+          </tr>
+          <tr>
+            <td><b>③</b> 2015–2016 供给侧</td>
+            <td>2015-11-10 财经领导小组首提；2015-12 定去产能；棚改货币化</td>
+            <td>PPI 2015-08/09 −5.94%</td>
+            <td>2016-09 +0.1%</td>
+            <td class="n">12–13 个月</td>
+            <td class="n">10 个月</td>
+          </tr>
+          <tr class="hi">
+            <td><b>④</b> 本轮 2024-09 以来</td>
+            <td>2024-09-24 一揽子；2024-11 化债 10 万亿；2025-03 提振消费；2026 赤字率 4%</td>
+            <td>PPI 2025-07 −3.6%；平减 2025Q3 −1.10%</td>
+            <td>PPI 2026-03 +0.5%；平减 2026Q2 +0.70%</td>
+            <td class="n">8 个月<br><span class="tag">平减 3 季度</span></td>
+            <td class="n">18 个月<br><span class="tag">平减 21 个月</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="swipe">← 横向滑动查看全部列</p>
+
+    <div class="roundbars" role="img" aria-label="四轮对照条形图：谷到转正分别为 12、5、12–13、8 个月；政策到转正分别为 20、13、10、18 个月">
+      <div class="legend" style="border-top:0;padding-top:0;margin:0 0 14px">
+        <span><i class="sw" style="border-top-color:#A8442C"></i>谷 → 正</span>
+        <span><i class="sw" style="border-top-color:#6E6A4E"></i>政策 → 正</span>
+        <span style="color:var(--faint)">标尺 0—24 个月</span>
+      </div>
+      <div class="rb">
+        <div class="lab">① 1998–2002</div>
+        <div class="pair">
+          <div class="line"><div class="track"><div class="fill a" style="width:50%"></div></div><div class="val"><i>谷→正</i>12</div></div>
+          <div class="line"><div class="track"><div class="fill b" style="width:83.3%"></div></div><div class="val"><i>政策→正</i>约 20</div></div>
+        </div>
+      </div>
+      <div class="rb">
+        <div class="lab">② 2008–2010</div>
+        <div class="pair">
+          <div class="line"><div class="track"><div class="fill a" style="width:20.8%"></div></div><div class="val"><i>谷→正</i>5</div></div>
+          <div class="line"><div class="track"><div class="fill b" style="width:54.2%"></div></div><div class="val"><i>政策→正</i>13</div></div>
+        </div>
+      </div>
+      <div class="rb">
+        <div class="lab">③ 2015–2016</div>
+        <div class="pair">
+          <div class="line"><div class="track"><div class="fill a" style="width:52.1%"></div></div><div class="val"><i>谷→正</i>12–13</div></div>
+          <div class="line"><div class="track"><div class="fill b" style="width:41.7%"></div></div><div class="val"><i>政策→正</i>10</div></div>
+        </div>
+      </div>
+      <div class="rb">
+        <div class="lab">④ 2024-09 以来</div>
+        <div class="pair">
+          <div class="line"><div class="track"><div class="fill a" style="width:33.3%"></div></div><div class="val"><i>谷→正</i>8</div></div>
+          <div class="line"><div class="track"><div class="fill b" style="width:75%"></div></div><div class="val"><i>政策→正</i>18</div></div>
+        </div>
+      </div>
+    </div>
+
+    <p class="pull">前三轮是需求先于价格，这一轮是价格先于需求。</p>
+
+    <p class="readnote" style="margin-top:26px">价格先行可以修复利润表，不修复资产负债表——这正是住户中长贷转负、社零 +0.4% 的由来。而 CPI 从 2024-01 的 −0.8% 到 2026-02 的 +1.3% 走了 <b>25 个月</b>，比前三轮都慢。</p>
+  </div>
+</section>
+
+<!-- ============ s9 ============ -->
+<section id="s9" class="sec">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="no">09</div>
+      <h2>地产：量在缩，二手在涨，库存第一次降</h2>
+      <div class="meta">2026 年 1–10 月<br>量 / 价 / 库存</div>
+    </div>
+    <p class="lede">这一格出现了一个值得单独标出的结构变化：二手网签面积第一次超过新房。需求没有消失，是从「买新」转成「买旧」。</p>
+
+    <div class="est">
+      <div class="e neg"><div class="k">商品房销售面积</div><div class="v">−13.7%</div><div class="s">61,358 万㎡</div></div>
+      <div class="e neg"><div class="k">商品房销售额</div><div class="v">−14.3%</div><div class="s">58,550 亿元；均价约 9,542 元/㎡</div></div>
+      <div class="e"><div class="k">二手房网签面积</div><div class="v" style="color:var(--act)">+11.4%</div><div class="s">67,971 万㎡ · 首次超过新房</div></div>
+      <div class="e"><div class="k">待售面积 · 2026-10 末</div><div class="v">−1.7%</div><div class="s">74,412 万㎡ · 多年上升后首次下降</div></div>
+    </div>
+
+    <div class="est" style="border-top:1px solid var(--rule)">
+      <div class="e neg"><div class="k">开发投资</div><div class="v">−21.6%</div><div class="s">57,215 亿元</div></div>
+      <div class="e neg"><div class="k">新开工</div><div class="v">−24.4%</div><div class="s">竣工 −26.6%</div></div>
+      <div class="e neg"><div class="k">房企到位资金</div><div class="v">−21.9%</div><div class="s">61,530 亿元</div></div>
+      <div class="e"><div class="k">70 城二手环比上涨城市</div><div class="v" style="color:var(--act)">13 城</div><div class="s">2026-03；2025-09—12 连续 0 城</div></div>
+    </div>
+
+    <figure class="duo" role="img" aria-label="新房销售 6.14 亿平方米 对 二手网签 6.80 亿平方米，二手首次超过新房">
+      <div class="plot">
+        <div class="gl" style="bottom:0"></div>
+        <div class="gl" style="bottom:25%"><span>2</span></div>
+        <div class="gl" style="bottom:50%"><span>4</span></div>
+        <div class="gl" style="bottom:75%"><span>6 亿㎡</span></div>
+        <div class="col"><div class="bar old" style="height:76.75%"></div></div>
+        <div class="col"><div class="bar new" style="height:85%"></div></div>
+      </div>
+      <div class="caprow">
+        <div class="cap"><span class="v">6.14</span><span class="l">亿㎡ · 新房销售</span><span class="d">−13.7%</span></div>
+        <div class="cap"><span class="v">6.80</span><span class="l">亿㎡ · 二手网签</span><span class="d">+11.4%</span></div>
+      </div>
+    </figure>
+    <p class="bar-note">同一标尺，2026 年 1–10 月累计。二手房网签面积已高于新房——对土地财政是坏消息，对居民资产负债表是好消息。</p>
+
+    <div class="rec" style="margin-top:28px">
+      <div class="fc">
+        <div class="lb"><i></i>预测 · 高盛</div>
+        <p>实际房价「最早 2027 年见底」，此前还有约 10% 跌幅；地产拖累 2026 1.8pp → 2027 1.3pp。</p>
+      </div>
+      <div class="ac">
+        <div class="lb"><i></i>实测 · 统计局</div>
+        <p>销售面积 −13.7%、销售额 −14.3%，价格基本走平；二手网签 +11.4%，待售 −1.7%。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ s10 ============ -->
+<section id="s10" class="sec">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="no">10</div>
+      <h2>三个价格门槛，三种路径</h2>
+      <div class="meta">门槛 × 3<br>路径 × 3</div>
+    </div>
+    <p class="lede">真正要盯的不是增速，是三个价格能不能站住。前两个正在改善，第三个还没开始。</p>
+
+    <div class="gates">
+      <div class="gate">
+        <div class="n">01</div>
+        <div class="nm">PPI 生活资料转正</div>
+        <div class="cur">现 <b>−0.1%</b>；生产资料已 +27.9%（采掘）/ +11.6%（原材料）/ +3.5%（加工）。</div>
+        <div class="st" style="color:var(--warn)">未达标 · 边际改善</div>
+      </div>
+      <div class="gate">
+        <div class="n">02</div>
+        <div class="nm">一线二手房价环比连 6 个月为正</div>
+        <div class="cur">2026-03 为 <b>13 城</b>；2025-09—12 连续 <b>0 城</b>。看环比，不看全国均价。</div>
+        <div class="st" style="color:var(--warn)">改善中 · 未满 6 个月</div>
+      </div>
+      <div class="gate">
+        <div class="n">03</div>
+        <div class="nm">住户中长贷年增额由负转正</div>
+        <div class="cur">现 <b>−0.05%</b>，存量 62.82 万亿；这是「愿意背债」的唯一证据。</div>
+        <div class="st" style="color:var(--act)">未启动</div>
+      </div>
+    </div>
+
+    <div class="subh"><span class="t">三种路径 · 概率与判据</span><span class="s">A / B / C 合计 100%</span></div>
+    <div class="paths">
+      <div class="path a">
+        <div class="id">A</div>
+        <div class="nm">名义复苏、体感不复苏</div>
+        <div class="body">
+          <div>GDP 4.5% 上下、CPI 1% 附近、PPI 2–3%，房价 2027 年止跌但不再涨。</div>
+          <div class="crit"><b>判据</b>　PPI 生活资料转正 ＋ 一线二手房价环比连续 6 个月为正 ＋ 住户中长贷年增额由负转正并连续 6 个月 &gt;2 万亿（年化）。</div>
+        </div>
+        <div class="pct">50%</div>
+        <div class="pbar"><i style="width:50%"></i></div>
+      </div>
+
+      <div class="path b">
+        <div class="id">B</div>
+        <div class="nm">真复苏</div>
+        <div class="body">
+          <div>消费与地产同时修复，CPI 回到 2%，名义 GDP 回到 5.5% 以上。</div>
+          <div class="crit"><b>判据</b>　社零同比连续 6 个月 &gt;6% ＋ 居民存款增速降到贷款增速以下 ＋ 青年失业率（若恢复发布）回到 15% 以下。</div>
+        </div>
+        <div class="pct">25%</div>
+        <div class="pbar"><i style="width:25%"></i></div>
+      </div>
+
+      <div class="path c">
+        <div class="id">C</div>
+        <div class="nm">二次探底</div>
+        <div class="body">
+          <div>出口回落（美国加息＋关税）、地产二次下行、PPI 重新转负。</div>
+          <div class="crit"><b>判据</b>　出口连续 3 个月负增长 ＋ PPI 环比连续 3 个月为负 ＋ 70 城二手环比跌幅重新扩大。</div>
+        </div>
+        <div class="pct">25%</div>
+        <div class="pbar"><i style="width:25%"></i></div>
+      </div>
+    </div>
+
+    <p class="pull">数据看 PPI，体感看房贷。<b>这就是为什么「体感」与「数据」分裂。</b></p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div class="l">
+        数据截止 2026-12-08。来源：A 级一手（IMF / 世行 / 高盛 / 国家统计局 / 人民银行）＋ C 级转引（海关）。<br>
+        口径冲突与未获取清单见 md 附录。
+      </div>
+      <div class="r">REPORT 12.6 · CHINA ALPHA</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  if(!('IntersectionObserver' in window)) return;
+  var links = Array.prototype.slice.call(document.querySelectorAll('.nav a'));
+  if(!links.length) return;
+  var map = {};
+  links.forEach(function(a){
+    var href = a.getAttribute('href') || '';
+    if(href.charAt(0) === '#') map[href.slice(1)] = a;
+  });
+  var obs = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(!e.isIntersecting) return;
+      var a = map[e.target.id];
+      if(!a) return;
+      links.forEach(function(x){ x.removeAttribute('aria-current'); });
+      a.setAttribute('aria-current','true');
+    });
+  }, {rootMargin:'-45% 0px -50% 0px', threshold:0});
+  Array.prototype.forEach.call(document.querySelectorAll('main section[id]'), function(s){ obs.observe(s); });
+})();
+</script>
+<a class="book-toc" href="./index.html" aria-label="返回目录">← 目录</a>
+</body>
+</html>

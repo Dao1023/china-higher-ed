@@ -1,0 +1,1282 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="报告 13.2：AI 正在进军——一份数据采购单。12 个行业、15 家平台、五个数量级的价格阶梯，以及从采购到岗位再到行业的传导。">
+<link rel="icon" href="data:,">
+<title>AI 正在进军：一份数据采购单 · 报告 13.2</title>
+<style>
+:root{
+  --paper:#F6F2E8;
+  --ink:#1A1815;
+  --seal:#A83A2B;
+  --stamp:#2E6B4B;
+  --ink-2:#4B4740;
+  --ink-3:#605C54;
+  --rule:rgba(26,24,21,.42);
+  --rule-2:rgba(26,24,21,.16);
+  --rule-3:rgba(26,24,21,.07);
+  --serif:"Songti SC","Noto Serif CJK SC","Source Han Serif SC","SimSun",Georgia,"Times New Roman",serif;
+  --sans:"PingFang SC","Microsoft YaHei","Hiragino Sans GB","Noto Sans CJK SC","Segoe UI",sans-serif;
+  --mono:ui-monospace,"SF Mono","Cascadia Mono",Consolas,"Courier New",monospace;
+  --pad:32px;
+  --head:52px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--head) + 16px);-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--sans);font-size:16px;line-height:1.82;
+  font-variant-numeric:tabular-nums;font-kerning:normal;
+  text-rendering:optimizeLegibility;
+}
+::selection{background:rgba(168,58,43,.18)}
+a{color:inherit}
+strong,b{font-weight:700}
+:focus-visible{outline:2px solid var(--seal);outline-offset:3px}
+.skip{position:absolute;left:14px;top:-64px;z-index:200;background:var(--ink);color:var(--paper);padding:8px 14px;font-size:13px;text-decoration:none}
+.skip:focus{top:10px}
+.wrap{width:min(1120px,calc(100% - var(--pad) * 2));margin:0 auto}
+
+/* ---------- masthead ---------- */
+.mast{position:sticky;top:0;z-index:60;background:var(--paper);border-bottom:2px solid var(--ink)}
+.mast-in{width:min(1120px,calc(100% - var(--pad) * 2));height:var(--head);margin:0 auto;display:flex;align-items:center;gap:20px}
+.mast .no{font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;white-space:nowrap;color:var(--ink-2)}
+.mast .no b{color:var(--ink);font-weight:600}
+.nav{flex:1;min-width:0;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none}
+.nav::-webkit-scrollbar{display:none}
+.nav ul{display:flex;justify-content:flex-end;gap:0;margin:0;padding:0;list-style:none}
+.nav a{display:block;padding:6px 9px;font-size:11.5px;letter-spacing:.08em;color:var(--ink-2);text-decoration:none;white-space:nowrap;border-bottom:2px solid transparent}
+.nav a:hover,.nav a:focus-visible{color:var(--seal);border-bottom-color:var(--seal)}
+.mast .cut{font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--ink-3);white-space:nowrap}
+
+/* ---------- hero ---------- */
+.hero{padding:46px 0 40px;border-bottom:2px solid var(--ink)}
+.hero-top{display:flex;align-items:flex-start;justify-content:space-between;gap:24px}
+.doc-no{font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;color:var(--ink-3);line-height:1.9}
+.doc-no b{display:block;font-size:16px;letter-spacing:.06em;color:var(--ink);font-weight:600;margin-top:2px}
+.doc-no span{display:block;font-size:11px;letter-spacing:.04em;color:var(--ink-3)}
+.seal{
+  flex:none;width:106px;height:106px;border:2px solid var(--seal);border-radius:50%;
+  display:grid;place-content:center;text-align:center;color:var(--seal);
+  transform:rotate(-8deg);position:relative;opacity:.94;
+  -webkit-print-color-adjust:exact;print-color-adjust:exact;
+}
+.seal::before{content:"";position:absolute;inset:5px;border:1px solid var(--seal);border-radius:50%;opacity:.5}
+.seal i{display:block;font-style:normal;font-family:var(--sans);font-size:9px;letter-spacing:.3em;text-indent:.3em;line-height:1.6}
+.seal b{display:block;font-family:var(--serif);font-size:21px;font-weight:700;letter-spacing:.04em;line-height:1.3}
+.hero h1{
+  font-family:var(--serif);font-weight:700;margin:30px 0 0;
+  font-size:clamp(38px,6.6vw,78px);line-height:1.08;letter-spacing:-.005em;
+}
+.hero h1 .h1b{display:block;font-size:clamp(22px,3.4vw,38px);letter-spacing:.02em;margin-top:6px;color:var(--ink)}
+.hero .dek{margin:20px 0 0;max-width:46em;font-family:var(--serif);font-size:17px;line-height:1.8;color:var(--ink-2)}
+.hero .dek b{color:var(--ink)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:0 56px;margin-top:34px;align-items:start}
+.meta{border-top:1px solid var(--ink)}
+.meta div{display:grid;grid-template-columns:58px minmax(0,1fr);gap:14px;padding:9px 0;border-bottom:1px solid var(--rule-2)}
+.meta dt{font-size:10.5px;letter-spacing:.16em;color:var(--ink-3);padding-top:3px}
+.meta dd{margin:0;font-size:13.5px;line-height:1.7}
+.sum{border-top:1px solid var(--ink)}
+.sum div{display:flex;align-items:baseline;justify-content:space-between;gap:14px;padding:13px 0;border-bottom:1px solid var(--rule-2)}
+.sum b{font-family:var(--mono);font-size:33px;font-weight:600;line-height:1;letter-spacing:-.02em}
+.sum span{font-size:11.5px;letter-spacing:.1em;color:var(--ink-3);text-align:right;line-height:1.5}
+.sum i{font-style:normal;font-size:13px;color:var(--ink-2);letter-spacing:.02em}
+
+/* ---------- section frame ---------- */
+.sec{padding:52px 0 10px;border-top:1px solid var(--ink)}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;border-bottom:2px solid var(--ink);padding-bottom:12px;margin-bottom:26px}
+.sec-no{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.2em;color:var(--seal);margin-bottom:8px}
+.sec-head h2{font-family:var(--serif);font-size:clamp(23px,3.2vw,32px);line-height:1.25;margin:0;font-weight:700}
+.sec-head .tag{flex:none;font-size:10.5px;letter-spacing:.14em;color:var(--ink-3);text-align:right;line-height:1.7;padding-bottom:4px}
+h3{font-family:var(--serif);font-size:19px;line-height:1.4;margin:38px 0 12px;font-weight:700}
+h3 .idx{font-family:var(--mono);font-size:11.5px;color:var(--seal);letter-spacing:.08em;margin-right:9px}
+p{margin:0 0 14px}
+.lead{font-family:var(--serif);font-size:16.5px;color:var(--ink-2);max-width:52em}
+.note{font-size:12.5px;color:var(--ink-3);line-height:1.75}
+.small{font-size:11.5px;letter-spacing:.02em;color:var(--ink-3)}
+.rule-d{border:0;border-top:1px dotted var(--rule);margin:22px 0}
+
+/* ---------- clauses ---------- */
+.clauses{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:6px}
+.clause{border:1px solid var(--rule);background:rgba(255,255,255,.22);padding:18px 20px 15px;position:relative;display:flex;flex-direction:column}
+.clause .cno{font-family:var(--mono);font-size:12px;letter-spacing:.1em;color:var(--seal);margin-bottom:8px}
+.clause h4{font-family:var(--serif);font-size:17.5px;line-height:1.45;margin:0 0 10px;font-weight:700}
+.clause p{font-size:14px;line-height:1.78;margin:0 0 12px;color:var(--ink)}
+.clause .src{margin-top:auto;padding-top:9px;border-top:1px dotted var(--rule);font-size:11px;line-height:1.65;color:var(--ink-3);letter-spacing:.01em}
+
+/* ---------- tables ---------- */
+.tblwrap{width:100%}
+.tbl{width:100%;border-collapse:collapse;font-size:13.5px;line-height:1.65}
+.tbl.ind-tbl{table-layout:fixed}
+.tbl caption{caption-side:top;text-align:left;font-size:11px;letter-spacing:.14em;color:var(--ink-3);padding-bottom:8px}
+.tbl thead th{font-size:10.5px;letter-spacing:.14em;font-weight:600;color:var(--ink-2);text-align:left;padding:7px 9px;border-top:1.5px solid var(--ink);border-bottom:1px solid var(--ink);white-space:nowrap;background:transparent}
+.tbl td{padding:11px 9px;border-bottom:1px solid var(--rule-2);vertical-align:top}
+.tbl tbody tr:nth-child(even){background:rgba(26,24,21,.028)}
+.tbl .n{font-family:var(--mono);font-size:11px;color:var(--ink-3);text-align:right;width:30px}
+.tbl .ind{font-family:var(--serif);font-weight:700;font-size:14.5px;line-height:1.4}
+.tbl .ind .lv{display:block;font-family:var(--mono);font-size:9.5px;font-weight:400;letter-spacing:.1em;color:var(--ink-3);margin-top:4px}
+.tbl .price{font-family:var(--mono);font-size:12.5px;line-height:1.55;text-align:right;white-space:nowrap;letter-spacing:-.01em}
+.tbl .price em{display:block;font-style:normal;font-size:10.5px;color:var(--ink-3);letter-spacing:0;white-space:normal}
+.tbl .price.na{color:var(--ink-3)}
+.tbl .buyer{font-size:12.5px;line-height:1.65}
+.tbl .acc{font-size:12px;line-height:1.6;color:var(--ink-2)}
+.tbl .acc b{display:block;font-size:12.5px;color:var(--ink);font-weight:600}
+.tbl .big{display:block;font-family:var(--mono);font-size:18px;font-weight:600;line-height:1.25;letter-spacing:-.02em;white-space:nowrap}
+.tbl .vsub{display:block;font-size:10.5px;line-height:1.6;color:var(--ink-3);margin-top:4px;letter-spacing:.01em}
+.tbl .plat{font-family:var(--serif);font-weight:700;font-size:15px;white-space:nowrap}
+.tbl .plat .lv{display:block;font-family:var(--mono);font-size:9.5px;font-weight:400;letter-spacing:.1em;color:var(--ink-3);margin-top:3px}
+.tbl .mode{font-size:12.5px;color:var(--ink-2)}
+.tbl .unit{font-family:var(--mono);font-size:11.5px;line-height:1.6;white-space:nowrap}
+.tbl .unit span{display:block;color:var(--ink-3);font-size:10.5px;white-space:normal}
+.tbl .ev{font-family:var(--mono);font-size:11px;text-align:center;white-space:nowrap}
+.tbl .ev b{display:inline-block;min-width:20px;padding:1px 4px;border:1px solid currentColor;font-weight:600}
+.tbl .ev .A{color:var(--stamp)}
+.tbl .ev .B{color:var(--ink-2)}
+.tbl .ev .C{color:var(--seal)}
+.tbl .ev .D{color:var(--seal)}
+.tbl tr.hl td{background:rgba(168,58,43,.045)}
+.tbl.compact td{padding:8px 9px;font-size:12.5px}
+.tbl.compact .quote{font-size:12.5px}
+.tbl .verdict{font-size:12px;line-height:1.6}
+.tbl .verdict b{color:var(--seal);font-weight:600}
+
+/* ---------- reading note ---------- */
+.read{display:grid;grid-template-columns:76px minmax(0,1fr);gap:16px;border-top:1px solid var(--ink);border-bottom:1px solid var(--rule-2);padding:13px 0;margin:20px 0 6px}
+.read .k{font-size:10.5px;letter-spacing:.2em;color:var(--seal);padding-top:4px}
+.read p{margin:0;font-size:13.5px;line-height:1.8;color:var(--ink-2)}
+.read p b{color:var(--ink)}
+
+/* ---------- transliteration box ---------- */
+.tl{border:1px solid var(--ink);padding:0;margin:22px 0 6px}
+.tl .tl-h{padding:9px 16px;border-bottom:1px solid var(--ink);font-size:11px;letter-spacing:.14em;color:var(--ink-2)}
+.tl .row{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;padding:12px 16px;border-bottom:1px solid var(--rule-2)}
+.tl .row:last-child{border-bottom:0}
+.tl .row .code{font-family:var(--mono);font-size:11.5px;line-height:1.6;color:var(--seal)}
+.tl .row .code b{display:block;color:var(--stamp);font-size:12.5px}
+.tl .row p{margin:0;font-size:12.5px;line-height:1.75;color:var(--ink-2)}
+.tl .row p b{color:var(--ink)}
+
+/* ---------- acceptance types ---------- */
+.acc-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:6px 0 4px}
+.acc-card{border-top:2px solid var(--ink);padding:11px 0 0}
+.acc-card b{display:block;font-family:var(--serif);font-size:14.5px;margin-bottom:5px}
+.acc-card span{display:block;font-size:12px;line-height:1.7;color:var(--ink-2)}
+.acc-card i{display:block;font-style:normal;font-family:var(--mono);font-size:10px;letter-spacing:.06em;color:var(--ink-3);margin-top:6px}
+
+/* ---------- chart ---------- */
+.chart{margin:18px 0 8px;border:1px solid var(--rule);padding:14px 12px 6px;background:rgba(255,255,255,.28)}
+.chart-hd{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:0 6px 10px}
+.chart-hd b{font-family:var(--serif);font-size:14.5px;font-weight:700}
+.chart-hd span{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;color:var(--ink-3)}
+.ladder{display:block;width:100%;height:auto;overflow:visible}
+.ladder text{font-family:var(--sans)}
+.ladder .axis{stroke:var(--ink);stroke-width:1.6}
+.ladder .grid{stroke:rgba(26,24,21,.14);stroke-width:1;stroke-dasharray:2 5}
+.ladder .tick{stroke:var(--ink);stroke-width:1}
+.ladder .ticklab{font-family:var(--mono);font-size:11px;fill:var(--ink-2);letter-spacing:.02em}
+.ladder .note{font-size:11px;fill:var(--ink-3);letter-spacing:.1em}
+.ladder .band{stroke:rgba(26,24,21,.28);stroke-width:7;stroke-linecap:butt}
+.ladder .band-dash{stroke:rgba(168,58,43,.72);stroke-width:8;stroke-dasharray:7 5}
+.ladder .cap-dash{stroke:rgba(168,58,43,.8);stroke-width:1.6}
+.ladder .cap{stroke:rgba(26,24,21,.4);stroke-width:1}
+.ladder .mk{fill:var(--ink)}
+.ladder .lead{stroke:rgba(26,24,21,.32);stroke-width:1}
+.ladder .lbl{font-family:var(--serif);font-size:13.5px;font-weight:700;fill:var(--ink)}
+.ladder .val{font-family:var(--mono);font-size:11px;fill:var(--ink-2);letter-spacing:-.01em}
+.chart-cap{font-size:11.5px;line-height:1.7;color:var(--ink-3);padding:2px 6px 6px}
+.chart-cap b{color:var(--ink-2)}
+
+/* ---------- ladder list ---------- */
+.ladder-list{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px}
+.ladder-list li{display:flex;align-items:baseline;gap:8px;padding:8px 0;border-bottom:1px dotted var(--rule);font-size:13px}
+.ladder-list .no{font-family:var(--mono);font-size:10.5px;color:var(--seal);width:20px;flex:none}
+.ladder-list .nm{white-space:nowrap;font-weight:600}
+.ladder-list .dots{flex:1;border-bottom:1px dotted var(--rule);transform:translateY(-3px);min-width:10px}
+.ladder-list .vv{font-family:var(--mono);font-size:12px;white-space:nowrap;letter-spacing:-.01em}
+
+/* ---------- factors ---------- */
+.factors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:26px}
+.factor{border-top:1px solid var(--ink);padding-top:12px}
+.factor .fk{font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;color:var(--seal)}
+.factor h4{font-family:var(--serif);font-size:16px;margin:6px 0 7px}
+.factor p{margin:0;font-size:12.5px;line-height:1.75;color:var(--ink-2)}
+
+/* ---------- flow ---------- */
+.flow{display:grid;grid-template-columns:1fr 34px 1fr 34px 1fr;align-items:stretch;gap:0;margin:22px 0 8px}
+.stage{border:1px solid var(--ink);padding:16px 18px 14px;display:flex;flex-direction:column}
+.stage .yr{font-family:var(--mono);font-size:11px;letter-spacing:.16em;color:var(--seal);margin-bottom:6px}
+.stage h4{font-family:var(--serif);font-size:16.5px;margin:0 0 8px;line-height:1.4}
+.stage p{margin:0;font-size:12.5px;line-height:1.75;color:var(--ink-2)}
+.stage .fn{margin-top:auto;padding-top:9px;font-family:var(--mono);font-size:10px;letter-spacing:.06em;color:var(--ink-3)}
+.arrow{display:grid;place-items:center;font-size:18px;color:var(--seal);font-family:var(--mono)}
+.flow-mobile{display:none}
+
+/* ---------- indicators ---------- */
+.ind-list{list-style:none;margin:8px 0 0;padding:0;border-top:1px solid var(--ink)}
+.ind-list li{display:grid;grid-template-columns:38px minmax(0,1.05fr) minmax(0,1.35fr) 118px;gap:16px;padding:13px 0;border-bottom:1px solid var(--rule-2);align-items:start}
+.ind-list .no{font-family:var(--mono);font-size:12px;color:var(--seal);padding-top:2px}
+.ind-list .nm{font-family:var(--serif);font-size:15px;font-weight:700;line-height:1.5}
+.ind-list .ds{font-size:12.5px;line-height:1.7;color:var(--ink-2)}
+.ind-list .wh{font-size:10.5px;line-height:1.6;color:var(--ink-3);letter-spacing:.02em;text-align:right}
+.rev{border:1px solid var(--stamp);padding:14px 18px;margin-top:20px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:start}
+.rev .k{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;color:var(--stamp);padding-top:3px;white-space:nowrap}
+.rev p{margin:0;font-size:12.5px;line-height:1.75;color:var(--ink-2)}
+.rev p b{color:var(--ink)}
+
+/* ---------- memo ---------- */
+.memo{border-left:3px solid var(--seal);padding:2px 0 2px 20px;margin:8px 0 0}
+.memo ol{list-style:none;margin:0;padding:0}
+.memo li{padding:11px 0;border-bottom:1px dotted var(--rule)}
+.memo li:last-child{border-bottom:0}
+.memo h4{font-family:var(--serif);font-size:15.5px;margin:0 0 5px;line-height:1.5}
+.memo p{margin:0;font-size:13px;line-height:1.78;color:var(--ink-2)}
+.memo p b{color:var(--ink)}
+.memo .pos{font-family:var(--mono);font-size:10.5px;color:var(--stamp);letter-spacing:.08em}
+
+/* ---------- checklist ---------- */
+.check{list-style:none;margin:6px 0 0;padding:0}
+.check li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:12px;padding:9px 0;border-bottom:1px solid var(--rule-2);font-size:13px;line-height:1.7}
+.check .bx{font-family:var(--mono);color:var(--seal);line-height:1.6}
+.check .why{display:block;font-size:11.5px;color:var(--ink-3);margin-top:2px}
+.audit{margin:6px 0 0;padding-left:1.2em}
+.audit li{font-size:13px;line-height:1.8;color:var(--ink-2);padding:5px 0;border-bottom:1px solid var(--rule-3)}
+.audit li b{color:var(--ink)}
+
+/* ---------- footer ---------- */
+.foot{margin-top:56px;border-top:2px solid var(--ink);padding:26px 0 46px}
+.foot-grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,.6fr);gap:40px}
+.foot h5{font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;color:var(--ink-3);margin:0 0 8px;font-weight:400}
+.foot p{font-size:12px;line-height:1.8;color:var(--ink-2);margin:0 0 10px}
+.foot .stamp-line{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:12px 0;margin-top:18px;font-size:12.5px;line-height:1.8;color:var(--seal)}
+.foot .stamp-line b{font-weight:700}
+.foot .sig{font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--ink-3);line-height:2}
+.to-top{display:inline-block;margin-top:14px;font-size:11.5px;letter-spacing:.1em;text-decoration:none;border-bottom:1px solid var(--ink);padding-bottom:1px}
+.to-top:hover{color:var(--seal);border-color:var(--seal)}
+
+/* ---------- responsive ---------- */
+@media screen and (max-width:980px){
+  .hero-grid{grid-template-columns:1fr;gap:28px}
+  .clauses{grid-template-columns:1fr}
+  .acc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .factors{grid-template-columns:1fr;gap:14px}
+  .ind-list li{grid-template-columns:32px minmax(0,1fr) 110px;gap:12px}
+  .ind-list .ds{grid-column:2 / 3}
+  .ind-list .wh{grid-column:3 / 4;grid-row:1 / 3}
+  .foot-grid{grid-template-columns:1fr;gap:22px}
+}
+@media screen and (max-width:760px){
+  :root{--pad:18px}
+  body{font-size:15px;line-height:1.78}
+  .mast .no,.mast .cut{display:none}
+  .mast-in{height:46px}
+  .nav ul{justify-content:flex-start}
+  .nav a{padding:5px 8px;font-size:11px}
+  .hero{padding:30px 0 28px}
+  .seal{width:78px;height:78px}
+  .seal b{font-size:15px}
+  .seal i{font-size:7.5px}
+  .doc-no{padding-right:10px}
+  .hero h1{margin-top:22px}
+  .hero .dek{font-size:15.5px}
+  .hero-grid{margin-top:26px}
+  .meta div{grid-template-columns:52px minmax(0,1fr);gap:10px}
+  .sum b{font-size:27px}
+  .sec{padding:36px 0 6px}
+  .sec-head{display:block;padding-bottom:10px}
+  .sec-head .tag{text-align:left;margin-top:8px}
+  .ladder-list{grid-template-columns:1fr;gap:0}
+  .chart{display:none}
+  .acc-grid{grid-template-columns:1fr}
+  .flow{display:none}
+  .flow-mobile{display:block;margin:18px 0 6px}
+  .flow-mobile .stage{margin-bottom:0}
+  .flow-mobile .arrow{display:block;text-align:center;padding:6px 0;font-size:16px}
+  .tl .row{grid-template-columns:1fr;gap:6px}
+  .rev{grid-template-columns:1fr;gap:6px}
+  .memo{padding-left:14px}
+  .ind-list li{grid-template-columns:28px minmax(0,1fr);gap:8px 10px}
+  .ind-list .ds{grid-column:2 / 3}
+  .ind-list .wh{grid-column:2 / 3;grid-row:auto;text-align:left}
+
+  /* block-level tables: captions would otherwise shrink to one glyph per line */
+  .tbl caption{display:block;width:100%;max-width:none}
+
+  /* industry table -> cards */
+  .tbl.ind-tbl thead{display:none}
+  .tbl.ind-tbl,.tbl.ind-tbl tbody{display:block;width:100%}
+  .tbl.ind-tbl tr{
+    display:grid;grid-template-columns:minmax(0,1fr) auto;
+    grid-template-areas:"ind price" "what what" "buyer buyer" "acc acc";
+    gap:0 14px;padding:15px 0 14px;border-bottom:1px solid var(--rule);
+  }
+  .tbl.ind-tbl tr:nth-child(even){background:transparent}
+  .tbl.ind-tbl td{border:0;padding:0;background:transparent}
+  .tbl.ind-tbl td.n{display:none}
+  .tbl.ind-tbl td.ind{grid-area:ind;align-self:end;font-size:17px}
+  .tbl.ind-tbl td.ind .lv{display:inline-block;margin:4px 0 0;font-size:9px}
+  .tbl.ind-tbl td.price{grid-area:price;text-align:right;font-size:20px;line-height:1.15;white-space:nowrap;letter-spacing:-.02em;padding-top:2px}
+  .tbl.ind-tbl td.price em{display:block;font-size:10px;margin-top:3px;white-space:nowrap;letter-spacing:.02em}
+  .tbl.ind-tbl td.price.na{font-size:14px;padding-top:5px}
+  .tbl.ind-tbl td.what{grid-area:what;margin-top:9px;font-size:12.5px;line-height:1.7;color:var(--ink-2)}
+  .tbl.ind-tbl td.what::before,
+  .tbl.ind-tbl td.buyer::before,
+  .tbl.ind-tbl td.acc::before{display:block;font-family:var(--mono);font-size:9px;letter-spacing:.16em;color:var(--ink-3);margin-bottom:1px}
+  .tbl.ind-tbl td.what::before{content:"采什么"}
+  .tbl.ind-tbl td.buyer{grid-area:buyer;margin-top:8px;font-size:12px}
+  .tbl.ind-tbl td.buyer::before{content:"买方"}
+  .tbl.ind-tbl td.acc{grid-area:acc;margin-top:8px;font-size:12px}
+  .tbl.ind-tbl td.acc::before{content:"验收"}
+  .tbl.ind-tbl td.acc b{display:inline;font-size:12px}
+
+  /* generic stacked table */
+  .tbl.stack thead{display:none}
+  .tbl.stack,.tbl.stack tbody{display:block;width:100%}
+  .tbl.stack tr{display:block;padding:12px 0;border-bottom:1px solid var(--rule)}
+  .tbl.stack tr:nth-child(even){background:transparent}
+  .tbl.stack td{display:block;border:0;padding:3px 0;font-size:12.5px;line-height:1.65}
+  .tbl.stack td::before{display:block;content:attr(data-l);font-family:var(--mono);font-size:9px;letter-spacing:.14em;color:var(--ink-3);margin-bottom:1px}
+  .tbl.stack td:first-child{font-size:14.5px}
+  .tbl.stack td:first-child::before{display:none}
+  .tbl.stack .big{font-size:16px;white-space:normal}
+  .tbl.stack .price,.tbl.stack .unit{white-space:normal;text-align:left}
+  .tbl.stack .ev{text-align:left}
+  /* platform cards: inline micro-labels, big valuation */
+  .plat-tbl td.plat{font-size:17px;padding-bottom:6px}
+  .plat-tbl td.plat .lv{margin-left:6px}
+  .plat-tbl td::before{display:inline-block;min-width:3.2em;margin:0 6px 0 0}
+  .plat-tbl td[data-l="估值"] .big{display:block;font-size:21px;margin-top:1px}
+  .plat-tbl td[data-l="估值"]::before{display:block;margin-bottom:2px}
+  .plat-tbl .ev b{display:inline-block}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+}
+
+/* ---------- print ---------- */
+@media print{
+  @page{size:A4;margin:13mm 12mm}
+  :root{--pad:0px}
+  html{scroll-padding-top:0}
+  body{background:#fff;font-size:10.2pt;line-height:1.65}
+  .mast,.to-top,.skip{display:none!important}
+  .wrap,.mast-in{width:100%}
+  .hero{padding:0 0 12pt;border-bottom:1.5pt solid #1A1815}
+  .hero h1{font-size:31pt;margin-top:10pt}
+  .hero h1 .h1b{font-size:15pt}
+  .hero .dek{font-size:10.5pt;margin-top:8pt}
+  .hero-grid{grid-template-columns:1.3fr .7fr;gap:0 10mm;margin-top:10pt}
+  .sum b{font-size:20pt}
+  .meta dd{font-size:9pt}
+  .sec{padding:14pt 0 0;break-inside:auto}
+  .sec-head{margin-bottom:9pt;padding-bottom:5pt;break-after:avoid}
+  .sec-head h2{font-size:16pt}
+  h3{font-size:12pt;margin:12pt 0 5pt;break-after:avoid}
+  .clauses{grid-template-columns:1fr 1fr;gap:6pt}
+  .clause{break-inside:avoid;padding:8pt 9pt 7pt}
+  .clause h4{font-size:10.5pt}
+  .clause p{font-size:8.4pt;line-height:1.55}
+  .clause .src{font-size:7.2pt}
+  .tbl{font-size:8.2pt}
+  .tbl thead th{font-size:7pt;padding:4pt 5pt}
+  .tbl td{padding:4.5pt 5pt}
+  .tbl .ind{font-size:9pt}
+  .tbl .price{font-size:7.8pt}
+  .tbl .big{font-size:10.5pt}
+  .tbl .vsub{font-size:6.8pt}
+  .tbl .buyer,.tbl .acc,.tbl .mode{font-size:7.4pt}
+  .tbl .ev{font-size:7pt}
+  .tbl .unit{font-size:7.2pt}
+  .tbl .plat{font-size:9pt}
+  .tbl tr,.tl,.stage,.factor,.acc-card,.read,.rev,.chart,.ladder-list li{break-inside:avoid}
+  .chart{padding:5pt;margin:6pt 0}
+  .chart-hd{padding-bottom:4pt}
+  .ladder .lbl{font-size:15px}
+  .ladder .val{font-size:13px}
+  .ladder .ticklab{font-size:12.5px}
+  .ladder .note{font-size:12.5px}
+  .ladder-list{grid-template-columns:1fr 1fr;gap:0 8mm}
+  .ladder-list li{font-size:8.4pt;padding:3pt 0}
+  .ladder-list .vv{font-size:8pt}
+  .flow{grid-template-columns:1fr 20pt 1fr 20pt 1fr}
+  .stage{padding:7pt 8pt}
+  .stage h4{font-size:9.5pt}
+  .stage p{font-size:7.8pt}
+  .ind-list li{padding:5pt 0;gap:8pt}
+  .ind-list .nm{font-size:9pt}
+  .ind-list .ds{font-size:7.8pt}
+  .ind-list .wh{font-size:6.8pt}
+  .foot{margin-top:14pt;padding:8pt 0 0}
+  .foot-grid{gap:10mm}
+  .foot p,.foot .stamp-line{font-size:8pt}
+  a{text-decoration:none;color:inherit}
+  .seal{-webkit-print-color-adjust:exact;print-color-adjust:exact;margin-right:9px;margin-top:3px}
+}
+</style>
+<style id="book-toc-pill">.book-toc{position:fixed;right:16px;bottom:16px;z-index:2147483000;font:500 13px/1.4 "Noto Serif SC","Songti SC","SimSun",serif;letter-spacing:.14em;color:#f4ecd8;background:rgba(24,22,20,.78);border:1px solid rgba(244,236,216,.28);border-radius:999px;padding:8px 15px 8px 13px;text-decoration:none;box-shadow:0 2px 10px rgba(0,0,0,.22);backdrop-filter:blur(4px);transition:opacity .2s}.book-toc:hover{background:rgba(24,22,20,.95);color:#fff}@media print{.book-toc{display:none}}</style>
+</head>
+<body id="top">
+<a class="skip" href="#s0">跳到正文</a>
+
+<div class="mast">
+  <div class="mast-in">
+    <div class="no">采购单 <b>No. AI-2026-12</b></div>
+    <nav class="nav" aria-label="章节导航">
+      <ul>
+        <li><a href="#s0">判决</a></li>
+        <li><a href="#s1">交易现场</a></li>
+        <li><a href="#s2">价格阶梯</a></li>
+        <li><a href="#s3">传导</a></li>
+        <li><a href="#s4">前导指标</a></li>
+        <li><a href="#s5">含义</a></li>
+        <li><a href="#s6">附录</a></li>
+      </ul>
+    </nav>
+    <div class="cut">截止 2026-12-08</div>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-top">
+      <div class="doc-no">
+        采购单
+        <b>No. AI-2026-12</b>
+        <span>版本 1.0 ｜ 性质：判断＋证据 ｜ 数据截止 2026-12-08</span>
+      </div>
+      <div class="seal" aria-label="已核 12 行业">
+        <i>已核</i>
+        <b>12 行业</b>
+        <i>2026-12</i>
+      </div>
+    </div>
+
+    <h1>AI 正在进军<span class="h1b">：一份数据采购单</span></h1>
+    <p class="dek">副题 · <b>数据采购单就是替代清单</b>。看哪些行业要没，不用看研报，看谁在采购、采购什么颗粒度——一家公司愿不愿意花钱买某个行业的「工作过程」，是它准备把这段工作交给模型的唯一可信信号。</p>
+
+    <div class="hero-grid">
+      <dl class="meta">
+        <div><dt>采购方</dt><dd>模型公司（MiniMax、阿里数据）· 大厂众包 · 央企集采（中电信人工智能）· 数据服务商（Mercor、沐晨）</dd></div>
+        <div><dt>供应方</dt><dd>持证专家、外包基地、标注供应商、方言发音人</dd></div>
+        <div><dt>标的</dt><dd>判断的过程：查了什么、为什么这么查、哪一步推翻了前面的结论</dd></div>
+        <div><dt>计价</dt><dd>元/条 · 元/框 · 元/时 · 元/题 · 美元/条（并列，不合并）</dd></div>
+        <div><dt>验收</dt><dd>确定性比对 · 确定性脚本 · LLM as Judge · 混合抽检</dd></div>
+        <div><dt>证据</dt><dd>A 一手可核 ｜ B 媒体可打开 ｜ C 仅摘要 ｜ D 仅视频字幕</dd></div>
+      </dl>
+      <div class="sum">
+        <div><b>12</b><span><i>个行业</i><br>正在被明码采购</span></div>
+        <div><b>5</b><span><i>个数量级</i><br>0.15 元 至 数千美元</span></div>
+        <div><b>15</b><span><i>家平台</i><br>在同一张单上竞价</span></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- ============ 0 ============ -->
+<section class="sec" id="s0">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="sec-no">§ 0 ／ 判决</span>
+        <h2>六条判决，六张订单条款</h2>
+      </div>
+      <div class="tag">条款 ①–⑥<br>每条末行标注依据</div>
+    </div>
+
+    <p class="lead">六条判决构成这份采购单的读法：前两条说这张单子为什么可信，第三、四条说价格与分配怎么定，第五、六条说它会把行业带到哪里。</p>
+
+    <div class="clauses">
+      <article class="clause">
+        <div class="cno">条款 ①</div>
+        <h4>采购单是替代的先行指标，不是预测</h4>
+        <p>嘴上说「AI 会改变行业」不要钱；按 1,500 元一条买律师怎么想，那是真金白银在下注。采购先于裁员公告出现，这个提前量本报告按 <b>6–18 个月</b> 计。</p>
+        <p>所以看哪些行业要没，不看研报，看谁在采购、采购什么颗粒度。</p>
+        <div class="src">依据：§0 判决一｜6–18 个月为本报告口径估计，非单点实测</div>
+      </article>
+
+      <article class="clause">
+        <div class="cno">条款 ②</div>
+        <h4>买的是「判断的样本」，不是判断能力</h4>
+        <p>所有高价采购单有一个共同要求：不只交结果，要交<b>过程</b>——查了什么、为什么这么查、假设是什么、哪一步推翻了前面的结论。</p>
+        <p>能被写成流程的判断，会先被买走；写不成流程的判断，暂时安全。</p>
+        <div class="src">依据：§1.4 验收共性｜§6.1 视频口径对照</div>
+      </article>
+
+      <article class="clause">
+        <div class="cno">条款 ③</div>
+        <h4>价格＝可验证性 × 稀缺性 × 交付形态</h4>
+        <p>同一个月，0.15 元/条（语音转写）与数千美元/条（海外前沿科学推理）并存，<b>差五个数量级</b>。</p>
+        <p>差别不在知识高低，在能不能自动判对错、有多少人会、交付物是不是一个文件。</p>
+        <div class="src">依据：§2 定价三因子｜§1.1 价格并列、不平均</div>
+      </article>
+
+      <article class="clause">
+        <div class="cno">条款 ④</div>
+        <h4>卖数据的人不参与分成</h4>
+        <p>同一家公司：做数据的团队 8,000–9,000 元 × 18 薪（一年不到 20 万），算法团队年薪包 1,000 万，<b>约 50 倍</b>。模型效果好，奖励算法团队。</p>
+        <p>这不是分配不公的感慨，是结构信号：数据生产被定价成劳动力，模型能力被定价成资产。</p>
+        <div class="src">依据：视频单一来源（D 级）｜引用须带「视频称」</div>
+      </article>
+
+      <article class="clause">
+        <div class="cno">条款 ⑤</div>
+        <h4>终点是把自己的行业买没了</h4>
+        <p>专家卖的是「我这一行的看家本领」，买家用它训练出能替代这一行的模型。短期是套利（每月多赚约 2 万），长期是加速自己所在行业的存在意义被消解。</p>
+        <div class="src">依据：§3 传导三段｜视频原话「专家贩卖知识获利，也在加速消解自己行业存在的意义」</div>
+      </article>
+
+      <article class="clause">
+        <div class="cno">条款 ⑥</div>
+        <h4>重心从廉价众包移到专家判断</h4>
+        <p>同一个月：MTurk <b>2026-09-30 永久关闭</b>、Appen 全球收入 <b>−26.9%</b>、Upwork 指引下调到 7.6–7.9 亿美元；另一边 Mercor 估值 <b>200 亿美元</b>、Surge <b>240 亿美元</b>。</p>
+        <p>廉价众包在死，专家市场在涨。</p>
+        <div class="src">依据：§1.3 平台图谱｜A / B 级混合，估值口径见附注</div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 1 ============ -->
+<section class="sec" id="s1">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="sec-no">§ 1 ／ 交易现场</span>
+        <h2>12 个行业：谁在买、买什么、什么价</h2>
+      </div>
+      <div class="tag">12 行 · 6 列<br>价格并列，不合并</div>
+    </div>
+
+    <p class="lead">这一节先按行业列，价格一律并列：不取平均、不换算合并。排序即报告原序，不是价格序——价格序在 §2。</p>
+
+    <h3><span class="idx">1.1</span>总表</h3>
+    <div class="tblwrap">
+      <table class="tbl ind-tbl">
+        <caption>表 1 ／ 12 个行业的数据采购：交付物、单价、买方与验收方式</caption>
+        <colgroup>
+          <col style="width:3.4%"><col style="width:13%"><col><col style="width:17%"><col style="width:15%"><col style="width:12%">
+        </colgroup>
+        <thead>
+          <tr>
+            <th scope="col" class="n">#</th>
+            <th scope="col">行业</th>
+            <th scope="col">采什么（交付物）</th>
+            <th scope="col" style="text-align:right">单价</th>
+            <th scope="col">买方</th>
+            <th scope="col">验收方式</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="n">1</td>
+            <td class="ind">法律<span class="lv">A / D</span></td>
+            <td class="what">题干＋材料＋参考答案＋评分要点；律师把办案全过程写成可复现任务</td>
+            <td class="price">500–1,500 元/条<em>视频口径 600 元/条</em></td>
+            <td class="buyer">数据服务商挂出的法律 AI 出题项目；阿里数据 ×「法律修音机」</td>
+            <td class="acc"><b>确定性比对</b>评分要点逐项核对，按有效条目计费</td>
+          </tr>
+          <tr>
+            <td class="n">2</td>
+            <td class="ind">金融 / 投资<span class="lv">C</span></td>
+            <td class="what">收并购财务尽调、授信风险、债券利率敞口；材料＋参考解法＋评分标准＋关键假设</td>
+            <td class="price">1,500–3,000 元/题<em>按验收通过任务数结算</em></td>
+            <td class="buyer">MiniMax（上海徐汇，「金融 AI 数据共建专家」）</td>
+            <td class="acc"><b>LLM as Judge ＋人工</b>项目组评审迭代，复杂任务另议</td>
+          </tr>
+          <tr>
+            <td class="n">3</td>
+            <td class="ind">医疗<span class="lv">C</span></td>
+            <td class="what">医学影像病灶框选；需执业医师证＋2 年影像经验</td>
+            <td class="price">月薪 5,000–8,000<em>兼职项目 1,500–8,000 元/项</em></td>
+            <td class="buyer">百度（成都外包影像标注岗）</td>
+            <td class="acc"><b>确定性比对</b>框选复核，质检岗抽检</td>
+          </tr>
+          <tr>
+            <td class="n">4</td>
+            <td class="ind">芯片设计<span class="lv">C</span></td>
+            <td class="what">用专业判断参与大模型训练（远程兼职），半导体 / IC / 工艺方向</td>
+            <td class="price na">【未获取】<em>岗位页需登录</em></td>
+            <td class="buyer">阿里数据「晓天睿士 SIRISER」半导体方向</td>
+            <td class="acc"><b>混合</b>与项目组评审迭代</td>
+          </tr>
+          <tr>
+            <td class="n">5</td>
+            <td class="ind">科研（核物理 / 材料 / 生物制药）<span class="lv">B</span></td>
+            <td class="what">隐去 80% 采样点的参数辨识题、物理约束红线、可执行评分脚本</td>
+            <td class="price">数千美元/条<em>专家 10 小时/题</em></td>
+            <td class="buyer">Mercor（海外）；沐晨科技 Muchen AI</td>
+            <td class="acc"><b>确定性脚本</b><code>grade.py</code> 跑通即验收</td>
+          </tr>
+          <tr>
+            <td class="n">6</td>
+            <td class="ind">咨询<span class="lv">D</span></td>
+            <td class="what">战略报告、访谈纪要、完整竞标案例（建议书＋底稿＋财务模型＋经营数据）</td>
+            <td class="price na">【未获取】<em>视频：5 万元/单，仅单一来源</em></td>
+            <td class="buyer">模型公司 / 数据服务商（未点名具体咨询公司）</td>
+            <td class="acc"><b>混合</b>人工抽检，过程留痕</td>
+          </tr>
+          <tr>
+            <td class="n">7</td>
+            <td class="ind">软件工程<span class="lv">B / C</span></td>
+            <td class="what">多模块仓库定位故障并改代码；过行为测试 / 项目测试 / 类型检查 / Lint 四项硬检查</td>
+            <td class="price">150–500 元/条<em>顶尖 1,000 元</em></td>
+            <td class="buyer">大厂众包（腾讯、字节）＋外包基地</td>
+            <td class="acc"><b>确定性脚本</b>四项硬检查全过才算有效</td>
+          </tr>
+          <tr>
+            <td class="n">8</td>
+            <td class="ind">教育<span class="lv">C / A</span></td>
+            <td class="what">题库出题＋判卷＋评分标准；学科题目评测</td>
+            <td class="price">200–5,000 元/题<em>STEM 2,100 元/题；评测 30–50 元/时</em></td>
+            <td class="buyer">大厂出题众包；北京飞象星球</td>
+            <td class="acc"><b>确定性比对</b>题库与评分标准逐题核对</td>
+          </tr>
+          <tr>
+            <td class="n">9</td>
+            <td class="ind">创意<span class="lv">C / B</span></td>
+            <td class="what">分镜绘制、AI 分镜</td>
+            <td class="price">120–150 元/时<em>AI 分镜 5–100 元/时</em></td>
+            <td class="buyer">影视 / 设计公司在招；数据侧点名「影视分镜」</td>
+            <td class="acc"><b>人工抽检</b>（混合），成片可用性判断</td>
+          </tr>
+          <tr>
+            <td class="n">10</td>
+            <td class="ind">客服 / 运营<span class="lv">C</span></td>
+            <td class="what">大模型标注、对话标注、图像采集标注</td>
+            <td class="price">总预算 1,557 万元<em>其中大模型标注 778.8 万元</em></td>
+            <td class="buyer">中电信人工智能公司（集采）</td>
+            <td class="acc"><b>混合</b>按标段验收，质检抽检</td>
+          </tr>
+          <tr>
+            <td class="n">11</td>
+            <td class="ind">自动驾驶 / 机器人<span class="lv">B</span></td>
+            <td class="what">2D/3D 融合标注、语义分割、具身大模型标注</td>
+            <td class="price">0.2 元/框<em>标注员月薪 3,000–6,000</em></td>
+            <td class="buyer">智驾标注供应商（重庆等地）；上游车企 / 方案商</td>
+            <td class="acc"><b>确定性比对</b>框与点云逐帧复核</td>
+          </tr>
+          <tr>
+            <td class="n">12</td>
+            <td class="ind">语音 / 翻译<span class="lv">C / B</span></td>
+            <td class="what">方言双人对话录音、语料转写、多语种平行语料</td>
+            <td class="price">≥80 元/时（含税）<em>100 元/组/2 人/1.5 小时；转写低至 0.15 元/条</em></td>
+            <td class="buyer">「1203」平台（方言语料）；沐晨 Muchen Data</td>
+            <td class="acc"><b>确定性比对</b>转写逐字比对，次月 5 日结算</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note" style="margin-top:10px">注：第 3、10、11、12 行的「月薪 / 总预算」是人力与项目口径，不是单条数据价，故在 §2 的对数轴上以可比的单位价（0.2 元/框、0.15 元/条）入图。</p>
+
+    <h3><span class="idx">1.2</span>谁在买：买方结构比单价更能说明趋势</h3>
+    <div class="tblwrap">
+      <table class="tbl stack">
+        <caption>表 2 ／ 五类买方与采购形式</caption>
+        <thead>
+          <tr><th scope="col">买方类型</th><th scope="col">代表</th><th scope="col">采购形式</th><th scope="col">计价</th><th scope="col">结算</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>模型公司直采</td>
+            <td data-l="代表">MiniMax（金融）、阿里数据（法律 / 芯片 / 教育）</td>
+            <td data-l="采购形式">岗位化招募「数据共建专家」，远程兼职，与项目组评审迭代</td>
+            <td data-l="计价">元/题、元/条</td>
+            <td data-l="结算">按验收通过任务数</td>
+          </tr>
+          <tr>
+            <td>大厂众包平台</td>
+            <td data-l="代表">腾讯、字节</td>
+            <td data-l="采购形式">平台派单，注册即接</td>
+            <td data-l="计价">元/条</td>
+            <td data-l="结算">平台钱包，有冻结 / 封号风险</td>
+          </tr>
+          <tr>
+            <td>数据服务商</td>
+            <td data-l="代表">Mercor、沐晨科技</td>
+            <td data-l="采购形式">项目制外包，专家交付＋复核</td>
+            <td data-l="计价">美元/条、元/题</td>
+            <td data-l="结算">项目结算</td>
+          </tr>
+          <tr>
+            <td>央企集采</td>
+            <td data-l="代表">中电信人工智能公司</td>
+            <td data-l="采购形式">公开招标分标段（大模型标注 / 对话标注 / 图像采集）</td>
+            <td data-l="计价">项目总包</td>
+            <td data-l="结算">按标段验收</td>
+          </tr>
+          <tr>
+            <td>外包基地</td>
+            <td data-l="代表">成都中和、天津侯台、重庆</td>
+            <td data-l="采购形式">坐班计件，承接大厂转包</td>
+            <td data-l="计价">元/框、月薪</td>
+            <td data-l="结算">月结＋提成</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="read">
+      <div class="k">读法</div>
+      <p>买方从「模型公司」扩到「央企集采」，是这条链从实验室走向预算科目的标志。<b>一旦进了集采，采购量按标段走，不再按「试试看」走。</b></p>
+    </div>
+
+    <h3><span class="idx">1.3</span>平台图谱：钱在往「专家」那一端跑</h3>
+    <div class="tblwrap">
+      <table class="tbl stack plat-tbl">
+        <caption>表 3 ／ 15 家平台：估值或规模、模式、计价与证据等级</caption>
+        <colgroup>
+          <col style="width:118px"><col style="width:196px"><col style="width:112px"><col style="width:150px"><col style="width:46px">
+        </colgroup>
+        <thead>
+          <tr><th scope="col">平台</th><th scope="col">估值 / 规模</th><th scope="col">模式</th><th scope="col">单价区间</th><th scope="col" style="text-align:center">等级</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="plat">Mercor<span class="lv">美</span></td>
+            <td data-l="估值"><b class="big">200 亿美元</b><span class="vsub">2026-11-10，D 轮 7.5 亿；官方称年化 gross 30 亿美元；500 万+ 专家</span></td>
+            <td class="mode" data-l="模式">专家市场</td>
+            <td class="unit" data-l="单价">按小时 / 按包<span>专家写作、评估、RL 环境</span></td>
+            <td class="ev" data-l="等级"><b class="B">B</b></td>
+          </tr>
+          <tr>
+            <td class="plat">Surge AI<span class="lv">美</span></td>
+            <td data-l="估值"><b class="big">240 亿美元</b><span class="vsub">Forbes 2025-09 估计，无融资记录；2024 收入超 10 亿美元；100 万+</span></td>
+            <td class="mode" data-l="模式">全栈</td>
+            <td class="unit" data-l="单价">按项目<span>标注 / 评估 / 红队</span></td>
+            <td class="ev" data-l="等级"><b class="B">B</b></td>
+          </tr>
+          <tr>
+            <td class="plat">Scale AI<span class="lv">美</span></td>
+            <td data-l="估值"><b class="big">290 亿美元</b><span class="vsub">2025-06 Meta 购 49%；数十万合同工</span></td>
+            <td class="mode" data-l="模式">全栈</td>
+            <td class="unit" data-l="单价">按项目<span>Outlier 18–150 美元/时</span></td>
+            <td class="ev" data-l="等级"><b class="B">B</b></td>
+          </tr>
+          <tr>
+            <td class="plat">Handshake<span class="lv">美</span></td>
+            <td data-l="估值"><b class="big">33 亿美元</b><span class="vsub">2022-01，未更新；博士级专家市场</span></td>
+            <td class="mode" data-l="模式">专家市场（博士级）</td>
+            <td class="unit" data-l="单价">100–125 美元/时<span>博士级问答 / 评分</span></td>
+            <td class="ev" data-l="等级"><b class="B">B</b></td>
+          </tr>
+          <tr>
+            <td class="plat">Turing<span class="lv">美</span></td>
+            <td data-l="估值"><b class="big">22 亿美元</b><span class="vsub">2025 报道；400 万开发者</span></td>
+            <td class="mode" data-l="模式">专家市场（代码 / STEM）</td>
+            <td class="unit" data-l="单价">20–100 美元/时<span>代码 / STEM 数据</span></td>
+            <td class="ev" data-l="等级"><b class="B">B</b></td>
+          </tr>
+          <tr>
+            <td class="plat">micro1<span class="lv">美</span></td>
+            <td data-l="估值"><b class="big">40 亿美元</b><span class="vsub">2026-09；专家规模未获取</span></td>
+            <td class="mode" data-l="模式">专家市场</td>
+            <td class="unit" data-l="单价">未获取<span>工程 / 数据科学专家</span></td>
+            <td class="ev" data-l="等级"><b class="B">B</b></td>
+          </tr>
+          <tr>
+            <td class="plat">Invisible<span class="lv">美</span></td>
+            <td data-l="估值"><b class="big">20 亿美元</b><span class="vsub">2025 估算；数万合同工</span></td>
+            <td class="mode" data-l="模式">全栈（RLHF / 红队）</td>
+            <td class="unit" data-l="单价">按项目<span>数据运营</span></td>
+            <td class="ev" data-l="等级"><b class="B">B</b></td>
+          </tr>
+          <tr class="hl">
+            <td class="plat">Appen<span class="lv">澳 · ASX: APX</span></td>
+            <td data-l="估值"><b class="big">A$119.9M</b><span class="vsub">H1 FY26 收入；中国 +80%、全球 −26.9%；100 万+</span></td>
+            <td class="mode" data-l="模式">全栈众包</td>
+            <td class="unit" data-l="单价">按件 / 按小时<span>文本 / 图像 / 语音标注</span></td>
+            <td class="ev" data-l="等级"><b class="A">A</b></td>
+          </tr>
+          <tr class="hl">
+            <td class="plat">MTurk<span class="lv">美</span></td>
+            <td data-l="估值"><b class="big">2026-09-30 关闭</b><span class="vsub">亚马逊；峰值数十万，微任务众包</span></td>
+            <td class="mode" data-l="模式">微任务众包</td>
+            <td class="unit" data-l="单价">按 HIT<span>分类 / 审核 / 采集</span></td>
+            <td class="ev" data-l="等级"><b class="A">A</b></td>
+          </tr>
+          <tr>
+            <td class="plat">Upwork<span class="lv">美 · NASDAQ: UPWK</span></td>
+            <td data-l="估值"><b class="big">7.6–7.9 亿美元</b><span class="vsub">2026 指引（下调）；1,800 万注册</span></td>
+            <td class="mode" data-l="模式">自由职业市场</td>
+            <td class="unit" data-l="单价">10–100 美元/时<span>标注 / 内容 / 评估</span></td>
+            <td class="ev" data-l="等级"><b class="A">A</b></td>
+          </tr>
+          <tr>
+            <td class="plat">Humanlaya<span class="lv">中 · 视频里的 “human lia”</span></td>
+            <td data-l="估值"><b class="big">近 10 亿美元</b><span class="vsub">2026-09-14 报道，Pre-A 数亿元；10 万+ 专家、300+ 学科</span></td>
+            <td class="mode" data-l="模式">专家市场</td>
+            <td class="unit" data-l="单价">约 45 美元/时<span>金融 / 法律 / 医疗专家数据</span></td>
+            <td class="ev" data-l="等级"><b class="C">C</b></td>
+          </tr>
+          <tr>
+            <td class="plat">UniPat<span class="lv">中</span></td>
+            <td data-l="估值"><b class="big">约 10 亿美元</b><span class="vsub">pre-money（2026-09-14）；订单 3,000 万美元；100+ 员工</span></td>
+            <td class="mode" data-l="模式">专家数据 / 评估</td>
+            <td class="unit" data-l="单价">未获取<span>后训练 / 评估</span></td>
+            <td class="ev" data-l="等级"><b class="C">C</b></td>
+          </tr>
+          <tr>
+            <td class="plat">海天瑞声<span class="lv">中 · 688787</span></td>
+            <td data-l="估值"><b class="big">67.27 亿元</b><span class="vsub">市值；前三季营收 2.90 亿（+23.87%）</span></td>
+            <td class="mode" data-l="模式">全栈</td>
+            <td class="unit" data-l="单价">按项目 / 按条<span>语音 / 多模态 / 行业数据集</span></td>
+            <td class="ev" data-l="等级"><b class="A">A</b></td>
+          </tr>
+          <tr>
+            <td class="plat">数据堂<span class="lv">中 · 831428</span></td>
+            <td data-l="估值"><b class="big">2.3 亿元</b><span class="vsub">2025 收入；新三板，拟北交所</span></td>
+            <td class="mode" data-l="模式">数据服务</td>
+            <td class="unit" data-l="单价">按数据集<span>语音 / 图像 / 文本</span></td>
+            <td class="ev" data-l="等级"><b class="B">B</b></td>
+          </tr>
+          <tr>
+            <td class="plat">天津标注业<span class="lv">中 · 全市</span></td>
+            <td data-l="估值"><b class="big">10.3 亿元</b><span class="vsub">2025-07 官方：40+ 单位、6,400 人</span></td>
+            <td class="mode" data-l="模式">外包基地</td>
+            <td class="unit" data-l="单价">计件<span>承接大厂转包</span></td>
+            <td class="ev" data-l="等级"><b class="B">B</b></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="tl">
+      <div class="tl-h">三个音译名的核实 ／ 逐帧查过 B 站画面</div>
+      <div class="row">
+        <div class="code">“human lia”<b>＝ Humanlaya</b></div>
+        <p>原壤智能 / 宗匠（北京）智能科技，Talents-AI。画面原文即 “Humanlaya”“约 300 个行业和学科”“超过 10 万名专家”。</p>
+      </div>
+      <div class="row">
+        <div class="code">“MERCO”<b>＝ Mercor</b></div>
+        <p>画面文字直接确认，非转写误差。</p>
+      </div>
+      <div class="row">
+        <div class="code">“EL斯威尔”<b>＝ elsewhere</b></div>
+        <p><b>不是媒体名。</b>画面原文是英文 “elsewhere”（「据 elsewhere 报道」），视频未点名任何机构。其内容与 The Information 2026-09-14 的报道重合，但不能当成可引用的媒体，本报告按【未获取】处理。</p>
+      </div>
+    </div>
+
+    <div class="read">
+      <div class="k">读法</div>
+      <p>一边是 MTurk 关闭、Appen 全球 −27%、Upwork 下调指引（廉价众包在退），一边是 Mercor 200 亿美元、Surge 240 亿美元、Humanlaya 10 亿美元（专家市场在涨）。这不是「数据生意变差」，是<b>数据生意的价格重心从「人肉算力」搬到了「人的判断」</b>——也解释了 §2 的价格阶梯为什么能横跨五个数量级。</p>
+    </div>
+
+    <h3><span class="idx">1.4</span>验收方式：为什么「过程」比「答案」贵</h3>
+    <div class="acc-grid">
+      <div class="acc-card">
+        <b>确定性比对</b>
+        <span>有标准答案，逐项核对。框选、转写、题库走这一路。</span>
+        <i>可机器复核 → 可压价</i>
+      </div>
+      <div class="acc-card">
+        <b>确定性脚本</b>
+        <span>能跑通就算过。代码仓库过四项硬检查、科研题包跑 <code>grade.py</code>。</span>
+        <i>可自动化 → 单价中段</i>
+      </div>
+      <div class="acc-card">
+        <b>LLM as Judge</b>
+        <span>另一个模型打分，按评分标准判「这一步推理对不对」。</span>
+        <i>半自动 → 单价上段</i>
+      </div>
+      <div class="acc-card">
+        <b>混合</b>
+        <span>人工抽检＋脚本。高价单几乎都落在这里，因为要判的是过程。</span>
+        <i>不可完全自动化 → 最贵</i>
+      </div>
+    </div>
+    <p class="note" style="margin-top:14px">跨行业共性：高价单几乎都要求两件事——<b>过程留痕</b>（查了什么、为什么）与<b>可执行评分</b>（<code>grade.py</code>、评分清单、四项硬检查）。这解释了条款 ②：买家买的不是答案，是「怎么想到答案」。</p>
+  </div>
+</section>
+
+<!-- ============ 2 ============ -->
+<section class="sec" id="s2">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="sec-no">§ 2 ／ 价格阶梯</span>
+        <h2>五个数量级，三种定价因子</h2>
+      </div>
+      <div class="tag">对数轴 · 每格 ×10<br>10 个点位</div>
+    </div>
+
+    <p class="lead">把 12 个行业按单价排一遍。横轴是对数刻度：每向右一格，价格乘十。同一张单子上，最便宜的一格与最贵的一格隔了五个数量级。</p>
+
+    <div class="chart">
+      <div class="chart-hd">
+        <b>单价分布（元，对数刻度）</b>
+        <span>0.1 元 → 10 万元 ／ 美元按 1 USD≈7.1 CNY</span>
+      </div>
+      <svg class="ladder" viewBox="0 0 1040 470" role="img" aria-labelledby="ladder-t ladder-d">
+<title id="ladder-t">价格阶梯：十个行业的数据单价，对数刻度</title>
+<desc id="ladder-d">横轴为对数刻度，从每条 0.15 元到每条数千美元（约合 1.4 万至 3.5 万元人民币）。十个点位自左向右为：语音转写 0.15 元每条、自动驾驶标注 0.2 元每框、学科评测 30 至 50 元每小时、方言语料 80 元每小时、分镜劳务 120 至 150 元每小时、代码众包 150 至 500 元每条、法律出题 500 至 1500 元每条、金融尽调 1500 至 3000 元每题、通识出题 200 至 5000 元每题、海外科学推理 2000 至 5000 美元每条。</desc>
+<text class="note" x="64" y="34" text-anchor="start">← 可被机器复核</text>
+<text class="note" x="1004" y="34" text-anchor="end">只能由专家判断 →</text>
+<line class="grid" x1="64.0" y1="58" x2="64.0" y2="258"/>
+<line class="tick" x1="64.0" y1="253" x2="64.0" y2="263"/>
+<text class="ticklab" x="64.0" y="280" text-anchor="middle">0.1 元</text>
+<line class="grid" x1="220.7" y1="58" x2="220.7" y2="258"/>
+<line class="tick" x1="220.7" y1="253" x2="220.7" y2="263"/>
+<text class="ticklab" x="220.7" y="280" text-anchor="middle">1 元</text>
+<line class="grid" x1="377.3" y1="58" x2="377.3" y2="258"/>
+<line class="tick" x1="377.3" y1="253" x2="377.3" y2="263"/>
+<text class="ticklab" x="377.3" y="280" text-anchor="middle">10 元</text>
+<line class="grid" x1="534.0" y1="58" x2="534.0" y2="258"/>
+<line class="tick" x1="534.0" y1="253" x2="534.0" y2="263"/>
+<text class="ticklab" x="534.0" y="280" text-anchor="middle">100 元</text>
+<line class="grid" x1="690.7" y1="58" x2="690.7" y2="258"/>
+<line class="tick" x1="690.7" y1="253" x2="690.7" y2="263"/>
+<text class="ticklab" x="690.7" y="280" text-anchor="middle">1,000 元</text>
+<line class="grid" x1="847.3" y1="58" x2="847.3" y2="258"/>
+<line class="tick" x1="847.3" y1="253" x2="847.3" y2="263"/>
+<text class="ticklab" x="847.3" y="280" text-anchor="middle">1 万元</text>
+<line class="grid" x1="1004.0" y1="58" x2="1004.0" y2="258"/>
+<line class="tick" x1="1004.0" y1="253" x2="1004.0" y2="263"/>
+<text class="ticklab" x="1004.0" y="280" text-anchor="middle">10 万元</text>
+<line class="axis" x1="64" y1="258" x2="1004" y2="258"/>
+<line class="band" x1="452.1" y1="258" x2="486.8" y2="258"/>
+<line class="cap" x1="452.1" y1="249" x2="452.1" y2="267"/>
+<line class="cap" x1="486.8" y1="249" x2="486.8" y2="267"/>
+<line class="band" x1="546.4" y1="258" x2="561.6" y2="258"/>
+<line class="cap" x1="546.4" y1="249" x2="546.4" y2="267"/>
+<line class="cap" x1="561.6" y1="249" x2="561.6" y2="267"/>
+<line class="band" x1="561.6" y1="258" x2="643.5" y2="258"/>
+<line class="cap" x1="561.6" y1="249" x2="561.6" y2="267"/>
+<line class="cap" x1="643.5" y1="249" x2="643.5" y2="267"/>
+<line class="band" x1="643.5" y1="258" x2="718.3" y2="258"/>
+<line class="cap" x1="643.5" y1="249" x2="643.5" y2="267"/>
+<line class="cap" x1="718.3" y1="249" x2="718.3" y2="267"/>
+<line class="band" x1="718.3" y1="258" x2="765.4" y2="258"/>
+<line class="cap" x1="718.3" y1="249" x2="718.3" y2="267"/>
+<line class="cap" x1="765.4" y1="249" x2="765.4" y2="267"/>
+<line class="band" x1="871.2" y1="258" x2="933.5" y2="258"/>
+<line class="cap" x1="871.2" y1="249" x2="871.2" y2="267"/>
+<line class="cap" x1="933.5" y1="249" x2="933.5" y2="267"/>
+<line class="band-dash" x1="581.2" y1="258" x2="800.2" y2="258"/>
+<line class="cap-dash" x1="581.2" y1="245" x2="581.2" y2="271"/>
+<line class="cap-dash" x1="800.2" y1="245" x2="800.2" y2="271"/>
+<line class="lead" x1="91.6" y1="251" x2="91.6" y2="218"/>
+<circle class="mk" cx="91.6" cy="258" r="4.2"/>
+<text class="lbl" x="91.6" y="196" text-anchor="middle">语音转写</text>
+<text class="val" x="91.6" y="212" text-anchor="middle">0.15 元/条</text>
+<line class="lead" x1="111.2" y1="265" x2="111.2" y2="304"/>
+<circle class="mk" cx="111.2" cy="258" r="4.2"/>
+<text class="lbl" x="111.2" y="318" text-anchor="middle">自动驾驶标注</text>
+<text class="val" x="111.2" y="334" text-anchor="middle">0.2 元/框</text>
+<line class="lead" x1="471.7" y1="251" x2="471.7" y2="168"/>
+<circle class="mk" cx="471.7" cy="258" r="4.2"/>
+<text class="lbl" x="471.7" y="146" text-anchor="middle">学科评测</text>
+<text class="val" x="471.7" y="162" text-anchor="middle">30–50 元/时</text>
+<line class="lead" x1="518.8" y1="265" x2="518.8" y2="352"/>
+<circle class="mk" cx="518.8" cy="258" r="4.2"/>
+<text class="lbl" x="518.8" y="366" text-anchor="middle">方言语料</text>
+<text class="val" x="518.8" y="382" text-anchor="middle">80 元/时</text>
+<line class="lead" x1="554.4" y1="251" x2="554.4" y2="218"/>
+<circle class="mk" cx="554.4" cy="258" r="4.2"/>
+<text class="lbl" x="554.4" y="196" text-anchor="middle">分镜劳务</text>
+<text class="val" x="554.4" y="212" text-anchor="middle">120–150 元/时</text>
+<line class="lead" x1="614.2" y1="265" x2="614.2" y2="304"/>
+<circle class="mk" cx="614.2" cy="258" r="4.2"/>
+<text class="lbl" x="614.2" y="318" text-anchor="middle">代码众包</text>
+<text class="val" x="614.2" y="334" text-anchor="middle">150–500 元/条</text>
+<line class="lead" x1="690.7" y1="251" x2="690.7" y2="168"/>
+<circle class="mk" cx="690.7" cy="258" r="4.2"/>
+<text class="lbl" x="690.7" y="146" text-anchor="middle">法律出题</text>
+<text class="val" x="690.7" y="162" text-anchor="middle">500–1,500 元/条</text>
+<line class="lead" x1="745.8" y1="265" x2="745.8" y2="352"/>
+<circle class="mk" cx="745.8" cy="258" r="4.2"/>
+<text class="lbl" x="745.8" y="366" text-anchor="middle">金融尽调</text>
+<text class="val" x="745.8" y="382" text-anchor="middle">1,500–3,000 元/题</text>
+<line class="lead" x1="800.2" y1="265" x2="800.2" y2="400"/>
+<circle class="mk" cx="800.2" cy="258" r="4.2"/>
+<text class="lbl" x="800.2" y="414" text-anchor="middle">通识出题</text>
+<text class="val" x="800.2" y="430" text-anchor="middle">200–5,000 元/题</text>
+<line class="lead" x1="898.8" y1="251" x2="898.8" y2="118"/>
+<circle class="mk" cx="898.8" cy="258" r="4.2"/>
+<text class="lbl" x="898.8" y="96" text-anchor="middle">海外科学推理</text>
+<text class="val" x="898.8" y="112" text-anchor="middle">2,000–5,000 美元/条</text>
+</svg>
+      <p class="chart-cap">点位取行业区间的中位或上限（通识出题取上限 5,000 元，区间以红色虚线示出）；实心短条示区间，竖线示点位。<b>价格并列，不做平均</b>；美元折算仅作量级参考。</p>
+    </div>
+
+    <ul class="ladder-list">
+      <li><span class="no">01</span><span class="nm">语音转写</span><span class="dots"></span><span class="vv">0.15 元/条</span></li>
+      <li><span class="no">02</span><span class="nm">自动驾驶标注</span><span class="dots"></span><span class="vv">0.2 元/框</span></li>
+      <li><span class="no">03</span><span class="nm">学科评测</span><span class="dots"></span><span class="vv">30–50 元/时</span></li>
+      <li><span class="no">04</span><span class="nm">方言语料</span><span class="dots"></span><span class="vv">≥80 元/时</span></li>
+      <li><span class="no">05</span><span class="nm">分镜劳务</span><span class="dots"></span><span class="vv">120–150 元/时</span></li>
+      <li><span class="no">06</span><span class="nm">代码众包</span><span class="dots"></span><span class="vv">150–500 元/条</span></li>
+      <li><span class="no">07</span><span class="nm">法律出题</span><span class="dots"></span><span class="vv">500–1,500 元/条</span></li>
+      <li><span class="no">08</span><span class="nm">金融尽调</span><span class="dots"></span><span class="vv">1,500–3,000 元/题</span></li>
+      <li><span class="no">09</span><span class="nm">通识出题</span><span class="dots"></span><span class="vv">200–5,000 元/题</span></li>
+      <li><span class="no">10</span><span class="nm">海外科学推理</span><span class="dots"></span><span class="vv">2,000–5,000 美元/条</span></li>
+    </ul>
+
+    <div class="factors">
+      <div class="factor">
+        <div class="fk">因子一</div>
+        <h4>可验证性</h4>
+        <p>能自动判对错的（框选、转写）单价最低，因为可被机器复核、可被压价；需要专家判断「这一步推理对不对」的，单价最高。</p>
+      </div>
+      <div class="factor">
+        <div class="fk">因子二</div>
+        <h4>稀缺性</h4>
+        <p>核物理、芯片设计这类「一出现就被抢走」的领域，价格由买方竞价决定，不由工时决定。</p>
+      </div>
+      <div class="factor">
+        <div class="fk">因子三</div>
+        <h4>交付形态</h4>
+        <p>能落成 Office 文件、代码仓库、题包（<code>task.toml</code>＋<code>grade.py</code>）的，可以被验收、被复用、被计价；只能口头讲的，进不了这条链。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3 ============ -->
+<section class="sec" id="s3">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="sec-no">§ 3 ／ 传导</span>
+        <h2>为什么「卖数据」等于出卖行业的存在意义</h2>
+      </div>
+      <div class="tag">采购 → 岗位 → 行业<br>三段 · 五年</div>
+    </div>
+
+    <p class="lead">一条知识被写成可复用资产后，边际成本趋零。专家卖一次得 600 元，模型学会后可以无限次使用，且不需要再付第二次。<b>这就是「蒸馏」的经济学定义：把人的边际成本，换成模型的固定成本。</b></p>
+
+    <div class="flow">
+      <div class="stage">
+        <div class="yr">第 1 年</div>
+        <h4>多赚一份钱</h4>
+        <p>视频里那位法律从业者：每月 40 条、每条 600 元，月多赚约 2 万元。专家把这当成副业套利，买方把这当成数据采购。</p>
+        <div class="fn">采购密度 ↑ ／ 单价平稳</div>
+      </div>
+      <div class="arrow" aria-hidden="true">→</div>
+      <div class="stage">
+        <div class="yr">第 3 年</div>
+        <h4>同类任务被压价</h4>
+        <p>同一批任务，模型做得更快更便宜，市场价被压到原来的几分之一。单价开始下行，采购从「按条买」变成「按验收买」。</p>
+        <div class="fn">单价 ↓ ／ 验收趋严</div>
+      </div>
+      <div class="arrow" aria-hidden="true">→</div>
+      <div class="stage">
+        <div class="yr">第 5 年</div>
+        <h4>练手岗先消失</h4>
+        <p>这个行业「新人练手」的岗位先消失——练手岗的本质就是「用低成本的人做可验证的活」，而这正是最容易被买走、被替代的那一段。</p>
+        <div class="fn">岗位 ↓ ／ 行业层收缩</div>
+      </div>
+    </div>
+
+    <div class="flow-mobile">
+      <div class="stage">
+        <div class="yr">第 1 年</div>
+        <h4>多赚一份钱</h4>
+        <p>每月 40 条、每条 600 元，月多赚约 2 万元。专家把这当成副业套利，买方把这当成数据采购。</p>
+        <div class="fn">采购密度 ↑ ／ 单价平稳</div>
+      </div>
+      <div class="arrow" aria-hidden="true">↓</div>
+      <div class="stage">
+        <div class="yr">第 3 年</div>
+        <h4>同类任务被压价</h4>
+        <p>同一批任务，模型做得更快更便宜，市场价被压到原来的几分之一。采购从「按条买」变成「按验收买」。</p>
+        <div class="fn">单价 ↓ ／ 验收趋严</div>
+      </div>
+      <div class="arrow" aria-hidden="true">↓</div>
+      <div class="stage">
+        <div class="yr">第 5 年</div>
+        <h4>练手岗先消失</h4>
+        <p>练手岗的本质就是「用低成本的人做可验证的活」，而这正是最容易被买走、被替代的那一段。</p>
+        <div class="fn">岗位 ↓ ／ 行业层收缩</div>
+      </div>
+    </div>
+
+    <div class="read">
+      <div class="k">注意</div>
+      <p>消失的不是「行业」，是<b>「行业里靠可验证流程吃饭的那一层」</b>。写不成流程的判断（现场异常、客户关系、责任承担）留了下来——这也正是 §5 里那个位置的所在。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 4 ============ -->
+<section class="sec" id="s4">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="sec-no">§ 4 ／ 前导指标</span>
+        <h2>怎么用采购单判断下一个被替的行业</h2>
+      </div>
+      <div class="tag">五个可观测信号<br>按可靠性排序</div>
+    </div>
+
+    <ul class="ind-list">
+      <li>
+        <span class="no">01</span>
+        <span class="nm">采购密度</span>
+        <span class="ds">某行业突然出现大量「出题 / 共建专家」岗位。</span>
+        <span class="wh">观察位：招聘页</span>
+      </li>
+      <li>
+        <span class="no">02</span>
+        <span class="nm">单价上行</span>
+        <span class="ds">同一任务单价半年内上涨——说明在抢人，说明模型在这一领域卡住了。</span>
+        <span class="wh">观察位：项目报价页</span>
+      </li>
+      <li>
+        <span class="no">03</span>
+        <span class="nm">要求过程留痕</span>
+        <span class="ds">JD 里出现「说明判断依据」「还原每一步」。</span>
+        <span class="wh">观察位：JD 原文</span>
+      </li>
+      <li>
+        <span class="no">04</span>
+        <span class="nm">买方升级</span>
+        <span class="ds">从模型公司 → 大厂 → 央企集采 / 政府项目。</span>
+        <span class="wh">观察位：招标公告</span>
+      </li>
+      <li>
+        <span class="no">05</span>
+        <span class="nm">交付标准化</span>
+        <span class="ds">出现统一题包格式（<code>task.toml</code>、<code>grade.py</code>、评分清单）。</span>
+        <span class="wh">观察位：交付物格式</span>
+      </li>
+    </ul>
+
+    <div class="rev">
+      <div class="k">反向信号</div>
+      <p>说明这一行<b>暂时安全</b>：买方只买结果不买过程；任务无法自动验收；责任必须由人承担（签字、法律后果、现场安全）。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 5 ============ -->
+<section class="sec" id="s5">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="sec-no">§ 5 ／ 对从业者的含义</span>
+        <h2>不要站在 0.2 元/框那一端</h2>
+      </div>
+      <div class="tag">批注 · 三则<br>接相关调研 / 报告 13</div>
+    </div>
+
+    <div class="memo">
+      <ol>
+        <li>
+          <span class="pos">批注一</span>
+          <h4>最值钱的一段，是「现场误差怎么处理」</h4>
+          <p>在工业视觉的现场经验里，这段目前写不成流程，所以还没被大规模采购；<b>一旦有人把它做成标准题包</b>（「给定这批偏移，该怎么调」），它就会被定价。</p>
+        </li>
+        <li>
+          <span class="pos">批注二</span>
+          <h4>不要站在 0.2 元/框那一端</h4>
+          <p>标注、采集、清洗，是这条链里被定价成劳动力的部分，<b>天花板由工时决定</b>。</p>
+        </li>
+        <li>
+          <span class="pos">批注三</span>
+          <h4>值得站的位置：把过程变成可复用资产</h4>
+          <p>做数据管线、做评测、做「把现场知识写成规范」的那一层。这与相关调研的结论一致（数据管线 / 评测 → 数据算法），也与报告 13 §22 的「交付与工程化」一致。</p>
+        </li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 6 ============ -->
+<section class="sec" id="s6">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="sec-no">§ 6 ／ 附录</span>
+        <h2>与视频核对，以及没拿到的东西</h2>
+      </div>
+      <div class="tag">核对 5 条 · 未获取 4 项<br>审计附注 4 条</div>
+    </div>
+
+    <h3><span class="idx">6.1</span>与视频的核对结果</h3>
+    <div class="tblwrap">
+      <table class="tbl stack compact">
+        <caption>表 4 ／ 视频说法与独立核实</caption>
+        <colgroup><col style="width:210px"><col><col style="width:220px"></colgroup>
+        <thead>
+          <tr><th scope="col">视频说法</th><th scope="col">独立核实</th><th scope="col">结论</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>一条数据几百到上万元</td>
+            <td data-l="核实">有 150–500、500–1,500、200–5,000 元/题、海外数千美元/条</td>
+            <td class="verdict" data-l="结论">量级成立；<b>「单条上万元」国内零案例</b>，公开上限 5,000 元/题</td>
+          </tr>
+          <tr>
+            <td>竞标案例 5 万元/单</td>
+            <td data-l="核实">未找到任何招聘页 / 交易页 / 报道</td>
+            <td class="verdict" data-l="结论"><b>仅视频单一来源</b></td>
+          </tr>
+          <tr>
+            <td>法律兼职 40 条/月 × 600 元 ＝ 月多赚 2 万</td>
+            <td data-l="核实">算术自洽；600 元落在 500–1,500 区间</td>
+            <td class="verdict" data-l="结论">区间印证，但无第二人复述 → <b>仅视频</b></td>
+          </tr>
+          <tr>
+            <td>模型公司付 3–4 倍溢价永久买断 / 限时独占</td>
+            <td data-l="核实">未找到公开报道或合同条款</td>
+            <td class="verdict" data-l="结论"><b>仅视频</b>，核实路径见 13.2-B 附录</td>
+          </tr>
+          <tr>
+            <td>数据团队与算法团队差 50 倍</td>
+            <td data-l="核实">视频内单一口径（8,000–9,000×18 薪 vs 1,000 万年薪包）</td>
+            <td class="verdict" data-l="结论">仅视频，但与行业薪酬结构常识一致，标 <b>D</b></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3><span class="idx">6.2</span>未获取清单</h3>
+    <ul class="check">
+      <li><span class="bx">□</span><span>芯片设计类任务单价<span class="why">阿里数据岗位页需登录，页面内容不可见</span></span></li>
+      <li><span class="bx">□</span><span>咨询类任务单价<span class="why">仅视频口径「5 万元/单」，无第二来源</span></span></li>
+      <li><span class="bx">□</span><span>3–4 倍独占溢价的合同证据<span class="why">未找到公开报道或合同条款</span></span></li>
+      <li><span class="bx">□</span><span>各平台专家规模与营收<span class="why">Mercor 估值 200 亿美元为媒体口径，见 13.2-A</span></span></li>
+    </ul>
+
+    <h3><span class="idx">6.3</span>审计附注</h3>
+    <ol class="audit">
+      <li>本报告的价格全部并列呈现，<b>不做平均、不做换算合并</b>；美元按 1 USD≈7.1 CNY 仅作量级参考。</li>
+      <li>「50 倍」为视频单一来源（D 级），未获第二来源，引用时须带「视频称」。</li>
+      <li>「单条上万元」在中文互联网被反复转述，但本次采集未找到任何一个可打开的原始报价页——按「看似精确实则无源」处理，已降级。</li>
+      <li>报告 13.1（结果侧）与本报告（先行侧）互为对照：13.1 看「谁已经少了」，13.2 看「谁正在被买」。</li>
+    </ol>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h5>口径说明</h5>
+        <p>价格全部并列，不取平均、不换算合并；同一任务的多口径（招聘页 / 视频 / 媒体）分开标注。美元按 1 USD≈7.1 CNY 折算，仅用于判断量级，不进入任何合计。</p>
+        <p>证据等级：<b>A</b> 一手页面可核验｜<b>B</b> 媒体报道可打开｜<b>C</b> 搜索摘要可见、原文打不开｜<b>D</b> 仅视频字幕｜【未获取】查过但没拿到。</p>
+        <div class="stamp-line"><b>视频单一来源的四个数字（单条上万元 / 竞标 5 万 / 3–4 倍独占溢价 / 40 条×600 元）均未采信。</b></div>
+        <a class="to-top" href="#top">↑ 回到单头</a>
+      </div>
+      <div>
+        <h5>单据信息</h5>
+        <div class="sig">
+          单号　AI-2026-12<br>
+          版本　1.0<br>
+          数据截止　2026-12-08<br>
+          性质　判断＋证据<br>
+          上游　报告 13.1（结果侧）<br>
+          对照　报告 13 §22
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<a class="book-toc" href="./index.html" aria-label="返回目录">← 目录</a>
+</body>
+</html>

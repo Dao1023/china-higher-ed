@@ -1,0 +1,1298 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="description" content="报告 13.1：五条判决、六种口径、十类行业的行为证据与名单。数据截止 2026-12-08。">
+<link rel="icon" href="data:,">
+<title>AI 可替代性：谁在消失，谁只是换了形状 · 报告 13.1</title>
+<style>
+/* ============================================================
+   报告 13.1 · 判决书 × 尽调报告
+   纸面 / 墨黑 / 判决红 / 证据绿 —— 四色，无渐变，无 emoji
+   ============================================================ */
+:root{
+  --paper:#EDEDEA;
+  --paper-2:#E4E4DF;
+  --paper-3:#F5F5F1;
+  --ink:#17181A;
+  --red:#B4232A;
+  --green:#2F6B4F;
+  --gray:#6B6F73;
+  --muted:#5C6064;
+  --line:rgba(23,24,26,.16);
+  --line-soft:rgba(23,24,26,.085);
+  --line-strong:rgba(23,24,26,.42);
+  --serif:"Songti SC","SimSun","STSong",Georgia,"Times New Roman",serif;
+  --sans:"Segoe UI","Microsoft YaHei","PingFang SC","Hiragino Sans GB","Noto Sans CJK SC",sans-serif;
+  --mono:"Cascadia Mono",Consolas,"SFMono-Regular","Courier New",monospace;
+  --tocw:264px;
+  --maxw:860px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{
+  -webkit-text-size-adjust:100%;
+  scroll-behavior:smooth;
+  scroll-padding-top:26px;
+}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font:16px/1.85 var(--sans);
+  font-variant-numeric:tabular-nums;
+  font-feature-settings:"tnum" 1;
+  text-rendering:optimizeLegibility;
+}
+::selection{background:rgba(180,35,42,.18);color:var(--ink)}
+a{color:inherit;text-decoration:none}
+b,strong{font-weight:700}
+em{font-style:normal}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.sr-only{
+  position:absolute;width:1px;height:1px;padding:0;margin:-1px;
+  overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;
+}
+.skip{
+  position:fixed;left:16px;top:-64px;z-index:300;
+  background:var(--ink);color:var(--paper);
+  padding:9px 16px;font-size:13px;line-height:1.4;
+}
+.skip:focus{top:12px}
+
+/* ---------- 骨架：左侧固定目录 ---------- */
+.layout{display:grid;grid-template-columns:var(--tocw) minmax(0,1fr)}
+.toc{
+  position:sticky;top:0;align-self:start;z-index:50;
+  height:100vh;display:flex;flex-direction:column;
+  padding:32px 24px 22px;
+  background:var(--paper);
+  border-right:1px solid var(--line);
+}
+.toc-kicker{font-size:9.5px;letter-spacing:.24em;color:var(--red);font-weight:700}
+.toc-title{
+  font-family:var(--serif);font-size:21px;line-height:1.35;
+  margin:9px 0 3px;font-weight:700;letter-spacing:.01em;
+}
+.toc-sub{font-size:10.5px;letter-spacing:.08em;color:var(--muted)}
+.toc nav{
+  flex:1;min-height:0;margin-top:26px;padding-right:2px;
+  overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--line-strong) transparent;
+}
+.toc ol{list-style:none;margin:0;padding:0}
+.toc li{margin:0}
+.toc a{
+  display:flex;align-items:baseline;gap:9px;
+  padding:6.5px 0;font-size:13px;line-height:1.5;
+  color:var(--muted);border-bottom:1px solid transparent;
+  transition:color .15s ease;
+}
+.toc a span{
+  flex:none;width:22px;
+  font-family:var(--serif);font-size:10.5px;letter-spacing:.03em;color:var(--gray);
+}
+.toc a:hover{color:var(--ink)}
+.toc a.on{color:var(--ink);font-weight:600}
+.toc a.on span{color:var(--red)}
+.toc .sub a{padding-left:31px;font-size:12.5px}
+.toc .sub a span{display:none}
+.toc-foot{
+  flex:none;margin-top:16px;padding-top:13px;border-top:1px solid var(--line);
+  font-size:9.5px;letter-spacing:.16em;color:var(--muted);
+}
+.toc-foot b{
+  display:block;margin-top:3px;
+  font-family:var(--serif);font-size:14px;letter-spacing:.03em;color:var(--ink);
+}
+
+.main{min-width:0}
+.wrap{max-width:calc(var(--maxw) + 112px);margin:0 auto;padding:0 56px}
+section[id],div[id]{scroll-margin-top:24px}
+
+/* ---------- 封面 ---------- */
+.cover{position:relative;padding:78px 0 44px;border-bottom:2px solid var(--ink)}
+.kicker{font-size:10.5px;letter-spacing:.26em;color:var(--red);font-weight:700}
+.cover h1{
+  font-family:var(--serif);font-weight:700;
+  font-size:clamp(34px,4.2vw,56px);line-height:1.2;
+  letter-spacing:.005em;margin:30px 0 0;max-width:820px;
+}
+.cover h1 .t1{
+  display:block;font-size:.62em;line-height:1.35;
+  letter-spacing:.08em;color:var(--muted);margin-bottom:10px;
+}
+.cover h1 .t2{display:block}
+.cover h1 em{color:var(--red)}
+.dek{
+  max-width:620px;margin:26px 0 0;
+  font-family:var(--serif);font-size:19px;line-height:1.8;color:var(--ink);
+}
+.dek b{color:var(--red);font-weight:700}
+.cover-meta{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:1px;margin:34px 0 0;
+  background:var(--line);border:1px solid var(--line);
+}
+.cover-meta div{background:var(--paper);padding:11px 14px 10px}
+.cover-meta dt{
+  margin:0 0 2px;font-size:9.5px;letter-spacing:.16em;color:var(--muted);
+}
+.cover-meta dd{margin:0;font-size:13px;line-height:1.55}
+.cover-src{margin:16px 0 0;font-size:11.5px;line-height:1.75;color:var(--muted)}
+.cover-src b{color:var(--ink);font-weight:600}
+.cover-src code{
+  font-family:var(--mono);font-size:10.5px;color:var(--ink);
+  background:var(--paper-2);padding:1px 4px;overflow-wrap:anywhere;
+}
+.index-rail{display:flex;flex-wrap:wrap;margin-top:32px;border-top:1px solid var(--line)}
+.index-rail div{flex:1 1 0;min-width:96px;padding:14px 16px 0 0}
+.index-rail b{
+  display:block;font-family:var(--serif);font-size:30px;line-height:1;
+  font-weight:700;letter-spacing:-.01em;
+}
+.index-rail span{font-size:9.5px;letter-spacing:.18em;color:var(--muted)}
+
+.stamp{
+  position:absolute;top:40px;right:0;z-index:5;
+  width:152px;padding:12px 8px 11px;
+  border:1.5px solid var(--red);color:var(--red);
+  background:var(--paper);
+  text-align:center;font-family:var(--serif);
+  font-size:14px;line-height:1.55;letter-spacing:.14em;
+  transform:rotate(7deg);
+  box-shadow:0 0 0 3px var(--paper),0 0 0 4px rgba(180,35,42,.55);
+  pointer-events:none;
+}
+.stamp b{
+  display:block;margin-bottom:5px;
+  font-family:var(--sans);font-size:8.5px;font-weight:700;
+  letter-spacing:.3em;opacity:.85;
+}
+.stamp span{display:block}
+
+/* ---------- 章节 ---------- */
+.sec{padding:62px 0 10px;border-bottom:1px solid var(--line)}
+.sec-head{
+  display:grid;grid-template-columns:58px minmax(0,1fr);
+  column-gap:20px;margin-bottom:30px;
+}
+.sec-no{
+  grid-row:1 / 3;padding-top:9px;
+  border-top:1.5px solid var(--red);
+  font-family:var(--serif);font-size:12px;letter-spacing:.1em;color:var(--red);
+}
+.sec-head h2{
+  grid-column:2;margin:0;
+  font-family:var(--serif);font-size:clamp(26px,3vw,36px);
+  line-height:1.28;font-weight:700;letter-spacing:.01em;
+}
+.sec-en{
+  grid-column:2;margin-top:5px;
+  font-size:9.5px;letter-spacing:.3em;color:var(--muted);
+}
+.lead{max-width:730px;margin:-6px 0 26px;font-size:15.5px;line-height:1.9}
+.note{
+  margin:0 0 28px;padding:2px 0 2px 18px;
+  border-left:3px solid var(--line-strong);
+  font-size:13px;line-height:1.85;color:var(--muted);
+}
+.note b{color:var(--ink)}
+
+/* ---------- 判决卡 ---------- */
+.verdicts{border-top:2px solid var(--ink)}
+.verdict{
+  display:grid;grid-template-columns:78px minmax(0,1fr);gap:0 26px;
+  padding:26px 0 24px;border-bottom:1px solid var(--line);
+}
+.v-no{display:flex;flex-direction:column;align-items:center;gap:10px;padding-top:2px}
+.v-no .n{
+  font-family:var(--serif);font-size:28px;line-height:1;font-weight:700;
+  color:var(--red);letter-spacing:.02em;
+  writing-mode:vertical-rl;text-orientation:upright;
+}
+.v-no::after{content:"";width:1px;flex:1;background:var(--line)}
+.v-kicker{font-size:9.5px;letter-spacing:.22em;color:var(--red);font-weight:700;margin-bottom:7px}
+.v-body h3{
+  margin:0 0 10px;
+  font-family:var(--serif);font-size:22px;line-height:1.55;font-weight:700;
+}
+.v-body h3 em{color:var(--red)}
+.v-body p{margin:0 0 9px;font-size:15px;line-height:1.85}
+.v-body p:last-of-type{margin-bottom:0}
+.v-src{
+  margin:10px 0 0!important;
+  font-size:10.5px;line-height:1.65;color:var(--muted);letter-spacing:.02em;
+}
+.v-src b{color:var(--ink);font-weight:600;letter-spacing:.1em}
+
+/* ---------- 子节 ---------- */
+.sub{margin-top:44px}
+.sub-head{
+  display:flex;align-items:baseline;gap:11px;
+  margin-bottom:12px;padding-bottom:8px;
+  border-bottom:1px solid var(--line-strong);
+}
+.sub-no{font-family:var(--serif);font-size:12px;color:var(--red);letter-spacing:.04em}
+.sub-head h3{margin:0;font-family:var(--serif);font-size:19px;line-height:1.4;font-weight:700}
+.sub-head .tag{
+  margin-left:auto;font-size:9.5px;letter-spacing:.16em;
+  color:var(--muted);white-space:nowrap;
+}
+
+/* ---------- 表格 ---------- */
+.tbl{width:100%;border-collapse:collapse;font-size:13.2px;line-height:1.7}
+.tbl th{
+  padding:0 12px 7px 0;
+  font-size:9.5px;letter-spacing:.13em;font-weight:700;color:var(--muted);
+  text-align:left;vertical-align:bottom;
+  border-bottom:1.5px solid var(--ink);
+}
+.tbl td{
+  padding:11px 12px 11px 0;
+  border-bottom:1px solid var(--line-soft);
+  vertical-align:top;overflow-wrap:break-word;
+}
+.tbl tbody tr:last-child td{border-bottom:1px solid var(--line)}
+.tbl th:last-child,.tbl td:last-child{padding-right:0}
+.tbl .name{font-weight:600;line-height:1.55}
+.tbl .ttl{font-size:11.5px;font-weight:400;color:var(--muted);letter-spacing:.01em}
+.tbl .date{white-space:nowrap;font-size:12px;color:var(--muted)}
+.tbl .scope{font-size:12px;color:var(--muted)}
+.tbl .num{font-variant-numeric:tabular-nums}
+.tbl tbody tr:hover{background:rgba(23,24,26,.025)}
+.unavail-tag{color:var(--red);font-weight:700;font-size:11px;letter-spacing:.04em;white-space:nowrap}
+
+/* 列宽 */
+.t-inst col.c1{width:23%}
+.t-inst col.c2{width:12%}
+.t-inst col.c3{width:16%}
+.t-inst col.c4{width:32%}
+.t-inst col.c5{width:17%}
+.t-consult col.c1{width:22%}
+.t-consult col.c2{width:12%}
+.t-consult col.c3{width:15%}
+.t-consult col.c4{width:34%}
+.t-consult col.c5{width:17%}
+.t-org col.c1{width:24%}
+.t-org col.c2{width:15%}
+.t-org col.c3{width:38%}
+.t-org col.c4{width:23%}
+.t-data col.c1{width:28%}
+.t-data col.c2{width:14%}
+.t-data col.c3{width:58%}
+.t-ev col.c1{width:15%}
+.t-ev col.c2{width:49%}
+.t-ev col.c3{width:27%}
+.t-ev col.c4{width:9%}
+.t-list col.c1{width:16%}
+.t-list col.c2{width:17%}
+.t-list col.c3{width:38%}
+.t-list col.c4{width:9%}
+.t-list col.c5{width:20%}
+
+/* ---------- 强度徽章 ---------- */
+.badge{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-width:38px;padding:4px 7px;
+  font-family:var(--sans);font-size:10.5px;line-height:1.1;
+  font-weight:700;letter-spacing:.08em;white-space:nowrap;
+  border:1px solid transparent;
+}
+.b-strong{background:var(--green);border-color:var(--green);color:#fff}
+.b-midstrong{background:transparent;border-color:var(--green);color:var(--green)}
+.b-mid{background:#D9D9D3;border-color:#D9D9D3;color:var(--ink)}
+.b-midweak{background:transparent;border-color:var(--gray);border-style:dashed;color:var(--muted)}
+.b-weak{background:transparent;border-color:var(--red);color:var(--red)}
+.badge-note{display:block;margin-top:4px;font-size:9.5px;color:var(--muted);letter-spacing:.02em}
+.legend{
+  display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;
+  margin:0 0 12px;padding:10px 0;
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  font-size:10.5px;color:var(--muted);
+}
+.legend .cap{font-weight:700;letter-spacing:.14em;color:var(--ink)}
+.legend .lg{display:inline-flex;align-items:center;gap:6px}
+
+/* ---------- 六把尺子 ---------- */
+.rulers{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:14px;margin-top:6px;
+}
+.ruler{
+  display:flex;flex-direction:column;min-height:176px;
+  padding:17px 18px 15px;
+  border:1px solid var(--line);background:var(--paper-3);
+}
+.ruler .r-k{font-size:9.5px;letter-spacing:.16em;color:var(--red);font-weight:700}
+.ruler .r-name{
+  margin:3px 0 1px;
+  font-family:var(--serif);font-size:24px;line-height:1.3;font-weight:700;
+}
+.ruler .r-rep{font-size:10.5px;letter-spacing:.04em;color:var(--muted)}
+.ruler .r-val{
+  margin:11px 0 10px;
+  font-family:var(--serif);font-size:21px;line-height:1.25;font-weight:700;
+  font-variant-numeric:tabular-nums;
+}
+.ruler .r-q{
+  margin-top:auto;padding-top:8px;
+  border-top:1px solid var(--line-soft);
+  font-size:12.5px;line-height:1.7;
+}
+.ruler .r-q b{
+  display:block;margin-bottom:1px;
+  font-size:9px;letter-spacing:.14em;color:var(--muted);font-weight:700;
+}
+.ruler-note{margin:14px 0 0;font-size:10.5px;line-height:1.75;color:var(--muted)}
+.scale-warn{
+  margin:18px 0 0;padding:14px 18px;
+  background:var(--red);color:#fff;
+  font-size:14px;line-height:1.7;font-weight:600;
+}
+
+/* ---------- 三句话 ---------- */
+.reads{margin-top:6px;border-top:1.5px solid var(--ink)}
+.read{
+  display:grid;grid-template-columns:100px minmax(0,1fr);gap:0 26px;
+  padding:26px 0 24px;border-bottom:1px solid var(--line);
+}
+.read .rnum{
+  font-family:var(--serif);font-size:56px;line-height:.9;
+  font-weight:700;color:var(--red);letter-spacing:-.03em;
+}
+.read p{margin:0;font-size:15.5px;line-height:1.9}
+
+/* ---------- 反证 ---------- */
+.counter{
+  margin-top:34px;padding:22px 24px 18px;
+  border:1px dashed var(--gray);background:var(--paper-2);
+}
+.counter-head{display:flex;align-items:baseline;gap:10px;margin-bottom:8px}
+.counter-head .sub-no{font-size:11px}
+.counter h3{margin:0;font-family:var(--serif);font-size:18px;font-weight:700}
+.counter ul{margin:0;padding:0;list-style:none}
+.counter li{
+  position:relative;padding:8px 0 8px 20px;
+  font-size:13.5px;line-height:1.8;
+  border-top:1px solid rgba(23,24,26,.09);
+}
+.counter li::before{content:"—";position:absolute;left:0;color:var(--gray)}
+
+/* ---------- 名单注记 ---------- */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:26px}
+.split .box{border:1px solid var(--line);background:var(--paper-3);padding:18px 20px}
+.split h3{margin:0 0 6px;font-family:var(--serif);font-size:17px;font-weight:700}
+.split p{margin:0;font-size:13.5px;line-height:1.85}
+.reading{
+  margin-top:14px;padding:12px 0 12px 18px;
+  border-left:3px solid var(--red);
+  font-size:14px;line-height:1.85;
+}
+.reading b{color:var(--red)}
+
+/* ---------- 13.2 ---------- */
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.p-card{border:1px solid var(--line-strong);background:var(--paper-3);padding:20px 22px}
+.p-tag{font-size:9.5px;letter-spacing:.2em;color:var(--red);font-weight:700}
+.p-card h3{margin:6px 0 5px;font-family:var(--serif);font-size:19px;font-weight:700}
+.p-card p{margin:0;font-size:13.5px;line-height:1.8}
+.method{margin:20px 0 0;font-size:14px;line-height:1.9}
+.method b{font-weight:700}
+
+/* ---------- 岗位含义 ---------- */
+.mean{border-top:1.5px solid var(--ink)}
+.m-row{
+  display:grid;grid-template-columns:128px minmax(0,1fr);gap:0 24px;
+  padding:22px 0;border-bottom:1px solid var(--line);
+}
+.m-lab{font-size:9.5px;letter-spacing:.16em;color:var(--red);font-weight:700;padding-top:4px}
+.m-row p{margin:0;font-size:14.5px;line-height:1.9}
+
+/* ---------- 附录 ---------- */
+.unavail{
+  padding:18px 22px;border-left:3px solid var(--gray);background:var(--paper-2);
+  font-size:12.5px;line-height:1.9;color:var(--muted);
+}
+.unavail b{color:var(--ink)}
+.audit{list-style:none;margin:0;padding:0;counter-reset:aud}
+.audit li{
+  counter-increment:aud;position:relative;
+  padding:12px 0 12px 40px;
+  border-bottom:1px solid var(--line-soft);
+  font-size:13px;line-height:1.8;
+}
+.audit li::before{
+  content:counter(aud,decimal-leading-zero);
+  position:absolute;left:0;top:12px;
+  font-family:var(--serif);font-size:12px;color:var(--red);font-weight:700;
+}
+
+/* ---------- 页脚 ---------- */
+.foot{
+  display:flex;justify-content:space-between;gap:20px;
+  margin-top:56px;padding:26px 0 50px;
+  border-top:2px solid var(--ink);
+  font-size:10px;letter-spacing:.1em;color:var(--muted);
+}
+
+/* ---------- 窄屏：顶部横滑目录 ---------- */
+@media (max-width:1099px){
+  .layout{display:block}
+  .toc{
+    height:auto;flex-direction:row;align-items:center;gap:12px;
+    padding:0 20px;border-right:0;border-bottom:1px solid var(--line);
+    overflow:visible;
+  }
+  .toc-head{display:flex;align-items:baseline;gap:8px;flex:none;padding:10px 0}
+  .toc-kicker{display:none}
+  .toc-title{font-size:15px;margin:0;white-space:nowrap}
+  .toc-sub{display:none}
+  .toc nav{
+    flex:1;min-width:0;margin:0;padding:0;
+    overflow-x:auto;overflow-y:hidden;scrollbar-width:none;
+  }
+  .toc nav::-webkit-scrollbar{display:none}
+  .toc ol{display:flex;align-items:stretch}
+  .toc a{
+    padding:13px 10px;font-size:12px;
+    border-bottom:2px solid transparent;white-space:nowrap;
+  }
+  .toc a span{display:none}
+  .toc a.on{border-bottom-color:var(--red)}
+  .toc .sub a{padding-left:10px;font-size:11.5px}
+  .toc .sub a::before{content:"·";margin-right:5px;color:var(--gray)}
+  .toc-foot{display:none}
+  .wrap{max-width:calc(var(--maxw) + 56px);padding:0 28px}
+  .cover{padding-top:70px}
+  section[id],div[id]{scroll-margin-top:64px}
+}
+@media (max-width:900px){
+  .rulers{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:760px){
+  .wrap{padding:0 20px}
+  .cover{padding:76px 0 34px}
+  .cover h1{font-size:34px}
+  .cover h1 .t1{font-size:.6em}
+  .dek{font-size:16px;margin-top:20px}
+  .cover-meta{grid-template-columns:1fr 1fr}
+  .index-rail div{flex:1 1 28%;min-width:0;padding-right:8px}
+  .index-rail b{font-size:26px}
+  .stamp{
+    top:16px;right:0;width:110px;padding:8px 6px;
+    font-size:11px;letter-spacing:.1em;
+    box-shadow:0 0 0 2px var(--paper),0 0 0 3px rgba(180,35,42,.5);
+  }
+  .stamp b{font-size:7px;letter-spacing:.2em;margin-bottom:3px}
+  .sec{padding:44px 0 8px}
+  .sec-head{grid-template-columns:44px minmax(0,1fr);column-gap:14px;margin-bottom:22px}
+  .sec-head h2{font-size:26px}
+  .verdict{grid-template-columns:46px minmax(0,1fr);gap:0 16px;padding:22px 0}
+  .v-no .n{font-size:22px}
+  .v-body h3{font-size:18.5px}
+  .v-body p{font-size:14px}
+  .sub{margin-top:32px}
+  .sub-head h3{font-size:17px}
+  .sub-head .tag{display:none}
+  .read{grid-template-columns:1fr;gap:8px}
+  .read .rnum{font-size:42px}
+  .split,.pair{grid-template-columns:1fr}
+  .m-row{grid-template-columns:1fr;gap:6px}
+  .m-lab{padding-top:0}
+  .counter{padding:18px 16px 12px}
+  .foot{flex-direction:column;gap:6px;padding-bottom:36px}
+
+  /* 表格改为卡片列表 */
+  .tbl thead{display:none}
+  .tbl,.tbl tbody,.tbl tr,.tbl td{display:block;width:100%}
+  .tbl colgroup{display:none}
+  .tbl tr{
+    position:relative;margin:0 0 12px;padding:14px 15px 10px;
+    border:1px solid var(--line);background:var(--paper-3);
+  }
+  .tbl tbody tr:hover{background:var(--paper-3)}
+  .tbl td{border:0;padding:0 0 9px}
+  .tbl td:last-child{padding-bottom:0}
+  .tbl td::before{
+    content:attr(data-label);display:block;margin-bottom:2px;
+    font-size:9px;letter-spacing:.14em;color:var(--muted);font-weight:700;
+  }
+  .tbl td.c-name{
+    padding:0 0 8px;margin-bottom:8px;
+    border-bottom:1px solid var(--line-soft);
+    font-family:var(--serif);font-size:19px;font-weight:700;line-height:1.4;
+  }
+  .tbl td.c-name::before{display:none}
+  .t-ev td.c-name,.t-list td.c-name{padding-right:78px}
+  .tbl td.c-badge{position:absolute;right:12px;top:13px;left:auto;width:auto;padding:0}
+  .tbl td.c-badge::before{display:none}
+  .tbl .date,.tbl .scope{font-size:12.5px}
+}
+@media (max-width:560px){
+  .rulers{grid-template-columns:1fr}
+  .ruler{min-height:0}
+  .toc-title{font-size:13.5px}
+}
+
+/* ---------- 打印 ---------- */
+@media print{
+  @page{size:A4;margin:14mm 12mm 15mm}
+  :root{
+    --paper:#fff;--paper-2:#F1F1ED;--paper-3:#fff;
+    --line:rgba(0,0,0,.22);--line-soft:rgba(0,0,0,.12);--line-strong:rgba(0,0,0,.55);
+    --muted:#3E4144;--gray:#55585B;
+  }
+  html{font-size:10pt;scroll-behavior:auto}
+  body{
+    background:#fff;color:#17181A;font-size:9.2pt;line-height:1.6;
+    -webkit-print-color-adjust:exact;print-color-adjust:exact;
+  }
+  .layout{display:block}
+  .toc,.stamp,.skip{display:none!important}
+  .wrap{max-width:none;padding:0}
+  .cover{padding:0 0 16pt;border-bottom:1.5pt solid #17181A;break-after:page}
+  .cover h1{font-size:27pt;margin-top:14pt}
+  .cover h1 .t1{font-size:.6em}
+  .dek{font-size:11pt;margin-top:10pt}
+  .cover-meta{margin-top:14pt}
+  .cover-meta div{padding:5pt 7pt}
+  .cover-src{font-size:8pt;margin-top:8pt}
+  .index-rail{margin-top:14pt}
+  .index-rail b{font-size:20pt}
+  .sec{padding:16pt 0 2pt}
+  .sec-head{grid-template-columns:38pt 1fr;column-gap:12pt;margin-bottom:10pt}
+  .sec-head h2{font-size:20pt}
+  .sec-no{font-size:9pt;padding-top:5pt}
+  .sec-en{font-size:7pt}
+  .lead{font-size:9.5pt;margin-bottom:10pt}
+  .note{font-size:8pt;margin-bottom:10pt;padding-left:10pt}
+  .verdict{grid-template-columns:46pt 1fr;gap:0 14pt;padding:10pt 0;break-inside:avoid}
+  .v-no .n{font-size:18pt}
+  .v-body h3{font-size:13pt;margin-bottom:5pt}
+  .v-body p{font-size:9.2pt;line-height:1.65}
+  .v-src{font-size:7.5pt;margin-top:5pt!important}
+  .sub{margin-top:14pt}
+  .sub-head{margin-bottom:6pt;padding-bottom:4pt}
+  .sub-head h3{font-size:12pt}
+  .tbl{font-size:8pt;line-height:1.45;display:table;table-layout:fixed}
+  .tbl th,.tbl td{overflow-wrap:anywhere}
+  .tbl .date{white-space:normal}
+  .tbl thead{display:table-header-group;break-after:avoid}
+  .t-list{break-before:page}
+  .tbl tbody{display:table-row-group}
+  .tbl tr{display:table-row;break-inside:avoid;margin:0;padding:0;border:0;background:none!important}
+  .tbl th{display:table-cell;padding:0 6pt 4pt 0;font-size:7pt}
+  .tbl td{display:table-cell;padding:5pt 6pt 5pt 0;border-bottom:.5pt solid rgba(0,0,0,.14)}
+  .tbl td::before{display:none}
+  .tbl td.c-name{padding:5pt 6pt 5pt 0;margin:0;border-bottom:.5pt solid rgba(0,0,0,.14);font-family:var(--sans);font-size:8pt}
+  .tbl td.c-badge{position:static;padding:5pt 0 5pt 0}
+  .badge{border:1pt solid;padding:2pt 4pt;font-size:7pt;min-width:0}
+  .legend{font-size:7.5pt;padding:5pt 0;margin-bottom:6pt;break-inside:avoid}
+  .rulers{grid-template-columns:repeat(3,1fr);gap:7pt}
+  .ruler{min-height:0;padding:8pt 9pt;break-inside:avoid}
+  .ruler .r-name{font-size:13pt}
+  .ruler .r-val{font-size:11pt;margin:5pt 0}
+  .ruler .r-q{font-size:8pt}
+  .ruler-note{font-size:7.5pt}
+  .scale-warn{font-size:9pt;padding:7pt 9pt;margin-top:8pt}
+  .read{grid-template-columns:40pt 1fr;gap:0 12pt;padding:10pt 0;break-inside:avoid}
+  .read .rnum{font-size:28pt}
+  .read p{font-size:9.2pt}
+  .counter{break-inside:avoid;padding:10pt 12pt;margin-top:12pt}
+  .counter li{font-size:8.5pt;padding:4pt 0 4pt 12pt}
+  .split,.pair{grid-template-columns:1fr 1fr}
+  .split{gap:8pt;margin-top:12pt}
+  .split .box{padding:8pt 10pt;break-inside:avoid}
+  .split p{font-size:8.5pt}
+  .reading{font-size:8.8pt;margin-top:8pt}
+  .pair{gap:8pt}
+  .p-card{padding:7pt 9pt;break-inside:avoid}
+  .p-card p,.method{font-size:8.8pt}
+  .m-row{padding:7pt 0;grid-template-columns:60pt 1fr;break-inside:avoid}
+  .m-row p{font-size:8.8pt}
+  .unavail{font-size:7.8pt;padding:6pt 9pt}
+  .audit li{font-size:7.8pt;line-height:1.6;padding:2pt 0 2pt 22pt;break-inside:avoid}
+  .audit li::before{top:2pt;font-size:7.2pt}
+  #s6{padding-top:10pt}
+  #s4 .sec-head{break-after:avoid}
+  .foot{margin-top:3pt;padding:4pt 0 0;font-size:6.5pt;line-height:1.45;border-top:1pt solid #17181A;break-inside:avoid;break-before:avoid}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+}
+</style>
+<style id="book-toc-pill">.book-toc{position:fixed;right:16px;bottom:16px;z-index:2147483000;font:500 13px/1.4 "Noto Serif SC","Songti SC","SimSun",serif;letter-spacing:.14em;color:#f4ecd8;background:rgba(24,22,20,.78);border:1px solid rgba(244,236,216,.28);border-radius:999px;padding:8px 15px 8px 13px;text-decoration:none;box-shadow:0 2px 10px rgba(0,0,0,.22);backdrop-filter:blur(4px);transition:opacity .2s}.book-toc:hover{background:rgba(24,22,20,.95);color:#fff}@media print{.book-toc{display:none}}</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<div class="layout">
+
+<aside class="toc" aria-label="报告导航">
+  <div class="toc-head">
+    <div class="toc-kicker">REPORT 13.1</div>
+    <div class="toc-title">AI 可替代性</div>
+    <div class="toc-sub">判决 + 证据 · v1.1</div>
+  </div>
+  <nav aria-label="章节目录">
+    <ol>
+      <li><a href="#s0"><span>00</span>判决</a></li>
+      <li><a href="#s1"><span>01</span>机构怎么说</a></li>
+      <li class="sub"><a href="#s1-1">1.1 投行</a></li>
+      <li class="sub"><a href="#s1-2">1.2 咨询</a></li>
+      <li class="sub"><a href="#s1-3">1.3 国际组织</a></li>
+      <li class="sub"><a href="#s1-4">1.4 数据 / 学术</a></li>
+      <li class="sub"><a href="#s1-5">1.5 六把尺子</a></li>
+      <li><a href="#s2"><span>02</span>行业证据</a></li>
+      <li class="sub"><a href="#s2-1">2.1 十类行为证据</a></li>
+      <li class="sub"><a href="#s2-2">2.2 三句话读法</a></li>
+      <li class="sub"><a href="#s2-3">2.3 反证</a></li>
+      <li><a href="#s3"><span>03</span>十类名单</a></li>
+      <li><a href="#s4"><span>04</span>与 13.2 的关系</a></li>
+      <li><a href="#s5"><span>05</span>对从业者的含义</a></li>
+      <li><a href="#s6"><span>06</span>附录</a></li>
+      <li class="sub"><a href="#s6-1">6.1 未获取</a></li>
+      <li class="sub"><a href="#s6-2">6.2 审计附注</a></li>
+    </ol>
+  </nav>
+  <div class="toc-foot">数据截止<b>2026-12-08</b></div>
+</aside>
+
+<main class="main" id="main">
+<div class="wrap">
+
+<header class="cover">
+  <div class="kicker">报告 13.1 ｜ 判决 + 证据</div>
+  <h1>
+    <span class="t1">AI 可替代性：</span>
+    <span class="t2">谁在<em>消失</em>，谁只是换了形状</span>
+  </h1>
+  <p class="dek">存量没怎么动，增量没了。先消失的，是<b>「让人练手的那一层」</b>。</p>
+
+  <dl class="cover-meta">
+    <div><dt>版本</dt><dd>1.1</dd></div>
+    <div><dt>数据截止</dt><dd>2026-12-08</dd></div>
+    <div><dt>性质</dt><dd>判决 + 证据</dd></div>
+    <div><dt>证据等级</dt><dd>A / B / C / D</dd></div>
+  </dl>
+
+  <p class="cover-src">
+    <b>数据源</b>　<code>资料-报告13.1-A-机构替代性报告.md</code>（223 行）、<code>资料-报告13.1-B-行业消失证据.md</code>、<code>报告13</code>（岗位分布）。<br>
+    <b>证据等级</b>　A＝一手页面｜B＝媒体报道｜C＝搜索摘要｜D＝仅转述｜【未获取】
+  </p>
+
+  <div class="index-rail" aria-label="报告索引">
+    <div><b>05</b><span>条判决</span></div>
+    <div><b>06</b><span>把尺子</span></div>
+    <div><b>10</b><span>类行业</span></div>
+  </div>
+
+  <div class="stamp" aria-hidden="true">
+    <b>判决 · 证据</b>
+    <span>五条判决</span>
+    <span>· 10 类名单</span>
+  </div>
+</header>
+
+<!-- ================= §0 判决 ================= -->
+<section class="sec" id="s0">
+  <div class="sec-head">
+    <div class="sec-no">§0</div>
+    <h2>判决</h2>
+    <div class="sec-en">VERDICTS</div>
+  </div>
+
+  <div class="verdicts">
+    <article class="verdict">
+      <div class="v-no"><span class="n">01</span></div>
+      <div class="v-body">
+        <div class="v-kicker">判决一</div>
+        <h3>消失的不是「职业」，是「<em>入口</em>」。</h3>
+        <p>四条独立证据同向：高盛 2026-09 的 800+ 职业面板显示，10% 暴露度只对应 headcount 增速 <b>−0.1pp</b>（几乎为零）；但呼叫中心就业比趋势线低 <b>美国 −39%、加拿大 −33%、德国 −27%</b>。摩根士丹利 2026-04 把冲击定位在 <b>22–27 岁</b>；Anthropic 2026-06 的任务级数据说暴露随工作年限下降；PwC 2026 的十亿条招聘广告显示<b>非 AI 入门岗 −10%</b>、AI 技能岗 +69%。</p>
+        <p>合起来是一句话：<b>存量没怎么动，增量没了。</b>先消失的是「让人练手的那一层」。</p>
+        <p class="v-src"><b>依据</b>　高盛 2026-09｜摩根士丹利 2026-04｜Anthropic 2026-06｜PwC 2026</p>
+      </div>
+    </article>
+
+    <article class="verdict">
+      <div class="v-no"><span class="n">02</span></div>
+      <div class="v-body">
+        <div class="v-kicker">判决二</div>
+        <h3>「净增 8,900 万」是统计幻觉，AI 的净贡献只有 <em>40 万</em>。</h3>
+        <p>WEF《Future of Jobs 2027》（2026-12-03，1,500 雇主 / 2,400 万人 / 28 行业）给的是 2032 年新增 2.17 亿、消失 1.28 亿、净 <b>+8,900 万</b>——但拆开看：<b>AI 净效应 +40 万</b>，人口结构 +1,120 万，气候转型 +1,010 万。把 AI 从净额里拿掉，这份报告讲的是老龄化与绿色转型，不是 AI。</p>
+        <p>麦肯锡 2026-09 是另一套账：2035 年 <b>−21% 工时 / 3,600 万岗</b>、净 +500 万，但 <b>1,100 万人要换职业（占 7%）、每年 77 万，是历史速度的 3.6 倍</b>；低薪者换职业概率是高薪者的 <b>7.6 倍</b>。</p>
+        <p class="v-src"><b>依据</b>　WEF《Future of Jobs 2027》2026-12-03｜麦肯锡 2026-09</p>
+      </div>
+    </article>
+
+    <article class="verdict">
+      <div class="v-no"><span class="n">03</span></div>
+      <div class="v-body">
+        <div class="v-kicker">判决三</div>
+        <h3>暴露 ≠ 失业，<em>可标准化</em>才等于失业。</h3>
+        <p>高盛给的顺序最清楚：对话与文本先掉（呼叫中心），专业判断后掉。麦肯锡的行业账也一致——<b>法律 47% 工时暴露、需求 −18%</b>；行政支持 1,800 万人、<b>81% 工时</b>可被自动化、需求 −38%。</p>
+        <p>反过来，PwC 那组最反直觉：<b>暴露最高的行业，生产率 +34%、员工数 +52%</b>。意思是「用 AI 的行业在扩张」，不是「被 AI 的行业在收缩」。</p>
+        <p class="v-src"><b>依据</b>　高盛 2026-09｜麦肯锡 2026-09｜PwC 2026</p>
+      </div>
+    </article>
+
+    <article class="verdict">
+      <div class="v-no"><span class="n">04</span></div>
+      <div class="v-body">
+        <div class="v-kicker">判决四</div>
+        <h3>机构口径决定结论，<em>四家</em>说的不是一件事。</h3>
+        <p>高盛职业级说影响窄（−0.1pp），摩根士丹利年龄级说集中在 22–27 岁，WEF 行业级说净增，麦肯锡工时级说 −21%，Anthropic 任务级说暴露随年限下降，IMF 岗位级说全球 40%。<b>把这六个数字放一张表里比大小，是这份领域最常见的造假方式。</b>本报告全部并列、不合并。</p>
+        <p class="v-src"><b>依据</b>　各机构原文口径，逐条见 §1.5</p>
+      </div>
+    </article>
+
+    <article class="verdict">
+      <div class="v-no"><span class="n">05</span></div>
+      <div class="v-body">
+        <div class="v-kicker">判决五</div>
+        <h3>真正会「消失」的行业只有十类，且都在「可验证 + 高频 + 文本化」的交集里。</h3>
+        <p>名单与证据见第 2 节，来自 13.1-B 的行为证据，不是机构预测。但十类里<b>只有三类证据为「强」</b>（客服、金融、内容），<b>三类为「弱」</b>（翻译、教培、记账）——弱的三类只能写成「可能」，不能写成「正在」。谁把「可能」写成「正在」，谁就在用预测冒充证据。</p>
+        <p class="v-src"><b>依据</b>　13.1-B 行为证据 66 条，采集日 2026-12-08</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ================= §1 机构 ================= -->
+<section class="sec" id="s1">
+  <div class="sec-head">
+    <div class="sec-no">§1</div>
+    <h2>机构怎么说（逐份，带口径）</h2>
+    <div class="sec-en">INSTITUTIONS</div>
+  </div>
+  <p class="lead">逐份摘录，保留原始口径与关键数字；并列呈现，不合并、不换算。</p>
+
+  <div class="sub" id="s1-1">
+    <div class="sub-head"><span class="sub-no">1.1</span><h3>投行</h3><span class="tag">INVESTMENT BANKS</span></div>
+    <table class="tbl t-inst">
+      <caption class="sr-only">投行机构报告、日期、口径、关键数字与结论</caption>
+      <colgroup><col class="c1"><col class="c2"><col class="c3"><col class="c4"><col class="c5"></colgroup>
+      <thead><tr><th scope="col">机构 / 报告</th><th scope="col">日期</th><th scope="col">口径</th><th scope="col">关键数字</th><th scope="col">结论</th></tr></thead>
+      <tbody>
+        <tr>
+          <td class="c-name" data-label="机构 / 报告"><span class="name">Goldman Sachs</span><br><span class="ttl">《Is AI Impacting Global Labor Markets?》</span></td>
+          <td class="date" data-label="日期">2026-09-03</td>
+          <td class="scope" data-label="口径">职业级面板（800+ 职业，法 / 加 / 美）</td>
+          <td data-label="关键数字">采用率发达 15–20%、新兴 10–15%；10% 暴露 → headcount 增速 <b>−0.1pp</b>；呼叫中心就业 vs 趋势：美 <b>−39%</b>、加 <b>−33%</b>、德 <b>−27%</b></td>
+          <td data-label="结论">影响窄，集中在可标准化岗位</td>
+        </tr>
+        <tr>
+          <td class="c-name" data-label="机构 / 报告"><span class="name">Morgan Stanley</span><br><span class="ttl">《AI and Jobs》</span></td>
+          <td class="date" data-label="日期">2026-04-14</td>
+          <td class="scope" data-label="口径">年龄 × 职业</td>
+          <td data-label="关键数字">冲击集中 <b>22–27 岁</b>（分析师 / 会计 / 司法书记员）；换自建度量后证据变弱；财报会 “displacement” 提及多于 “job creation”</td>
+          <td data-label="结论">像过去的技术转型，偏互补</td>
+        </tr>
+        <tr>
+          <td class="c-name" data-label="机构 / 报告"><span class="name">Goldman 裁员追踪</span></td>
+          <td class="date" data-label="日期">2026-10</td>
+          <td class="scope" data-label="口径">事件级</td>
+          <td data-label="关键数字">AI 归因裁员累计 <b>208,000 人</b>（2026-10 单月 1,200）；同期数据中心建筑 <b>+319,000</b></td>
+          <td data-label="结论">替代与新建同时发生</td>
+        </tr>
+        <tr>
+          <td class="c-name" data-label="机构 / 报告"><span class="name">JPMorgan</span><br><span class="ttl">（Jamie Dimon 口径）</span></td>
+          <td class="date" data-label="日期">2026</td>
+          <td class="scope" data-label="口径">岗位级</td>
+          <td data-label="关键数字">2,400 万知识岗、5 年内受影响</td>
+          <td data-label="结论">冲击面广但节奏慢</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="sub" id="s1-2">
+    <div class="sub-head"><span class="sub-no">1.2</span><h3>咨询</h3><span class="tag">CONSULTING</span></div>
+    <table class="tbl t-consult">
+      <caption class="sr-only">咨询机构报告、日期、口径、关键数字与结论</caption>
+      <colgroup><col class="c1"><col class="c2"><col class="c3"><col class="c4"><col class="c5"></colgroup>
+      <thead><tr><th scope="col">机构 / 报告</th><th scope="col">日期</th><th scope="col">口径</th><th scope="col">关键数字</th><th scope="col">结论</th></tr></thead>
+      <tbody>
+        <tr>
+          <td class="c-name" data-label="机构 / 报告"><span class="name">McKinsey Global Institute</span></td>
+          <td class="date" data-label="日期">2026-09-29</td>
+          <td class="scope" data-label="口径">工时级，至 2035</td>
+          <td data-label="关键数字"><b>−21% 工时 / 3,600 万岗</b>；净 +500 万；1,100 万人换职业（7%）；77 万 / 年＝历史 3.6 倍；低薪者换职业概率 7.6 倍；法律 47% 工时 / −18% 需求；行政支持 1,800 万人 / 81% 工时 / −38% 需求</td>
+          <td data-label="结论">结构性重组，不是总量消失</td>
+        </tr>
+        <tr>
+          <td class="c-name" data-label="机构 / 报告"><span class="name">PwC AI Jobs Barometer 2026</span></td>
+          <td class="date" data-label="日期">2026</td>
+          <td class="scope" data-label="口径">10 亿条招聘广告</td>
+          <td data-label="关键数字">AI 技能岗 +69%、工资溢价 62%；最高暴露行业生产率 +34%、员工 +52%；<b>非 AI 入门岗 −10%</b></td>
+          <td data-label="结论">会用 AI 的人在涨，不会的在缩</td>
+        </tr>
+        <tr>
+          <td class="c-name" data-label="机构 / 报告"><span class="name">BCG</span></td>
+          <td class="date" data-label="日期">2026</td>
+          <td class="scope" data-label="口径">—</td>
+          <td data-label="关键数字">仅标题级 “reshape &gt; replace”；媒体称“影响美国一半以上岗位”</td>
+          <td data-label="结论"><span class="unavail-tag">【未获取】</span> 原文</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="sub" id="s1-3">
+    <div class="sub-head"><span class="sub-no">1.3</span><h3>国际组织</h3><span class="tag">MULTILATERALS</span></div>
+    <table class="tbl t-org">
+      <caption class="sr-only">国际组织报告、日期、关键数字与结论</caption>
+      <colgroup><col class="c1"><col class="c2"><col class="c3"><col class="c4"></colgroup>
+      <thead><tr><th scope="col">机构 / 报告</th><th scope="col">日期</th><th scope="col">关键数字</th><th scope="col">结论</th></tr></thead>
+      <tbody>
+        <tr>
+          <td class="c-name" data-label="机构 / 报告"><span class="name">WEF</span><br><span class="ttl">《Future of Jobs 2027》</span></td>
+          <td class="date" data-label="日期">2026-12-03</td>
+          <td data-label="关键数字">2032：+2.17 亿 / −1.28 亿 / 净 <b>+8,900 万</b>；<b>AI 净 +40 万</b>；人口 +1,120 万；气候 +1,010 万；40% 技能五年内变；79% 岗位将部署 AI；82% 雇主预期 AI 素养上升、24% 预期编程技能下降</td>
+          <td data-label="结论">净增来自人口与气候，不是 AI</td>
+        </tr>
+        <tr>
+          <td class="c-name" data-label="机构 / 报告"><span class="name">ILO</span></td>
+          <td class="date" data-label="日期">2026</td>
+          <td data-label="关键数字">青年失业 12.4%（6,700 万）、NEET 20%、<b>6.1% 青年岗位高暴露</b></td>
+          <td data-label="结论">青年端最脆</td>
+        </tr>
+        <tr>
+          <td class="c-name" data-label="机构 / 报告"><span class="name">IMF</span><br><span class="ttl">（Georgieva）</span></td>
+          <td class="date" data-label="日期">2026（2024 口径沿用）</td>
+          <td data-label="关键数字">全球约 40% 岗位被增强 / 降级 / 消灭；发达 60%、低收入 23%</td>
+          <td data-label="结论">分化大于总量</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="sub" id="s1-4">
+    <div class="sub-head"><span class="sub-no">1.4</span><h3>数据 / 学术</h3><span class="tag">DATA &amp; ACADEMIA</span></div>
+    <table class="tbl t-data">
+      <caption class="sr-only">数据与学术来源、日期、关键数字</caption>
+      <colgroup><col class="c1"><col class="c2"><col class="c3"></colgroup>
+      <thead><tr><th scope="col">来源</th><th scope="col">日期</th><th scope="col">关键数字</th></tr></thead>
+      <tbody>
+        <tr>
+          <td class="c-name" data-label="来源"><span class="name">Anthropic Economic Index</span><br><span class="ttl">《Cadences》</span></td>
+          <td class="date" data-label="日期">2026-06-26</td>
+          <td data-label="关键数字">任务级暴露随年限下降、随自动化占比上升；高收入国家自报暴露低约 10pp；86% 速度 / 82% 范围 / 69% 质量提升；&gt;1/3 受访者认为初级同事失业概率 &gt;60%</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="sub" id="s1-5">
+    <div class="sub-head"><span class="sub-no">1.5</span><h3>六把尺子：为什么数字差这么多</h3><span class="tag">SIX RULERS</span></div>
+    <div class="rulers">
+      <article class="ruler">
+        <div class="r-k">口径：任务级</div>
+        <div class="r-name">任务级</div>
+        <div class="r-rep">代表 · Anthropic</div>
+        <div class="r-val">暴露随年限下降</div>
+        <div class="r-q"><b>适合回答</b>哪些「动作」被替代</div>
+      </article>
+      <article class="ruler">
+        <div class="r-k">口径：职业级</div>
+        <div class="r-name">职业级</div>
+        <div class="r-rep">代表 · 高盛</div>
+        <div class="r-val">−0.1pp</div>
+        <div class="r-q"><b>适合回答</b>存量岗位有没有少</div>
+      </article>
+      <article class="ruler">
+        <div class="r-k">口径：工时级</div>
+        <div class="r-name">工时级</div>
+        <div class="r-rep">代表 · 麦肯锡</div>
+        <div class="r-val">−21% 工时</div>
+        <div class="r-q"><b>适合回答</b>工作量需求变化</div>
+      </article>
+      <article class="ruler">
+        <div class="r-k">口径：行业级</div>
+        <div class="r-name">行业级</div>
+        <div class="r-rep">代表 · WEF</div>
+        <div class="r-val">净 +8,900 万</div>
+        <div class="r-q"><b>适合回答</b>总量与结构</div>
+      </article>
+      <article class="ruler">
+        <div class="r-k">口径：岗位级</div>
+        <div class="r-name">岗位级</div>
+        <div class="r-rep">代表 · IMF</div>
+        <div class="r-val">40% 被增强 / 降级</div>
+        <div class="r-q"><b>适合回答</b>政策叙事</div>
+      </article>
+      <article class="ruler">
+        <div class="r-k">口径：年龄级</div>
+        <div class="r-name">年龄级</div>
+        <div class="r-rep">代表 · 摩根士丹利</div>
+        <div class="r-val">22–27 岁</div>
+        <div class="r-q"><b>适合回答</b>哪一段年龄先受冲击</div>
+      </article>
+    </div>
+    <p class="ruler-note">另有事件级：高盛裁员追踪（2026-10）只数已发生的裁员——20.8 万人；它不进这六把尺子，也不与它们横比。</p>
+    <p class="scale-warn">把这六个数字放一张表里比大小，是本领域最常见的造假方式。</p>
+  </div>
+</section>
+
+<!-- ================= §2 行业证据 ================= -->
+<section class="sec" id="s2">
+  <div class="sec-head">
+    <div class="sec-no">§2</div>
+    <h2>行业证据：谁真的在少</h2>
+    <div class="sec-en">EVIDENCE FROM 13.1-B</div>
+  </div>
+
+  <p class="note">本节只收<b>已经发生的行为</b>（裁员、净减、招聘结构变化、技术渗透率），不收预测。每条标日期，并单列「来源是否归因于 AI」——这一步决定它能不能被叫作「AI 替代」。数据来自 <code>资料-报告13.1-B-行业消失证据.md</code>（66 条，采集日 2026-12-08，时间窗 2025-10-01～2026-12-08）。</p>
+
+  <div class="sub" id="s2-1" style="margin-top:0">
+    <div class="sub-head"><span class="sub-no">2.1</span><h3>十类行业的行为证据</h3><span class="tag">10 SECTORS</span></div>
+
+    <div class="legend" aria-label="证据强度图例">
+      <span class="cap">证据强度</span>
+      <span class="lg"><span class="badge b-strong">强</span></span>
+      <span class="lg"><span class="badge b-midstrong">中强</span></span>
+      <span class="lg"><span class="badge b-mid">中</span></span>
+      <span class="lg"><span class="badge b-midweak">中弱</span></span>
+      <span class="lg"><span class="badge b-weak">弱</span></span>
+    </div>
+
+    <table class="tbl t-ev ev-table">
+      <caption class="sr-only">十类行业已发生的行为证据、来源是否归因 AI、证据强度</caption>
+      <colgroup><col class="c1"><col class="c2"><col class="c3"><col class="c4"></colgroup>
+      <thead><tr><th scope="col">行业</th><th scope="col">已发生的行为证据（主体 · 日期）</th><th scope="col">来源是否归因 AI</th><th scope="col">强度</th></tr></thead>
+      <tbody>
+        <tr>
+          <td class="c-name" data-label="行业">客服 / BPO</td>
+          <td data-label="已发生的行为证据">全球呼叫中心就业比 2023-12 峰值 <b>−5.3%</b>，连续 8 个季度同比下降，2009 年以来 70 个季度里仅 8 次下降且全在最近 8 季（Revelio · 2026-10-06）；Uber 裁客服 <b>10%</b>（2026-07-22）；Teleperformance 要求全员“AI-enabled”，目标 2027 覆盖约 <b>50 万人</b>（2026-07-19）</td>
+          <td data-label="来源是否归因 AI">Revelio 原文写 “surely multifaceted”，<b>机构倾向 AI 但不是当事方归因</b>；Uber 标题即 “citing embrace of AI”，<b>当事方归因</b></td>
+          <td class="c-badge" data-label="强度"><span class="badge b-strong">强</span></td>
+        </tr>
+        <tr>
+          <td class="c-name" data-label="行业">内容生产</td>
+          <td data-label="已发生的行为证据">广告公司招聘里“文案”岗占比 <b>1/6 → 1/30</b>（The Drum）；Business Insider 裁 <b>25%</b>，理由“AI 重塑网络流量”（2026-12-02）；英国插画师协会调查 <b>32% 受访者因 AI 失活</b>、人均损失 <b>9,262 英镑</b>（Design Week 2025-10-01）；营销代理商 CEO 自述客户用 AI 后压价、缩编（2026-04-06）</td>
+          <td data-label="来源是否归因 AI">插画 / 代理商为<b>当事方自述归因</b>；BI 为标题归因；文案数据<b>来源未明确单因</b></td>
+          <td class="c-badge" data-label="强度"><span class="badge b-strong">强</span></td>
+        </tr>
+        <tr>
+          <td class="c-name" data-label="行业">软件 / IT 外包</td>
+          <td data-label="已发生的行为证据">印度五大 IT <b>FY26 净减 6,981 人</b>、TCS 单独 <b>−23,460</b>（2026-04-25）；含 AI 字样的岗位广告占比 <b>3.6% → 7.2%</b>（Indeed AI Tracker · 2026-11-18）</td>
+          <td data-label="来源是否归因 AI">印度 IT 净减<b>来源未逐条归因 AI</b>（同时受需求与项目结构影响）；Indeed 标题直接写 “There is no AI Jobpocalypse”，<b>机构反对末日叙事</b></td>
+          <td class="c-badge" data-label="强度"><span class="badge b-strong">强</span></td>
+        </tr>
+        <tr>
+          <td class="c-name" data-label="行业">法律</td>
+          <td data-label="已发生的行为证据">Baker McKenzie 裁 <b>600–1,000 人</b>（2026-02-11）</td>
+          <td data-label="来源是否归因 AI">标题级，<b>未见律所公开承认“用 AI 替代 N 人”</b></td>
+          <td class="c-badge" data-label="强度"><span class="badge b-mid">中</span></td>
+        </tr>
+        <tr>
+          <td class="c-name" data-label="行业">会计 / 审计</td>
+          <td data-label="已发生的行为证据">四大招聘广告里 AI 技能岗约占 <b>7%</b>，审计岗<b>不足 3%</b>（样本 &gt;5 万条，2020-01～2026-01，六国）；PwC 全球主席称招不到“成百上千”名 AI 工程师</td>
+          <td data-label="来源是否归因 AI">属<b>招聘结构变化</b>，不是裁员；PwC 另有“AI 熟练后初级招聘将回升”的反向预测</td>
+          <td class="c-badge" data-label="强度"><span class="badge b-mid">中</span></td>
+        </tr>
+        <tr>
+          <td class="c-name" data-label="行业">医疗文书</td>
+          <td data-label="已发生的行为证据">Epic 平台 <b>2,784 家医院中 1,744 家（62.6%）</b>已上线 ambient AI 记录工具（截至 2025-06）；医生语音记录使用率 <b>20% → 29%</b>（Doximity，2025-03→2026-01）；13 家医疗系统裁 IT 与编码岗（Becker's，各家人数未获取）</td>
+          <td data-label="来源是否归因 AI">采用率是<b>任务替代</b>；裁员标题<b>未归因 AI</b></td>
+          <td class="c-badge" data-label="强度"><span class="badge b-mid">中</span></td>
+        </tr>
+        <tr>
+          <td class="c-name" data-label="行业">金融</td>
+          <td data-label="已发生的行为证据">Allianz Partners 因扩大 AI 使用裁 <b>1,500–1,800 人</b>，集中在理赔、客服、核保支持、文档处理（2025-11-26）；UBS 要求新入职初级银行家证明 AI 熟练度</td>
+          <td data-label="来源是否归因 AI">Allianz <b>来源（知情人士）归因 AI</b>，是金融业最硬的单条</td>
+          <td class="c-badge" data-label="强度"><span class="badge b-strong">强</span></td>
+        </tr>
+        <tr>
+          <td class="c-name" data-label="行业">数据标注 / 内容审核</td>
+          <td data-label="已发生的行为证据">Scale AI 裁“数十人”（2026-12-04）；TikTok 审核员裁数百人（2026-07-03）；同期平台侧另有 MTurk 关闭、Appen 全球 <b>−26.9%</b>（见 13.2）</td>
+          <td data-label="来源是否归因 AI">标题级，<b>未逐条归因</b></td>
+          <td class="c-badge" data-label="强度"><span class="badge b-mid">中</span></td>
+        </tr>
+        <tr>
+          <td class="c-name" data-label="行业">教育 / 教培</td>
+          <td data-label="已发生的行为证据">Chegg 裁 <b>45%（388 人）</b>，公司称 AI 与搜索导流减少的“new realities”（2025-10-27）；2025-05 已裁 22%</td>
+          <td data-label="来源是否归因 AI"><b>当事方明确归因 AI</b>，但属“二次裁员累计”，不能全算单次冲击</td>
+          <td class="c-badge" data-label="强度"><span class="badge b-weak">弱</span><span class="badge-note">仅 1 例</span></td>
+        </tr>
+        <tr>
+          <td class="c-name" data-label="行业">行政 / HR</td>
+          <td data-label="已发生的行为证据">只有预测与间接证据，<b>无 2025-10 后的量化裁员或招聘数据</b></td>
+          <td data-label="来源是否归因 AI">—</td>
+          <td class="c-badge" data-label="强度"><span class="badge b-weak">弱</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="sub" id="s2-2">
+    <div class="sub-head"><span class="sub-no">2.2</span><h3>三句话读这张表</h3><span class="tag">HOW TO READ</span></div>
+    <div class="reads">
+      <article class="read">
+        <div class="rnum">01</div>
+        <p>能被叫“AI 替代”的裁员，只有四条是当事方自己认的：<b>Uber 客服 10%、Allianz 1,500–1,800、Chegg 45%、Business Insider 25%</b>。其余“少”发生在<b>招聘结构</b>（四大 7% vs 3%、文案 1/6→1/30、印度 IT 净减）与<b>技术渗透率</b>（Epic 62.6%、Indeed 7.2%）里——它们不是“裁了多少人”，而是“新进来的人换了类型”。</p>
+      </article>
+      <article class="read">
+        <div class="rnum">02</div>
+        <p>规模最大的“少”，都不来自裁员公告。全球呼叫中心 <b>−5.3%</b>（8 个季度）、印度五大 IT 净减 <b>6,981</b>、文案岗占比跌到 <b>1/30</b>——这些是<b>流量级变化</b>，单看某一家公司的裁员新闻永远看不出来。</p>
+      </article>
+      <article class="read">
+        <div class="rnum">03</div>
+        <p>多数“行业消失”证据，实际是“任务消失”。ambient AI 替掉的是病历起草，不是医生；AI 技能岗占 7% 替掉的是审计岗的招聘名额，不是审计这门生意。<b>任务级替代 ≠ 职业级消失</b>——这正是第 3 节要区分的。</p>
+      </article>
+    </div>
+  </div>
+
+  <div class="counter" id="s2-3">
+    <div class="counter-head"><span class="sub-no">2.3</span><h3>反证（同样要记）</h3></div>
+    <ul>
+      <li>CNBC 2026-07-01：已有雇主<b>收回</b>此前以 AI 为由的裁员决定。</li>
+      <li>Bloomberg Tax（PwC）：AI 熟练度提升后<b>初级招聘可能回升</b>。</li>
+      <li>Indeed 2026-11-18 标题即 “There is no AI Jobpocalypse”：AI 提及岗位上升，<b>不等于岗位消失</b>。</li>
+      <li>医疗编码、记账报税、配音、短视频剪辑、翻译公司关停：<b>本轮未获取到可核验的量化证据</b>（见 §6.1），因此本报告不把它们写成“已消失”。</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= §3 十类名单 ================= -->
+<section class="sec" id="s3">
+  <div class="sec-head">
+    <div class="sec-no">§3</div>
+    <h2>十类「可能消失」的行业</h2>
+    <div class="sec-en">THE LIST · JUDGEMENT</div>
+  </div>
+  <p class="lead">本节是<b>本报告的判断</b>，不是任何机构的清单；每条都标了它靠的是「已发生的证据」还是「预测」——13.1-B 的覆盖强度决定哪些能写「已发生」。<b>凡是只有预测的，本报告照样列出，但证据一栏写「仅预测」，不当结论用。</b></p>
+
+  <table class="tbl t-list">
+    <caption class="sr-only">十类可能消失的行业、判断、依据、证据强度与判断错误的条件</caption>
+    <colgroup><col class="c1"><col class="c2"><col class="c3"><col class="c4"><col class="c5"></colgroup>
+    <thead><tr><th scope="col">行业 / 岗位层</th><th scope="col">判断</th><th scope="col">依据（已发生 / 仅预测）</th><th scope="col">证据强度</th><th scope="col">判断可能错的条件</th></tr></thead>
+    <tbody>
+      <tr>
+        <td class="c-name" data-label="行业 / 岗位层">呼叫中心 / BPO</td>
+        <td data-label="判断">收缩 30–40%，5 年内</td>
+        <td data-label="依据">已发生：Revelio 全球 −5.3%、连降 8 季；Uber 裁 10%；Teleperformance 2027 全员 AI 化</td>
+        <td class="c-badge" data-label="强度"><span class="badge b-strong">强</span></td>
+        <td data-label="判断可能错的条件">监管要求人工坐席、投诉率上升导致回补</td>
+      </tr>
+      <tr>
+        <td class="c-name" data-label="行业 / 岗位层">初级翻译与本地化</td>
+        <td data-label="判断">需求腰斩，只剩审校</td>
+        <td data-label="依据"><b>仅预测</b>：FT 标题级“去技能化”＋译者个案，<b>无量化数字</b></td>
+        <td class="c-badge" data-label="强度"><span class="badge b-weak">弱</span></td>
+        <td data-label="判断可能错的条件">小语种 / 法律医疗等高责任场景出现刚性要求</td>
+      </tr>
+      <tr>
+        <td class="c-name" data-label="行业 / 岗位层">初级内容与 SEO</td>
+        <td data-label="判断">岗位合并，产量替代人力</td>
+        <td data-label="依据">已发生：文案岗 1/6→1/30；BI 裁 25%；AOI 32% 失活</td>
+        <td class="c-badge" data-label="强度"><span class="badge b-midstrong">中强</span></td>
+        <td data-label="判断可能错的条件">平台算法惩罚 AI 内容、品牌方回流人工</td>
+      </tr>
+      <tr>
+        <td class="c-name" data-label="行业 / 岗位层">初级代码与测试外包</td>
+        <td data-label="判断">入口关闭，高级岗扩张</td>
+        <td data-label="依据">已发生：印度五大 IT FY26 −6,981、TCS −23,460；MS 22–27 岁集中；PwC 高级岗 +19.2%</td>
+        <td class="c-badge" data-label="强度"><span class="badge b-midstrong">中强</span></td>
+        <td data-label="判断可能错的条件">外包回流、AI 生成代码的维护成本爆炸</td>
+      </tr>
+      <tr>
+        <td class="c-name" data-label="行业 / 岗位层">法律助理 / 合同审查</td>
+        <td data-label="判断">工时 −18%（麦肯锡）</td>
+        <td data-label="依据">已发生：Baker McKenzie 600–1,000 人（<b>未归因 AI</b>）；麦肯锡为预测</td>
+        <td class="c-badge" data-label="强度"><span class="badge b-mid">中</span></td>
+        <td data-label="判断可能错的条件">律所责任条款要求人工签字比例上升</td>
+      </tr>
+      <tr>
+        <td class="c-name" data-label="行业 / 岗位层">会计记账 / 报税</td>
+        <td data-label="判断">标准化部分消失</td>
+        <td data-label="依据">仅结构：四大 AI 岗 7% vs 审计岗 &lt;3%，<b>无裁员数</b></td>
+        <td class="c-badge" data-label="强度"><span class="badge b-midweak">中弱</span></td>
+        <td data-label="判断可能错的条件">税务合规复杂度上升、审计独立性要求</td>
+      </tr>
+      <tr>
+        <td class="c-name" data-label="行业 / 岗位层">医学编码 / 病历</td>
+        <td data-label="判断">大部分自动化</td>
+        <td data-label="依据">已发生：Epic 62.6% 医院上线 ambient AI（任务替代）；13 家系统裁编码岗（<b>未归因</b>）</td>
+        <td class="c-badge" data-label="强度"><span class="badge b-mid">中</span></td>
+        <td data-label="判断可能错的条件">医保监管要求人工复核留痕</td>
+      </tr>
+      <tr>
+        <td class="c-name" data-label="行业 / 岗位层">数据标注 / 内容审核</td>
+        <td data-label="判断">低价端被合成数据替代</td>
+        <td data-label="依据">已发生：Scale 裁数十人、TikTok 审核数百人、MTurk 关闭、Appen 全球 −26.9%</td>
+        <td class="c-badge" data-label="强度"><span class="badge b-mid">中</span></td>
+        <td data-label="判断可能错的条件">长尾场景仍需真人、合规要求本地化</td>
+      </tr>
+      <tr>
+        <td class="c-name" data-label="行业 / 岗位层">初级研报 / 金融分析</td>
+        <td data-label="判断">入口岗减少，判断岗保留</td>
+        <td data-label="依据">已发生：Allianz 裁 1,500–1,800（归因 AI）；UBS 要初级银行家证明 AI 能力</td>
+        <td class="c-badge" data-label="强度"><span class="badge b-strong">强</span></td>
+        <td data-label="判断可能错的条件">卖方研究牌照与合规责任要求人工</td>
+      </tr>
+      <tr>
+        <td class="c-name" data-label="行业 / 岗位层">教培题库 / 批改</td>
+        <td data-label="判断">出题与批改自动化</td>
+        <td data-label="依据">已发生但仅一例：Chegg 45%（388 人）；题库 / 批改<b>未获取</b></td>
+        <td class="c-badge" data-label="强度"><span class="badge b-weak">弱</span></td>
+        <td data-label="判断可能错的条件">政策限制 AI 批改、家长付费偏好人工</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="split">
+    <div class="box">
+      <h3>共同点</h3>
+      <p>可验证、高频、文本 / 图像化、责任可转移。</p>
+    </div>
+    <div class="box">
+      <h3>反例（不在名单）</h3>
+      <p>现场工程、护理、销售、司法裁判、外科、危机处置——共同点是「责任必须落在具体人身上」。</p>
+    </div>
+  </div>
+
+  <p class="reading">强度「强」的三类（客服、金融、内容）可以当「正在发生」；「弱」的三类（翻译、教培、记账）目前只能当「可能发生」，<b>谁把它们写成既成事实，谁就在用预测冒充证据</b>。</p>
+</section>
+
+<!-- ================= §4 与 13.2 ================= -->
+<section class="sec" id="s4">
+  <div class="sec-head">
+    <div class="sec-no">§4</div>
+    <h2>与 13.2 的关系</h2>
+    <div class="sec-en">CROSS-CHECK</div>
+  </div>
+
+  <div class="pair">
+    <div class="p-card">
+      <div class="p-tag">13.1 · 本报告</div>
+      <h3>结果侧</h3>
+      <p>谁已经少了、少了多少、证据在哪。</p>
+    </div>
+    <div class="p-card">
+      <div class="p-tag">13.2</div>
+      <h3>先行侧</h3>
+      <p>谁正在被买、买什么颗粒度、什么价。</p>
+    </div>
+  </div>
+
+  <p class="method">两者交叉验证的方法：13.2 的采购单里出现越早、单价越高的行业，13.1 里应该越早出现招聘下降。目前<b>法律、金融、医疗影像、软件</b>四个行业两边都对上了；<b>咨询</b>只有视频口径，未对上。</p>
+</section>
+
+<!-- ================= §5 从业者含义 ================= -->
+<section class="sec" id="s5">
+  <div class="sec-head">
+    <div class="sec-no">§5</div>
+    <h2>对从业者的含义</h2>
+    <div class="sec-en">IMPLICATION</div>
+  </div>
+
+  <div class="mean">
+    <div class="m-row">
+      <div class="m-lab">位置</div>
+      <p>「工业视觉 + 具身交付」这一领域不在十类名单里，原因是<b>责任与现场</b>：设备停线、节拍、良率，出问题要有人到现场签字。这类岗位是「AI 增强」而不是「AI 替代」。</p>
+    </div>
+    <div class="m-row">
+      <div class="m-lab">风险</div>
+      <p>但要小心一件事：<b>这个领域的入口岗（初级视觉工程师、调参、标注）在名单边缘</b>。PwC 那组「非 AI 入门岗 −10%」说的就是这一类。</p>
+    </div>
+    <div class="m-row">
+      <div class="m-lab">结论</div>
+      <p>与报告 13 的结论一致：<b>往「能签字、能交付、能处理现场异常」的位置走</b>，不要停在「能跑通 demo」。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= §6 附录 ================= -->
+<section class="sec" id="s6">
+  <div class="sec-head">
+    <div class="sec-no">§6</div>
+    <h2>附录</h2>
+    <div class="sec-en">APPENDIX</div>
+  </div>
+
+  <div class="sub" id="s6-1" style="margin-top:0">
+    <div class="sub-head"><span class="sub-no">6.1</span><h3>未获取</h3><span class="tag">NOT OBTAINED</span></div>
+    <p class="unavail">BCG 原文（403）、OECD Employment Outlook 2026（403）、Microsoft WTI 2026（无正文）、Citi GPS / UBS / BofA / Barclays / DB / Jefferies / Wedbush / Bain / Deloitte / Accenture / EY / Stanford HAI / Revelio / Lightcast / Indeed 的 2026 专题（检索无命中）。</p>
+  </div>
+
+  <div class="sub" id="s6-2">
+    <div class="sub-head"><span class="sub-no">6.2</span><h3>审计附注</h3><span class="tag">AUDIT NOTES · 7</span></div>
+    <ol class="audit">
+      <li>六个“暴露比例”来自六种口径，<b>不可横比</b>；本报告并列呈现。</li>
+      <li>WEF 的 “+40 万” 是官方净额口径；媒体常引的“创造 1,900 万 / 替代 1,800 万”是另一套拆解，两者不可混用。</li>
+      <li>IMF 的 40% / 60% / 23% 是 2024 年口径在 2026 年的沿用，不是 2026 年新测。</li>
+      <li>“五年”窗口各家起点不同（JPM 2026–31、WEF 2027–32、麦肯锡至 2035），不可横比。</li>
+      <li>第 3 节十类名单是<b>本报告的判断</b>，每条附了反证条件；机构原文没有“行业消失”清单。</li>
+      <li>第 2 节的归因纪律：13.1-B 把“来源归因 AI”“来源未归因”“多因并存”分开标注，本节照抄不改。<b>只有四条裁员是当事方自己认的 AI 归因</b>（Uber 10%、Allianz 1,500–1,800、Chegg 45%、Business Insider 25%）；其余“少”来自招聘结构或技术渗透率，不是裁员数字。</li>
+      <li>13.1-B 覆盖强度：客服 / 内容 / 软件外包 / 会计 / 金融强，法律 / 医疗中，教育 / 配音 / 短视频剪辑 / 翻译公司关停<b>未获取到可核验的量化证据</b>——已在第 2 节与 6.1 明示，不补编。</li>
+    </ol>
+  </div>
+</section>
+
+<footer class="foot">
+  <span>报告 13.1 · AI 可替代性：谁在消失，谁只是换了形状</span>
+  <span>版本 1.1 ｜ 数据截止 2026-12-08</span>
+</footer>
+
+</div><!-- /wrap -->
+</main>
+</div><!-- /layout -->
+
+<script>
+(function () {
+  var links = Array.prototype.slice.call(document.querySelectorAll('.toc a[href^="#"]'));
+  if (!links.length) return;
+  var targets = links.map(function (a) {
+    return document.getElementById(a.getAttribute('href').slice(1));
+  });
+  var nav = document.querySelector('.toc nav');
+  var lastIdx = -1;
+  var ticking = false;
+  function update() {
+    ticking = false;
+    var offset = window.innerWidth < 1100 ? 120 : 150;
+    var y = window.pageYOffset + offset;
+    var idx = 0;
+    for (var i = 0; i < targets.length; i++) {
+      var el = targets[i];
+      if (el && el.getBoundingClientRect().top + window.pageYOffset <= y) idx = i;
+    }
+    if (window.innerHeight + window.pageYOffset >= document.documentElement.scrollHeight - 8) {
+      idx = targets.length - 1;
+    }
+    links.forEach(function (a, i) {
+      if (i === idx) {
+        a.classList.add('on');
+        a.setAttribute('aria-current', 'true');
+      } else {
+        a.classList.remove('on');
+        a.removeAttribute('aria-current');
+      }
+    });
+    if (idx !== lastIdx) {
+      lastIdx = idx;
+      if (nav && window.innerWidth < 1100) {
+        var active = links[idx];
+        var ar = active.getBoundingClientRect();
+        var nr = nav.getBoundingClientRect();
+        if (ar.left < nr.left || ar.right > nr.right) {
+          nav.scrollLeft += (ar.left - nr.left) - (nr.width - ar.width) / 2;
+        }
+      }
+    }
+  }
+  function onScroll() {
+    if (!ticking) {
+      ticking = true;
+      window.requestAnimationFrame(update);
+    }
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  update();
+})();
+</script>
+<a class="book-toc" href="./index.html" aria-label="返回目录">← 目录</a>
+</body>
+</html>

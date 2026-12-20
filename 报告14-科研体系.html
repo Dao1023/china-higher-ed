@@ -1,0 +1,1386 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>科研体系：钱、帽子与人的三层断裂 · 报告 14｜审计底稿</title>
+<link rel="icon" href="data:,">
+<style>
+:root{
+  --bg:#17140F;
+  --panel:#1C1812;
+  --panel2:#201B14;
+  --ink:#EDE6D8;
+  --ink-dim:#CFC6B4;
+  --ink-mute:#A99F8C;
+  --copper:#C29348;
+  --copper-lt:#D8AE6A;
+  --red:#B4453A;
+  --red-hi:#D97A6B;
+  --green:#4E7A54;
+  --green-hi:#7FA786;
+  --rule:rgba(237,230,216,.20);
+  --rule-soft:rgba(237,230,216,.09);
+  --serif:"Songti SC","STSong","Source Han Serif SC","Noto Serif CJK SC",Georgia,"SimSun",serif;
+  --sans:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Source Han Sans SC","Noto Sans CJK SC",system-ui,sans-serif;
+  --mono:"Cascadia Mono","SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:var(--sans);font-size:16px;line-height:1.78;letter-spacing:.008em;
+  overflow-wrap:break-word;
+}
+h1,h2,h3,p,ul,ol,figure,blockquote{margin:0}
+ul,ol{padding:0;list-style:none}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+::selection{background:rgba(194,147,72,.32);color:#fff}
+:focus-visible{outline:2px solid var(--copper-lt);outline-offset:3px}
+.wrap{width:100%;max-width:1240px;margin:0 auto;padding:0 clamp(18px,4.5vw,56px)}
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.skip{position:absolute;left:16px;top:-60px;z-index:100;background:var(--copper);color:#17140F;padding:8px 16px;font:12px var(--mono);letter-spacing:.1em;transition:top .15s}
+.skip:focus{top:10px}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1;text-align:right;white-space:nowrap}
+
+/* ---------- topbar ---------- */
+.topbar{border-bottom:1px solid var(--rule);background:var(--bg)}
+.topbar-in{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:14px;padding-bottom:14px;flex-wrap:wrap}
+.tb-left{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.tb-tag{font:10.5px var(--mono);letter-spacing:.3em;color:var(--copper-lt);border:1px solid rgba(194,147,72,.55);padding:3px 9px 2px;text-transform:uppercase}
+.tb-name{font:11px var(--mono);letter-spacing:.2em;color:var(--ink-mute)}
+.tb-right{display:flex;align-items:center;gap:18px;font:10.5px var(--mono);letter-spacing:.16em;color:var(--ink-mute)}
+.print-btn{border:1px solid var(--rule);padding:5px 12px;font:10.5px var(--mono);letter-spacing:.16em;color:var(--ink-dim);transition:border-color .15s,color .15s}
+.print-btn:hover{border-color:var(--copper);color:var(--copper-lt)}
+
+/* ---------- nav ---------- */
+.nav{position:sticky;top:0;z-index:40;background:var(--bg);border-bottom:1px solid var(--rule)}
+.nav-in{display:flex;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none}
+.nav-in::-webkit-scrollbar{display:none}
+.nav a{
+  flex:0 0 auto;display:flex;align-items:baseline;gap:7px;
+  padding:11px 15px 10px;border-right:1px solid var(--rule-soft);
+  font-size:12.5px;letter-spacing:.04em;color:var(--ink-mute);
+  border-bottom:2px solid transparent;transition:color .15s,border-color .15s;
+}
+.nav a i{font:10px var(--mono);font-style:normal;letter-spacing:.06em;color:var(--copper)}
+.nav a:hover{color:var(--ink)}
+.nav a[aria-current="true"]{color:var(--ink);border-bottom-color:var(--copper)}
+.nav a[aria-current="true"] i{color:var(--copper-lt)}
+
+/* ---------- hero ---------- */
+.hero{padding:clamp(38px,5.5vw,74px) 0 0;border-bottom:1px solid var(--rule)}
+.hero-top{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;border-bottom:1px solid var(--rule-soft);padding-bottom:13px;margin-bottom:clamp(32px,4.5vw,54px)}
+.hero-top div{font:10px/1.6 var(--mono);letter-spacing:.18em;color:var(--ink-mute);text-transform:uppercase}
+.hero-top b{display:block;font-weight:400;color:var(--ink-dim);letter-spacing:.06em;font-size:11.5px;margin-top:2px;font-family:var(--sans)}
+.hero-top .r{text-align:right}
+.hero-top .c{text-align:center}
+.kicker{font:10.5px var(--mono);letter-spacing:.34em;color:var(--copper-lt);text-transform:uppercase}
+h1{
+  font-family:var(--serif);font-weight:700;letter-spacing:.01em;
+  font-size:clamp(33px,5.3vw,66px);line-height:1.16;margin-top:20px;max-width:16em;
+}
+h1 em{display:block;font-style:normal;font-size:.615em;color:var(--ink-dim);margin-top:.14em;letter-spacing:.03em;line-height:1.32}
+.thesis{margin-top:clamp(22px,3vw,34px);display:flex;align-items:baseline;gap:18px;flex-wrap:wrap;border-left:2px solid var(--copper);padding-left:18px}
+.thesis span{font:10px var(--mono);letter-spacing:.28em;color:var(--ink-mute);text-transform:uppercase}
+.thesis p{font-family:var(--serif);font-size:clamp(21px,2.5vw,29px);line-height:1.5;color:var(--copper-lt);letter-spacing:.02em}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:clamp(32px,4.2vw,52px);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.fig{padding:20px 18px 22px;border-left:1px solid var(--rule-soft);min-width:0}
+.fig:first-child{border-left:0}
+.fig .lab{font:10px var(--mono);letter-spacing:.18em;color:var(--ink-mute);text-transform:uppercase;display:block;min-height:2.6em}
+.fig .val{font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:clamp(26px,3.1vw,40px);line-height:1.15;letter-spacing:-.02em;margin-top:6px;display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+.fig .val u{font-size:11px;letter-spacing:.06em;color:var(--ink-mute);text-decoration:none;font-family:var(--mono)}
+.fig .sub{font-size:12px;line-height:1.6;color:var(--ink-mute);margin-top:8px}
+.fig .sub b{color:var(--ink-dim);font-weight:400}
+.fig.v2 .val{color:var(--copper-lt)}
+.fig.v3 .val{color:var(--red-hi)}
+.fig.v4 .val{color:var(--green-hi)}
+.hero-foot{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font:10.5px/1.8 var(--mono);letter-spacing:.1em;color:var(--ink-mute);padding:14px 0 18px}
+.hero-foot b{font-weight:400;color:var(--copper-lt)}
+
+/* ---------- section shell ---------- */
+.sec{padding:clamp(50px,6.5vw,86px) 0 clamp(38px,4.5vw,58px);border-top:1px solid var(--rule);scroll-margin-top:48px}
+.sec-head{display:grid;grid-template-columns:96px minmax(0,1fr);gap:clamp(14px,3vw,40px);align-items:start;margin-bottom:clamp(28px,3.6vw,46px)}
+.sec-no{padding-top:6px}
+.sec-no b{display:block;font-family:var(--mono);font-weight:400;font-size:clamp(34px,4.4vw,52px);line-height:1;letter-spacing:.02em;color:var(--copper)}
+.sec-no span{display:block;font:9.5px var(--mono);letter-spacing:.18em;color:var(--ink-mute);margin-top:10px}
+.eyebrow{font:10px var(--mono);letter-spacing:.3em;color:var(--copper-lt);text-transform:uppercase}
+h2{font-family:var(--serif);font-weight:700;font-size:clamp(23px,3vw,36px);line-height:1.38;letter-spacing:.02em;margin-top:9px}
+.standfirst{max-width:64ch;color:var(--ink-dim);font-size:14.5px;line-height:1.82;margin-top:13px}
+.standfirst b{font-weight:600;color:var(--ink)}
+
+/* ---------- verdicts ---------- */
+.verdicts{border-top:1px solid var(--rule)}
+.verdict{display:grid;grid-template-columns:72px minmax(0,1fr);gap:clamp(10px,2.4vw,30px);padding:clamp(18px,2.4vw,26px) 0;border-bottom:1px solid var(--rule-soft)}
+.v-no{font:12px var(--mono);letter-spacing:.12em;color:var(--copper);padding-top:7px}
+.v-no b{display:block;font-weight:400;font-size:26px;color:var(--copper-lt);line-height:1}
+.v-lead{font-family:var(--serif);font-size:clamp(18px,2.05vw,24px);line-height:1.55;color:var(--ink)}
+.v-lead strong{font-weight:700;color:#F6F0E2}
+.v-ev{font-size:13.5px;line-height:1.8;color:var(--ink-mute);margin-top:9px;max-width:96ch}
+.v-ev b{color:var(--ink-dim);font-weight:400;font-family:var(--mono);font-variant-numeric:tabular-nums}
+.v-ev .miss{color:var(--red-hi);font-family:var(--mono);font-size:12px}
+
+/* ---------- flow ---------- */
+.flow{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);margin-top:6px}
+.fstep{position:relative;padding:18px 14px 20px;border-left:1px solid var(--rule-soft);min-width:0;display:flex;flex-direction:column}
+.fstep:first-child{border-left:0}
+.fstep::after{content:"\2192";position:absolute;right:-8px;top:50%;transform:translateY(-50%);z-index:2;font:13px var(--mono);color:var(--copper);background:var(--bg);line-height:1;padding:2px 0}
+.fstep:last-child::after{content:none}
+.fs-no{font:9.5px var(--mono);letter-spacing:.14em;color:var(--ink-mute);display:block}
+.fs-name{font-family:var(--serif);font-size:15px;line-height:1.4;margin-top:5px;color:var(--ink)}
+.fs-fig{font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:15px;line-height:1.35;color:var(--copper-lt);margin-top:9px;letter-spacing:-.01em}
+.fs-fig small{display:block;font-size:10px;color:var(--ink-mute);letter-spacing:.04em;margin-top:2px}
+.fs-note{font-size:11px;line-height:1.65;color:var(--ink-mute);margin-top:7px}
+.fs-cut{display:inline-block;margin-top:auto;padding-top:9px;font:9.5px var(--mono);letter-spacing:.08em;color:var(--copper);border-top:1px solid rgba(194,147,72,.45);align-self:flex-start}
+.flow-note{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 28px;margin-top:22px}
+.flow-note p{font-size:12.5px;line-height:1.75;color:var(--ink-mute)}
+.flow-note b{display:block;font:9.5px var(--mono);letter-spacing:.2em;color:var(--copper-lt);margin-bottom:4px;font-weight:400}
+
+/* ---------- generic split / notes ---------- */
+.split{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,.85fr);gap:clamp(24px,4vw,54px);align-items:start}
+.note{border-top:1px solid var(--copper);padding-top:13px;font-size:12.5px;line-height:1.8;color:var(--ink-mute)}
+.note+.note{margin-top:18px}
+.note b{display:block;font:9.5px var(--mono);letter-spacing:.2em;color:var(--copper-lt);margin-bottom:6px;font-weight:400}
+.note strong{color:var(--ink-dim);font-weight:600}
+.note .miss{color:var(--red-hi);font-family:var(--mono);font-size:11.5px}
+
+/* ---------- tables ---------- */
+.tbl-wrap{margin-top:4px}
+table.ledger{width:100%;border-collapse:collapse;font-size:13.5px;line-height:1.6}
+table.ledger th:first-child,table.ledger td:first-child{padding-right:20px}
+.ledger caption{caption-side:top;text-align:left;font:9.5px var(--mono);letter-spacing:.2em;color:var(--ink-mute);padding-bottom:8px}
+.ledger th{font:9.5px var(--mono);letter-spacing:.14em;color:var(--ink-mute);text-align:left;font-weight:400;padding:7px 8px;border-bottom:1px solid var(--rule);white-space:nowrap}
+.ledger td{padding:10px 8px;border-bottom:1px solid var(--rule-soft);vertical-align:baseline}
+.ledger tbody tr:last-child td{border-bottom:1px solid var(--rule)}
+.ledger td.rn{width:30px;font:10px var(--mono);color:var(--ink-mute);letter-spacing:.05em}
+.ledger th.rn{width:30px}
+.ledger .rnk{font-family:var(--mono)}
+.ledger td.amt{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+.ledger td.pct{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--ink-dim)}
+.ledger td.yoy{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--ink-mute)}
+.ledger td.yoy.up{color:var(--green-hi)}
+.ledger tr.grp td{border-bottom:1px solid var(--rule);padding-top:20px;font:9.5px var(--mono);letter-spacing:.22em;color:var(--copper-lt)}
+.ledger tr.hl td{background:rgba(194,147,72,.07)}
+.ledger tr.hl td.amt{color:var(--copper-lt)}
+.ledger td .u{font-size:10.5px;color:var(--ink-mute);margin-left:3px}
+
+/* stacked bar */
+.stack{display:flex;height:62px;border:1px solid var(--rule);margin-top:10px;min-width:0}
+.seg{display:flex;align-items:center;justify-content:center;font:12.5px var(--mono);font-variant-numeric:tabular-nums;min-width:0;overflow:hidden;border-right:1px solid var(--bg)}
+.seg:last-child{border-right:0}
+.seg.s1{background:#332B1F;color:var(--ink)}
+.seg.s2{background:#6B5430;color:#F3ECDC}
+.seg.s3{background:var(--copper);color:#17140F;font-weight:600}
+.stack-key{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:12px}
+.stack-key div{font-size:11.5px;line-height:1.65;color:var(--ink-mute)}
+.stack-key i{display:inline-block;width:9px;height:9px;margin-right:7px;vertical-align:baseline}
+.stack-key b{display:block;font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:13px;color:var(--ink-dim);font-weight:400;margin-top:2px}
+
+/* execution rows */
+.dept{border-top:1px solid var(--rule-soft);margin-top:2px}
+.drow{display:grid;grid-template-columns:132px minmax(0,1fr) 64px;gap:14px;align-items:center;padding:11px 0;border-bottom:1px solid var(--rule-soft)}
+.drow .dn{font-size:11px;line-height:1.5;color:var(--ink-mute)}
+.drow .dn b{display:block;font-size:13px;color:var(--ink-dim);font-weight:600;margin-bottom:2px}
+.dtrack{height:18px;background:rgba(237,230,216,.07);min-width:0}
+.dtrack i{display:block;height:100%;background:#4E4130;border-left:2px solid var(--copper)}
+.drow.hi .dtrack i{background:rgba(194,147,72,.38);border-left-color:var(--copper-lt)}
+.dv{text-align:right;font:13px var(--mono);font-variant-numeric:tabular-nums;color:var(--ink)}
+.notes-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 48px;margin-top:32px}
+.notes-row .note{font-size:12.5px}
+
+/* ---------- chart ---------- */
+.figure-chart{margin:6px 0 30px;border:1px solid var(--rule);background:#1A1611;padding:16px 16px 10px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 22px;font:10px var(--mono);letter-spacing:.08em;color:var(--ink-mute);margin-bottom:4px}
+.legend span{display:flex;align-items:center;gap:7px}
+.legend i{width:18px;height:2px;display:block}
+.legend .l1 i{background:var(--copper)}
+.legend .l2 i{background:var(--red)}
+.chart svg{display:block;width:100%;height:auto}
+.chart .ax{font-family:var(--mono);font-size:11px;fill:var(--ink-mute);letter-spacing:.04em}
+.chart .gl{stroke:rgba(237,230,216,.12);stroke-width:1}
+.chart .vl{stroke:rgba(237,230,216,.06);stroke-width:1}
+.chart .s1line{fill:none;stroke:var(--copper);stroke-width:2}
+.chart .s2line{fill:none;stroke:var(--red);stroke-width:2}
+.chart .pt1{fill:var(--bg);stroke:var(--copper);stroke-width:2}
+.chart .pt2{fill:var(--bg);stroke:var(--red);stroke-width:2}
+.chart .lb1{font-family:var(--mono);font-size:11.5px;fill:var(--copper-lt)}
+.chart .lb2{font-family:var(--mono);font-size:11.5px;fill:var(--red-hi)}
+.chart-d{display:block}
+.chart-m{display:none}
+figcaption{font-size:11.5px;line-height:1.7;color:var(--ink-mute);margin-top:10px;padding-top:9px;border-top:1px solid var(--rule-soft)}
+figcaption b{color:var(--ink-dim);font-weight:400}
+
+/* arithmetic strip */
+.arith{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);margin-top:20px}
+.arith div{padding:13px 14px 14px;border-left:1px solid var(--rule-soft)}
+.arith div:first-child{border-left:0}
+.arith span{display:block;font:9.5px var(--mono);letter-spacing:.16em;color:var(--ink-mute)}
+.arith b{display:block;font-family:var(--mono);font-variant-numeric:tabular-nums;font-weight:400;font-size:clamp(20px,2.4vw,27px);color:var(--ink);margin-top:3px;line-height:1.3}
+.arith b.red{color:var(--red-hi)}
+.arith small{display:block;font-size:10.5px;color:var(--ink-mute);margin-top:2px;line-height:1.5}
+
+/* ---------- price ---------- */
+.price-group{margin-top:26px}
+.price-group:first-of-type{margin-top:4px}
+.pg-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-bottom:1px solid var(--rule);padding-bottom:7px}
+.pg-head h3{font:10px var(--mono);letter-spacing:.24em;color:var(--copper-lt);font-weight:400}
+.pg-head span{font:9.5px var(--mono);letter-spacing:.12em;color:var(--ink-mute)}
+.price{display:grid;grid-template-columns:minmax(0,1fr) minmax(90px,140px) minmax(0,300px);gap:6px 20px;align-items:baseline;padding:14px 0;border-bottom:1px dotted rgba(237,230,216,.16)}
+.p-name{font-size:14.5px;line-height:1.45;min-width:0}
+.p-name b{font-weight:600}
+.p-name span{display:block;font:9.5px/1.6 var(--mono);letter-spacing:.08em;color:var(--ink-mute);margin-top:3px}
+.p-mid{font:11.5px/1.6 var(--mono);color:var(--ink-dim);text-align:right}
+.p-amt{font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:clamp(15px,1.55vw,18px);line-height:1.4;color:var(--ink);text-align:right;letter-spacing:-.01em}
+.p-amt.miss{color:var(--red-hi);font-size:14px}
+.p-amt small{display:block;font-size:9.5px;letter-spacing:.08em;color:var(--ink-mute);margin-top:2px}
+.price-note{margin-top:26px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 26px}
+.price-note p{font-size:11.5px;line-height:1.75;color:var(--ink-mute);border-top:1px solid var(--rule-soft);padding-top:8px}
+.price-note b{color:var(--copper-lt);font-weight:400;font-family:var(--mono)}
+.split.s6-split{grid-template-columns:minmax(0,1fr);gap:0}
+.s6-split > aside{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 26px;margin-top:30px}
+.s6-split > aside .note+.note{margin-top:0}
+
+/* ---------- people funnel ---------- */
+.funnel{border-top:1px solid var(--rule)}
+.frow{padding:14px 0;border-bottom:1px solid var(--rule-soft)}
+.frow-top{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:7px}
+.frow-top .fl{font-size:13.5px;color:var(--ink-dim)}
+.frow-top .fl b{color:var(--ink);font-weight:600}
+.frow-top .fv{font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:17px;color:var(--ink);white-space:nowrap}
+.frow-top .fv small{font-size:10.5px;color:var(--ink-mute);margin-left:3px}
+.ftrack{height:14px;background:rgba(237,230,216,.055);position:relative;overflow:hidden}
+.ffill{height:100%;background:rgba(237,230,216,.30);min-width:4px}
+.frow.out .ffill{background:rgba(194,147,72,.55)}
+.frow.post .ffill{background:rgba(194,147,72,.85)}
+.frow.stock .ffill{background:repeating-linear-gradient(90deg,rgba(237,230,216,.22) 0 6px,transparent 6px 10px)}
+.gate{display:flex;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid var(--rule-soft);flex-wrap:wrap}
+.gate .gt{font:9.5px var(--mono);letter-spacing:.18em;color:var(--red-hi);border:1px dashed rgba(217,122,107,.7);padding:4px 8px}
+.gate .gv{font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:19px;color:var(--red-hi)}
+.gate p{font-size:11.5px;color:var(--ink-mute)}
+.fnote{font:10px/1.7 var(--mono);letter-spacing:.04em;color:var(--ink-mute);margin-top:10px}
+.facts{border-top:1px solid var(--copper)}
+.fact{padding:13px 0;border-bottom:1px solid var(--rule-soft)}
+.fact span{display:block;font:9.5px var(--mono);letter-spacing:.18em;color:var(--ink-mute);margin-bottom:3px}
+.fact b{font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:22px;font-weight:400;color:var(--copper-lt);line-height:1.35}
+.fact p{font-size:11.5px;line-height:1.7;color:var(--ink-dim);margin-top:2px}
+
+/* ---------- word freq ---------- */
+.wordgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--rule-soft);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.wgroup{background:var(--bg);padding:20px 22px 22px;min-width:0}
+.wgroup.full{grid-column:1 / -1}
+.wg-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;border-bottom:1px solid var(--rule);padding-bottom:7px;margin-bottom:12px}
+.wg-head h3{font-family:var(--serif);font-size:17px;font-weight:700;letter-spacing:.03em}
+.wg-head span{font:10px var(--mono);letter-spacing:.12em;color:var(--ink-mute)}
+.wrow{display:grid;grid-template-columns:minmax(64px,5.6em) minmax(0,1fr) 34px;gap:10px;align-items:center;padding:4px 0}
+.wrow .wl{font-size:12.5px;color:var(--ink-dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.btrack{height:9px;background:rgba(237,230,216,.055);position:relative}
+.bfill{height:100%;background:rgba(194,147,72,.72);min-width:3px}
+.btrack.zero{background:transparent;border:1px dashed rgba(217,122,107,.62)}
+.wrow .wc{font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:11.5px;color:var(--ink-mute);text-align:right}
+.wrow.is-zero .wl{color:var(--ink-mute)}
+.wrow.is-zero .wc{color:var(--red-hi)}
+.wg-note{font-size:11px;line-height:1.7;color:var(--ink-mute);margin-top:12px;border-top:1px solid var(--rule-soft);padding-top:8px}
+.wg-note b{color:var(--copper-lt);font-weight:400}
+
+/* ---------- quotes ---------- */
+.quotes{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:22px}
+.quote{grid-column:span 6;border:1px solid var(--rule-soft);border-top:1px solid var(--rule);background:var(--panel);padding:22px 24px 24px;position:relative}
+.quote.wide{grid-column:1 / -1;padding:28px clamp(20px,3.4vw,44px) 30px;border-top:2px solid var(--copper)}
+.q-meta{display:flex;align-items:baseline;justify-content:space-between;gap:12px;font:10px var(--mono);letter-spacing:.1em;color:var(--ink-mute);margin-bottom:14px}
+.q-like{color:var(--copper-lt);font-size:11px;letter-spacing:.04em}
+.quote blockquote{font-family:var(--serif);font-size:clamp(18px,2vw,23px);line-height:1.72;color:var(--ink);letter-spacing:.015em;text-indent:-.42em}
+.quote.wide blockquote{font-size:clamp(23px,3.2vw,37px);line-height:1.6;letter-spacing:.01em;text-indent:-.45em}
+.q-note{font-size:11.5px;line-height:1.7;color:var(--ink-mute);margin-top:14px;padding-top:10px;border-top:1px solid var(--rule-soft)}
+.q-note b{color:var(--ink-dim);font-weight:400}
+
+/* ---------- institutions ---------- */
+.inst{border-top:1px solid var(--rule)}
+.irow{display:grid;grid-template-columns:180px minmax(0,1fr);gap:clamp(16px,3vw,44px);padding:clamp(20px,2.6vw,28px) 0;border-bottom:1px solid var(--rule-soft)}
+.istat{font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:clamp(25px,2.9vw,38px);line-height:1.1;color:var(--copper-lt);letter-spacing:-.02em}
+.istat small{display:block;font-size:10px;letter-spacing:.14em;color:var(--ink-mute);margin-top:8px;line-height:1.6;letter-spacing:.08em}
+.ibody h3{font-size:14.5px;font-weight:600;line-height:1.6;color:var(--ink);display:flex;gap:10px;align-items:baseline}
+.ibody h3 i{font:10px var(--mono);font-style:normal;color:var(--copper);letter-spacing:.06em}
+.ibody p{font-size:13px;line-height:1.8;color:var(--ink-dim);margin-top:7px;max-width:88ch}
+.ibody p.why{color:var(--ink-mute);font-size:12.5px;border-left:1px solid var(--copper);padding-left:12px;margin-top:10px}
+.ibody p.why b{color:var(--copper-lt);font-weight:400;font-family:var(--mono);letter-spacing:.06em;font-size:10px;display:block;margin-bottom:2px}
+.ibody p .em{color:var(--ink);font-family:var(--mono);font-variant-numeric:tabular-nums}
+
+/* ---------- conclusion ---------- */
+.layers{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.layer{display:grid;grid-template-columns:88px minmax(0,1fr) 180px;gap:clamp(12px,2.6vw,28px);padding:17px 0;border-bottom:1px solid var(--rule-soft);align-items:baseline}
+.layer:last-child{border-bottom:0}
+.layer .ln{font:10px var(--mono);letter-spacing:.16em;color:var(--copper-lt)}
+.layer .lt{font-size:14px;line-height:1.7;color:var(--ink-dim)}
+.layer .lt b{color:var(--ink);font-weight:600}
+.layer .lv{font:11px/1.6 var(--mono);color:var(--red-hi);text-align:right}
+.acts{margin-top:30px;display:grid;gap:0;border-top:1px solid var(--copper)}
+.act{display:grid;grid-template-columns:44px minmax(0,1fr);gap:18px;padding:20px 0;border-bottom:1px solid var(--rule-soft)}
+.act .an{font:11px var(--mono);color:var(--copper);padding-top:4px}
+.act h3{font-size:15.5px;font-weight:600;line-height:1.6}
+.act p{font-size:13px;line-height:1.8;color:var(--ink-mute);margin-top:6px;max-width:86ch}
+.act p b{color:var(--ink-dim);font-weight:400;font-family:var(--mono);font-variant-numeric:tabular-nums}
+.closer{margin-top:clamp(30px,4vw,46px);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:clamp(22px,3vw,32px) 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:end}
+.closer p{font-family:var(--serif);font-size:clamp(19px,2.4vw,27px);line-height:1.65;color:var(--copper-lt);max-width:34em}
+.closer span{font:9.5px var(--mono);letter-spacing:.2em;color:var(--ink-mute);white-space:nowrap}
+
+/* ---------- footer ---------- */
+footer{border-top:1px solid var(--rule);padding:clamp(30px,4vw,46px) 0 42px}
+.foot-grid{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:clamp(22px,3.6vw,46px)}
+.foot-grid h3{font:9.5px var(--mono);letter-spacing:.24em;color:var(--copper-lt);font-weight:400;margin-bottom:9px}
+.foot-grid p,.foot-grid li{font-size:11.5px;line-height:1.85;color:var(--ink-mute)}
+.foot-grid li{padding-left:12px;position:relative}
+.foot-grid li::before{content:"";position:absolute;left:0;top:.85em;width:5px;height:1px;background:var(--copper)}
+.foot-grid b{color:var(--ink-dim);font-weight:400}
+.foot-bar{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:30px;padding-top:14px;border-top:1px solid var(--rule-soft);font:9.5px var(--mono);letter-spacing:.12em;color:var(--ink-mute)}
+.foot-bar a{color:var(--copper-lt)}
+
+/* ---------- responsive ---------- */
+@media(max-width:1040px){
+  .flow{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .fstep:nth-child(4){border-left:0}
+  .fstep:nth-child(3)::after{content:none}
+  .fstep:nth-child(4){position:relative}
+  .fstep:nth-child(4)::before{content:"\2193";position:absolute;left:14px;top:-11px;font:12px var(--mono);color:var(--copper);background:var(--bg);padding:0 3px}
+  .split{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:900px){
+  .figs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .fig:nth-child(3){border-left:0}
+  .fig:nth-child(n+3){border-top:1px solid var(--rule-soft)}
+  .quote{grid-column:1 / -1}
+  .quotes{gap:18px}
+  .irow{grid-template-columns:1fr;gap:10px}
+  .istat{display:flex;align-items:baseline;gap:12px}
+  .istat small{margin-top:0}
+  .layer{grid-template-columns:64px minmax(0,1fr);gap:12px}
+  .layer .lv{grid-column:2;text-align:left}
+}
+@media(max-width:720px){
+  body{font-size:15.5px}
+  .chart-d{display:none}
+  .chart-m{display:block}
+  .flow{grid-template-columns:1fr}
+  .fstep{border-left:0;border-top:1px solid var(--rule-soft);padding:16px 4px 18px 26px}
+  .fstep:first-child{border-top:0}
+  .fstep::after{content:"\2193";right:auto;left:0;top:auto;bottom:-9px;transform:none;padding:2px 3px}
+  .fstep:nth-child(3)::after{content:"\2193"}
+  .fstep:nth-child(4)::before{content:none}
+  .fstep:last-child::after{content:none}
+  .flow-note,.price-note,.arith{grid-template-columns:1fr}
+  .s6-split>aside{grid-template-columns:1fr}
+  .arith div{border-left:0;border-top:1px solid var(--rule-soft)}
+  .arith div:first-child{border-top:0}
+  .flow-note{gap:14px}
+  .wordgrid{grid-template-columns:1fr}
+  .wgroup.full{grid-column:auto}
+  .sec-head{grid-template-columns:1fr;gap:10px}
+  .sec-no{display:flex;align-items:baseline;gap:12px;padding-top:0}
+  .sec-no b{font-size:30px}
+  .sec-no span{margin-top:0}
+  .verdict{grid-template-columns:42px minmax(0,1fr);gap:10px}
+  .v-no b{font-size:20px}
+  .drow{grid-template-columns:104px minmax(0,1fr) 56px;gap:10px}
+  .notes-row{grid-template-columns:1fr}
+  .stack{height:52px}
+  .seg{font-size:11px}
+  .closer{grid-template-columns:1fr}
+  .closer span{white-space:normal}
+  .foot-grid{grid-template-columns:1fr}
+  .hero-top{grid-template-columns:1fr 1fr;gap:8px 14px}
+  .hero-top .c{text-align:left}
+  .hero-top .r{text-align:left}
+  .price{display:flex;flex-wrap:wrap;align-items:baseline;gap:3px 14px}
+  .p-name{flex:1 1 100%}
+  .p-name span{max-width:none}
+  .p-mid{order:2;text-align:left}
+  .p-amt{order:3;margin-left:auto;max-width:52vw}
+  .ledger th.c-yoy{font-size:9px;letter-spacing:0}
+  .ledger td,.ledger th{padding:9px 6px}
+  .ledger{font-size:12.5px}
+  table.ledger col.rn{width:26px}
+}
+@media(max-width:470px){
+  .figs{grid-template-columns:1fr 1fr}
+  .fig{padding:16px 12px 18px}
+  .fig .val{font-size:25px}
+  .fig .sub{font-size:11px}
+  .quote{padding:18px 16px 20px}
+  .quote.wide{padding:22px 16px 24px}
+  .q-meta{flex-wrap:wrap;gap:4px 12px}
+  .ibody h3{flex-direction:column;gap:2px}
+  .stack-key{grid-template-columns:1fr;gap:8px}
+  .stack-key div{display:flex;align-items:baseline;gap:8px}
+  .stack-key b{display:inline;margin-left:auto}
+  .wgroup{padding:18px 14px 20px}
+  .dept{gap:8px}
+  .ledger col{width:auto!important}
+  .ledger{font-size:12px}
+  .ledger td,.ledger th{padding:8px 4px}
+  .ledger th{font-size:9px;letter-spacing:.03em}
+}
+
+/* ---------- print ---------- */
+@media print{
+  :root{
+    color-scheme:light;
+    --bg:#fff;--panel:#fff;--panel2:#fff;--ink:#111;--ink-dim:#222;--ink-mute:#444;
+    --copper:#6B4E18;--copper-lt:#5A4113;--red:#8A2B21;--red-hi:#7A241B;
+    --green:#2F5A36;--green-hi:#24512C;--rule:#8A8A8A;--rule-soft:#CFCFCF;
+  }
+  @page{size:A4;margin:16mm}
+  html{scroll-behavior:auto;background:#fff}
+  body{background:#fff;color:#111;font-size:10.5pt;line-height:1.6}
+  .hero-top{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px 16px}
+  .hero-top .c{text-align:right}
+  .hero-top .c:first-child{text-align:left}
+  .topbar,.nav,.print-btn,.skip,.hero-foot a{display:none}
+  .hero{padding-top:0}
+  .sec{padding:18px 0 6px;border-top:1px solid #999;break-inside:auto}
+  .sec-head{margin-bottom:14px}
+  .standfirst,.v-ev,.ibody p,.act p,.note{color:#333}
+  .fig .sub,.fs-note,.wg-note,.fnote,.q-note,figcaption{color:#444}
+  .quote,.figure-chart,.wgroup{background:#fff}
+  .quote{border:1px solid #bbb}
+  .seg.s1{background:#222;color:#fff}
+  .seg.s2{background:#777;color:#fff}
+  .seg.s3{background:#bbb;color:#111}
+  .dtrack i{background:#bbb;border-left:2px solid #333}
+  .drow.hi .dtrack i{background:#888;border-left-color:#111}
+  .btrack{background:#eee}
+  .bfill{background:#666}
+  .btrack.zero{border-color:#8A2B21}
+  .ffill{background:#777}
+  .frow.stock .ffill{background:repeating-linear-gradient(90deg,#bbb 0 4px,transparent 4px 7px)}
+  .chart .gl{stroke:#ccc}
+  .chart .vl{stroke:#eee}
+  .chart .pt1,.chart .pt2{fill:#fff}
+  .hero-top{border-bottom-color:#999}
+  .figs{border-color:#999}
+  .closer p{color:#111}
+  a{color:#111;text-decoration:none}
+  .act,.irow,.verdict,.price,.frow,.layer{break-inside:avoid}
+  .v-lead strong{color:#111}
+  h2,h3{break-after:avoid}
+  .sec-head{break-after:avoid}
+  .verdict,.step,.quote,.irow,.layer{break-inside:avoid}
+  .figure-chart,.stack,.stack-key{break-inside:avoid}
+  table.ledger thead{display:table-header-group}
+  .ledger tr{break-inside:avoid}
+  .wordgrid{border-color:#999}
+}
+</style>
+<style id="book-toc-pill">.book-toc{position:fixed;right:16px;bottom:16px;z-index:2147483000;font:500 13px/1.4 "Noto Serif SC","Songti SC","SimSun",serif;letter-spacing:.14em;color:#f4ecd8;background:rgba(24,22,20,.78);border:1px solid rgba(244,236,216,.28);border-radius:999px;padding:8px 15px 8px 13px;text-decoration:none;box-shadow:0 2px 10px rgba(0,0,0,.22);backdrop-filter:blur(4px);transition:opacity .2s}.book-toc:hover{background:rgba(24,22,20,.95);color:#fff}@media print{.book-toc{display:none}}</style>
+</head>
+<body>
+<a class="skip" href="#s1">跳到正文</a>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <div class="tb-left">
+      <span class="tb-tag">内部审计底稿</span>
+      <span class="tb-name">FUTURE OF CHINESE UNIVERSITIES / R-14</span>
+    </div>
+    <div class="tb-right">
+      <span>数据截止 2026-12-08</span>
+      <button type="button" class="print-btn" onclick="window.print()">打印底稿</button>
+    </div>
+  </div>
+</header>
+
+<nav class="nav" aria-label="章节导航">
+  <div class="wrap nav-in">
+    <a href="#s1" aria-current="true"><i>01</i>总账</a>
+    <a href="#s2"><i>02</i>判决</a>
+    <a href="#s3"><i>03</i>钱流</a>
+    <a href="#s4"><i>04</i>结构</a>
+    <a href="#s5"><i>05</i>资助率</a>
+    <a href="#s6"><i>06</i>帽子</a>
+    <a href="#s7"><i>07</i>人</a>
+    <a href="#s8"><i>08</i>词频</a>
+    <a href="#s9"><i>09</i>原话</a>
+    <a href="#s10"><i>10</i>机构</a>
+    <a href="#s11"><i>11</i>结论</a>
+  </div>
+</nav>
+
+<main id="main">
+
+<!-- ============ s1 ============ -->
+<section class="sec hero" id="s1" aria-labelledby="t1">
+  <div class="wrap">
+    <div class="hero-top">
+      <div>DOCUMENT<b>R-14 / 科研经费与评价</b></div>
+      <div class="c">AUDIT OBJECT<b>中国科研经费体系</b></div>
+      <div class="r">CURRENCY<b>人民币（另注英镑）</b></div>
+    </div>
+
+    <p class="kicker">报告 14 · 科研体系</p>
+    <h1 id="t1">科研体系：<em>钱、帽子与人的三层断裂</em></h1>
+
+    <div class="thesis">
+      <span>对账结论</span>
+      <p>钱不缺，缺的是钱到人。</p>
+    </div>
+
+    <div class="figs">
+      <div class="fig">
+        <span class="lab">R&amp;D 经费内部支出</span>
+        <div class="val">39,288.2<u>亿元</u></div>
+        <div class="sub">强度 <b>2.80%</b>（+0.11pp）<br>同比 +8.2%，+2,961.3 亿</div>
+      </div>
+      <div class="fig v2">
+        <span class="lab">高校执行占比</span>
+        <div class="val">8.7<u>%</u></div>
+        <div class="sub"><b>3,407.3 亿元</b><br>企业执行 77.4%，拿走八成</div>
+      </div>
+      <div class="fig v3">
+        <span class="lab">面上资助率（工材部）</span>
+        <div class="val">11.11<u>%</u></div>
+        <div class="sub">2025 年 · 全国总盘 <b>12.29%</b><br>申请 433,426 / 资助 53,159</div>
+      </div>
+      <div class="fig v4">
+        <span class="lab">RELX STM 营业利润率</span>
+        <div class="val">38.1<u>%</u></div>
+        <div class="sub">收入 <b>£27.14 亿</b> · 订阅占 80%<br>集团调整后营业利润率 34.8%</div>
+      </div>
+    </div>
+
+    <div class="hero-foot">
+      <span>三层断裂：钱 <b>8.7%</b> 到高校 · 帽子 <b>433</b> 个青 A 名额 · 人 <b>64%</b> 博士延期率</span>
+      <span>金额单位：人民币；比率口径见各节注脚</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ s2 ============ -->
+<section class="sec" id="s2" aria-labelledby="t2">
+  <div class="wrap">
+    <header class="sec-head">
+      <div class="sec-no"><b>02</b><span>PAGE 2 / 11</span></div>
+      <div>
+        <p class="eyebrow">Findings</p>
+        <h2 id="t2">判决五条</h2>
+        <p class="standfirst">每条一句结论、两行证据。所有数字可在源报告与底稿回源；无法回源的一律标注<span class="miss">【未获取】</span>。</p>
+      </div>
+    </header>
+
+    <ol class="verdicts">
+      <li class="verdict">
+        <div class="v-no"><b>01</b>资金</div>
+        <div>
+          <p class="v-lead"><strong>钱不缺，缺的是「钱到人」。</strong></p>
+          <p class="v-ev">2025 年全国 R&amp;D 经费内部支出 <b>39,288.2 亿元</b>、强度 <b>2.80%</b>；企业执行 <b>77.4%</b>（30,394.4 亿），高校执行 <b>8.7%</b>（3,407.3 亿）。</p>
+          <p class="v-ev">「科研体系」这个词在钱的意义上，主要指企业研发部门，不是大学。</p>
+        </div>
+      </li>
+      <li class="verdict">
+        <div class="v-no"><b>02</b>结构</div>
+        <div>
+          <p class="v-lead"><strong>基础研究创了新高，但结构没变。</strong></p>
+          <p class="v-ev">基础研究 <b>2,834.6 亿</b>、占 <b>7.21%</b>（+0.33pp）；应用研究 4,441.6 亿（11.3%）；试验发展 <b>32,012.0 亿（81.5%）</b>。</p>
+          <p class="v-ev">基础研究仍是试验发展的 1/11。以开发为主、以发现为辅，是结构事实，不是道德判断。</p>
+        </div>
+      </li>
+      <li class="verdict">
+        <div class="v-no"><b>03</b>评审</div>
+        <div>
+          <p class="v-lead"><strong>评审在扩容，不在放宽。</strong></p>
+          <p class="v-ev">申请 <b>433,426</b> / 受理 <b>432,434</b> / 资助 <b>53,159</b>，资助率 <b>12.29%</b>；2024 年 13.00%，2026 年回升到 14.82%。</p>
+          <p class="v-ev">工材部面上三年申请量 <b>+62.7%</b>、资助数 <b>+13.6%</b>——申请增速是资助的 4.6 倍；2026 反弹靠青 C 扩容 +50.1%。</p>
+        </div>
+      </li>
+      <li class="verdict">
+        <div class="v-no"><b>04</b>出版</div>
+        <div>
+          <p class="v-lead"><strong>公共资金生产的知识，最后由少数出版商定价。</strong></p>
+          <p class="v-ev">RELX 2025 年收入 <b>£9,590m</b>、调整后营业利润率 <b>34.8%</b>；STM 分部收入 <b>£27.14 亿</b>、利润率 <b>38.1%</b>、订阅占 <b>80%</b>。</p>
+          <p class="v-ev">审稿无偿、编辑多为兼职，订阅与 APC 付费——唯一稳定赚钱的环节不在实验室，在出版。</p>
+        </div>
+      </li>
+      <li class="verdict">
+        <div class="v-no"><b>05</b>考核</div>
+        <div>
+          <p class="v-lead"><strong>稀缺的不是博士，是「能通过不透明考核的人」。</strong></p>
+          <p class="v-ev">同一个「博士」，引进报价 <b>40 万到 300 万</b>，差 7 倍以上；青 A 一年 <b>433 人</b>，全国高校专任教师 200 万+。</p>
+          <p class="v-ev">861 条评论里「评审 / 打招呼 / 资助率」零出现；青椒谈「非升即走 29 次」，「安家费」只有 4 次。</p>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ s3 ============ -->
+<section class="sec" id="s3" aria-labelledby="t3">
+  <div class="wrap">
+    <header class="sec-head">
+      <div class="sec-no"><b>03</b><span>PAGE 3 / 11</span></div>
+      <div>
+        <p class="eyebrow">Money Flow / Six Stages</p>
+        <h2 id="t3">钱流六段：每一段都有人抽成</h2>
+        <p class="standfirst">从财政到论文，钱经过六段。抽成方式不同，决定了谁能定价——这是整份底稿的主轴。</p>
+      </div>
+    </header>
+
+    <div class="flow">
+      <div class="fstep">
+        <span class="fs-no">SEG.01</span>
+        <div class="fs-name">财政</div>
+        <div class="fs-fig">13,184.5 亿<small>财政科技支出</small></div>
+        <div class="fs-note">中央 33.9% / 地方 66.1%；一般公共预算支出占 GDP 约 21.11%（2024）。</div>
+        <div class="fs-cut">抽成：拨款</div>
+      </div>
+      <div class="fstep">
+        <span class="fs-no">SEG.02</span>
+        <div class="fs-name">高校 / 院所</div>
+        <div class="fs-fig">3,407.3 亿<small>占 R&amp;D 执行 8.7%</small></div>
+        <div class="fs-note">教育经费 68,899.24 亿，财政性 54,161 亿＝GDP 4.02%。</div>
+        <div class="fs-cut">抽成：管理费（间接费用）</div>
+      </div>
+      <div class="fstep">
+        <span class="fs-no">SEG.03</span>
+        <div class="fs-name">课题组</div>
+        <div class="fs-fig">53,159 项<small>NSFC 2025 资助</small></div>
+        <div class="fs-note">总盘资助率 12.29%；工材部面上均值 50.00 万元/项。</div>
+        <div class="fs-cut">抽成：立项与配套</div>
+      </div>
+      <div class="fstep">
+        <span class="fs-no">SEG.04</span>
+        <div class="fs-name">出版商</div>
+        <div class="fs-fig">£27.14 亿<small>RELX STM 收入 · 订阅 80%</small></div>
+        <div class="fs-note">调整后营业利润 £10.35 亿，利润率约 38.1%。</div>
+        <div class="fs-cut">抽成：APC / 订阅</div>
+      </div>
+      <div class="fstep">
+        <span class="fs-no">SEG.05</span>
+        <div class="fs-name">信誉</div>
+        <div class="fs-fig">期刊 / 引用<small>→ 帽子 → 职称</small></div>
+        <div class="fs-note">版面与引用是刚性的；帽子名额固定在 433 / 654。</div>
+        <div class="fs-cut">抽成：审稿无偿</div>
+      </div>
+      <div class="fstep">
+        <span class="fs-no">SEG.06</span>
+        <div class="fs-name">下一轮拨款</div>
+        <div class="fs-fig">40 万–300 万<small>帽子换引进费</small></div>
+        <div class="fs-note">帽子换引进费、换招生名额、换平台；回流到第 1 段。</div>
+        <div class="fs-cut">抽成：配额</div>
+      </div>
+    </div>
+
+    <div class="flow-note">
+      <p><b>脆弱点在第 5 段</b>钱和人都可以增加，但「凭据」的供给是刚性的（期刊版面、帽子名额）。体系内部的竞争，本质是凭据竞争，不是经费竞争。</p>
+      <p><b>唯一稳定赚钱的环节</b>不在实验室，在出版。审稿无偿、编辑兼职，订阅与 APC 付费——利润率 38.1%。</p>
+      <p><b>回流的方向</b>帽子定价 → 引进费定价 → 下一轮资源。价格信号从第 6 段倒灌回第 2 段，决定谁能拿到钱。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ s4 ============ -->
+<section class="sec" id="s4" aria-labelledby="t4">
+  <div class="wrap">
+    <header class="sec-head">
+      <div class="sec-no"><b>04</b><span>PAGE 4 / 11</span></div>
+      <div>
+        <p class="eyebrow">Structure of R&amp;D</p>
+        <h2 id="t4">两次切分同一笔钱</h2>
+        <p class="standfirst">按活动类型与执行部门两次切分 39,288.2 亿元。两次切分的结论一致：<b>钱在生产端，不在大学。</b></p>
+      </div>
+    </header>
+
+    <div class="split">
+      <div>
+        <p class="eyebrow" style="margin-bottom:8px">按活动类型 · 2025</p>
+        <div class="stack" role="img" aria-label="R&amp;D 经费按活动类型：试验发展 81.5%，应用研究 11.3%，基础研究 7.21%">
+          <div class="seg s1" style="width:81.5%">81.5%</div>
+          <div class="seg s2" style="width:11.3%">11.3%</div>
+          <div class="seg s3" style="width:7.21%">7.21%</div>
+        </div>
+        <div class="stack-key">
+          <div><i style="background:#2C261C;border:1px solid var(--rule)"></i>试验发展<b>32,012.0 亿</b></div>
+          <div><i style="background:#6B5430"></i>应用研究<b>4,441.6 亿</b></div>
+          <div><i style="background:var(--copper)"></i>基础研究<b>2,834.6 亿</b></div>
+        </div>
+
+        
+
+        <div class="tbl-wrap" style="margin-top:34px">
+          <p class="eyebrow" style="margin-bottom:12px">按执行部门 · 占比</p>
+          <div class="dept" role="img" aria-label="执行部门占比：企业 77.4%，政府属机构 11.6%，高校 8.7%">
+              <div class="drow">
+                <span class="dn"><b>企业</b>30,394.4 亿</span>
+                <div class="dtrack"><i style="width:77.4%"></i></div>
+                <span class="dv">77.4%</span>
+              </div>
+              <div class="drow">
+                <span class="dn"><b>政府属机构</b>4,572.3 亿</span>
+                <div class="dtrack"><i style="width:11.6%"></i></div>
+                <span class="dv">11.6%</span>
+              </div>
+              <div class="drow hi">
+                <span class="dn"><b>高校</b>3,407.3 亿</span>
+                <div class="dtrack"><i style="width:8.7%"></i></div>
+                <span class="dv">8.7%</span>
+              </div>
+            </div>
+        </div>
+      </div>
+
+      <aside>
+        <div class="note">
+          <b>审计意见 01 / 结构</b>
+          基础研究占比是历史高位（7.21%，+0.33pp），但仍是「试验发展」的 <strong>1/11</strong>。中国的科研投入以开发为主、以发现为辅。
+        </div>
+        <div class="note">
+          <b>审计意见 02 / 位置</b>
+          高校拿到不到十分之一，却承担基础研究与人才培养。<strong>钱的意义上，高校不是科研体系的主体，是配套。</strong>
+        </div>
+        <div class="note">
+          <b>省域集中度</b>
+          R&amp;D 超 2,000 亿的 6 省：广东 5,510.4 / 江苏 4,948.2 / 北京 3,696.1 / 浙江 3,177.2 / 山东 2,825.7 / 上海 2,580.5。<br>
+          强度高于全国 2.80% 的 7 省市：北京 7.10 / 上海 4.55 / 广东 3.78 / 江苏 3.48 / 天津 3.47 / 浙江 3.36 / 安徽 2.86。
+        </div>
+        <div class="note">
+          <b>读法</b>
+          钱与强度都集中在这几个省市——「在哪个城市」比「在哪个学科」更决定资源。
+        </div>
+      </aside>
+    </div>
+<div class="tbl-wrap" style="margin-top:30px">
+        <table class="ledger">
+        <caption>研发经费结构 · 金额单位：亿元</caption>
+        <colgroup><col class="rn" style="width:30px"><col><col style="width:96px"><col style="width:64px"><col class="c-yoy" style="width:60px"></colgroup>
+        <thead>
+          <tr><th class="rn">行</th><th>项目</th><th style="text-align:right">金额</th><th style="text-align:right">占比</th><th class="c-yoy" style="text-align:right">同比</th></tr>
+        </thead>
+        <tbody>
+          <tr class="grp"><td colspan="5">按活动类型</td></tr>
+          <tr class="hl"><td class="rn">01</td><td>R&amp;D 经费内部支出</td><td class="amt">39,288.2</td><td class="pct">100%</td><td class="yoy up">+8.2%</td></tr>
+          <tr><td class="rn">02</td><td>基础研究</td><td class="amt">2,834.6</td><td class="pct">7.21%</td><td class="yoy up">+13.3%</td></tr>
+          <tr><td class="rn">03</td><td>应用研究</td><td class="amt">4,441.6</td><td class="pct">11.3%</td><td class="yoy up">+3.2%</td></tr>
+          <tr><td class="rn">04</td><td>试验发展</td><td class="amt">32,012.0</td><td class="pct">81.5%</td><td class="yoy up">+8.4%</td></tr>
+          <tr class="grp"><td colspan="5">按执行部门</td></tr>
+          <tr><td class="rn">05</td><td>企业</td><td class="amt">30,394.4</td><td class="pct">77.4%</td><td class="yoy up">+7.7%</td></tr>
+          <tr><td class="rn">06</td><td>政府属研究机构</td><td class="amt">4,572.3</td><td class="pct">11.6%</td><td class="yoy up">+8.1%</td></tr>
+          <tr class="hl"><td class="rn">07</td><td>高校</td><td class="amt">3,407.3</td><td class="pct">8.7%</td><td class="yoy up">+11.1%</td></tr>
+          <tr><td class="rn">08</td><td>其他</td><td class="amt">—</td><td class="pct">2.3%</td><td class="yoy">—</td></tr>
+          <tr><td class="rn">09</td><td>R&amp;D 人员人均经费</td><td class="amt">48.7<span class="u">万元/人年</span></td><td class="pct">—</td><td class="yoy">+0.7 万</td></tr>
+        </tbody>
+        </table>
+      </div>
+  </div>
+</section>
+
+<!-- ============ s5 ============ -->
+<section class="sec" id="s5" aria-labelledby="t5">
+  <div class="wrap">
+    <header class="sec-head">
+      <div class="sec-no"><b>05</b><span>PAGE 5 / 11</span></div>
+      <div>
+        <p class="eyebrow">Success Rate / Three Years</p>
+        <h2 id="t5">12.29% 背后的算术</h2>
+        <p class="standfirst">总盘 12.29% 是一个被扩容修饰过的数字。把面上单独拎出来，三年是一条向下的线。</p>
+      </div>
+    </header>
+
+    <figure class="figure-chart">
+          <div class="legend">
+            <span class="l1"><i></i>全国总盘（十类合计）</span>
+            <span class="l2"><i></i>工材部面上</span>
+          </div>
+          <div class="chart chart-d">
+            <svg viewBox="0 0 880 360" role="img" aria-labelledby="c1t c1d">
+              <title id="c1t">2023 至 2026 年 NSFC 资助率</title>
+              <desc id="c1d">全国总盘资助率 2024 年 13.00%，2025 年 12.29%，2026 年 14.82%；工材部面上 2023 年 15.90%，2024 年 11.29%，2025 年 11.11%，2026 年未获取。</desc>
+              <defs></defs>
+              <line class="gl" x1="80" y1="300" x2="870" y2="300"></line>
+              <line class="gl" x1="80" y1="222.9" x2="870" y2="222.9"></line>
+              <line class="gl" x1="80" y1="145.7" x2="870" y2="145.7"></line>
+              <line class="gl" x1="80" y1="68.6" x2="870" y2="68.6"></line>
+              <line class="vl" x1="340" y1="30" x2="340" y2="300"></line>
+              <line class="vl" x1="600" y1="30" x2="600" y2="300"></line>
+              <line class="vl" x1="860" y1="30" x2="860" y2="300"></line>
+              <text class="ax" x="68" y="304" text-anchor="end">10%</text>
+              <text class="ax" x="68" y="227" text-anchor="end">12%</text>
+              <text class="ax" x="68" y="150" text-anchor="end">14%</text>
+              <text class="ax" x="68" y="73" text-anchor="end">16%</text>
+              <text class="ax" x="80" y="326" text-anchor="middle">2023</text>
+              <text class="ax" x="340" y="326" text-anchor="middle">2024</text>
+              <text class="ax" x="600" y="326" text-anchor="middle">2025</text>
+              <text class="ax" x="860" y="326" text-anchor="middle">2026</text>
+              <polyline class="s1line" points="340,184.3 600,211.7 860,114.1"></polyline>
+              <polyline class="s2line" points="80,72.4 340,250.2 600,257.2"></polyline>
+              <circle class="pt1" cx="340" cy="184.3" r="4.5"></circle>
+              <circle class="pt1" cx="600" cy="211.7" r="4.5"></circle>
+              <circle class="pt1" cx="860" cy="114.1" r="5.5"></circle>
+              <circle class="pt2" cx="80" cy="72.4" r="4.5"></circle>
+              <circle class="pt2" cx="340" cy="250.2" r="4.5"></circle>
+              <circle class="pt2" cx="600" cy="257.2" r="4.5"></circle>
+              <text class="lb1" x="340" y="170" text-anchor="middle">13.00%</text>
+              <text class="lb1" x="600" y="197" text-anchor="middle">12.29%</text>
+              <text class="lb1" x="852" y="100" text-anchor="end">14.82%</text>
+              <text class="lb2" x="90" y="60" text-anchor="start">15.90%</text>
+              <text class="lb2" x="340" y="270" text-anchor="middle">11.29%</text>
+              <text class="lb2" x="600" y="277" text-anchor="middle">11.11%</text>
+            </svg>
+          </div>
+          <div class="chart chart-m">
+            <svg viewBox="0 0 380 320" role="img" aria-labelledby="c2t c2d">
+              <title id="c2t">2023 至 2026 年 NSFC 资助率（窄屏）</title>
+              <desc id="c2d">全国总盘 2024 年 13.00%，2025 年 12.29%，2026 年 14.82%；工材部面上 2023 年 15.90%，2024 年 11.29%，2025 年 11.11%，2026 年未获取。</desc>
+              <line class="gl" x1="44" y1="250" x2="356" y2="250"></line>
+              <line class="gl" x1="44" y1="185.4" x2="356" y2="185.4"></line>
+              <line class="gl" x1="44" y1="120.9" x2="356" y2="120.9"></line>
+              <line class="gl" x1="44" y1="56.3" x2="356" y2="56.3"></line>
+              <line class="vl" x1="148" y1="24" x2="148" y2="250"></line>
+              <line class="vl" x1="252" y1="24" x2="252" y2="250"></line>
+              <line class="vl" x1="356" y1="24" x2="356" y2="250"></line>
+              <text class="ax" x="36" y="253" text-anchor="end">10</text>
+              <text class="ax" x="36" y="189" text-anchor="end">12</text>
+              <text class="ax" x="36" y="124" text-anchor="end">14</text>
+              <text class="ax" x="36" y="60" text-anchor="end">16</text>
+              <text class="ax" x="44" y="272" text-anchor="middle">2023</text>
+              <text class="ax" x="148" y="272" text-anchor="middle">2024</text>
+              <text class="ax" x="252" y="272" text-anchor="middle">2025</text>
+              <text class="ax" x="356" y="272" text-anchor="middle">2026</text>
+              <polyline class="s1line" points="148,153.1 252,176.1 356,94.4"></polyline>
+              <polyline class="s2line" points="44,59.5 148,208.4 252,214.2"></polyline>
+              <circle class="pt1" cx="148" cy="153.1" r="4"></circle>
+              <circle class="pt1" cx="252" cy="176.1" r="4"></circle>
+              <circle class="pt1" cx="356" cy="94.4" r="5"></circle>
+              <circle class="pt2" cx="44" cy="59.5" r="4"></circle>
+              <circle class="pt2" cx="148" cy="208.4" r="4"></circle>
+              <circle class="pt2" cx="252" cy="214.2" r="4"></circle>
+              <text class="lb1" x="148" y="140" text-anchor="middle">13.00%</text>
+              <text class="lb1" x="246" y="166" text-anchor="end">12.29%</text>
+              <text class="lb1" x="350" y="82" text-anchor="end">14.82%</text>
+              <text class="lb2" x="52" y="50" text-anchor="start">15.90%</text>
+              <text class="lb2" x="148" y="228" text-anchor="middle">11.29%</text>
+              <text class="lb2" x="252" y="234" text-anchor="middle">11.11%</text>
+            </svg>
+          </div>
+          <figcaption>工材部面上 <b>2026 年数据【未获取】</b>，折线止于 2025；全国总盘 2023 年数据【未获取】。两条线不是同一口径，只并列、不相减。</figcaption>
+        </figure>
+
+    <div class="arith">
+          <div><span>工材部面上 · 申请</span><b>+62.7%</b><small>三年申请量增速</small></div>
+          <div><span>工材部面上 · 资助</span><b>+13.6%</b><small>三年资助数增速</small></div>
+          <div><span>申请增速 / 资助增速</span><b class="red">4.6×</b><small>不是评审变严，是进来的人变多</small></div>
+        </div>
+
+    <div class="tbl-wrap" style="margin-top:34px">
+      <table class="ledger">
+        <caption>NSFC 三年序列 · 资助率与数量</caption>
+        <colgroup><col><col style="width:96px"><col style="width:96px"><col style="width:76px"></colgroup>
+        <thead>
+          <tr><th>指标</th><th style="text-align:right">2024</th><th style="text-align:right">2025</th><th style="text-align:right">2026</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>申请数</td><td class="amt">384,564</td><td class="amt">433,426</td><td class="amt">—</td></tr>
+          <tr><td>受理数</td><td class="amt">—</td><td class="amt">432,434</td><td class="amt">—</td></tr>
+          <tr><td>资助数</td><td class="amt">49,805</td><td class="amt">53,159</td><td class="amt">—</td></tr>
+          <tr class="hl"><td>总盘资助率</td><td class="amt">13.00%</td><td class="amt">12.29%</td><td class="amt">14.82%</td></tr>
+          <tr><td>面上（工材部）</td><td class="amt">11.29%</td><td class="amt">11.11%</td><td class="amt">—</td></tr>
+          <tr><td>青年 C（工材部）</td><td class="amt">16.61%</td><td class="amt">15.80%</td><td class="amt">—</td></tr>
+        </tbody>
+      </table>
+      <p class="fnote" style="font-family:var(--mono);font-size:10px;color:var(--ink-mute);margin-top:10px">2023 年工材部面上 15.90%、青年 C 17.41%，见上图；2023 年全国总盘【未获取】。</p>
+    </div>
+
+    <aside class="notes-row">
+        <div class="note">
+          <b>审计意见 03 / 扩容</b>
+          2026 年回升到 <strong>14.82%</strong>，主因是青年 C 类扩容 <strong>+12,046 项（+50.1%）</strong>；面上仅 +3,400 项（+14.8%）。是「把池子做大」，不是「把门槛降低」。
+        </div>
+        <div class="note">
+          <b>对个体</b>
+          面上 11%、青 C 16%——不是「努力就能中」，是「多数人一生只能中一两次」。把「中基金」当职业里程碑，等于把命运交给 89% 的失败率。
+        </div>
+        <div class="note">
+          <b>对体系</b>
+          扩容之后评审工作量上升、单份申请获得的注意力下降——这是「评审崩溃」的算术来源（与 5-2 的 RoRI +57% 同向）。
+        </div>
+        <div class="note">
+          <b>口径</b>
+          2025 年官方仅公布 10 类项目合计，<span class="miss">四个分类型全国资助率【未获取】</span>；面上与青年 C 用的是工材部口径（学部报告），不是全国口径。
+        </div>
+      </aside>
+  </section>
+
+<!-- ============ s6 ============ -->
+<section class="sec" id="s6" aria-labelledby="t6">
+  <div class="wrap">
+    <header class="sec-head">
+      <div class="sec-no"><b>06</b><span>PAGE 6 / 11</span></div>
+      <div>
+        <p class="eyebrow">Price List / Caps</p>
+        <h2 id="t6">帽子价格表</h2>
+        <p class="standfirst">帽子有配额，配额有单价，单价决定引进费。下面是一张价目表，不是荣誉榜。</p>
+      </div>
+    </header>
+
+    <div class="split s6-split">
+      <div>
+        <div class="price-group">
+          <div class="pg-head"><h3>配额价 · 国家级帽子</h3><span>2024 名额 / 资助强度</span></div>
+          <div class="price">
+            <div class="p-name"><b>青年 A 类</b>（原杰青）<span>2025 年起更名 · 400 万/人</span></div>
+            <div class="p-mid">433 人</div>
+            <div class="p-amt">400 万<small>元 / 人</small></div>
+          </div>
+          <div class="price">
+            <div class="p-name"><b>青年 B 类</b>（原优青）<span>2025 年起更名 · 2023 工材部口径</span></div>
+            <div class="p-mid">654 人</div>
+            <div class="p-amt">200 万<small>元 / 人</small></div>
+          </div>
+          <div class="price">
+            <div class="p-name"><b>青年 C 类</b>（原青年）<span>扩容主力 · 30 万/项（包干）</span></div>
+            <div class="p-mid">23,226 人</div>
+            <div class="p-amt">30 万<small>元 / 项</small></div>
+          </div>
+        </div>
+
+        <div class="price-group">
+          <div class="pg-head"><h3>引进价 · 招聘公告最高档</h3><span>安家费 + 启动费 / 年薪</span></div>
+          <div class="price">
+            <div class="p-name"><b>枣庄学院</b>（山东 · 地方本科）<span>青年博士 C 类 · 青檀人才津贴 5–20 万</span></div>
+            <div class="p-mid">地方本科</div>
+            <div class="p-amt">80 万 + 40 万<small>安家 + 启动</small></div>
+          </div>
+          <div class="price">
+            <div class="p-name"><b>安徽师范大学</b> · 第七层次<span>省属重点 · 芜湖购房补贴最高 150 万（另计）</span></div>
+            <div class="p-mid">博士</div>
+            <div class="p-amt">40 万 + 5/10 万<small>安家 + 启动（人文/自然）</small></div>
+          </div>
+          <div class="price">
+            <div class="p-name"><b>安徽师范大学</b> · 第五层次<span>年薪 40–50 万 或 校内同等待遇</span></div>
+            <div class="p-mid">—</div>
+            <div class="p-amt">60–100 万<small>年薪 40–50 万</small></div>
+          </div>
+          <div class="price">
+            <div class="p-name"><b>安徽师范大学</b> · 第二层次<span>领军 · 启动费面议</span></div>
+            <div class="p-mid">领军</div>
+            <div class="p-amt">200–300 万<small>年薪 120–150 万</small></div>
+          </div>
+          <div class="price">
+            <div class="p-name"><b>海南大学</b> · 高层次人才<span>211 / 双一流 · 分五层次 · 省配套领军生活补贴 100 万</span></div>
+            <div class="p-mid">五层次</div>
+            <div class="p-amt">一事一议<small>公告未公开数字</small></div>
+          </div>
+          <div class="price">
+            <div class="p-name"><b>海外优青</b> · 2025 新增批次<span>须 1985-01-01 后出生、海外连续 36 个月</span></div>
+            <div class="p-mid">入选人数<span style="color:var(--red-hi)">【未获取】</span></div>
+            <div class="p-amt">100–300 万<small>元 / 3 年</small></div>
+          </div>
+          <div class="price">
+            <div class="p-name"><b>长江学者 / 万人计划</b> · 2025<span>名单与津贴口径未公开</span></div>
+            <div class="p-mid">【未获取】</div>
+            <div class="p-amt miss">【未获取】</div>
+          </div>
+        </div>
+      </div>
+
+      <aside>
+        <div class="note">
+          <b>价格差</b>
+          同一个「博士」，价格差 <strong>7 倍以上</strong>——差的不是学位，是帽子与平台。
+        </div>
+        <div class="note">
+          <b>配额</b>
+          青 A 一年 <strong>433 人</strong>，全国高校专任教师 200 万+——这是<strong>万分之二</strong>的名额。帽子不是能力认证，是配额；配额定价格，价格定引进费。
+        </div>
+        <div class="note">
+          <b>审计附注</b>
+          「帽子价格」是招聘公告的<strong>最高档</strong>，不是平均；实际到手与考核挂钩。青 B 的 200 万/人为 2023 年工材部口径。
+        </div>
+      </aside>
+    </div>
+
+    <div class="price-note">
+      <p><b>读法 01</b>帽子决定的是「上限」，不是「收入」。第二层次的 200–300 万对应年薪 120–150 万，第七层次的 40 万对应校内同等工资。</p>
+      <p><b>读法 02</b>同一所学校内部，层次价差可达 7 倍；跨学校看，地方本科的最高档≈省属重点的入门档。</p>
+      <p><b>读法 03</b>海外优青的 100–300 万是「3 年」口径，不是年薪；把它当一次性收入会算错账。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ s7 ============ -->
+<section class="sec" id="s7" aria-labelledby="t7">
+  <div class="wrap">
+    <header class="sec-head">
+      <div class="sec-no"><b>07</b><span>PAGE 7 / 11</span></div>
+      <div>
+        <p class="eyebrow">People / Funnel</p>
+        <h2 id="t7">人：宽进，窄出</h2>
+        <p class="standfirst">入口在扩，出口在堵。博士这条路的瓶颈，已经从「考上」移到「毕业」和「被认证」。</p>
+      </div>
+    </header>
+
+    <div class="split">
+      <div>
+        <div class="funnel">
+          <div class="frow">
+            <div class="frow-top"><span class="fl"><b>入口</b> · 研究生招生</span><span class="fv">143.85<small>万人（2025）</small></span></div>
+            <div class="ftrack"><div class="ffill" style="width:100%"></div></div>
+          </div>
+          <div class="frow stock">
+            <div class="frow-top"><span class="fl"><b>在学</b> · 存量</span><span class="fv">429.95<small>万人</small></span></div>
+            <div class="ftrack"><div class="ffill" style="width:100%"></div></div>
+          </div>
+          <div class="gate">
+            <span class="gt">GATE</span>
+            <span class="gv">64%</span>
+            <p>博士延期率（2020–2022 届）——不是「毕不了业」，是「按时毕不了业」成为常态。</p>
+          </div>
+          <div class="frow out">
+            <div class="frow-top"><span class="fl"><b>出口</b> · 毕业</span><span class="fv">116.65<small>万人（2025）</small></span></div>
+            <div class="ftrack"><div class="ffill" style="width:81.1%"></div></div>
+          </div>
+          <div class="frow post">
+            <div class="frow-top"><span class="fl"><b>下一站</b> · 博士后</span><span class="fv">13.5<small>万人在站</small></span></div>
+            <div class="ftrack"><div class="ffill" style="width:9.4%"></div></div>
+          </div>
+        </div>
+        <p class="fnote">条宽按人数比例绘制（以招生为 100），仅示意量级；招生、毕业、在站不是同一队列，条宽不代表留存率。在学 429.95 万为存量，不与招生/毕业同口径。</p>
+      </div>
+
+      <aside>
+        <div class="facts">
+          <div class="fact"><span>延期率</span><b>64%</b><p>2020–2022 届博士；全体博士口径，非在职/定向口径。</p></div>
+          <div class="fact"><span>博士后</span><b>13.5 万</b><p>全国在站；累计培养 40 万+（人社部 2025-10-27）。</p></div>
+          <div class="fact"><span>教职</span><b>硕士超六成</b><p>职本专任教师硕士学位超六成、博士学位比例不达标（11-C 教情调查）。</p></div>
+          <div class="fact"><span>人均经费</span><b>48.7 万</b><p>R&amp;D 人员人均经费，万元/人年，同比 +0.7 万。</p></div>
+        </div>
+        <div class="note" style="margin-top:22px">
+          <b>读法</b>
+          入口在扩、出口在堵、教职在分层。<strong>「读博」的瓶颈已经从「考上」移到「毕业」和「被认证」。</strong>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ============ s8 ============ -->
+<section class="sec" id="s8" aria-labelledby="t8">
+  <div class="wrap">
+    <header class="sec-head">
+      <div class="sec-no"><b>08</b><span>PAGE 8 / 11</span></div>
+      <div>
+        <p class="eyebrow">Field Voices / Word Count</p>
+        <h2 id="t8">五类人，各自在说什么</h2>
+        <p class="standfirst">861 条评论、47 条原话。词频比观点更难伪装——它显示这批人每天在谈什么，以及什么根本没被谈起。</p>
+      </div>
+    </header>
+
+    <div class="wordgrid">
+      <div class="wgroup">
+        <div class="wg-head"><h3>博士生</h3><span>N = 200</span></div>
+        <div class="wrow"><span class="wl">读博</span><div class="btrack"><div class="bfill" style="width:100%"></div></div><span class="wc">80</span></div>
+        <div class="wrow"><span class="wl">毕业</span><div class="btrack"><div class="bfill" style="width:75%"></div></div><span class="wc">60</span></div>
+        <div class="wrow"><span class="wl">工作</span><div class="btrack"><div class="bfill" style="width:73.8%"></div></div><span class="wc">59</span></div>
+        <div class="wrow"><span class="wl">导师</span><div class="btrack"><div class="bfill" style="width:51.3%"></div></div><span class="wc">41</span></div>
+        <div class="wrow"><span class="wl">延期</span><div class="btrack"><div class="bfill" style="width:2.5%"></div></div><span class="wc">2</span></div>
+        <p class="wg-note"><b>值得注意：</b>「延期」只出现 2 次——他们不把读博当学术训练，当就业决策。</p>
+      </div>
+
+      <div class="wgroup">
+        <div class="wg-head"><h3>青椒</h3><span>N = 156</span></div>
+        <div class="wrow"><span class="wl">非升即走</span><div class="btrack"><div class="bfill" style="width:100%"></div></div><span class="wc">29</span></div>
+        <div class="wrow"><span class="wl">考核</span><div class="btrack"><div class="bfill" style="width:44.8%"></div></div><span class="wc">13</span></div>
+        <div class="wrow"><span class="wl">合同</span><div class="btrack"><div class="bfill" style="width:37.9%"></div></div><span class="wc">11</span></div>
+        <div class="wrow"><span class="wl">安家费</span><div class="btrack"><div class="bfill" style="width:13.8%"></div></div><span class="wc">4</span></div>
+        <div class="wrow"><span class="wl">基金</span><div class="btrack"><div class="bfill" style="width:6.9%"></div></div><span class="wc">2</span></div>
+        <p class="wg-note"><b>值得注意：</b>「安家费」4 次、「基金」2 次——钱不是主诉，考核与行政才是。</p>
+      </div>
+
+      <div class="wgroup">
+        <div class="wg-head"><h3>基金与评审</h3><span>N = 82</span></div>
+        <div class="wrow"><span class="wl">本子</span><div class="btrack"><div class="bfill" style="width:100%"></div></div><span class="wc">11</span></div>
+        <div class="wrow is-zero"><span class="wl">评审</span><div class="btrack zero"></div><span class="wc">0</span></div>
+        <div class="wrow is-zero"><span class="wl">打招呼</span><div class="btrack zero"></div><span class="wc">0</span></div>
+        <div class="wrow is-zero"><span class="wl">资助率</span><div class="btrack zero"></div><span class="wc">0</span></div>
+        <p class="wg-note"><b>值得注意：</b>评审、打招呼、资助率三个词零出现——公开场合只谈「本子怎么中」。</p>
+      </div>
+
+      <div class="wgroup">
+        <div class="wg-head"><h3>AI 冲击</h3><span>N = 116</span></div>
+        <div class="wrow"><span class="wl">ai</span><div class="btrack"><div class="bfill" style="width:100%"></div></div><span class="wc">52</span></div>
+        <div class="wrow"><span class="wl">论文</span><div class="btrack"><div class="bfill" style="width:92.3%"></div></div><span class="wc">48</span></div>
+        <div class="wrow"><span class="wl">写</span><div class="btrack"><div class="bfill" style="width:61.5%"></div></div><span class="wc">32</span></div>
+        <div class="wrow is-zero"><span class="wl">实验</span><div class="btrack zero"></div><span class="wc">0</span></div>
+        <p class="wg-note"><b>值得注意：</b>没有人谈 AI 做实验或 AI 审稿——讨论停在「写论文 / 查文献」。</p>
+      </div>
+
+      <div class="wgroup full">
+        <div class="wg-head"><h3>离开的人</h3><span>N = 233</span></div>
+        <div class="wrow"><span class="wl">退学</span><div class="btrack"><div class="bfill" style="width:100%"></div></div><span class="wc">50</span></div>
+        <div class="wrow"><span class="wl">中学</span><div class="btrack"><div class="bfill" style="width:34%"></div></div><span class="wc">17</span></div>
+        <div class="wrow"><span class="wl">工资</span><div class="btrack"><div class="bfill" style="width:14%"></div></div><span class="wc">7</span></div>
+        <p class="wg-note"><b>值得注意：</b>「中学」17 次是最高频的去向词，「工资」只 7 次、「转行 / 收入」0 次——他们谈去向，不谈钱。</p>
+      </div>
+    </div>
+
+    <div class="note" style="margin-top:26px;max-width:78ch">
+      <b>一句话读法</b>
+      一线讨论里几乎没有「科学」，全是「合同」。博士生谈「毕业与工作」，青椒谈「非升即走与考核」，离开的人谈「去哪」（中学教师是出现最多的去向）。<strong>钱不缺，钱到人这一段堵住了；人不是不缺，是被认证这一段堵住了。</strong>
+    </div>
+  </div>
+</section>
+
+<!-- ============ s9 ============ -->
+<section class="sec" id="s9" aria-labelledby="t9">
+  <div class="wrap">
+    <header class="sec-head">
+      <div class="sec-no"><b>09</b><span>PAGE 9 / 11</span></div>
+      <div>
+        <p class="eyebrow">Verbatim / Field</p>
+        <h2 id="t9">五句原话</h2>
+        <p class="standfirst">逐字引自 B 站评论区，带日期与赞数。不转述、不润色——赞数是「喊得最响的人」的分布，不是所有人的分布。</p>
+      </div>
+    </header>
+
+    <div class="quotes">
+      <figure class="quote">
+        <div class="q-meta"><span>2024-09-20 · B 站</span><span class="q-like">372 赞</span></div>
+        <blockquote>「硕导博导权力太大了，没有任何限制和监督」</blockquote>
+        <figcaption class="q-note"><b>指向：</b>导师权力没有制度边界。这一条是 47 条原话里最直接的一句，也是唯一一条不谈「行情」、只谈「权力」的。</figcaption>
+      </figure>
+
+      <figure class="quote">
+        <div class="q-meta"><span>2024-10-16 · B 站</span><span class="q-like">136 赞</span></div>
+        <blockquote>「现在不严格已经不是学术问题了，成为了法律问题」</blockquote>
+        <figcaption class="q-note"><b>指向：</b>毕业生对「毕业要求」的定性——从学术判断变成合规判断。严格与否，不再由学术共同体解释。</figcaption>
+      </figure>
+
+      <figure class="quote wide">
+        <div class="q-meta"><span>2024-06-20 · B 站</span><span class="q-like">4,711 赞</span></div>
+        <blockquote>「在这混个副教授的难度，远远超过其他 985 的正教授」</blockquote>
+        <figcaption class="q-note"><b>指向：</b>同一件事的两种口气里，「筛选」叙事拿到 4,711 赞，「培养」叙事（「宗门倾力培养一两个」）只有 882 赞。这是 861 条评论里最响的一次投票。</figcaption>
+      </figure>
+
+      <figure class="quote">
+        <div class="q-meta"><span>2026-04-15 · B 站</span><span class="q-like">3,472 赞</span></div>
+        <blockquote>「自杀了就会有人说怎么不退学，退学了就会有人说怎么不休学，休学了就会有人说怎么不坚持一下，就一年了」</blockquote>
+        <figcaption class="q-note"><b>指向：</b>退学、休学、坚持，三条路都被舆论堵死。这句话把「延期 64%」翻译成了具体处境。</figcaption>
+      </figure>
+
+      <figure class="quote">
+        <div class="q-meta"><span>2023-10-16 · B 站</span><span class="q-like">11 赞</span></div>
+        <blockquote>「国社科这个东西真是个玄学，我今年用的是去年一样的本子，只调整了一下行间距，结果就中了青年项目」</blockquote>
+        <figcaption class="q-note"><b>指向：</b>同一份本子、只改行距。11 赞——评审的随机性在公开话语里几乎无法被讨论，只能以自嘲的方式出现。</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ s10 ============ -->
+<section class="sec" id="s10" aria-labelledby="t10">
+  <div class="wrap">
+    <header class="sec-head">
+      <div class="sec-no"><b>10</b><span>PAGE 10 / 11</span></div>
+      <div>
+        <p class="eyebrow">Institutions / Five Counter-Intuitive</p>
+        <h2 id="t10">五条反直觉的机构数字</h2>
+        <p class="standfirst">每条都能回源，每条都附一句「为什么反直觉」。这一节只挑能改变判断的，其余进附录。</p>
+      </div>
+    </header>
+
+    <div class="inst">
+      <div class="irow">
+        <div class="istat">100%<small>物理科学 CD5 降幅<br>社科 91.9%</small></div>
+        <div class="ibody">
+          <h3><i>01</i>「科研生产率下降 91.9%」是误传，物理科学组是归零</h3>
+          <p>Park、Leahey &amp; Funk（<i>Nature</i> 613, 138–144, 2023）用 4,500 万篇论文 + 390 万件专利算 CD5 指数：1945–2010 年论文降幅区间是 <span class="em">91.9%（社会科学）到 100%（物理科学）</span>；专利 1980–2010 年降幅 93.5%（计算机与通信）到 96.4%（药物与医学）。</p>
+          <p class="why"><b>为什么反直觉</b>原文图注写的是「ranges from」，中文二手资料普遍把 91.9% 写成「论文整体降幅」。91.9% 是下限，不是均值。</p>
+        </div>
+      </div>
+
+      <div class="irow">
+        <div class="istat">18×<small>同一密度翻倍<br>所需研究人员数</small></div>
+        <div class="ibody">
+          <h3><i>02</i>「研究越做越难」是可量化的</h3>
+          <p>Bloom、Jones、Van Reenen &amp; Webb（<i>AER</i> 110(4), 2020）：达到摩尔定律同样的密度翻倍，今天所需研究人员数是 1970 年代初的 <span class="em">18 倍以上</span>。</p>
+          <p class="why"><b>为什么反直觉</b>这是「投入—产出比」，不是「论文变水」。绝对产出仍在涨，变贵的是每一单位发现。</p>
+        </div>
+      </div>
+
+      <div class="irow">
+        <div class="istat">80%<small>订阅收入占比<br>利润率 38.1%</small></div>
+        <div class="ibody">
+          <h3><i>03</i>Elsevier 的钱主要来自订阅，不是 OA 版面费</h3>
+          <p>RELX 2025 年报 STM 分部：收入 <span class="em">£27.14 亿</span>（2024 £26.24 亿、2023 £25.81 亿），调整后营业利润 <span class="em">£10.35 亿</span>，利润率约 <span class="em">38.1%</span>（底稿自算）；收入结构 <span class="em">订阅 80% / 交易型 20%</span>。</p>
+          <p class="why"><b>为什么反直觉</b>流行说法是「OA 让出版商改收版面费」。实际是：OA 是增量，订阅是存量且仍占八成。</p>
+        </div>
+      </div>
+
+      <div class="irow">
+        <div class="istat">5.8–8.8%<small>AI 占科研产出<br>任务侧仅 38.8%</small></div>
+        <div class="ibody">
+          <h3><i>04</i>AI 写论文已经很大，做研究还很小</h3>
+          <p>Stanford HAI《AI Index 2026》第 5 章：自然科学 AI 论文 2025 年约 <span class="em">80,150 篇、+26%</span>；AI 已占各领域科研产出 <span class="em">5.8%–8.8%</span>（2010 年不足 1%）。但端到端科研任务 PaperArena 最强 agent <span class="em">38.8%</span>，博士专家基线 <span class="em">83.5%</span>；BixBench 前沿模型约 17%；天体物理复现 <span class="em">&lt;20%</span>。</p>
+          <p class="why"><b>为什么反直觉</b>「渗透率」与「能力上限」常被混为一谈。产出侧渗透很快，任务侧能力仍只有专家的四成。</p>
+        </div>
+      </div>
+
+      <div class="irow">
+        <div class="istat">19%<small>NIH 资助论文<br>有预印本的比例</small></div>
+        <div class="ibody">
+          <h3><i>05</i>改革在动，但动的是评价，不是钱</h3>
+          <p>CoARA（2022 起）已有 <span class="em">800+ 家机构</span>签署改革协议，主张以定性判断替代「论文数与引用」；NIH 2026-12-03 拟要求受资助者投稿时即上传预印本——其 2024 年资助产出 8.5–10 万篇论文，<span class="em">仅 19% 有预印本</span>。</p>
+          <p class="why"><b>为什么反直觉</b>预印本被当作「已普及」，实际八成没有；两项改革都在流程与评价层面，没有一条触及资助总量。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="flow-note" style="margin-top:24px">
+      <p><b>机构共识 01</b>科研生产率在下降：Park 的 CD5、Bloom 的 18 倍、NCSES 数据同向——知识生产越来越贵。</p>
+      <p><b>机构共识 02</b>AI 已进入写作与阅读环节，尚未进入发现环节：5.8–8.8% 的产出占比 vs 38.8% 的任务完成率。</p>
+      <p><b>机构共识 03</b>评价体系在改，资助体系没改：CoARA 800+、NIH 预印本、破五唯；而 NIH/NSF/ERC 的资助率序列本轮全部【未获取】。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ s11 ============ -->
+<section class="sec" id="s11" aria-labelledby="t11">
+  <div class="wrap">
+    <header class="sec-head">
+      <div class="sec-no"><b>11</b><span>PAGE 11 / 11</span></div>
+      <div>
+        <p class="eyebrow">Conclusion / For Him</p>
+        <h2 id="t11">结论：三层断裂，一句话一层</h2>
+        <p class="standfirst">把前面十页压成三行账，再压成三件与读者切身相关的事。</p>
+      </div>
+    </header>
+
+    <div class="layers">
+      <div class="layer">
+        <span class="ln">LAYER 01 / 钱</span>
+        <p class="lt"><b>钱在生产端，不在大学。</b>39,288.2 亿元里 77.4% 在企业账上，高校拿到 8.7%（3,407.3 亿）；基础研究 7.21%，仍是试验发展的 1/11。</p>
+        <span class="lv">8.7% → 高校</span>
+      </div>
+      <div class="layer">
+        <span class="ln">LAYER 02 / 帽子</span>
+        <p class="lt"><b>帽子是配额，配额定价。</b>青 A 433 人、青 B 654 人，对应 400 万 / 200 万；引进费从 40 万到 300 万，同一个「博士」差 7 倍以上。</p>
+        <span class="lv">433 个名额 / 200 万+ 教师</span>
+      </div>
+      <div class="layer">
+        <span class="ln">LAYER 03 / 人</span>
+        <p class="lt"><b>稀缺的是能通过不透明考核的人。</b>招生 143.85 万、毕业 116.65 万、博士延期 64%；861 条评论里「评审 / 打招呼 / 资助率」零出现。</p>
+        <span class="lv">64% 延期</span>
+      </div>
+    </div>
+
+    <div class="acts">
+      <div class="act">
+        <span class="an">01</span>
+        <div>
+          <h3>评价层在改，资助层没改</h3>
+          <p>CoARA <b>800+</b> 机构、NIH 预印本、破五唯——没有一条触及资助总量；资助率仍在 <b>12–15%</b> 徘徊。评价改革与资助分配是两套系统，互不约束。</p>
+        </div>
+      </div>
+      <div class="act">
+        <span class="an">02</span>
+        <div>
+          <h3>帽子是价格，不是荣誉</h3>
+          <p><b>433 / 654</b> 个名额、<b>400 万 / 200 万</b>单价、<b>80 万–300 万</b>引进费。名额固定，价格随行就市——把它当荣誉，会误判自己的议价位置。</p>
+        </div>
+      </div>
+      <div class="act">
+        <span class="an">03</span>
+        <div>
+          <h3>合同风险被感知为考核 + 行政，不是钱</h3>
+          <p>青椒样本里「非升即走」<b>29</b> 次、「考核」<b>13</b> 次、「行政」<b>10</b> 次，而「安家费」只有 <b>4</b> 次。提高安家费解决不了留存问题，改考核口径才能。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="closer">
+      <p>科研体系不会崩，会分层：少数平台 + 帽子拿走大部分资源，多数人进入「项目制」。两套体系的价格不同，别用一套的失败否定另一套的价值。</p>
+      <span>源报告 §7 · 结论</span>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h3>来源 / Sources</h3>
+        <ul>
+          <li>NSFC 2025 年度报告（申请 433,426 / 受理 432,434 / 资助 53,159）</li>
+          <li>RELX 2025 年报（集团收入 £9,590m；STM £27.14 亿）</li>
+          <li>Stanford HAI《AI Index 2026》第 5 章</li>
+          <li>Park, Leahey &amp; Funk, <i>Nature</i> 613, 2023（CD5）</li>
+          <li>Bloom, Jones, Van Reenen &amp; Webb, <i>AER</i> 110(4), 2020</li>
+          <li>B 站评论区（26 个视频、861 条评论、47 条原话）</li>
+        </ul>
+      </div>
+      <div>
+        <h3>口径与偏差</h3>
+        <ul>
+          <li>数据截止 <b>2026-12-08</b>；金额为人民币，RELX 为英镑原币。</li>
+          <li>样本 100% 来自 B 站评论区，偏 <b>20–30 岁在读硕博与近三年毕业生</b>；发言自选择、时间混编、平台单一，只能当「在场的说法」，不能当「总体的比例」（源报告 §4.1）。</li>
+          <li>延期率 64% 为全体博士口径，非在职/定向口径。</li>
+          <li>RELX 利润率为「调整后营业利润率」，非净利润率。</li>
+        </ul>
+      </div>
+      <div>
+        <h3>未获取 / Missing</h3>
+        <ul>
+          <li>2025 年四个分类型全国资助率</li>
+          <li>NIH / NSF / ERC 资助率时间序列</li>
+          <li>Wiley 与 Springer Nature 年报</li>
+          <li>全球 APC 支出与撤稿率</li>
+          <li>OECD STI Outlook 2025 全本</li>
+          <li>长江 / 万人 2025 名单与津贴、985 招聘报价</li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bar">
+      <span>报告 14 · 科研体系 · 单文件 HTML · 零外部依赖</span>
+      <span>审计底稿 R-14 / 数据截止 2026-12-08</span>
+      <a href="#s1">回到页首</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var links = Array.prototype.slice.call(document.querySelectorAll('.nav a[href^="#s"]'));
+  if (!links.length || !('IntersectionObserver' in window)) return;
+
+  var map = {};
+  var sections = [];
+  links.forEach(function (a) {
+    var id = a.getAttribute('href').slice(1);
+    var el = document.getElementById(id);
+    if (el) { map[id] = a; sections.push(el); }
+  });
+
+  function setActive(id) {
+    links.forEach(function (a) {
+      if (a.getAttribute('href') === '#' + id) {
+        a.setAttribute('aria-current', 'true');
+      } else {
+        a.removeAttribute('aria-current');
+      }
+    });
+  }
+
+  var io = new IntersectionObserver(function (entries) {
+    var visible = entries.filter(function (e) { return e.isIntersecting; });
+    if (!visible.length) return;
+    visible.sort(function (a, b) { return a.boundingClientRect.top - b.boundingClientRect.top; });
+    setActive(visible[0].target.id);
+  }, { rootMargin: '-45% 0px -50% 0px', threshold: 0 });
+
+  sections.forEach(function (s) { io.observe(s); });
+})();
+</script>
+<a class="book-toc" href="./index.html" aria-label="返回目录">← 目录</a>
+</body>
+</html>

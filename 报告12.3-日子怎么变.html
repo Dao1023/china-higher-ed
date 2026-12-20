@@ -1,0 +1,1758 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>12.3 日子是怎么变的 · 普通人的六个现场</title>
+<meta name="description" content="报告 12.3 v2.0：房子、饭碗、婚育、孩子、老人、心里——增长停下来之后，每一件本来由家庭承担的事都被推到市场上重新标价。">
+<style>
+/* ==========================================================================
+   12.3 日子是怎么变的 — 生活档案 / 年代对照
+   单文件、零外部依赖。所有颜色均按 WCAG AA (>=4.5:1) 选过。
+   ========================================================================== */
+
+:root {
+  --paper:      #F5F1E6;
+  --paper-2:    #FBF8EF;
+  --paper-3:    #EBE5D5;
+  --paper-4:    #E2DBC8;
+  --ink:        #1C1B18;
+  --ink-2:      #3D3931;
+  --muted:      #615B4C;
+  --faint:      #57523F;
+  --line:       #D6CEBA;
+  --line-2:     #E3DCC9;
+  --green:      #41665A;
+  --green-ink:  #2F4F45;
+  --green-bg:   #E4EADF;
+  --red:        #A33B2A;
+  --serif: Georgia, "Songti SC", "Noto Serif SC", "Source Han Serif SC", "STSong", "SimSun", serif;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  --w: 1080px;
+  --gutter: clamp(18px, 4.6vw, 40px);
+  --nav-h: 58px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--nav-h) + 18px);
+}
+
+body {
+  margin: 0;
+  background-color: var(--paper);
+  background-image:
+    radial-gradient(rgba(92, 78, 44, .05) .7px, transparent .8px),
+    radial-gradient(rgba(92, 78, 44, .032) .7px, transparent .8px);
+  background-size: 6px 6px, 13px 13px;
+  background-position: 0 0, 3px 7px;
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 18px;
+  line-height: 1.85;
+  letter-spacing: .005em;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+p { margin: 0 0 .72em; }
+p:last-child { margin-bottom: 0; }
+strong { font-weight: 700; color: var(--ink); }
+em { font-style: normal; }
+code {
+  font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  font-size: .88em;
+  background: rgba(65, 102, 90, .09);
+  padding: .1em .35em;
+  border-radius: 2px;
+}
+
+a { color: var(--green); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:hover { color: var(--green-ink); }
+
+:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 3px;
+}
+
+::selection { background: #CBD8CC; color: var(--ink); }
+
+.skip {
+  position: absolute; left: -9999px; top: 0; z-index: 100;
+  background: var(--ink); color: var(--paper); padding: 10px 16px;
+  font-size: 13px; text-decoration: none;
+}
+.skip:focus { left: 8px; top: 8px; }
+
+/* ---------- 顶部细目录 ---------- */
+
+.topbar {
+  position: fixed; inset: 0 0 auto 0; z-index: 50;
+  height: var(--nav-h);
+  display: flex; align-items: center; gap: 26px;
+  padding: 0 var(--gutter);
+  background: rgba(245, 241, 230, .985);
+  -webkit-backdrop-filter: blur(9px);
+  backdrop-filter: blur(9px);
+  border-bottom: 1px solid var(--line-2);
+}
+
+.brand {
+  font-family: var(--serif);
+  font-size: 14.5px; letter-spacing: .03em;
+  white-space: nowrap; flex: none;
+  color: var(--ink);
+}
+.brand b { color: var(--green); font-weight: 700; letter-spacing: .06em; margin-right: .55em; }
+.brand span { color: var(--muted); }
+
+.toc {
+  display: flex; align-items: center; gap: 1px;
+  margin-left: auto; min-width: 0;
+}
+.toc a {
+  display: block;
+  padding: 7px 10px;
+  font-size: 12.5px; line-height: 1;
+  letter-spacing: .1em;
+  color: var(--muted);
+  text-decoration: none;
+  white-space: nowrap;
+  border-radius: 2px;
+  transition: color .18s, background .18s, box-shadow .18s;
+}
+.toc a i {
+  font-style: normal;
+  font-size: .86em; letter-spacing: .2em;
+  margin-right: .55em; color: var(--muted);
+}
+.toc a:hover { color: var(--ink); background: rgba(65, 102, 90, .07); }
+.toc a:hover i { color: var(--green-ink); }
+.toc a.on {
+  color: var(--green-ink);
+  background: rgba(65, 102, 90, .09);
+  box-shadow: inset 0 -2px 0 var(--green);
+}
+
+.meter {
+  display: flex; align-items: center; gap: 9px;
+  flex: none;
+  font-size: 11px; letter-spacing: .12em;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.meter .track {
+  display: block; width: 58px; height: 3px;
+  background: var(--line); position: relative; overflow: hidden;
+}
+.meter .track b {
+  position: absolute; inset: 0 auto 0 0; width: 0;
+  background: var(--green); display: block;
+}
+
+.progress {
+  position: fixed; top: 0; left: 0; z-index: 60;
+  height: 2px; width: 0;
+  background: var(--green);
+  transition: width .1s linear;
+}
+
+.menu { display: none; }
+
+/* ---------- 抽屉（移动端） ---------- */
+
+.drawer {
+  position: fixed; z-index: 55;
+  top: var(--nav-h); left: 0; right: 0;
+  background: var(--paper-2);
+  border-bottom: 1px solid var(--line);
+  padding: 10px var(--gutter) 20px;
+  transform: translateY(-8px);
+  opacity: 0; visibility: hidden;
+  transition: opacity .18s ease, transform .18s ease, visibility .18s;
+  box-shadow: 0 18px 30px -22px rgba(28, 27, 24, .5);
+}
+body.nav-open .drawer { opacity: 1; visibility: visible; transform: none; }
+.drawer ol { list-style: none; margin: 0; padding: 0; }
+.drawer a {
+  display: flex; align-items: baseline; gap: 14px;
+  padding: 12px 4px;
+  font-size: 15px;
+  color: var(--ink);
+  text-decoration: none;
+  border-bottom: 1px solid var(--line-2);
+}
+.drawer a i {
+  font-family: var(--sans); font-style: normal; font-weight: 500;
+  font-size: 10.5px; letter-spacing: .18em; color: var(--muted);
+  min-width: 2.7em; flex: none; white-space: nowrap;
+}
+.drawer a.on {
+  color: var(--green-ink);
+  background: rgba(65, 102, 90, .08);
+  box-shadow: inset 2px 0 0 var(--green);
+}
+.drawer a.on { padding-left: 10px; }
+.drawer a.on i { color: var(--green); }
+.backdrop {
+  position: fixed; inset: 0; z-index: 54; display: block;
+  background: rgba(28, 27, 24, .28);
+  opacity: 0; visibility: hidden; transition: opacity .18s, visibility .18s;
+}
+body.nav-open .backdrop { opacity: 1; visibility: visible; }
+
+/* ---------- 通用排版元素 ---------- */
+
+.wrap { max-width: var(--w); margin: 0 auto; padding: 0 var(--gutter); }
+
+.eyebrow {
+  font-size: 11.5px; letter-spacing: .24em;
+  color: var(--muted); margin: 0 0 1.1em;
+  text-transform: uppercase;
+}
+
+.rule {
+  height: 1px; background: var(--line); border: 0; margin: 0;
+}
+
+/* 证据等级 chip */
+.ev {
+  display: inline-block;
+  font-size: 11px; line-height: 1.5;
+  letter-spacing: .06em;
+  padding: 0 .42em;
+  margin: 0 .12em;
+  border: 1px solid currentColor;
+  border-radius: 2px;
+  vertical-align: .08em;
+  white-space: nowrap;
+  font-family: var(--sans);
+  font-weight: 600;
+}
+.ev-hard  { color: var(--green-ink); background: rgba(65, 102, 90, .09); }
+.ev-inst  { color: #6A4B1D; background: rgba(150, 110, 45, .10); }
+.ev-media { color: #4A463E; background: rgba(74, 70, 62, .07); }
+.ev-est   { color: #5B5344; background: rgba(91, 83, 68, .06); }
+.ev-none  { color: #8E2F1F; background: rgba(163, 59, 42, .09); }
+.src {
+  font-size: 11px; letter-spacing: .04em;
+  color: var(--muted); margin: 0 .1em;
+}
+
+.hot { color: var(--red); font-weight: 700; }
+
+/* ---------- 开篇 ---------- */
+
+.hero {
+  padding: calc(var(--nav-h) + clamp(46px, 9vh, 96px)) var(--gutter) clamp(30px, 5vh, 54px);
+}
+.hero .eyebrow { margin-bottom: 2.2em; }
+
+.hero h1 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(42px, 7.4vw, 88px);
+  line-height: 1.06;
+  letter-spacing: -.005em;
+  margin: 0 0 .16em;
+}
+.hero .dek {
+  font-family: var(--serif);
+  font-size: clamp(18px, 2vw, 23px);
+  color: var(--muted);
+  margin: 0 0 .3em;
+  letter-spacing: .04em;
+}
+.hero .stamp {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px;
+  margin: 2.2em 0 0;
+  padding-top: 14px;
+  border-top: 1px solid var(--ink);
+  font-size: 12px; letter-spacing: .14em; color: var(--muted);
+}
+.hero .stamp b { color: var(--ink); font-weight: 600; letter-spacing: .08em; }
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(240px, .8fr);
+  gap: clamp(30px, 5vw, 70px);
+  margin-top: clamp(34px, 5vh, 60px);
+  align-items: start;
+}
+
+.mini {
+  font-family: var(--sans);
+  font-size: 11.5px; font-weight: 600;
+  letter-spacing: .24em;
+  color: var(--green);
+  margin: 0 0 1.5em;
+  padding-bottom: .9em;
+  border-bottom: 1px solid var(--line);
+}
+
+.howto p { color: var(--ink-2); }
+.howto p:first-of-type { font-size: 19px; color: var(--ink); }
+
+.index ol { list-style: none; margin: 0; padding: 0; }
+.index li { border-bottom: 1px solid var(--line-2); }
+.index a {
+  display: grid;
+  grid-template-columns: 2.1em minmax(0, 1fr);
+  align-items: baseline;
+  gap: 8px;
+  padding: 11px 0;
+  text-decoration: none;
+  color: var(--ink);
+}
+.index a .t { display: flex; align-items: baseline; gap: 10px; min-width: 0; }
+.index a .t b { font-weight: 400; font-size: 16px; letter-spacing: .1em; flex: none; }
+.index a .t span {
+  color: var(--muted); font-size: 11.5px; letter-spacing: .04em;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.index a .num {
+  font-family: var(--sans); font-size: 10.5px; font-weight: 500;
+  color: var(--muted); letter-spacing: .16em;
+  font-variant-numeric: tabular-nums;
+}
+.index a .nm { font-size: 16px; letter-spacing: .12em; }
+.index a:hover .t b { color: var(--green-ink); }
+.index a:hover .t span { color: var(--ink); }
+
+.conclusion {
+  margin: clamp(46px, 8vh, 84px) 0 0;
+  padding: clamp(26px, 4vw, 40px) clamp(22px, 3.4vw, 44px);
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--green);
+  position: relative;
+}
+.conclusion .lab {
+  display: block;
+  font-size: 11px; letter-spacing: .26em; color: var(--green);
+  margin-bottom: 1.1em;
+}
+.conclusion p {
+  font-family: var(--serif);
+  font-size: clamp(19px, 2.15vw, 25px);
+  line-height: 1.72;
+  color: var(--ink);
+  margin: 0;
+  max-width: 34em;
+}
+
+/* ---------- 章 ---------- */
+
+.chapter {
+  padding: clamp(52px, 8vh, 96px) var(--gutter) 0;
+  max-width: var(--w);
+  margin: 0 auto;
+}
+
+.ch-head {
+  padding-top: 17px;
+  border-top: 2px solid var(--ink);
+}
+.ch-kicker {
+  display: flex; align-items: baseline; justify-content: space-between;
+  gap: 14px;
+  margin: 0 0 .7em;
+  font-size: 11.5px; letter-spacing: .24em;
+  color: var(--green);
+}
+.ch-kicker .no {
+  font-family: var(--serif); font-size: 12px;
+  letter-spacing: .1em; color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.ch-head h2 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(25px, 3.4vw, 40px);
+  line-height: 1.34;
+  margin: 0 0 .5em;
+  letter-spacing: -.005em;
+  max-width: 24em;
+}
+.ch-span {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+  margin: 0;
+  font-size: 12px; letter-spacing: .13em; color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.ch-span i {
+  display: block; width: 26px; height: 1px; background: var(--line);
+  position: relative;
+}
+.ch-span i::after {
+  content: ""; position: absolute; right: 0; top: -2.5px;
+  width: 5px; height: 5px; border-top: 1px solid var(--line); border-right: 1px solid var(--line);
+  transform: rotate(45deg);
+}
+
+/* ---------- 段落标题 ---------- */
+
+.stage { margin-top: clamp(30px, 4vw, 44px); }
+
+.stage > h3 {
+  display: flex; align-items: baseline; gap: 13px;
+  margin: 0 0 1.05em;
+  font-family: var(--sans);
+  font-size: 12px; font-weight: 700;
+  letter-spacing: .26em;
+  color: var(--green);
+}
+.stage > h3::before {
+  content: ""; width: 6px; height: 6px; flex: none;
+  background: var(--green); transform: translateY(-2px);
+}
+.stage > h3 em {
+  font-weight: 400;
+  font-size: 11px;
+  letter-spacing: .12em;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.stage > h3 .ex {
+  font-weight: 400; font-size: 11px; letter-spacing: .08em; color: var(--muted);
+}
+.stage.s-past > h3 { color: var(--faint); }
+.stage.s-past > h3::before { background: var(--faint); }
+
+/* ---------- 过去 / 现在 对照 ---------- */
+
+.pair { margin-top: clamp(30px, 4vw, 44px); }
+.pair > .stage { margin-top: 0; }
+
+/* 过去：缩进、褪色、像一张压在下层的旧复印件 */
+.pair .s-past {
+  position: relative;
+  margin-right: clamp(0px, 10%, 110px);
+  margin-bottom: 32px;
+  padding: clamp(17px, 2.1vw, 25px) clamp(17px, 2.1vw, 26px) clamp(19px, 2.3vw, 27px);
+  background: var(--paper-3);
+  background-image: repeating-linear-gradient(180deg, rgba(255, 255, 255, .18) 0 1px, transparent 1px 4px);
+  border-left: 2px solid #B3A98F;
+}
+.pair .s-past::after {
+  content: "";
+  position: absolute; left: 24px; bottom: -32px;
+  width: 1px; height: 32px;
+  background: linear-gradient(180deg, #B3A98F, #D6CEBA);
+}
+
+/* 现在：满宽、纸白、顶上一条青铜绿 */
+.pair .s-now {
+  position: relative;
+  padding: clamp(19px, 2.5vw, 30px);
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+  border-top: 2px solid var(--green);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, .85) inset,
+              0 18px 34px -32px rgba(28, 27, 24, .6);
+}
+.pair .s-past > h3 { margin-bottom: .95em; }
+
+.s-past .body { color: var(--faint); }
+.s-past .body strong { color: #37332A; }
+.s-past .body p { font-size: 16.5px; line-height: 1.86; }
+
+.s-now .body { color: var(--ink); }
+
+/* 列表 */
+.body ul, .body ol { margin: .35em 0 .95em; padding: 0; list-style: none; }
+.body li {
+  position: relative;
+  padding-left: 1.35em;
+  margin-bottom: .42em;
+}
+.body ul > li::before {
+  content: ""; position: absolute; left: .1em; top: .82em;
+  width: 4px; height: 4px; background: var(--green);
+}
+.s-past .body ul > li::before { background: var(--faint); }
+.body ol { counter-reset: item; }
+.body ol > li { counter-increment: item; padding-left: 1.9em; }
+.body ol > li::before {
+  content: counter(item, decimal-leading-zero);
+  position: absolute; left: 0; top: .1em;
+  font-family: var(--serif);
+  font-size: 11.5px; letter-spacing: .08em; color: var(--green);
+}
+.body li:last-child { margin-bottom: 0; }
+
+/* ---------- 为什么 ---------- */
+
+.s-why .body { max-width: 46em; }
+.s-why .lede {
+  font-family: var(--serif);
+  font-size: clamp(20px, 2.2vw, 26px);
+  line-height: 1.62;
+  color: var(--ink);
+  margin-bottom: .85em;
+  padding-left: clamp(14px, 2vw, 22px);
+  border-left: 2px solid var(--green);
+}
+.s-why .body p:not(.lede) { color: var(--ink-2); }
+.s-why .body ol > li,
+.s-why .body ul > li { color: var(--ink-2); }
+
+/* ---------- 往后：两条支线 ---------- */
+
+.branches {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(16px, 2.2vw, 26px);
+  align-items: start;
+}
+
+.branch {
+  background: var(--paper-2);
+  padding: clamp(18px, 2.2vw, 26px);
+  border-top: 2px solid var(--green);
+  box-shadow: 0 14px 26px -28px rgba(28, 27, 24, .6);
+}
+.branch.br-b {
+  border-top: 2px dashed #8A8371;
+  background: #F7F3E7;
+  background-image: repeating-linear-gradient(135deg, rgba(120, 110, 84, .045) 0 2px, transparent 2px 7px);
+}
+
+.branch header {
+  display: flex; align-items: flex-start; gap: 12px;
+  margin-bottom: .9em;
+}
+.branch .letter {
+  font-family: var(--serif);
+  font-size: 26px; line-height: 1;
+  color: var(--green);
+  flex: none;
+  padding-top: .08em;
+}
+.branch.br-b .letter { color: #7A7259; }
+.branch h4 {
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(18px, 1.9vw, 22px);
+  line-height: 1.35;
+  color: var(--ink);
+}
+.branch .tag {
+  display: inline-block;
+  margin-top: .5em;
+  font-size: 11px; letter-spacing: .14em;
+  color: var(--muted);
+  border: 1px solid var(--line);
+  padding: 0 .5em;
+  line-height: 1.7;
+}
+.branch .body { font-size: 16.5px; color: var(--ink-2); }
+.branch .body strong { color: var(--ink); }
+
+.crit {
+  margin-top: 1.1em;
+  padding: .85em 0 0;
+  border-top: 1px solid var(--line);
+}
+.crit .lab {
+  display: block;
+  font-size: 11px; letter-spacing: .22em;
+  color: var(--red);
+  margin-bottom: .35em;
+}
+.crit p { font-size: 15.5px; line-height: 1.75; color: var(--ink-2); margin: 0; }
+
+/* ---------- 普通人身旁会先看到什么 ---------- */
+
+.s-see .body { max-width: 52em; }
+.s-see ol { margin-top: .2em; }
+.s-see ol > li {
+  padding-left: 2.6em;
+  margin-bottom: .55em;
+}
+.s-see ol > li::before {
+  content: counter(item, decimal-leading-zero);
+  font-family: var(--serif);
+  font-size: 12px;
+  color: var(--muted);
+  top: .28em;
+  letter-spacing: .06em;
+}
+.s-see ol > li strong { color: var(--ink); }
+
+/* ---------- 收尾：三个圈 ---------- */
+
+.rings-sec {
+  margin-top: clamp(70px, 11vh, 130px);
+  padding: clamp(44px, 7vh, 76px) var(--gutter) 0;
+  background: linear-gradient(180deg, rgba(226, 219, 200, .0), rgba(226, 219, 200, .38));
+  border-top: 2px solid var(--ink);
+}
+.rings-in { max-width: var(--w); margin: 0 auto; }
+
+.rings-head h2 {
+  font-family: var(--serif); font-weight: 400;
+  font-size: clamp(26px, 3.5vw, 42px);
+  line-height: 1.3; margin: 0 0 .5em;
+}
+.rings-head .lead { color: var(--ink-2); margin-bottom: 2.2em; }
+
+.ring-list { display: grid; gap: 0; }
+
+.ring {
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr);
+  gap: clamp(14px, 2.4vw, 30px);
+  padding: clamp(22px, 3vw, 30px) 0;
+  border-top: 1px solid var(--line);
+  align-items: start;
+}
+.ring:last-of-type { border-bottom: 1px solid var(--line); }
+
+.ring .dial { position: relative; width: 66px; height: 66px; }
+.ring .dial svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.ring .dial .num {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--serif); font-size: 13px; letter-spacing: .1em;
+  color: var(--green);
+}
+
+.ring h3 {
+  margin: 0 0 .35em;
+  font-family: var(--sans);
+  font-size: 11.5px; font-weight: 700; letter-spacing: .22em;
+  color: var(--muted);
+  display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+}
+.ring h3 .dur {
+  color: var(--green);
+  border: 1px solid rgba(65, 102, 90, .35);
+  padding: 0 .55em;
+  font-size: 10.5px; letter-spacing: .14em;
+  line-height: 1.8;
+}
+
+.chain {
+  display: flex; flex-wrap: wrap; align-items: baseline;
+  gap: 6px 8px;
+  margin: 0 0 .7em;
+  font-family: var(--serif);
+  font-size: clamp(17px, 1.9vw, 21px);
+  line-height: 1.6;
+  color: var(--ink);
+}
+.chain .node { white-space: nowrap; }
+.chain .arrow { color: var(--green); font-size: .8em; }
+.ring p.expl { margin: 0; color: var(--ink-2); font-size: 16.5px; max-width: 46em; }
+
+.rings-close {
+  margin: clamp(34px, 5vw, 54px) 0 0;
+  padding: clamp(22px, 3vw, 32px) 0 0;
+  border-top: 2px solid var(--ink);
+  font-family: var(--serif);
+  font-size: clamp(20px, 2.3vw, 27px);
+  line-height: 1.65;
+  color: var(--ink);
+  max-width: 30em;
+}
+
+/* ---------- 折叠区 ---------- */
+
+.fold-sec { max-width: var(--w); margin: 0 auto; padding: clamp(60px, 9vh, 110px) var(--gutter) 0; }
+
+details.fold {
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--line);
+  padding: 0;
+}
+details.fold > summary {
+  display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap;
+  padding: 22px 0;
+  cursor: pointer;
+  list-style: none;
+  font-family: var(--serif);
+  font-size: clamp(22px, 2.5vw, 30px);
+  line-height: 1.4;
+  color: var(--ink);
+}
+details.fold > summary::-webkit-details-marker { display: none; }
+details.fold > summary::after {
+  content: "展开";
+  margin-left: auto;
+  font-family: var(--sans);
+  font-size: 11px; letter-spacing: .2em;
+  color: var(--green);
+  border: 1px solid var(--line);
+  padding: 3px 10px;
+  align-self: center;
+}
+details.fold[open] > summary::after { content: "收起"; }
+details.fold > summary .s-sub {
+  font-family: var(--sans);
+  font-size: 11.5px; letter-spacing: .14em; color: var(--muted);
+}
+details.fold > summary:hover { color: var(--green-ink); }
+
+details.fold .fold-body { padding: 6px 0 34px; }
+
+.q-list {
+  list-style: none; margin: 0; padding: 0;
+  columns: 2; column-gap: clamp(24px, 4vw, 56px);
+}
+.q-list li {
+  break-inside: avoid;
+  display: grid; grid-template-columns: 2.1em 1fr;
+  gap: .3em;
+  padding: .5em 0;
+  font-size: 15.5px;
+  line-height: 1.7;
+  color: var(--ink-2);
+  border-bottom: 1px solid var(--line-2);
+}
+.q-list li p { margin: 0; font-size: 15.5px; }
+.q-list li span {
+  font-family: var(--serif); font-size: 11.5px;
+  color: var(--muted); letter-spacing: .06em;
+  padding-top: .35em;
+}
+
+/* ---------- 只记五句话 ---------- */
+
+.five {
+  margin-top: clamp(70px, 10vh, 120px);
+  background: var(--ink);
+  color: #EDE7D8;
+  min-height: 100vh;
+  display: flex; align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+.five::after {
+  content: "";
+  position: absolute; inset: 0;
+  background-image:
+    radial-gradient(rgba(245, 241, 230, .05) .6px, transparent .7px);
+  background-size: 5px 5px;
+  pointer-events: none;
+}
+.five-in {
+  position: relative; z-index: 1;
+  width: 100%; max-width: var(--w);
+  margin: 0 auto;
+  padding: clamp(54px, 9vh, 96px) var(--gutter);
+}
+.five .eyebrow { color: #A9BCAF; margin-bottom: 2.4em; }
+.five-list { list-style: none; margin: 0; padding: 0; }
+.five-list li {
+  display: grid;
+  grid-template-columns: 3.4em minmax(0, 1fr);
+  gap: clamp(10px, 2vw, 26px);
+  padding: clamp(16px, 2.4vh, 24px) 0;
+  border-top: 1px solid rgba(245, 241, 230, .17);
+}
+.five-list li:last-child { border-bottom: 1px solid rgba(245, 241, 230, .17); }
+.five-list .n {
+  font-family: var(--serif); font-size: 11.5px;
+  letter-spacing: .16em; color: #9FB6A8;
+  padding-top: .75em;
+}
+.five-list p {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(19px, 2.35vw, 30px);
+  line-height: 1.6;
+  color: #DFD8C6;
+  max-width: 30em;
+}
+.five-list strong {
+  color: #FBF7EC; font-weight: 400;
+  text-decoration: underline;
+  text-decoration-color: rgba(159, 182, 168, .45);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 8px;
+}
+
+/* ---------- 附录 ---------- */
+
+.table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border: 1px solid var(--line);
+  background: var(--paper-2);
+}
+table.nums {
+  width: 100%;
+  min-width: 620px;
+  border-collapse: collapse;
+  font-size: 14.5px;
+  line-height: 1.65;
+  font-variant-numeric: tabular-nums;
+}
+table.nums caption { text-align: left; }
+table.nums th, table.nums td {
+  text-align: left;
+  vertical-align: top;
+  padding: 9px 14px;
+  border-bottom: 1px solid var(--line-2);
+}
+table.nums thead th {
+  position: sticky; top: 0;
+  background: var(--paper-3);
+  font-size: 11px; letter-spacing: .16em; font-weight: 600;
+  color: var(--muted);
+  border-bottom: 1px solid var(--line);
+  z-index: 1;
+}
+table.nums tbody th {
+  font-weight: 400;
+  color: var(--ink-2);
+  width: 27%;
+}
+table.nums td.val { color: var(--ink); width: 56%; }
+table.nums td.grade { width: 17%; white-space: nowrap; }
+table.nums tr.grp th {
+  padding-top: 20px;
+  font-family: var(--serif);
+  font-size: 13px;
+  letter-spacing: .12em;
+  color: var(--green);
+  background: transparent;
+  border-bottom: 1px solid var(--line);
+}
+table.nums tbody tr:last-child td, table.nums tbody tr:last-child th { border-bottom: 0; }
+
+.notes { margin-top: 26px; }
+.notes h3 {
+  font-size: 11.5px; letter-spacing: .22em;
+  color: var(--green); margin: 26px 0 .8em;
+}
+.notes ol, .notes ul { margin: 0; padding: 0; list-style: none; }
+.notes li {
+  position: relative; padding-left: 1.4em;
+  margin-bottom: .4em;
+  font-size: 15px; color: var(--ink-2);
+}
+.notes ul > li::before {
+  content: ""; position: absolute; left: .1em; top: .78em;
+  width: 4px; height: 4px; background: var(--line);
+}
+.notes ol { counter-reset: n; }
+.notes ol > li { counter-increment: n; padding-left: 1.8em; }
+.notes ol > li::before {
+  content: counter(n) "."; position: absolute; left: 0;
+  color: var(--muted); font-size: 13px;
+}
+
+/* ---------- 附录小字 ---------- */
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px;
+  padding: 0; margin: -1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+.app-note { font-size: 14px; color: var(--muted); margin: 0 0 14px; max-width: 52em; }
+.notes .fine { font-size: 13.5px; color: var(--muted); margin: 18px 0 0; line-height: 1.7; }
+
+/* ---------- 页脚 ---------- */
+
+.foot {
+  max-width: var(--w);
+  margin: clamp(50px, 8vh, 90px) auto 0;
+  padding: 22px var(--gutter) 60px;
+  border-top: 1px solid var(--line);
+  display: flex; flex-wrap: wrap; gap: 8px 24px;
+  align-items: baseline;
+  font-size: 12px; letter-spacing: .1em; color: var(--muted);
+}
+.foot .sp { margin-left: auto; }
+.foot a { color: var(--muted); }
+
+/* ==========================================================================
+   响应式
+   ========================================================================== */
+
+@media screen and (max-width: 1080px) {
+  .toc { display: none; }
+  .menu {
+    display: block;
+    margin-left: auto;
+    font-family: var(--sans);
+    font-size: 11.5px; letter-spacing: .18em;
+    color: var(--ink);
+    background: transparent;
+    border: 1px solid var(--line);
+    padding: 7px 12px;
+    border-radius: 2px;
+    cursor: pointer;
+  }
+  .menu:hover { border-color: var(--green); color: var(--green-ink); }
+  .meter { margin-left: 0; }
+}
+
+@media screen and (max-width: 1000px) {
+  .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  .pair .s-past { margin-right: 0; }
+  .s-past .body p { font-size: 17px; }
+}
+
+@media screen and (max-width: 760px) {
+  body { font-size: 17px; line-height: 1.85; }
+  .chapter { padding-top: 46px; }
+  .ch-head { padding-top: 14px; }
+  .ch-head h2 { font-size: clamp(22px, 6.2vw, 29px); line-height: 1.42; }
+  .ch-span { font-size: 11px; letter-spacing: .1em; }
+  .branches { grid-template-columns: minmax(0, 1fr); }
+  .q-list { columns: 1; }
+  .ring { grid-template-columns: 56px minmax(0, 1fr); }
+  .ring .dial { width: 48px; height: 48px; }
+  .ring .dial .num { font-size: 11px; }
+  .rings-sec { padding-top: 38px; }
+  .five { min-height: auto; }
+  .five-list li { grid-template-columns: 2.6em minmax(0, 1fr); }
+  .five-list p { font-size: clamp(18px, 5.4vw, 22px); }
+  .hero h1 { font-size: clamp(32px, 10.2vw, 46px); }
+  .conclusion { padding: 22px 18px; }
+  .conclusion p { font-size: 18.5px; }
+  .table-scroll { margin-left: calc(-1 * var(--gutter)); margin-right: calc(-1 * var(--gutter)); border-left: 0; border-right: 0; }
+  table.nums { min-width: 560px; }
+  .foot .sp { margin-left: 0; width: 100%; }
+}
+
+@media screen and (max-width: 400px) {
+  :root { --gutter: 18px; }
+  .brand span { display: none; }
+  .chargrid, .body ol > li { padding-left: 1.75em; }
+}
+
+/* ---------- 减少动画 ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition-duration: .001ms !important; animation-duration: .001ms !important; }
+}
+
+/* ==========================================================================
+   打印 A4
+   ========================================================================== */
+
+/* 表格横向滑动的提示：只在窄屏出现 */
+.table-hint {
+  display: none;
+  margin: 0 0 10px;
+  font-size: 11.5px; letter-spacing: .12em; color: var(--muted);
+}
+@media screen and (max-width: 760px) {
+  .table-hint { display: block; }
+}
+
+@page { size: A4; margin: 15mm 14mm 16mm; }
+
+@media print {
+  html, body {
+    background: #fff !important;
+    color: #000;
+    font-size: 10pt;
+    line-height: 1.58;
+  }
+  body { background-image: none !important; }
+
+  .topbar, .drawer, .backdrop, .progress, .menu, .skip, .meter { display: none !important; }
+
+  .hero { padding-top: 0; }
+  .hero-grid { display: block; }
+  .index { margin-top: 6mm; }
+  .index a .t span { white-space: normal; overflow: visible; text-overflow: clip; }
+  .index li { break-inside: avoid; }
+  .hero h1 { font-size: 34pt; }
+  .hero .stamp { margin-top: 10mm; }
+  .conclusion { border: 1px solid #bbb; border-left: 2pt solid #41665A; background: #fff; }
+
+  .chapter, .rings-sec, .fold-sec, .wrap, .foot { max-width: none; padding-left: 0; padding-right: 0; }
+  .chapter { padding-top: 8mm; break-before: auto; page-break-before: auto; }
+  .chapter:first-of-type, #ch1 { break-before: auto; page-break-before: auto; }
+  .rings-sec, .fold-sec { break-before: page; page-break-before: always; }
+  .ch-head { break-after: avoid; page-break-after: avoid; }
+  .ch-head h2 { font-size: 20pt; }
+  .stage > h3 { break-after: avoid; page-break-after: avoid; }
+
+  p, li, .crit, blockquote { break-inside: avoid; page-break-inside: avoid; orphans: 3; widows: 3; }
+  .pair, .branches { display: block; }
+  .pair > .stage, .branch { margin-bottom: 5mm; }
+  .branch { break-inside: avoid; page-break-inside: avoid; }
+  .s-see { break-inside: avoid; page-break-inside: avoid; }
+  .pair .s-past { background: #f2f0ea !important; }
+  .pair .s-now { box-shadow: none; }
+
+  .rings-sec { background: none !important; border-top: 1pt solid #000; break-before: page; page-break-before: always; }
+  .ring { break-inside: avoid; page-break-inside: avoid; }
+
+  .five {
+    background: #fff !important;
+    color: #000 !important;
+    min-height: 0;
+    break-before: page; page-break-before: always;
+    margin-top: 0;
+  }
+  .five::after { display: none; }
+  .five .eyebrow { color: #555; }
+  .five-list li { border-color: #ccc !important; break-inside: avoid; }
+  .five-list p { color: #000 !important; font-size: 15pt; }
+  .five-list strong { color: #000 !important; border-bottom: 1pt solid #41665A; }
+  .five-list .n { color: #41665A !important; }
+
+  details.fold { display: block; }
+  details.fold > summary { font-size: 16pt; break-after: avoid; }
+  details.fold > summary::after { display: none; }
+  details.fold .fold-body { display: block !important; }
+  .table-scroll { overflow: visible; border: 0; }
+  table.nums { min-width: 0; font-size: 8.6pt; page-break-inside: auto; }
+  table.nums thead th { position: static; background: #eee !important; }
+  tr { break-inside: avoid; page-break-inside: avoid; }
+  .q-list { columns: 2; }
+
+  .foot { border-top: 1pt solid #999; margin-top: 8mm; padding: 4mm 0 0; break-before: avoid; page-break-before: avoid; }
+
+  a { color: #000; text-decoration: none; }
+  .hot { color: #000; }
+}
+
+</style>
+<style id="book-toc-pill">.book-toc{position:fixed;right:16px;bottom:16px;z-index:2147483000;font:500 13px/1.4 "Noto Serif SC","Songti SC","SimSun",serif;letter-spacing:.14em;color:#f4ecd8;background:rgba(24,22,20,.78);border:1px solid rgba(244,236,216,.28);border-radius:999px;padding:8px 15px 8px 13px;text-decoration:none;box-shadow:0 2px 10px rgba(0,0,0,.22);backdrop-filter:blur(4px);transition:opacity .2s}.book-toc:hover{background:rgba(24,22,20,.95);color:#fff}@media print{.book-toc{display:none}}</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<div class="progress" id="progressBar" aria-hidden="true"></div>
+
+<header class="topbar">
+  <div class="brand"><b>12.3</b><span>日子是怎么变的</span></div>
+  <nav class="toc" aria-label="章节目录"><a href="#ch1" data-target="ch1"><i>一</i>家</a><a href="#ch2" data-target="ch2"><i>二</i>饭碗</a><a href="#ch3" data-target="ch3"><i>三</i>婚育</a><a href="#ch4" data-target="ch4"><i>四</i>孩子</a><a href="#ch5" data-target="ch5"><i>五</i>老人</a><a href="#ch6" data-target="ch6"><i>六</i>心里</a><a href="#rings" data-target="rings">收尾</a></nav>
+  <div class="meter" aria-hidden="true">
+    <span id="meterPct">0%</span>
+    <span class="track"><b id="meterFill"></b></span>
+  </div>
+  <button class="menu" id="menuBtn" type="button" aria-expanded="false" aria-controls="drawer">目录</button>
+</header>
+
+<div class="backdrop" id="backdrop"></div>
+<nav class="drawer" id="drawer" aria-label="章节目录（移动）" aria-hidden="true">
+  <ol><li><a href="#ch1" data-target="ch1"><i>一</i>家</a></li><li><a href="#ch2" data-target="ch2"><i>二</i>饭碗</a></li><li><a href="#ch3" data-target="ch3"><i>三</i>婚育</a></li><li><a href="#ch4" data-target="ch4"><i>四</i>孩子</a></li><li><a href="#ch5" data-target="ch5"><i>五</i>老人</a></li><li><a href="#ch6" data-target="ch6"><i>六</i>心里</a></li><li><a href="#rings" data-target="rings"><i>收尾</i>三个圈</a></li><li><a href="#q20" data-target="q20"><i>附</i>没搞清的 20 件事</a></li><li><a href="#five" data-target="five"><i>附</i>只记五句话</a></li><li><a href="#app" data-target="app"><i>附</i>数字表</a></li></ol>
+</nav>
+
+<main id="main">
+
+<section class="hero wrap" id="top">
+  <p class="eyebrow">报告 12.3 ／ 生活现场</p>
+  <h1>日子是怎么变的</h1>
+  <p class="dek">普通人的六个现场</p>
+  <div class="stamp">
+    <span><b>版本 2.0</b> 2026-11-18 重写</span>
+    <span>数据截止 <b>2026-11-17</b></span>
+    <span>六章 · 三个圈 · 41 条数字</span>
+  </div>
+
+  <div class="hero-grid">
+    <div class="howto">
+      <h2 class="mini">这一版怎么读</h2>
+<p>这一版把上一版（v1.0，六层地志）换了一种写法：不再按“层”讲，而是按<strong>普通人的生活现场</strong>讲——家、饭碗、结婚生孩子、孩子上学、老人、心里。</p>
+<p>每一章都按同一个顺序：<strong>过去什么样 → 现在变成什么样 → 为什么 → 往后两种走法（A / B）→ 普通人身旁会先看到什么</strong>。</p>
+<p>内容和数字一个没丢，全部搬到了附录的《数字表》里，按章排列，每个数都带等级和出处。正文只留讲故事必需的那几个。</p>
+<p>证据等级沿用全系列：<span class="ev ev-hard">硬数据</span>官方统计/年报；<span class="ev ev-inst">机构测算</span>券商、研究院、招聘平台；<span class="ev ev-media">媒体转述</span>报道或二手转述；<span class="ev ev-est">作者估算</span>由本文计算；<span class="ev ev-none">未获取</span>查不到，不填。</p>
+    </div>
+    <aside class="index">
+      <h2 class="mini">六个现场</h2>
+      <ol>
+<li><a href="#ch1"><span class="num">01</span><span class="t"><b>家</b><span>房子从“会涨的东西”变成“要还的东西”</span></span></a></li>
+<li><a href="#ch2"><span class="num">02</span><span class="t"><b>饭碗</b><span>入口越来越挤，出口越来越窄</span></span></a></li>
+<li><a href="#ch3"><span class="num">03</span><span class="t"><b>婚育</b><span>从“到岁数就办”到“先算一笔账”</span></span></a></li>
+<li><a href="#ch4"><span class="num">04</span><span class="t"><b>孩子</b><span>从“读书改命”到“读书买门票”</span></span></a></li>
+<li><a href="#ch5"><span class="num">05</span><span class="t"><b>老人</b><span>钱勉强有了，“人”没有</span></span></a></li>
+<li><a href="#ch6"><span class="num">06</span><span class="t"><b>心里</b><span>从“明天会更好”到“先保住今天”</span></span></a></li>
+      </ol>
+    </aside>
+  </div>
+
+  <blockquote class="conclusion">
+    <span class="lab">一句话结论</span>
+    <p>增长停下来之后，变的不只是钱多钱少，而是<strong>每一件“本来该由家庭承担的事”，都被推到了市场上重新标价</strong>——房子、婚姻、孩子、养老、陪伴，一样一样来。</p>
+  </blockquote>
+</section>
+
+<section class="chapter" id="ch1" data-nav>
+  <header class="ch-head">
+    <p class="ch-kicker"><span>第一章 · 家</span><span class="no">01</span></p>
+    <h2>房子从“会涨的东西”变成“要还的东西”</h2>
+    <p class="ch-span"><span>过去 1998–2018</span><i></i><span>现在 2021–2026</span></p>
+  </header>
+
+  <div class="pair">
+    <section class="stage s-past">
+      <h3>过去  <em>1998–2018</em></h3>
+      <div class="body"><p>父辈那代人攒钱的方式很单一：存银行，等单位分房，或者凑首付买一套。</p>
+<p>2000 年前后，常州一套两居十几万，工资一千出头，房贷利率比工资涨得快——但所有人都信一句话：<strong>房子会涨</strong>。当年“被迫买房”的人，十年后发现那是自己最成功的一笔投资。亲戚聚会聊的是“哪个盘要开”“要不要再买一套”，没人聊“租售比”。</p>
+<p>那时候房子有三个身份：住的地方、存钱的罐子、给孩子的底气。三个身份一起涨价，所以谁都觉得自己在变富。</p></div>
+    </section>
+    <section class="stage s-now">
+      <h3>现在  <em>2021–2026</em></h3>
+      <div class="body"><p>四个数就够了<span class="ev ev-hard">硬数据</span>：</p>
+<ul><li>商品房销售面积：17.94 亿㎡（2021）→ <strong>8.81 亿㎡</strong>（2025），少了一半（−50.9%）；</li><li>销售额：18.19 万亿 → <strong>8.39 万亿</strong>（−53.9%）；</li><li>开发投资：14.76 万亿 → <strong>8.28 万亿</strong>（−43.9%）；</li><li>土地出让金：8.71 万亿 → <strong>4.15 万亿</strong>（−52.3%），2026 年 1–9 月又降 27.9%，占 GDP 从 7.6% 掉到 2.96%。</li></ul>
+<p>身边的感受是这样的：中介门店关了，装修队改行送外卖，亲戚群不再聊“哪个盘要涨”，而是“我这套挂了一年，降了 30 万还没人看”。</p>
+<p>2025 年 12 月，70 个城市的二手住宅<strong>环比全降</strong>；把 2021 年的高点记作 100，到 2026 年 10 月，北京是 94.3、上海 96.7、广州 94.0、武汉 92.2<span class="ev ev-est">作者估算</span><span class="src">按官方指数折算</span>——上海是这四个里唯一同比转正的。</p>
+<p>同一个政策，四个城市走出四种速度——<strong>没有“全国一起软着陆”这回事，只有“谁先落地”。</strong></p>
+<p>还有一个变化更安静：2025 年住户贷款全年只增了 4,417 亿元，其中短期贷款<strong>减少 8,351 亿元</strong>，中长期（房贷为主）增 1.28 万亿；同期住户存款增了 <strong>14.64 万亿</strong><span class="ev ev-hard">硬数据</span>。</p>
+<p>翻译成人话：<strong>家庭在还短债、存长钱。</strong> 不是没钱，是不敢花、不想借。</p></div>
+    </section>
+  </div>
+
+  <section class="stage s-why">
+    <h3>为什么  </h3>
+    <div class="body"><p class="lede">不是大家突然不想住了。是三件事同时到顶：</p>
+<ol><li><strong>能进城的人基本进城了</strong>——城镇化率 67.89%<span class="ev ev-hard">硬数据</span>，该买的买过了；</li><li><strong>能借的钱借完了</strong>——居民杠杆率 2021 年见顶后回落（水平值查不到，BIS 接口 404、NIFD 报告未定位，只有方向）<span class="ev ev-est">作者估算</span>；</li><li><strong>能接盘的人少了</strong>——2025 年出生 792 万，比 2016 年的 1,786 万少了一半多<span class="ev ev-hard">硬数据</span>。</li></ol>
+<p>再加上一层：房价跌，地方卖地收入就跌；卖地收入跌，公共服务和基建就缩；公共服务缩，人往核心城市走；人走了，房子更不好卖。这个圈转一圈大概两三年，是 2022–2026 年正在发生的事。</p></div>
+  </section>
+
+  <section class="stage s-ahead">
+<h3>往后 <span class="ex">两种走法</span> </h3>
+<div class="branches">
+
+      <article class="branch br-a">
+        <header>
+          <span class="letter">A</span>
+          <div><h4>分城市着陆</h4><p class="tag">多数情形，本文给 70%</p></div>
+        </header>
+        <div class="body"><p>核心城市的核心地段慢慢止跌，靠的是产业和公共资源；非核心地段继续阴跌，变成“住得舒服、但卖不掉”的东西。</p>
+<p>地方财政从“卖地”转向“等转移支付 + 发专项债”，学校和医院跟着钱走。房子的金融属性退潮，居住属性回来——<strong>对只有一套房的人是好事（不再焦虑要不要上车），对把房子当养老本的人是坏事。</strong></p></div>
+        
+      </article>
+
+      <article class="branch br-b">
+        <header>
+          <span class="letter">B</span>
+          <div><h4>居民重新加杠杆</h4><p class="tag">少数情形，30%</p></div>
+        </header>
+        <div class="body"></div>
+        <div class="crit"><span class="lab">判据</span><p>判据不用猜：如果 2027–2028 年一线城市二手住宅环比连涨 12 个月，并且住户中长期贷款的年增额回到 2021 年的水平（2025 年是 1.28 万亿，2021 年是 6 万亿级），说明家庭又开始借钱买房，A 作废。</p></div>
+      </article>
+</div></section>
+
+  <section class="stage s-see">
+    <h3>普通人身旁会先看到什么  </h3>
+    <div class="body"><ol><li>同小区的挂牌价不再更新，中介开始推“租赁托管”“包租”；</li><li>装修、家电的生意从“新房交付”转向“旧房翻新、局部改造”；</li><li>地方开始卖停车位、卖经营权、卖景区门票的长期收益权——<strong>能卖的都在卖，因为地卖不动了</strong>；</li><li>亲戚里最先松口的那句话，从“再买一套”变成“有一套住就行了”。</li></ol></div>
+  </section>
+</section>
+
+<section class="chapter" id="ch2" data-nav>
+  <header class="ch-head">
+    <p class="ch-kicker"><span>第二章 · 饭碗</span><span class="no">02</span></p>
+    <h2>入口越来越挤，出口越来越窄</h2>
+    <p class="ch-span"><span>过去 1995–2015</span><i></i><span>现在 2020–2026</span></p>
+  </header>
+
+  <div class="pair">
+    <section class="stage s-past">
+      <h3>过去  <em>1995–2015</em></h3>
+      <div class="body"><p>那时候的就业市场是个<strong>漏斗</strong>：上面宽，下面也宽。</p>
+<p>中专毕业能进厂，大专能进单位，本科能进银行，研究生能留校。每一层都有新增岗位接住人，往上走靠资历——熬年头、等职称、等分房。父辈那代人在一个单位干到退休，不是忠诚，是因为<strong>外面没有更好的</strong>。</p>
+<p>那时候“稳定”不是稀缺品，是默认值。</p></div>
+    </section>
+    <section class="stage s-now">
+      <h3>现在  <em>2020–2026</em></h3>
+      <div class="body"><p>漏斗变成了<strong>管道</strong>：入口被压窄，中间被固定，出口只剩两条——进“内部市场”（编制、国企、大厂核心岗），或者在外部市场做“可替换的岗位”。</p>
+<p>入口有多挤<span class="ev ev-hard">硬数据</span><span class="ev ev-media">媒体转述</span>：</p>
+<ul><li>高校毕业生：874 万（2020 届）→ 1,222 万（2025 届）→ <strong>1,270 万</strong>（2026 届），六年 +45.3%；</li><li>16–24 岁城镇调查失业率：旧口径 2023 年 6 月峰值 <strong>21.3%</strong>；2024 年改新口径（不含在校生）后，2026 年 9 月为 <strong>18.0%</strong>；而 25–29 岁 7.4%、30–59 岁 3.9%——<strong>压力几乎全压在 24 岁以下</strong>。</li></ul>
+<p>两条“回避通道”也开始堵<span class="ev ev-inst">机构测算</span><span class="src">官方口径</span>：</p>
+<ul><li>考研报名 2026 年 343 万，比上年少 45 万；</li><li>国考过审：341.6 万（2025 年度）→ 371.8 万（2026 年度，98:1）→ <strong>345.0 万</strong>（2027 年度，97:1），招录 3.57 万人、比上年还减了 2,400 人。</li></ul>
+<p>这是这一章最反直觉的一条：<strong>连“考编”这条退路，也在 2027 年度第一次掉头。</strong> 不是大家不想挤，是招的人少了。</p>
+<p>“稳定”还被分了价：云南怒江州 2025 年事业单位竞争比 24:1，上海的单个岗位最高 826:1<span class="ev ev-hard">硬数据</span><span class="ev ev-inst">机构测算</span>。同一件事差 30 倍——<strong>“稳定”不是一个价，是分层定价。</strong></p>
+<p>外面那半边的规模<span class="ev ev-hard">硬数据</span><span class="ev ev-media">媒体转述</span>：灵活就业 2 亿人（2021 年人社部口径，含个体经营）；新就业形态劳动者 8,400 万人，占职工总数 20.9%；美团“月均有单骑手”336 万人、“累计骑手”745 万人（分母不同，不能相加）。</p>
+<p>两个市场的价差，写在工资单上：2025 年城镇<strong>非私营</strong>单位年平均工资 129,441 元，<strong>私营</strong>单位 71,590 元——后者是前者的 55.3%，差不多一倍差距<span class="ev ev-media">媒体转述</span><span class="ev ev-est">作者估算</span>。同一个城市、同一年，两个就业市场。</p></div>
+    </section>
+  </div>
+
+  <section class="stage s-why">
+    <h3>为什么  </h3>
+    <div class="body"><p class="lede">因为增量不再来自“多雇人”。</p>
+<p>美国给了最干净的长期账本：实际周薪中位数 1979 年 331.50 美元 → 2025 年 375.00 美元，46 年只涨了 13.1%，折成年均 <strong>0.27%</strong><span class="ev ev-hard">硬数据</span><span class="ev ev-est">作者估算</span>；同期制造业就业从 1,942.8 万人掉到 1,263.2 万人，占非农就业从 21.6% 掉到 <strong>7.97%</strong>，可制造业增加值占 GDP 只从 10.1% 降到 9.5%<span class="ev ev-hard">硬数据</span><span class="src">BEA/FRED</span>。</p>
+<p><strong>产出没塌，雇佣塌了。</strong> 这就是“利润迁移”的样子：钱还在，只是不再通过“多雇一个人”分下去。</p>
+<p>日本是另一种解法：2025 年非正规雇员 2,165 万人、占雇员 38.2%，而完全失业率只有 2.4%<span class="ev ev-hard">硬数据</span>。<strong>低失业 + 高非正规同时成立</strong>——它不是没有失业，是把失业改写成“低薪、不稳定、随时可换”。</p>
+<p>中国这一层的形状是：入口挤（1,270 万毕业生）、中间稳（25 岁以上失业率低）、出口窄（能往上走的位置少）。所以年轻人做的事不是“找不到工作”，是<strong>“先占一个位置，再想办法不被换掉”</strong>。</p>
+<p>顺带说一句“35 岁墙”。它被广泛相信，但公开普查证据其实没有——脉脉 2021 年抽样说大型互联网企业员工平均年龄都不超过 35 岁（拼多多、字节 27 岁）<span class="ev ev-inst">机构测算</span>，全国性的招聘年龄限制抽样<span class="ev ev-none">未获取</span>。</p>
+<p><strong>“缺证据”本身也是事实</strong>：一个连数据都没有的门槛，说明它靠的是默契，不是规则。</p></div>
+  </section>
+
+  <section class="stage s-ahead">
+<h3>往后 <span class="ex">两种走法</span> </h3>
+<div class="branches">
+
+      <article class="branch br-a">
+        <header>
+          <span class="letter">A</span>
+          <div><h4>入口继续挤，中间层开始分化</h4><p class="tag">基准</p></div>
+        </header>
+        <div class="body"><p>2027–2030 年，毕业生规模还在千万级，AI 先把“入口型白领岗”（客服、会计助理、初级运营、初级法务）压薄。</p>
+<p>这层人往两个方向走：往上挤“要签字、要背责”的岗（合规、结算、设备、现场），或者往下进“必须到现场”的岗（安装、调试、运维、照护）。</p>
+<p><strong>能留在中间的，是“机器替不了、又不用负全责”的那一小段，它会越来越薄。</strong></p></div>
+        
+      </article>
+
+      <article class="branch br-b">
+        <header>
+          <span class="letter">B</span>
+          <div><h4>新岗位补上来</h4><p class="tag">另一种</p></div>
+        </header>
+        <div class="body"><p>如果 2027–2029 年“具身智能 + 工业自动化”的部署岗、数据岗、现场交付岗真的放量（不是发布会放量，是招聘网站上的岗位数放量），入口压力会被吸走一部分。</p></div>
+        <div class="crit"><span class="lab">判据</span><p>判据：连续两年，制造业与信息技术业的“现场/部署/运维”类岗位招聘数增速超过 15%。</p></div>
+      </article>
+</div></section>
+
+  <section class="stage s-see">
+    <h3>普通人身旁会先看到什么  </h3>
+    <div class="body"><ol><li>招聘启事里的“经验不限”越来越少，“能独立负责”越来越多；</li><li>同事的孩子考研/考编，从“试一试”变成“考两年也行”；</li><li>公司开始把岗位拆成“核心 3 个人 + 外包 10 个人”；</li><li>外卖、网约车队伍里，出现越来越多“以前坐办公室的”；</li><li>身边开始有人主动说“我不追晋升了，我就要这个位置稳”。</li></ol></div>
+  </section>
+</section>
+
+<section class="chapter" id="ch3" data-nav>
+  <header class="ch-head">
+    <p class="ch-kicker"><span>第三章 · 婚育</span><span class="no">03</span></p>
+    <h2>从“到岁数就办”到“先算一笔账”</h2>
+    <p class="ch-span"><span>过去 1990–2010</span><i></i><span>现在 2013–2026</span></p>
+  </header>
+
+  <div class="pair">
+    <section class="stage s-past">
+      <h3>过去  <em>1990–2010</em></h3>
+      <div class="body"><p>那时候结婚几乎不需要决策。</p>
+<p>二十五六岁，家里催，媒人介绍，见两三面，双方父母点头，办酒席。彩礼是“意思一下”，婚房是“单位分的老房子或者自己盖的”，生孩子是“结了就该有”。<strong>没人算投入产出，因为算下来也不亏</strong>：两个人一起过日子，比一个人省；孩子长大能挣钱，还能养老。</p>
+<p>那是一个“家庭是保险公司”的年代——结婚是加保，生孩子是买长期险。</p></div>
+    </section>
+    <section class="stage s-now">
+      <h3>现在  <em>2013–2026</em></h3>
+      <div class="body"><p>结婚登记从 2013 年的 <strong>1,346.93 万对</strong>一路掉到 2024 年的 <strong>610.6 万对</strong>（−54.7%），2025 年反弹到 676.5 万对（+10.8%）<span class="ev ev-hard">硬数据</span>。</p>
+<p>这个反弹要小心读：<strong>2026 年 1–9 月只有 464.8 万对</strong>，年化约 620 万对，比 2025 年还低 8%<span class="ev ev-est">作者估算</span>。所以 2025 年的“回升”更像<strong>脉冲</strong>——民俗年份（龙年）、补贴、积压释放，三件事撞在一起，不是趋势反转。</p>
+<p>初婚人数更直白：2,385.96 万（2013）→ <strong>1,193.98 万</strong>（2023），十年腰斩；平均初婚年龄从 24.89 岁（2010）推到 <strong>28.67 岁</strong>（2020），十年推后 3.78 岁<span class="ev ev-hard">硬数据</span><span class="ev ev-est">作者估算</span>。</p>
+<p>离婚这边有个容易被忽略的搬家：登记离婚在“冷静期”实施后从 470.06 万对（2019）掉到 283.93 万对（2021，比 2019 年少 39.6%），但<strong>法院路径在涨</strong>——2024 年 89.1 万件 → 2025 年 119.4 万件（+34%）<span class="ev ev-hard">硬数据</span><span class="ev ev-est">作者估算</span>。</p>
+<p><strong>冷静期没有让离婚变少，它把一部分离婚从民政局推到了法院。</strong> 这只是同向证据，不能证明因果（诉讼基数、立案口径也在变），但方向很清楚。</p>
+<p>入场费也变贵了：全国平均彩礼 <span class="hot">12.27 万元</span>（2024 年问卷样本，样本量未披露）<span class="ev ev-media">媒体转述</span>，各省从广西 6.56 万到江西 12.52 万不等；同一份调查里，<strong>男性期望给 5–10 万、女性期望收 10–20 万</strong><span class="ev ev-media">媒体转述</span>——争的不是“给不给”，是“给多少算够”。</p>
+<p>养孩子的账更硬：0–17 岁平均养育成本 <span class="hot">53.8 万元</span>，到本科毕业约 68 万元，上海 101 万、北京 93.6 万——<strong>相当于人均 GDP 的 <span class="hot">6.3 倍</span></strong>（美国 4.11 倍、日本 4.26 倍），三国里最贵<span class="ev ev-inst">机构测算</span>。</p></div>
+    </section>
+  </div>
+
+  <section class="stage s-why">
+    <h3>为什么  </h3>
+    <div class="body"><p class="lede">因为<strong>“家庭”从生产单位、保险单位，变成了纯消费单位</strong>。</p>
+<p>过去一家人一起干活、一起攒钱、互相兜底，结婚是“合股降低生活成本”；现在两个人在高房价、高育儿成本下结婚，是“叠加风险”。成本按“户”算，收益按“个人”算——于是理性选择不是“不结婚”，是“<strong>再等一年</strong>”。</p>
+<p>十四亿人的“再等一年”加总起来，就是十年腰斩。</p>
+<p>还有两个推手：一是女性受教育程度和收入提高，“不结婚也能过”第一次成为可行选项；二是替代品变多了——宠物、短剧、搭子、朋友合租，都能提供一部分过去只有婚姻能提供的东西（下一章细说）。</p></div>
+  </section>
+
+  <section class="stage s-ahead">
+<h3>往后 <span class="ex">两种走法</span> </h3>
+<div class="branches">
+
+      <article class="branch br-a">
+        <header>
+          <span class="letter">A</span>
+          <div><h4>低位震荡，缓慢下台阶</h4><p class="tag">基准</p></div>
+        </header>
+        <div class="body"><p>结婚登记在 600–700 万对之间磨几年，然后跟着 25–29 岁人口的下滑继续往下走（那批人正是 1998–2003 年出生，出生数已在下降）。</p>
+<p>初婚年龄还会往后推，30 岁以后初婚变成常态。<strong>这不是“大家不想结”，是“结婚这件事的时间成本太高，只能往后放”。</strong></p></div>
+        
+      </article>
+
+      <article class="branch br-b">
+        <header>
+          <span class="letter">B</span>
+          <div><h4>政策把成本打下来</h4><p class="tag">另一条</p></div>
+        </header>
+        <div class="body"><p>如果 2027–2030 年出现三件事——育儿补贴覆盖到 0–3 岁、普惠托育真的能排上队、学区与房产脱钩——结婚和生育的成本曲线会被压平一段，登记数可能在低位稳住甚至小反弹。</p></div>
+        <div class="crit"><span class="lab">判据</span><p>判据：2028–2030 年出生数连续三年不再下降（这是“推迟说”与“完成态说”的分水岭，见附录未解问题）。</p></div>
+      </article>
+</div></section>
+
+  <section class="stage s-see">
+    <h3>普通人身旁会先看到什么  </h3>
+    <div class="body"><ol><li>婚礼从“办三天”变成“旅行结婚 + 一顿饭”；</li><li>同事里 30 岁未婚不再被议论，35 岁未婚也只是“哦”；</li><li>彩礼谈判从“给多少”变成“这钱算谁的、买房写谁名”；</li><li>婚礼纪、婚纱摄影、婚庆公司开始关店或转做“周年纪念”；</li><li>亲戚问的话从“什么时候结婚”变成“你自己想清楚就行”。</li></ol></div>
+  </section>
+</section>
+
+<section class="chapter" id="ch4" data-nav>
+  <header class="ch-head">
+    <p class="ch-kicker"><span>第四章 · 孩子</span><span class="no">04</span></p>
+    <h2>从“读书改命”到“读书买门票”</h2>
+    <p class="ch-span"><span>过去 1985–2010</span><i></i><span>现在 2015–2026</span></p>
+  </header>
+
+  <div class="pair">
+    <section class="stage s-past">
+      <h3>过去  <em>1985–2010</em></h3>
+      <div class="body"><p>“读书改变命运”不是口号，是<strong>统计事实</strong>。</p>
+<p>1980 年代，一个农村孩子考上中专，就能转户口、进单位、吃商品粮；1990 年代，考上大学意味着“国家包分配”；2000 年代，大学扩招让更多人进了城，学历是实打实的入场券。<strong>那一代人的经验是：多读一年书，就多一层选择。</strong></p>
+<p>所以家庭的所有资源都往教育倾斜：买学区房、报补习班、陪读。因为回报看得见。</p></div>
+    </section>
+    <section class="stage s-now">
+      <h3>现在  <em>2015–2026</em></h3>
+      <div class="body"><p>先看好的一面：教育确实普及了。高等教育毛入学率 61.30%，在学总规模 4,872.57 万人，研究生招生 143.85 万（博士 20.16 万），国家财政性教育经费 54,161 亿元、占 GDP <strong>4.02%</strong><span class="ev ev-hard">硬数据</span>。</p>
+<p>问题是<strong>回报率在降，成本在涨</strong>。</p>
+<p>美国给了一条最长的序列：大学学历溢价（本科比高中多赚的比例）2000 年见顶 <strong>76.7%</strong>，2023 年是 <strong>75.4%</strong>——二十年几乎没动，而同期大学学费涨了 <span class="hot">5.07 倍</span><span class="ev ev-hard">硬数据</span>。<strong>学历没有更值钱，只是更贵了。</strong></p>
+<p>中国只有单点数据，但方向一致：2025 年春招，本科起薪约 7,000 元、硕士约 9,000 元，差 2,000 元/月<span class="ev ev-inst">机构测算</span>——多读三年，月薪多两千，还要算上三年没挣的钱和学费。</p>
+<p>再看“未来有多少孩子要考试”——这决定了学区、教培、民办学校的生意还能做多久<span class="ev ev-hard">硬数据</span>：</p>
+<ul><li>2028 年高考那批：普高招生 1,074.9 万 + 中职 526.5 万 ≈ <strong>1,601.4 万</strong>（未计复读与对口）；</li><li>2031 年那批：初中招生 1,852.8 万；</li><li>2037 年那批：小学招生 1,461.7 万。</li></ul>
+<p><strong>下台阶发生在 2031→2037（−21.1%），2031 年之前，队列仍在高位。</strong> 这句话的意思是：小学关停潮已经来了，中学的压力还在后面，大学的收缩要到 2030 年代中后期才真正开始。</p></div>
+    </section>
+  </div>
+
+  <section class="stage s-why">
+    <h3>为什么  </h3>
+    <div class="body"><p class="lede">因为教育的功能变了：从“分配工作”变成“筛选资格”。</p>
+<p>过去学历稀缺，多一个学历就多一个岗位；现在学历普及，学历的作用是“不被筛掉”，而不是“被选中”。<strong>门票越来越贵，但剧场没变大。</strong></p>
+<p>同时，教育是唯一一个“家长不敢不买”的消费品——因为它的回报不确定，但<strong>不买的代价看起来更确定</strong>。这就是学区房、国际学校、留学中介生意的底层逻辑：卖的不是教育，是“不后悔”。</p></div>
+  </section>
+
+  <section class="stage s-ahead">
+<h3>往后 <span class="ex">两种走法</span> </h3>
+<div class="branches">
+
+      <article class="branch br-a">
+        <header>
+          <span class="letter">A</span>
+          <div><h4>学历通胀继续，分层加剧</h4><p class="tag">基准</p></div>
+        </header>
+        <div class="body"><p>本科变成“高中化”，硕士变成“本科化”，博士在部分岗位开始过剩。真正拉开差距的不是学历，是<strong>“有没有一门能立刻上手的手艺 + 一段可验证的经历”</strong>。</p>
+<p>公立体系内部，资源向头部学校集中；民办和国际化学校开始出清（2024 年国际化学校 971 所 → 2025 年 928 所，在校生 46.8 万、−3%）<span class="ev ev-hard">硬数据</span>。</p></div>
+        
+      </article>
+
+      <article class="branch br-b">
+        <header>
+          <span class="letter">B</span>
+          <div><h4>教育与产业重新挂钩</h4><p class="tag">另一条</p></div>
+        </header>
+        <div class="body"><p>如果 2027–2030 年职业教育真的和产业绑上（企业办班、订单式培养、实训基地进校），“学历 + 技能”的双证路径会分流一部分人，学历通胀被局部对冲。</p></div>
+        <div class="crit"><span class="lab">判据</span><p>判据：职业本科与应用型高校的毕业生就业率连续三年高于同层次普通本科，且起薪差距缩小。</p></div>
+      </article>
+</div></section>
+
+  <section class="stage s-see">
+    <h3>普通人身旁会先看到什么  </h3>
+    <div class="body"><ol><li>家长群里聊的不再是“上哪个补习班”，而是“要不要走国际线/职校”；</li><li>小学开始合并班级，乡镇学校先关；</li><li>留学中介从“申请名校”转做“申请 + 就业 + 回国落户”打包；</li><li>招聘启事里“本科及以上”变成“本科及以上，有项目经历优先”；</li><li>身边开始有人算这笔账：“读研三年，不如工作三年攒经验”。</li></ol></div>
+  </section>
+</section>
+
+<section class="chapter" id="ch5" data-nav>
+  <header class="ch-head">
+    <p class="ch-kicker"><span>第五章 · 老人</span><span class="no">05</span></p>
+    <h2>钱勉强有了，“人”没有</h2>
+    <p class="ch-span"><span>过去 1990–2015</span><i></i><span>现在 2020–2026</span></p>
+  </header>
+
+  <div class="pair">
+    <section class="stage s-past">
+      <h3>过去  <em>1990–2015</em></h3>
+      <div class="body"><p>“养儿防老”不是观念，是<strong>制度设计</strong>。</p>
+<p>那时候没有普及的养老金，农村靠儿子，城市靠单位。老人生病，儿女轮班；老人卧床，儿媳辞职照顾。家庭是唯一的养老服务提供方，国家只在最后兜底（五保户、敬老院）。</p>
+<p>那时候的账算得过来：一对夫妻生两三个孩子，老了总有一个在身边；孩子多，照护成本被摊薄。</p></div>
+    </section>
+    <section class="stage s-now">
+      <h3>现在  <em>2020–2026</em></h3>
+      <div class="body"><p>账算不过来了。</p>
+<p>先看规模：60 岁以上 32,338 万人（23.0%），65 岁以上 22,365 万人（15.9%）<span class="ev ev-hard">硬数据</span>。再看供给<span class="ev ev-hard">硬数据</span><span class="ev ev-inst">机构测算</span>：</p>
+<ul><li>养老床位 767.9 万张（2025 年末），比 2024 年末的 799.3 万张<strong>少了 31.4 万张</strong>——床位在减少，不是增加；</li><li>每千名老人 23.75 张；</li><li>失能老人约 3,500 万人（占老年人口 11.6%），持证养老护理员约 50 万人——<strong>约 70 个失能老人对 1 个持证护理员</strong>。</li></ul>
+<p>制度覆盖了“钱”，没覆盖“人”：长护险参保 3.09 亿人，实际享受待遇的只有 192.91 万人（<strong>0.62%</strong>），护理服务人员 40.28 万人<span class="ev ev-hard">硬数据</span><span class="ev ev-est">作者估算</span>。</p>
+<p>价格上也能看出来：上海养老护理员 2024 年月均工资 5,605 元，比 2023 年涨 4.9%<span class="ev ev-hard">硬数据</span>——<strong>这个价格招不到人，说明不是没人干，是给的钱不够。</strong></p>
+<p>另一头，代际契约被公开改写了：2025 年 1 月 1 日起渐进式延迟退休，男职工 60→63 岁，女职工 50→55、55→58 岁，15 年过渡<span class="ev ev-hard">硬数据</span>。</p>
+<p>这是“这份没有文本的合同”第一次被公开修改——<strong>它选了“晚付”，没选“少付”（降替代率），也没选“换人付”（财政大幅兜底或移民）。</strong></p>
+<p>第三支柱呢？个人养老金开户 7,279 万人，对着 10.76 亿养老保险参保人，参与率约 <strong>6.8%</strong><span class="ev ev-est">作者估算</span>。在住户存款一年增 14.64 万亿的背景下，这个数字不是“不信任”，是<strong>没有余钱锁三十年</strong>。</p></div>
+    </section>
+  </div>
+
+  <section class="stage s-why">
+    <h3>为什么  </h3>
+    <div class="body"><p class="lede">因为<strong>照护是唯一一种“机器替不了、又必须到现场”的劳动</strong>，而它偏偏最不赚钱。</p>
+<p>护工、月嫂、康复师，这些岗位的工资涨幅跑不过房租；年轻人不愿意干，中年人干不动，城市里靠外来务工者撑着。</p>
+<p>需求在涨（3,500 万失能老人），供给在缩（持证 50 万），价格却没涨到能吸引人的水平——<strong>这说明缺口不是“劳动力短缺”，是“支付能力不足”</strong>：家庭付不起，医保不覆盖，财政补不起。</p>
+<p>于是出现一个尴尬的中间态：<strong>钱勉强有了（养老金、长护险），人没有（护理员），服务只能靠家庭内部消化</strong>——而家庭正好在这一代变小了（一人户 1.2549 亿户、占 25.4%）。</p></div>
+  </section>
+
+  <section class="stage s-ahead">
+<h3>往后 <span class="ex">两种走法</span> </h3>
+<div class="branches">
+
+      <article class="branch br-a">
+        <header>
+          <span class="letter">A</span>
+          <div><h4>照护价格继续涨，服务分层</h4><p class="tag">基准</p></div>
+        </header>
+        <div class="body"><p>中心城区的护理、康复、临终关怀会越来越贵，且要排队；郊区便宜但远；农村靠“邻里互助 + 低龄老人照顾高龄老人”。</p>
+<p>家庭内部的照护负担主要落在女性身上（“介护离职”会变成常见词）。<strong>“养老”从“有没有钱”变成“有没有人 + 有没有床位 + 离医院多远”。</strong></p></div>
+        
+      </article>
+
+      <article class="branch br-b">
+        <header>
+          <span class="letter">B</span>
+          <div><h4>服务供给被政策和机器人补上</h4><p class="tag">另一条</p></div>
+        </header>
+        <div class="body"><p>如果 2027–2032 年长护险扩面到全国、护理员职业化（培训 + 涨薪 + 落户积分），同时护理机器人真的进机构（不是演示，是批量采购），缺口会被填一部分。</p></div>
+        <div class="crit"><span class="lab">判据</span><p>判据：长护险待遇享受率从 0.62% 升到 3% 以上，且护理员月薪年均涨幅连续三年超过 8%。</p></div>
+      </article>
+</div></section>
+
+  <section class="stage s-see">
+    <h3>普通人身旁会先看到什么  </h3>
+    <div class="body"><ol><li>家里的老人开始“轮着住”——这个月这家，下个月那家；</li><li>医院护工从“随叫随到”变成“要提前约”，价格一年一涨；</li><li>小区里出现“日间照料中心”，但排队；</li><li>亲戚开始讨论“要不要把老人送到外地养老院，那边便宜一半”；</li><li>子女开始算：父母的养老金够不够请一个住家阿姨。</li></ol></div>
+  </section>
+</section>
+
+<section class="chapter" id="ch6" data-nav>
+  <header class="ch-head">
+    <p class="ch-kicker"><span>第六章 · 心里</span><span class="no">06</span></p>
+    <h2>从“明天会更好”到“先保住今天”</h2>
+    <p class="ch-span"><span>过去 1995–2015</span><i></i><span>现在 2020–2026</span></p>
+  </header>
+
+  <div class="pair">
+    <section class="stage s-past">
+      <h3>过去  <em>1995–2015</em></h3>
+      <div class="body"><p>那一代人的默认预期是“明年比今年好”。</p>
+<p>所以敢借钱买房、敢辞职创业、敢生二胎、敢换城市。储蓄是为了“买东西”，不是为了“防身”；结婚是因为“该结了”；工作是“往上走”。</p>
+<p><strong>相信未来，是最好的刺激政策。</strong></p></div>
+    </section>
+    <section class="stage s-now">
+      <h3>现在  <em>2020–2026</em></h3>
+      <div class="body"><p>预期变了，而且变得很具体。</p>
+<p>钱往哪放：2025 年住户存款增 14.64 万亿，2026 年 1–10 月再增 8.47 万亿，余额 350.65 万亿<span class="ev ev-hard">硬数据</span>。日本给了一个存量参照：家庭金融资产里“现金 + 存款”占 <strong>50.9%</strong><span class="ev ev-media">媒体转述</span>。</p>
+<p><strong>一个把一半钱放在活期和定存里的国家，不是不会投资，是不相信“久期”。</strong></p>
+<p>时间往哪放：初婚年龄推到 28.67 岁，一人户 1.2549 亿户（25.4%）<span class="ev ev-hard">硬数据</span><span class="ev ev-media">媒体转述</span>——注意这是“户”不是“人”，被很多文章误读成“四分之一的人独居”。</p>
+<p>孤独可以被数出来：日本警察厅 2024 年首次年度统计，独居者在家中死亡 7.6 万人，其中死后 8 天以上才被发现 2.1 万人、1 个月以上 6,945 人、超过 1 年 253 人<span class="ev ev-media">媒体转述</span>。</p>
+<p>美国卫生总监 2023 年报告：社会隔离使过早死亡风险 +29%、心脏病 +29%、中风 +32%，长期孤独使 65 岁以上痴呆风险约 +50%<span class="ev ev-hard">硬数据</span>。</p>
+<p>精神健康是硬账：中国成人抑郁障碍终生患病率 6.8%（抑郁症 3.4%）<span class="ev ev-media">媒体转述</span>；日本 2025 年自杀 19,097 人，首次低于 2 万；美国 2024 年自杀 48,824 人，药物过量死亡从 107,941（2022）降到 105,007（2023）<span class="ev ev-hard">硬数据</span>。</p>
+<p>三个国家方向不同：日本缓降、美国高位平台、中国只有横截面没有趋势。</p>
+<p>“意义”正在被重新购买：微短剧 2024 年 504 亿元 → 2025 年破千亿；谷子经济 1,689 亿 → 预计 2,400 亿；城镇犬猫消费 3,002 亿元（+7.5%）；心理咨询市场约 638 亿元<span class="ev ev-inst">机构测算</span>。</p>
+<p><strong>这不是“消费降级”，是“支付对象从身份转向感受”</strong>——同样一笔钱，买包变成买陪伴。</p>
+<p>信任在退：美国民众对联邦政府的信任从 1958 年约 75% 降到 2024 年 <strong>23%</strong><span class="ev ev-media">媒体转述</span>。中国和日本的连续序列<span class="ev ev-none">未获取</span>。</p></div>
+    </section>
+  </div>
+
+  <section class="stage s-why">
+    <h3>为什么  </h3>
+    <div class="body"><p class="lede">因为<strong>人心是经济的折现率</strong>。</p>
+<p>相信“明天更好”的人，会加杠杆、早结婚、敢换赛道；相信“明天和今天差不多”的人，会存钱、推迟、抱住已有的位置。所以储蓄率、初婚年龄、生育意愿、信任度，本质是同一个参数在不同问卷上的投影。</p>
+<p>而折现率是被三件事一起压下来的：收入预期（工资涨得慢）、资产预期（房子不涨了）、制度预期（养老金替代率查不到、长护险只覆盖 0.62%）。<strong>当三件事都不确定，人就把时间缩短——只规划到明年。</strong></p></div>
+  </section>
+
+  <section class="stage s-ahead">
+<h3>往后 <span class="ex">两种走法</span> </h3>
+<div class="branches">
+
+      <article class="branch br-a">
+        <header>
+          <span class="letter">A</span>
+          <div><h4>低欲望均衡</h4><p class="tag">基准</p></div>
+        </header>
+        <div class="body"><p>储蓄率维持高位，消费“小额高频、即时满足”（短剧、谷子、宠物、演出、旅行），大额消费（房、车、婚、育）继续推迟。</p>
+<p>一代人形成“低负债、低期待、低风险”的生活方式。<strong>这不是躺平，是理性防御。</strong></p></div>
+        
+      </article>
+
+      <article class="branch br-b">
+        <header>
+          <span class="letter">B</span>
+          <div><h4>预期被重新锚定</h4><p class="tag">另一条</p></div>
+        </header>
+        <div class="body"><p>如果 2028–2030 年居民收入增速回到 6% 以上、房价止跌、社保透明度提高（替代率公开），折现率会回升，消费和婚育会跟着回来一段。</p></div>
+        <div class="crit"><span class="lab">判据</span><p>判据：住户存款增速连续两年低于 8%，同时社会消费品零售总额增速回到 6% 以上。</p></div>
+      </article>
+</div></section>
+
+  <section class="stage s-see">
+    <h3>普通人身旁会先看到什么  </h3>
+    <div class="body"><ol><li>朋友聚会从“你最近在忙什么项目”变成“你最近在玩什么”；</li><li>演唱会、展览、短剧、宠物医院越来越难订；</li><li>有人开始“降级消费但不降级体验”——不买包，但去旅行；</li><li>年轻人开始算“存款能撑几个月”，而不是“几年能买房”；</li><li>长辈不再催存钱，开始催“别太累”。</li></ol></div>
+  </section>
+</section>
+
+<section class="rings-sec" id="rings" data-nav>
+  <div class="rings-in">
+    <header class="rings-head">
+      <p class="eyebrow">收尾</p>
+      <h2>三个圈，解释了为什么“改不动”</h2>
+      <p class="lead">单看每一章都对，合起来才看得懂为什么慢。</p>
+    </header>
+    <div class="ring-list">
+      <article class="ring">
+        <span class="dial" aria-hidden="true"><svg viewBox="0 0 66 66" focusable="false"><circle cx="33" cy="33" r="32" fill="none" stroke="#D6CEBA" stroke-width="1"/><circle cx="33" cy="33" r="29" fill="none" stroke="#41665A" stroke-width="1" opacity=".9"/></svg><span class="num">01</span></span>
+        <div>
+          <h3>圈一 <span class="dur">最快，2–3 年</span></h3>
+          <p class="chain"><span class="node">房子</span><span class="arrow">→</span><span class="node">结婚生孩子</span><span class="arrow">→</span><span class="node">需求</span><span class="arrow">→</span><span class="node">房子</span></p>
+          <p>房价跌 → 家庭缩表（短债一年少 8,351 亿）→ 婚育推迟（初婚十年腰斩）→ 总需求更弱（CPI 0.0%、生活资料 −0.1%）→ 房价再跌。</p>
+        </div>
+      </article>
+      <article class="ring">
+        <span class="dial" aria-hidden="true"><svg viewBox="0 0 66 66" focusable="false"><circle cx="33" cy="33" r="32" fill="none" stroke="#D6CEBA" stroke-width="1"/><circle cx="33" cy="33" r="29" fill="none" stroke="#41665A" stroke-width="1" opacity=".9"/><circle cx="33" cy="33" r="21" fill="none" stroke="#41665A" stroke-width="1" opacity=".6"/></svg><span class="num">02</span></span>
+        <div>
+          <h3>圈二 <span class="dur">中速，3–5 年</span></h3>
+          <p class="chain"><span class="node">上游涨价</span><span class="arrow">→</span><span class="node">入口岗降价</span><span class="arrow">→</span><span class="node">考编</span><span class="arrow">→</span><span class="node">财政</span></p>
+          <p>2026 年 10 月 PPI +5.7%、生活资料 −0.1% → 中游毛利被挤 → 入口岗工资上不去（客服 5,939 元）→ 青年挤向考研考编（1,270 万毕业生）→ 财政供养与社保支出上升 → 更依赖土地（而土地已从 7.6% GDP 掉到 2.96%）。</p>
+        </div>
+      </article>
+      <article class="ring">
+        <span class="dial" aria-hidden="true"><svg viewBox="0 0 66 66" focusable="false"><circle cx="33" cy="33" r="32" fill="none" stroke="#D6CEBA" stroke-width="1"/><circle cx="33" cy="33" r="29" fill="none" stroke="#41665A" stroke-width="1" opacity=".9"/><circle cx="33" cy="33" r="21" fill="none" stroke="#41665A" stroke-width="1" opacity=".6"/><circle cx="33" cy="33" r="13" fill="none" stroke="#41665A" stroke-width="1" opacity=".38"/></svg><span class="num">03</span></span>
+        <div>
+          <h3>圈三 <span class="dur">最慢，10 年以上</span></h3>
+          <p class="chain"><span class="node">财政</span><span class="arrow">→</span><span class="node">公共服务</span><span class="arrow">→</span><span class="node">城市分层</span><span class="arrow">→</span><span class="node">下一代</span></p>
+          <p>土地收入腰斩 → 地方压缩非刚性支出 → 学校、医院、养老跟着钱走 → 人跟着公共服务走 → 小城市收缩、核心城市更挤 → 教育分层固化 → 代际流动下降。</p>
+        </div>
+      </article>
+    </div>
+    <p class="rings-close">这三个圈转起来，任何单一政策（发钱、降息、放开生育）都只能推一下，推不动整圈。</p>
+  </div>
+</section>
+
+<section class="fold-sec" id="q20" data-nav>
+  <details class="fold" id="fold-q20">
+    <summary>本文还没搞清的 20 件事 <span class="s-sub">20 条 · 点开看清单</span></summary>
+    <div class="fold-body">
+      <ul class="q-list">
+<li><span>01</span><p>居民杠杆率 2021 与 2025 两个点的准确值（BIS 404、NIFD 未定位）；</p></li>
+<li><span>02</span><p>70 城房价从 2021 峰值到 2026 的累计跌幅（长序列未获取）；</p></li>
+<li><span>03</span><p>劳动报酬占 GDP 的份额（资金流量表未公开）；</p></li>
+<li><span>04</span><p>地方债务余额与化债规模；</p></li>
+<li><span>05</span><p>中国居民储蓄率（只披露增量，不披露率）；</p></li>
+<li><span>06</span><p>中国平均初婚年龄的官方口径（七普长表未发布）；</p></li>
+<li><span>07</span><p>总和生育率的官方口径（只有世行 1.01）；</p></li>
+<li><span>08</span><p>学区房溢价（无公开统计）；</p></li>
+<li><span>09</span><p>收缩城市的官方名单与数量；</p></li>
+<li><span>10</span><p>“8050” 户数（日本白皮书表未取到）；</p></li>
+<li><span>11</span><p>教职工养老金替代率与基金可支付月数（最关键的两个数，恰好最少公开）；</p></li>
+<li><span>12</span><p>中国学历溢价的多年序列（只有 2025 单点）；</p></li>
+<li><span>13</span><p>35 岁门槛的量化证据（无招聘年龄抽样）；</p></li>
+<li><span>14</span><p>中国孤独死的对应统计（无）；</p></li>
+<li><span>15</span><p>中国社会信任度的连续序列（无）；</p></li>
+<li><span>16</span><p>灵活就业 2 亿里“就业不足”的比例；</p></li>
+<li><span>17</span><p>婚介平台真实活跃用户与成功率；</p></li>
+<li><span>18</span><p>首套房购买平均年龄；</p></li>
+<li><span>19</span><p>中国城镇住房自有率与婚房首付依赖度；</p></li>
+<li><span>20</span><p>AI 对入口岗的净效应（替代多少、新增多少，都还只有案例，没有总量）。</p></li>
+      </ul>
+    </div>
+  </details>
+</section>
+
+<section class="five" id="five" data-nav>
+  <div class="five-in">
+    <p class="eyebrow">只记五句话</p>
+    <ol class="five-list">
+      <li><span class="n">01</span><p><strong>价格转身是不对称的</strong>：涨的时候一起涨，跌的时候分城市、分行业、分人跌。</p></li>
+      <li><span class="n">02</span><p><strong>家庭从“保险公司”变成了“消费单位”</strong>：成本按户算，收益按个人算，所以婚育被推迟，不是被拒绝。</p></li>
+      <li><span class="n">03</span><p><strong>入口拥挤和退路见顶，第一次同时发生</strong>：1,270 万毕业生 + 国考 2027 年度首次回落。</p></li>
+      <li><span class="n">04</span><p><strong>代际契约第一次被公开改写</strong>：选了“晚付”（延迟退休），没选“少付”，也没选“换人付”。</p></li>
+      <li><span class="n">05</span><p><strong>压力最后落在两个地方</strong>：空间（城市分层）和分层（教育与人脉的代际传递）。</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="fold-sec" id="app" data-nav>
+  <details class="fold" id="fold-app">
+    <summary>附录 · 数字表 <span class="s-sub">41 条 · 按章分组 · 每条带等级</span></summary>
+    <div class="fold-body">
+      <p class="app-note">正文为了好读，只留了关键数；完整的数在这里。等级：硬＝官方统计/年报；机＝机构测算；媒＝媒体转述；估＝作者估算。</p>
+      <p class="table-hint">表格较宽，可左右滑动看全三列</p>
+      <div class="table-scroll">
+        <table class="nums">
+          <caption class="sr-only">附录：按章分组的数字表</caption>
+          <thead><tr><th scope="col">数字</th><th scope="col">值</th><th scope="col">等级</th></tr></thead>
+          <tbody>
+<tr class="grp"><th colspan="3">一 · 家</th></tr>
+<tr><th scope="row">商品房销售面积 2021→2025</th><td class="val">17.94 → 8.81 亿㎡（−50.9%）</td><td class="grade"><span class="ev ev-hard">硬数据</span></td></tr>
+<tr><th scope="row">销售额 2021→2025</th><td class="val">18.19 → 8.39 万亿（−53.9%）</td><td class="grade"><span class="ev ev-hard">硬数据</span></td></tr>
+<tr><th scope="row">开发投资 2021→2025</th><td class="val">14.76 → 8.28 万亿（−43.9%）</td><td class="grade"><span class="ev ev-hard">硬数据</span></td></tr>
+<tr><th scope="row">土地出让金 2021→2025</th><td class="val">8.71 → 4.15 万亿（−52.3%）；2026 1–9 月 1.61 万亿（−27.9%），占 GDP 2.96%</td><td class="grade"><span class="ev ev-hard">硬数据</span></td></tr>
+<tr><th scope="row">待售面积 2021→2025</th><td class="val">5.10 → 7.66 亿㎡（+50.2%）</td><td class="grade"><span class="ev ev-hard">硬数据</span></td></tr>
+<tr><th scope="row">70 城二手 2026-10 累计</th><td class="val">北京 94.3 / 上海 96.7 / 广州 94.0 / 武汉 92.2</td><td class="grade"><span class="ev ev-hard">硬数据</span></td></tr>
+<tr><th scope="row">住户贷款 2025</th><td class="val">全年 +4,417 亿（短期 −8,351 亿、中长期 +1.28 万亿）；存款 +14.64 万亿</td><td class="grade"><span class="ev ev-hard">硬数据</span></td></tr>
+<tr><th scope="row">利率</th><td class="val">LPR 3.0%/3.5%；10Y 国债 1.62%（2026-11-17）</td><td class="grade"><span class="ev ev-hard">硬数据</span></td></tr>
+<tr><th scope="row">城镇化率 2025</th><td class="val">67.89%</td><td class="grade"><span class="ev ev-hard">硬数据</span></td></tr>
+<tr class="grp"><th colspan="3">二 · 饭碗</th></tr>
+<tr><th scope="row">毕业生 2020→2026 届</th><td class="val">874 → 1,222 → 1,270 万（+45.3%）</td><td class="grade"><span class="ev ev-media">媒体转述</span><span class="ev ev-est">作者估算</span></td></tr>
+<tr><th scope="row">青年失业率</th><td class="val">旧口径峰值 21.3%（2023-06）；新口径 18.0%（2026-09）；25–29 岁 7.4%；30–59 岁 3.9%</td><td class="grade"><span class="ev ev-hard">硬数据</span><span class="ev ev-media">媒体转述</span></td></tr>
+<tr><th scope="row">国考过审</th><td class="val">341.6 → 371.8（98:1）→ 345.0 万（97:1，招录 3.57 万）</td><td class="grade"><span class="ev ev-inst">机构测算</span></td></tr>
+<tr><th scope="row">事业单位竞争比</th><td class="val">怒江 24:1；上海最高 826:1</td><td class="grade"><span class="ev ev-hard">硬数据</span><span class="ev ev-inst">机构测算</span></td></tr>
+<tr><th scope="row">非私营 vs 私营年均工资 2025</th><td class="val">129,441 vs 71,590（55.3%）</td><td class="grade"><span class="ev ev-media">媒体转述</span><span class="ev ev-est">作者估算</span></td></tr>
+<tr><th scope="row">美国实际周薪 1979→2025</th><td class="val">331.50 → 375.00（46 年 +13.1%，年均 0.27%）</td><td class="grade"><span class="ev ev-hard">硬数据</span></td></tr>
+<tr><th scope="row">美国制造业就业占比</th><td class="val">21.60% → 7.97%；增加值占 GDP 10.1% → 9.5%</td><td class="grade"><span class="ev ev-hard">硬数据</span></td></tr>
+<tr><th scope="row">日本非正规</th><td class="val">2,165 万人、38.2%；失业率 2.4%</td><td class="grade"><span class="ev ev-hard">硬数据</span></td></tr>
+<tr><th scope="row">周均工时 2024</th><td class="val">49.0 小时</td><td class="grade"><span class="ev ev-media">媒体转述</span></td></tr>
+<tr class="grp"><th colspan="3">三 · 婚育</th></tr>
+<tr><th scope="row">结婚登记</th><td class="val">1,346.93 万（2013）→ 610.6 万（2024）→ 676.5 万（2025）；2026 1–9 月 464.8 万</td><td class="grade"><span class="ev ev-hard">硬数据</span></td></tr>
+<tr><th scope="row">初婚人数</th><td class="val">2,385.96 万（2013）→ 1,193.98 万（2023）</td><td class="grade"><span class="ev ev-hard">硬数据</span></td></tr>
+<tr><th scope="row">初婚年龄</th><td class="val">24.89（2010）→ 28.67 岁（2020）</td><td class="grade"><span class="ev ev-media">媒体转述</span></td></tr>
+<tr><th scope="row">离婚</th><td class="val">470.06 万（2019）→ 283.93 万（2021，较 2019 −39.6%）；2025 手续 393.7 万（登记 274.4 + 法院 119.4）</td><td class="grade"><span class="ev ev-hard">硬数据</span></td></tr>
+<tr><th scope="row">彩礼</th><td class="val">全国均值 <span class="hot">12.27 万元</span>（男期望 5–10、女期望 10–20）</td><td class="grade"><span class="ev ev-media">媒体转述</span></td></tr>
+<tr><th scope="row">养育成本</th><td class="val">0–17 岁 53.8 万、到本科 68 万、上海 101 万；<span class="hot">6.3 倍</span>人均 GDP</td><td class="grade"><span class="ev ev-inst">机构测算</span></td></tr>
+<tr class="grp"><th colspan="3">四 · 孩子</th></tr>
+<tr><th scope="row">教育经费 2024</th><td class="val">总投入 6.89 万亿、财政性 5.42 万亿、占 GDP 4.02%</td><td class="grade"><span class="ev ev-hard">硬数据</span></td></tr>
+<tr><th scope="row">高教</th><td class="val">毛入学率 61.30%、在学 4,872.57 万、研究生 143.85 万</td><td class="grade"><span class="ev ev-hard">硬数据</span></td></tr>
+<tr><th scope="row">高考队列三批</th><td class="val">2028：1,601.4 万；2031：1,852.8 万；2037：1,461.7 万（−21.1%）</td><td class="grade"><span class="ev ev-hard">硬数据</span><span class="ev ev-est">作者估算</span></td></tr>
+<tr><th scope="row">学历溢价（美）</th><td class="val">76.7%（2000）→ 75.4%（2023）；学费涨 <span class="hot">5.07 倍</span></td><td class="grade"><span class="ev ev-hard">硬数据</span></td></tr>
+<tr class="grp"><th colspan="3">五 · 老人</th></tr>
+<tr><th scope="row">老龄化</th><td class="val">60+ 32,338 万（23.0%）；65+ 22,365 万（15.9%）</td><td class="grade"><span class="ev ev-hard">硬数据</span></td></tr>
+<tr><th scope="row">养老床位</th><td class="val">767.9 万张（比 2024 少 31.4 万），每千老人 23.75 张</td><td class="grade"><span class="ev ev-hard">硬数据</span><span class="ev ev-est">作者估算</span></td></tr>
+<tr><th scope="row">失能 vs 护理员</th><td class="val">3,500 万 vs 50 万（约 70:1）</td><td class="grade"><span class="ev ev-inst">机构测算</span><span class="ev ev-media">媒体转述</span></td></tr>
+<tr><th scope="row">长护险</th><td class="val">参保 3.09 亿、待遇 192.91 万（0.62%）、护理人员 40.28 万</td><td class="grade"><span class="ev ev-hard">硬数据</span><span class="ev ev-est">作者估算</span></td></tr>
+<tr><th scope="row">上海护理员月薪</th><td class="val">5,605 元（2024，+4.9%）</td><td class="grade"><span class="ev ev-hard">硬数据</span></td></tr>
+<tr><th scope="row">延迟退休</th><td class="val">男 60→63；女 50→55、55→58；2025 起 15 年过渡</td><td class="grade"><span class="ev ev-hard">硬数据</span></td></tr>
+<tr><th scope="row">个人养老金</th><td class="val">开户 7,279 万，参与率 6.8%</td><td class="grade"><span class="ev ev-est">作者估算</span></td></tr>
+<tr class="grp"><th colspan="3">六 · 心里</th></tr>
+<tr><th scope="row">住户存款</th><td class="val">2025 +14.64 万亿；2026 1–10 月 +8.47 万亿；余额 350.65 万亿</td><td class="grade"><span class="ev ev-hard">硬数据</span></td></tr>
+<tr><th scope="row">日本家庭金融资产</th><td class="val">现金存款 50.9%</td><td class="grade"><span class="ev ev-media">媒体转述</span></td></tr>
+<tr><th scope="row">独居死亡（日）</th><td class="val">7.6 万（2024）；8 天以上 2.1 万；1 个月以上 6,945；1 年以上 253</td><td class="grade"><span class="ev ev-media">媒体转述</span></td></tr>
+<tr><th scope="row">精神健康</th><td class="val">中国抑郁终生 6.8%；日本自杀 19,097（2025）；美国自杀 48,824、过量 105,007（2023）</td><td class="grade"><span class="ev ev-media">媒体转述</span><span class="ev ev-hard">硬数据</span></td></tr>
+<tr><th scope="row">意义消费</th><td class="val">短剧 504 亿→千亿；谷子 1,689→2,400 亿；宠物 3,002 亿；心理咨询 638 亿</td><td class="grade"><span class="ev ev-inst">机构测算</span></td></tr>
+<tr><th scope="row">美国信任</th><td class="val">75%（1958）→ 23%（2024）</td><td class="grade"><span class="ev ev-media">媒体转述</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="notes">
+<h3>口径说明（三条）</h3>
+<ol><li>青年失业率新旧口径<strong>不可相减</strong>，只能并列读；</li><li>制造业增加值有 BEA/FRED（10.1%→9.5%）与世行（11.28%→10.53%）两套口径，不可混用；</li><li>高考队列的三个数是“招生数”不是“报名数”，且普高/中职与全口径不能直接比大小。</li></ol>
+<h3>审计附注（承接 v1.0，四轮独立审计后的结论）</h3>
+<ul><li>本文所有“会变成什么样”都是判断，不是预测；判断的依据写在每章“为什么”里。</li><li>居民杠杆率、养老金替代率、储蓄率、35 岁门槛、中国孤独死与信任序列——六个关键数至今<span class="ev ev-none">未获取</span>，正文一律不编。</li><li>2025 年结婚反弹判为“脉冲”，依据是 2026 年前九月 464.8 万对；若 2026 全年超过 700 万对，此判断作废。</li><li>延迟退休被读成“晚付”而非“少付”，这是判断；若 2027–2030 年替代率被下调，需改写。</li><li>v1.0 的六层结构（A–F）与交叉矩阵已并入本文六章与收尾三圈，内容未删，仅换叙事顺序；原文见 git 历史。</li></ul>
+<p class="fine">本文为 v2.0 重写版。v1.0 的六层地志与四轮审计记录见 <code>审计/</code> 与 git 历史。</p>
+      </div>
+    </div>
+  </details>
+</section>
+</main>
+
+<footer class="foot">
+  <span>报告 12.3 · 版本 2.0 · 2026-11-18</span>
+  <span>数据截止 2026-11-17</span>
+  <span class="sp"><a href="#top">回到开头</a></span>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  var doc = document;
+  var root = doc.documentElement;
+  var body = doc.body;
+
+  var bar = doc.getElementById('progressBar');
+  var meterFill = doc.getElementById('meterFill');
+  var meterPct = doc.getElementById('meterPct');
+
+  var navLinks = [].slice.call(doc.querySelectorAll('[data-target]'));
+  var sections = [].slice.call(doc.querySelectorAll('[data-nav]'));
+
+  /* ---- 阅读进度 + 当前章高亮 ---- */
+  var ticking = false;
+  var current = null;
+
+  function measure() {
+    ticking = false;
+
+    var max = root.scrollHeight - root.clientHeight;
+    var y = window.pageYOffset || root.scrollTop;
+    var p = max > 0 ? Math.min(1, Math.max(0, y / max)) : 0;
+    var pct = Math.round(p * 100);
+
+    if (bar) bar.style.width = pct + '%';
+    if (meterFill) meterFill.style.width = pct + '%';
+    if (meterPct) meterPct.textContent = pct + '%';
+
+    var line = 120;
+    var active = null;
+    for (var i = 0; i < sections.length; i++) {
+      if (sections[i].getBoundingClientRect().top <= line) active = sections[i];
+    }
+    var known = false;
+    for (var k = 0; k < navLinks.length; k++) {
+      if (navLinks[k].getAttribute('data-target') === (active && active.id)) known = true;
+    }
+    if (active && known && active.id !== current) {
+      current = active.id;
+      for (var j = 0; j < navLinks.length; j++) {
+        var on = navLinks[j].getAttribute('data-target') === current;
+        navLinks[j].classList.toggle('on', on);
+        if (on) navLinks[j].setAttribute('aria-current', 'true');
+        else navLinks[j].removeAttribute('aria-current');
+      }
+    }
+  }
+
+  function onScroll() {
+    if (!ticking) {
+      ticking = true;
+      window.requestAnimationFrame(measure);
+    }
+  }
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  measure();
+
+  /* ---- 移动端抽屉 ---- */
+  var btn = doc.getElementById('menuBtn');
+  var drawer = doc.getElementById('drawer');
+  var backdrop = doc.getElementById('backdrop');
+
+  function setOpen(open) {
+    body.classList.toggle('nav-open', open);
+    if (btn) btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (drawer) drawer.setAttribute('aria-hidden', open ? 'false' : 'true');
+  }
+
+  if (btn) {
+    btn.addEventListener('click', function () {
+      setOpen(!body.classList.contains('nav-open'));
+    });
+  }
+  if (backdrop) backdrop.addEventListener('click', function () { setOpen(false); });
+  if (drawer) {
+    drawer.addEventListener('click', function (e) {
+      if (e.target.closest('a')) setOpen(false);
+    });
+  }
+  doc.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') setOpen(false);
+  });
+  window.addEventListener('resize', function () {
+    if (window.innerWidth > 1080) setOpen(false);
+  });
+
+  /* ---- 打印：展开折叠区 ---- */
+  function openAll() {
+    var ds = doc.querySelectorAll('details');
+    for (var i = 0; i < ds.length; i++) ds[i].open = true;
+  }
+  window.addEventListener('beforeprint', openAll);
+  if (window.matchMedia) {
+    var mq = window.matchMedia('print');
+    if (mq.addEventListener) mq.addEventListener('change', function (e) { if (e.matches) openAll(); });
+  }
+
+  /* ---- 目录跳转后给焦点，键盘用户友好 ---- */
+  doc.addEventListener('click', function (e) {
+    var a = e.target.closest('a[href^="#"]');
+    if (!a) return;
+    var id = a.getAttribute('href').slice(1);
+    if (!id) return;
+    var t = doc.getElementById(id);
+    if (!t) return;
+    setTimeout(function () {
+      t.setAttribute('tabindex', '-1');
+      t.focus({ preventScroll: true });
+    }, 380);
+  });
+})();
+
+</script>
+<a class="book-toc" href="./index.html" aria-label="返回目录">← 目录</a>
+</body>
+</html>

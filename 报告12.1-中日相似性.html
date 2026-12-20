@@ -1,0 +1,1250 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>报告 12.1 · 中日相似性：中国是不是在走日本的路</title>
+<meta name="description" content="中日对照统计年鉴式研究报告：两条曲线、四本账、六处不像，以及 2026–2035 的七个路标。">
+<link rel="icon" href="data:,">
+<style>
+:root{
+  --paper:#F4F1E8;
+  --ink:#1A1A17;
+  --jp:#8C2F1F;
+  --cn:#1F4E5F;
+  --gray:#6B6659;
+  --rule:#D8D2C4;
+  --sans:-apple-system,"Segoe UI","Microsoft YaHei","PingFang SC","Hiragino Sans GB",sans-serif;
+  --serif:"Songti SC","SimSun","STSong","Noto Serif CJK SC",serif;
+  --mono:"Consolas","SFMono-Regular","Menlo",monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font:400 16px/1.85 var(--sans);
+  -webkit-font-smoothing:antialiased;
+  overflow-wrap:break-word;
+}
+p,li,dd,dt{overflow-wrap:break-word}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:700;line-height:1.32;margin:0}
+p{margin:0 0 1.05em}
+a{color:var(--cn)}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1;letter-spacing:-.01em}
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.skip{position:absolute;left:12px;top:-60px;z-index:99;background:var(--ink);color:var(--paper);padding:8px 14px;font-size:14px;text-decoration:none;transition:top .15s}
+.skip:focus{top:12px}
+
+/* ---------- shell ---------- */
+.shell{display:flex;min-height:100vh}
+.rail{
+  position:fixed;inset:0 auto 0 0;width:252px;z-index:30;
+  padding:30px 24px 22px;border-right:1px solid var(--rule);
+  display:flex;flex-direction:column;gap:18px;background:var(--paper);
+}
+.rail-brand{font-size:11.5px;letter-spacing:.16em;color:var(--gray);line-height:1.6}
+.rail-brand b{display:block;font-family:var(--serif);font-size:19px;letter-spacing:.02em;color:var(--ink);margin-top:6px}
+.prog{height:2px;background:var(--rule);position:relative;overflow:hidden}
+.prog i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--jp);display:block}
+.toc{flex:1;min-height:0;overflow-y:auto;padding-right:4px}
+.toc ol{list-style:none;margin:0;padding:0}
+.toc li{margin:0}
+.toc a{
+  display:flex;gap:10px;align-items:baseline;
+  padding:7px 0 7px 10px;text-decoration:none;color:var(--gray);
+  font-size:13.5px;line-height:1.5;border-left:2px solid transparent;
+}
+.toc a .n{font-family:var(--mono);font-size:11px;width:16px;color:var(--gray);flex:none}
+.toc a:hover{color:var(--ink)}
+.toc a:focus-visible{outline:2px solid var(--cn);outline-offset:-2px}
+.toc a[aria-current="true"]{color:var(--ink);border-left-color:var(--jp);background:rgba(140,47,31,.045)}
+.toc a[aria-current="true"] .n{color:var(--jp)}
+.rail-foot{font-size:11.5px;color:var(--gray);line-height:1.7;border-top:1px solid var(--rule);padding-top:12px}
+
+.main{flex:1;min-width:0;margin-left:252px;padding:0 clamp(20px,4vw,56px) 72px}
+.wrap{max-width:760px;margin:0 auto}
+
+/* ---------- mobile nav ---------- */
+.mnav{display:none;position:sticky;top:0;z-index:40;background:var(--paper);border-bottom:1px solid var(--rule);padding-top:9px}
+.mnav-top{display:flex;justify-content:space-between;align-items:baseline;padding:0 18px 8px;font-size:11px;letter-spacing:.12em;color:var(--gray)}
+.mnav-top b{font-family:var(--serif);font-size:13px;letter-spacing:.02em;color:var(--ink);font-weight:700}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:0 18px 9px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chips a{
+  flex:none;text-decoration:none;color:var(--gray);font-size:12.5px;line-height:1;
+  padding:7px 10px;border:1px solid var(--rule);white-space:nowrap;
+}
+.chips a[aria-current="true"]{color:var(--jp);border-color:var(--jp)}
+
+/* ---------- hero ---------- */
+.hero{padding-top:clamp(24px,4vw,44px)}
+.kicker{
+  display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  border-bottom:1px solid var(--ink);padding-bottom:8px;
+  font-size:11px;letter-spacing:.18em;color:var(--gray);text-transform:uppercase;
+}
+.hero h1{
+  font-size:clamp(34px,5.4vw,52px);line-height:1.22;letter-spacing:.01em;
+  margin:22px 0 14px;
+}
+.dek{font-family:var(--serif);font-size:clamp(17px,2.2vw,20px);color:var(--gray);line-height:1.7;margin:0 0 22px}
+.meta{
+  font-size:12.5px;line-height:1.95;color:var(--gray);
+  border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);
+  padding:12px 0;margin:0 0 34px;
+}
+.meta .src{font-family:var(--mono);font-size:11.5px}
+
+.verdicts{display:flex;flex-direction:column;gap:14px;margin-bottom:8px}
+.verdict{
+  display:grid;grid-template-columns:74px 1fr;gap:6px 14px;
+  border:1px solid var(--rule);padding:22px 22px 8px;background:rgba(255,255,255,.28);
+}
+.verdict .no{
+  grid-row:1 / span 3;font-family:var(--mono);font-size:44px;line-height:1;
+  font-weight:700;letter-spacing:-.04em;color:var(--cn);
+}
+.verdict.v2 .no{color:var(--jp)}
+.verdict.v3 .no{color:var(--gray)}
+.verdict h2{font-size:clamp(19px,2.5vw,23px);line-height:1.45;margin:2px 0 10px}
+.verdict p{font-size:15.5px;line-height:1.9;margin:0 0 .95em;color:#26261F}
+.verdict .lead{font-family:var(--serif)}
+@media (max-width:520px){
+  .verdict{grid-template-columns:1fr;padding:18px 16px 4px}
+  .verdict .no{grid-row:auto;font-size:32px}
+}
+
+/* ---------- sections ---------- */
+section{scroll-margin-top:24px;padding-top:12px}
+.sec-head{margin:64px 0 0}
+.sec-no{font-size:11.5px;letter-spacing:.28em;color:var(--jp);font-family:var(--sans)}
+.sec-head h2{font-size:clamp(25px,3.4vw,33px);line-height:1.35;margin:10px 0 0}
+.sec-rule{width:56px;height:2px;background:var(--jp);margin:16px 0 26px}
+h3{font-size:clamp(18px,2.3vw,21px);margin:38px 0 12px;line-height:1.5}
+h4{font-size:16px;margin:22px 0 8px}
+.lead-p{font-size:17px;line-height:1.9}
+
+/* ---------- evidence tags ---------- */
+.tag{
+  display:inline-block;font-family:var(--sans);font-size:11px;line-height:1.6;
+  padding:0 5px;margin:0 2px;border-radius:2px;white-space:nowrap;
+  vertical-align:1px;letter-spacing:.03em;
+}
+.tag-hard{color:var(--cn);border:1px solid var(--cn);background:rgba(31,78,95,.06)}
+.tag-inst{color:var(--gray);border:1px solid var(--gray);background:rgba(107,102,89,.06)}
+.tag-media{color:var(--gray);border:1px dashed var(--gray)}
+.tag-est{color:var(--jp);border:1px dashed var(--jp);background:rgba(140,47,31,.05)}
+.tag-pend{color:var(--gray);border:1px dotted var(--gray)}
+.tag-fix{color:var(--jp);border:1px solid var(--jp);background:rgba(140,47,31,.07);letter-spacing:.08em}
+
+/* ---------- tables ---------- */
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:20px 0 10px}
+table{border-collapse:collapse;width:100%;font-size:14.5px;line-height:1.72}
+caption{caption-side:top;text-align:left;font-size:12px;color:var(--gray);letter-spacing:.06em;padding:0 0 8px}
+th{
+  text-align:left;font-weight:600;font-size:11.5px;letter-spacing:.1em;color:var(--gray);
+  border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);
+  padding:8px 10px 8px 0;vertical-align:bottom;white-space:nowrap;
+}
+td{border-bottom:1px solid var(--rule);padding:9px 10px 9px 0;vertical-align:top}
+tbody tr:last-child td{border-bottom:1px solid var(--ink)}
+.tl-table{min-width:600px}
+.tl-table td:first-child,.tl-table td:nth-child(3){
+  font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap;
+  color:var(--gray);font-size:12.5px;
+}
+.tl-table th:nth-child(1),.tl-table th:nth-child(3){width:88px}
+.tl-table th:nth-child(2){color:var(--jp)}
+.tl-table th:nth-child(4){color:var(--cn)}
+.tl-table td:nth-child(2){color:#26261F}
+.tl-table td em{color:var(--gray);font-style:normal;font-size:12.5px}
+.tl-table td.dash{color:var(--rule)}
+
+/* ---------- figures ---------- */
+figure{margin:28px 0 12px}
+figcaption{font-size:12.5px;line-height:1.8;color:var(--gray);margin-top:10px;border-top:1px solid var(--rule);padding-top:8px}
+figcaption b{color:var(--ink);font-weight:600}
+.chart-scroll{overflow-x:auto;overflow-y:hidden;position:relative;padding-bottom:2px}
+.chart-scroll svg{display:block;width:100%;min-width:620px;height:auto}
+.chart-hint{display:none}
+.chart-scroll::-webkit-scrollbar,.band-scroll::-webkit-scrollbar{height:4px}
+.chart-scroll::-webkit-scrollbar-track,.band-scroll::-webkit-scrollbar-track{background:transparent}
+.chart-scroll::-webkit-scrollbar-thumb,.band-scroll::-webkit-scrollbar-thumb{background:var(--rule)}
+@media (max-width:900px){
+  .chart-hint{display:block;text-align:right;font-family:var(--mono);font-size:10.5px;
+    letter-spacing:.08em;color:var(--gray);padding:0 0 6px}
+}
+.grid-line{stroke:var(--rule);stroke-width:1}
+.axis-line{stroke:var(--ink);stroke-width:1}
+.tick{fill:var(--gray);font-family:var(--mono);font-size:10.5px}
+.tick-y{fill:var(--gray);font-family:var(--mono);font-size:10.5px;text-anchor:end}
+.price-line{fill:none;stroke:var(--jp);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.price-area{fill:rgba(140,47,31,.055);stroke:none}
+.ref-line{stroke:var(--gray);stroke-width:1;stroke-dasharray:4 4}
+.ref-line-2{stroke:var(--gray);stroke-width:1;stroke-dasharray:2 3}
+.dot{fill:var(--paper);stroke:var(--jp);stroke-width:2}
+.hit{fill:transparent;cursor:pointer}
+.hit:focus{outline:none}
+.hit:focus-visible + .dot,.dot:focus-visible{stroke:var(--cn);stroke-width:3}
+.ann{font-family:var(--sans);font-size:11px;fill:var(--gray)}
+.ann-strong{font-family:var(--mono);font-size:11.5px;fill:var(--ink);font-variant-numeric:tabular-nums}
+.ann-drop{font-family:var(--mono);font-size:23px;font-weight:700;fill:var(--jp);font-variant-numeric:tabular-nums}
+.ann-year{font-family:var(--serif);font-size:11px;fill:var(--gray)}
+.tip{
+  position:absolute;transform:translate(-50%,-100%);z-index:12;pointer-events:none;
+  background:var(--ink);color:var(--paper);padding:6px 9px;font-size:12px;line-height:1.55;
+  white-space:nowrap;border-radius:2px;
+}
+.tip b{font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:12.5px}
+.tip span{display:block;color:#D8D2C4;font-size:11px}
+.tip[hidden]{display:none}
+
+/* ---------- split comparison ---------- */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--rule);margin:26px 0 8px}
+.split-col{padding:20px 20px 22px}
+.split-col + .split-col{border-left:1px solid var(--rule)}
+.split-col h4{margin:0 0 4px;font-size:15px;letter-spacing:.02em}
+.split-col .who{font-size:11.5px;letter-spacing:.12em;color:var(--gray);margin:0 0 16px}
+.split-col.jp h4{color:var(--jp)}
+.split-col.cn h4{color:var(--cn)}
+.flow{font-size:12.5px;line-height:1.6;color:var(--gray)}
+.flow-three{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.flow-three div{border:1px solid var(--rule);padding:8px 8px 9px;background:rgba(255,255,255,.3)}
+.flow-three b{display:block;font-family:var(--serif);font-size:13px;color:var(--ink);margin-bottom:2px}
+.flow-three i{font-style:normal;font-size:11px;color:var(--gray);display:block;line-height:1.5}
+.flow-bank{border:2px solid var(--jp);padding:10px 12px;color:var(--ink);font-family:var(--serif);font-size:14px}
+.flow-bank span{display:block;font-family:var(--sans);font-size:11px;color:var(--gray);margin-top:3px;line-height:1.55}
+.flow-split{border:1px solid var(--cn);border-top-width:2px;padding:10px 12px;color:var(--ink);font-family:var(--serif);font-size:14px}
+.flow-arrow{text-align:center;font-size:11px;color:var(--gray);padding:6px 0;letter-spacing:.06em}
+.flow-out{border-top:1px solid var(--ink);padding-top:7px;font-size:12px;color:var(--ink)}
+@media (max-width:700px){
+  .split{grid-template-columns:1fr}
+  .split-col + .split-col{border-left:0;border-top:1px solid var(--rule)}
+}
+
+/* ---------- ledger lists ---------- */
+.ledger{margin:18px 0 6px;border-top:1px solid var(--ink)}
+.ledger .row{display:grid;grid-template-columns:96px 1fr;gap:14px;padding:13px 0;border-bottom:1px solid var(--rule)}
+.ledger .row:last-child{border-bottom:1px solid var(--ink)}
+.ledger dt{font-family:var(--serif);font-weight:700;font-size:15px;color:var(--ink);line-height:1.6}
+.ledger dt .side{display:block;font-family:var(--mono);font-size:10.5px;color:var(--gray);letter-spacing:.04em;font-weight:400;margin-top:2px}
+.ledger dd{margin:0;font-size:14.8px;line-height:1.85}
+.ledger .row.jp dt{color:var(--jp)}
+.ledger .row.cn dt{color:var(--cn)}
+
+/* ---------- data cards ---------- */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(158px,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);margin:22px 0 10px}
+.card{background:var(--paper);padding:13px 15px 15px}
+.card .k{font-size:11.5px;color:var(--gray);letter-spacing:.06em;line-height:1.5}
+.card .v{font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:clamp(19px,2.3vw,26px);font-weight:700;letter-spacing:-.03em;line-height:1.3;margin:7px 0 3px}
+.card .v.sm{font-size:clamp(16px,1.9vw,20px);letter-spacing:-.02em}
+.card .v.jp{color:var(--jp)}
+.card .s{font-size:11.5px;color:var(--gray);line-height:1.6}
+
+/* ---------- bars ---------- */
+.bars{list-style:none;margin:20px 0 6px;padding:0;border-top:1px solid var(--ink)}
+.bars li{display:grid;grid-template-columns:190px 1fr 64px;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid var(--rule)}
+.bars .b-label{font-size:13.5px;line-height:1.5}
+.bars .b-label i{display:block;font-style:normal;font-size:10.5px;color:var(--gray);letter-spacing:.08em}
+.b-track{height:9px;background:rgba(26,26,23,.07);position:relative}
+.b-track i{position:absolute;left:0;top:0;bottom:0;background:var(--cn)}
+.b-track i.jp{background:var(--jp)}
+.b-track i.hatch{background:repeating-linear-gradient(90deg,var(--cn) 0 3px,transparent 3px 6px);border:1px solid var(--cn)}
+.b-track i.hatch.jp{background:repeating-linear-gradient(90deg,var(--jp) 0 3px,transparent 3px 6px);border-color:var(--jp)}
+.bars .b-val{font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:13.5px;text-align:right}
+@media (max-width:600px){
+  .bars li{grid-template-columns:1fr 60px;grid-template-areas:"lab val" "bar bar";gap:2px 10px}
+  .bars .b-label{grid-area:lab}
+  .bars .b-val{grid-area:val}
+  .b-track{grid-area:bar}
+}
+
+/* ---------- pull quote ---------- */
+blockquote{
+  margin:34px 0;padding:6px 0 6px 22px;border-left:3px solid var(--jp);
+}
+blockquote p{font-family:var(--serif);font-size:clamp(20px,2.8vw,26px);line-height:1.65;margin:0}
+blockquote p.q-lead{font-size:clamp(24px,3.4vw,32px);line-height:1.5;letter-spacing:.01em}
+blockquote p.q-sub{font-family:var(--sans);font-size:15.5px;line-height:1.85;margin-top:14px;color:var(--ink)}
+blockquote cite{display:block;font-family:var(--sans);font-style:normal;font-size:12px;color:var(--gray);margin-top:12px;letter-spacing:.06em}
+
+/* ---------- 生死簿 ---------- */
+.ledger-2{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin:22px 0 8px}
+.pane h4{display:flex;justify-content:space-between;align-items:baseline;margin:0 0 0;padding:8px 0;border-bottom:2px solid var(--ink);font-size:16px}
+.pane .pane-tag{font-family:var(--mono);font-size:11px;font-weight:400;letter-spacing:.06em;color:var(--gray)}
+.pane.dead h4{color:var(--jp)}
+.pane.alive h4{color:var(--cn)}
+.pane table{font-size:13px;line-height:1.65}
+.pane th{font-size:10.5px;padding:6px 6px 6px 0;letter-spacing:.08em}
+.pane td{padding:9px 6px 9px 0}
+.pane td:first-child{font-family:var(--serif);font-weight:700;font-size:13.5px;width:88px}
+.pane td:first-child{font-family:var(--serif);font-weight:700;font-size:13.5px;width:86px}
+.pane td:last-child{color:var(--ink);font-size:12px}
+.pane td .fig{display:block;font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:11.5px;color:var(--ink);line-height:1.78}
+.pane td .why{display:block;color:var(--gray);font-family:var(--sans);font-size:11.5px;line-height:1.65;margin-top:4px}
+.pane .fix{display:block;margin-top:5px;font-size:11.5px;color:var(--jp);line-height:1.6}
+.fnote{font-size:12.5px;line-height:1.85;color:var(--gray);border-top:1px dotted var(--rule);padding-top:10px;margin-top:22px}
+@media (max-width:820px){
+  .ledger-2{grid-template-columns:1fr;gap:34px}
+}
+.callout{
+  border:1px solid var(--rule);border-left:3px solid var(--jp);
+  padding:14px 18px;margin:24px 0;font-size:14px;line-height:1.85;background:rgba(140,47,31,.035);
+}
+.callout .ct{font-family:var(--serif);font-weight:700;color:var(--jp);display:block;margin-bottom:4px;font-size:14.5px}
+
+/* ---------- timeline band ---------- */
+.band-wrap{border-top:2px solid var(--ink);margin:26px 0 6px;position:relative}
+.band-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity}
+.band{display:flex;list-style:none;margin:0;padding:0 0 14px}
+.band li{
+  flex:0 0 240px;padding:16px 18px 4px 0;margin-right:20px;
+  border-right:1px solid var(--rule);scroll-snap-align:start;position:relative;
+}
+.band li:last-child{margin-right:0;border-right:0;padding-right:0}
+.band li::before{
+  content:"";position:absolute;top:-6px;left:0;width:8px;height:8px;background:var(--jp);
+}
+.band .w{font-family:var(--mono);font-size:12.5px;letter-spacing:.02em;color:var(--jp);display:block;margin-bottom:6px}
+.band h4{font-size:15px;line-height:1.55;margin:0 0 10px;min-height:3.1em}
+.band .lbl{font-size:10.5px;letter-spacing:.14em;color:var(--gray);display:block;margin-top:8px}
+.band .cond{font-family:var(--mono);font-size:12px;line-height:1.7;color:var(--ink);margin:2px 0 0}
+.band .read{font-size:12.5px;line-height:1.75;color:#26261F;margin:2px 0 0}
+
+/* ---------- 不像的六条 ---------- */
+.cards6{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--rule);border:1px solid var(--rule);margin:22px 0 8px}
+.diff{background:var(--paper);padding:20px 20px 18px}
+.diff .dno{font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--jp)}
+.diff h4{font-family:var(--serif);font-size:16.5px;line-height:1.5;margin:6px 0 12px}
+.diff .lab{font-size:10.5px;letter-spacing:.14em;color:var(--gray);display:block;margin:12px 0 2px}
+.diff p{font-size:13.8px;line-height:1.8;margin:0}
+.diff p.matter{border-top:1px dotted var(--rule);padding-top:4px}
+@media (max-width:760px){.cards6{grid-template-columns:1fr}}
+
+/* ---------- 个人含义 ---------- */
+.meaning{margin:22px 0}
+.meaning .m{display:grid;grid-template-columns:34px 1fr;gap:0 14px;padding:20px 0;border-bottom:1px solid var(--rule)}
+.meaning .m:first-child{border-top:1px solid var(--ink)}
+.meaning .m:last-child{border-bottom:1px solid var(--ink)}
+.meaning .m .mn{font-family:var(--serif);font-size:20px;color:var(--jp);line-height:1.5}
+.meaning .m h3{margin:0 0 8px;font-size:clamp(17px,2.1vw,19.5px);line-height:1.6}
+.meaning .m p{font-size:15px;line-height:1.9;margin:0 0 .8em}
+.meaning .m p:last-child{margin-bottom:0}
+
+/* ---------- details ---------- */
+details{border-bottom:1px solid var(--rule)}
+details:first-of-type{border-top:1px solid var(--ink)}
+summary{
+  cursor:pointer;padding:13px 24px 13px 0;position:relative;
+  font-size:14.5px;line-height:1.7;list-style:none;
+}
+summary::-webkit-details-marker{display:none}
+summary::after{
+  content:"+";position:absolute;right:2px;top:11px;
+  font-family:var(--mono);font-size:16px;color:var(--gray);
+}
+details[open] summary::after{content:"−"}
+summary:focus-visible{outline:2px solid var(--cn);outline-offset:2px}
+details .body{padding:0 0 14px;font-size:14px;line-height:1.85;color:#26261F}
+details .body p{margin:0 0 .6em}
+
+/* ---------- footer ---------- */
+.site-foot{margin-top:64px;border-top:3px solid var(--ink);padding-top:20px;font-size:13px;line-height:1.9;color:var(--gray)}
+.site-foot .fh{font-family:var(--serif);font-weight:700;color:var(--ink);font-size:15px;margin:0 0 8px}
+.site-foot dl{margin:14px 0 0;display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:12.5px}
+.site-foot dt{font-family:var(--serif);color:var(--ink);white-space:nowrap}
+.site-foot dd{margin:0}
+.site-foot .fine{font-size:11.5px;line-height:1.85;border-top:1px solid var(--rule);margin-top:18px;padding-top:12px}
+
+@media (max-width:1099px){
+  .rail{display:none}
+  .main{margin-left:0;padding:0 20px 56px}
+  .mnav{display:block}
+  section{scroll-margin-top:96px}
+  .sec-head{margin-top:48px}
+}
+@media (max-width:420px){
+  .main{padding:0 16px 48px}
+  .kicker{font-size:10px;letter-spacing:.12em}
+  .meta{font-size:12px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none!important}
+}
+
+/* fix: verdict 卡内 h2/p 必须固定在第二列，否则第 3 个 p 会落回 74px 的编号列 */
+.verdict > h2, .verdict > p, .verdict > .lead, .verdict > blockquote, .verdict > .src { grid-column: 2; }
+@media (max-width: 520px){
+  .verdict > h2, .verdict > p, .verdict > .lead, .verdict > blockquote, .verdict > .src { grid-column: 1; }
+}
+</style>
+<style id="book-toc-pill">.book-toc{position:fixed;right:16px;bottom:16px;z-index:2147483000;font:500 13px/1.4 "Noto Serif SC","Songti SC","SimSun",serif;letter-spacing:.14em;color:#f4ecd8;background:rgba(24,22,20,.78);border:1px solid rgba(244,236,216,.28);border-radius:999px;padding:8px 15px 8px 13px;text-decoration:none;box-shadow:0 2px 10px rgba(0,0,0,.22);backdrop-filter:blur(4px);transition:opacity .2s}.book-toc:hover{background:rgba(24,22,20,.95);color:#fff}@media print{.book-toc{display:none}}</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+
+<div class="mnav">
+  <div class="mnav-top"><b>报告 12.1 · 中日对照</b><span>2026-11-14</span></div>
+  <nav class="chips" aria-label="章节快捷导航">
+    <a href="#s0" data-nav>00 判决</a>
+    <a href="#s1" data-nav>一 两条曲线</a>
+    <a href="#s2" data-nav>二 四本账</a>
+    <a href="#s3" data-nav>三 人口</a>
+    <a href="#s4" data-nav>四 就业</a>
+    <a href="#s5" data-nav>五 消费</a>
+    <a href="#s6" data-nav>六 生死簿</a>
+    <a href="#s7" data-nav>七 六处不像</a>
+    <a href="#s8" data-nav>八 路标</a>
+    <a href="#s9" data-nav>九 个人含义</a>
+    <a href="#sapp" data-nav>附录</a>
+  </nav>
+</div>
+
+<div class="shell">
+  <aside class="rail">
+    <div class="rail-brand">研究报告 · 第 12.1 号<b>中日相似性</b></div>
+    <div class="prog" aria-hidden="true"><i id="progFill"></i></div>
+    <nav class="toc" aria-label="章节目录">
+      <ol>
+        <li><a href="#s0" data-nav><span class="n">00</span><span class="t">判决</span></a></li>
+        <li><a href="#s1" data-nav><span class="n">一</span><span class="t">两条曲线</span></a></li>
+        <li><a href="#s2" data-nav><span class="n">二</span><span class="t">机制四本账</span></a></li>
+        <li><a href="#s3" data-nav><span class="n">三</span><span class="t">人口</span></a></li>
+        <li><a href="#s4" data-nav><span class="n">四</span><span class="t">就业</span></a></li>
+        <li><a href="#s5" data-nav><span class="n">五</span><span class="t">消费</span></a></li>
+        <li><a href="#s6" data-nav><span class="n">六</span><span class="t">产业生死簿</span></a></li>
+        <li><a href="#s7" data-nav><span class="n">七</span><span class="t">不像的六条</span></a></li>
+        <li><a href="#s8" data-nav><span class="n">八</span><span class="t">路标 2026–2035</span></a></li>
+        <li><a href="#s9" data-nav><span class="n">九</span><span class="t">个人含义</span></a></li>
+        <li><a href="#sapp" data-nav><span class="n">附</span><span class="t">审计附注</span></a></li>
+      </ol>
+    </nav>
+    <div class="rail-foot">版本 1.0<br>数据截止 2026-11-14</div>
+  </aside>
+
+  <main class="main" id="main">
+    <div class="wrap">
+      <header class="hero" id="s0">
+        <p class="kicker"><span>报告 12.1 · 中日对照</span><span>2026-11-14</span></p>
+        <h1>中国是不是<br>在走日本的路</h1>
+        <p class="dek">中日相似性：两条曲线、四本账、六处不像。</p>
+        <p class="meta">
+          版本 1.0（2026-11-14）。数据源：<span class="src">资料-12-对照-中国当前处境.md</span>、<span class="src">资料-12.1-A-日本泡沫与财政货币.md</span>、<span class="src">资料-12.1-B-日本人口就业社会.md</span>、<span class="src">资料-12.1-C-日本产业兴衰.md</span>。<br>
+          证据分级：<span class="tag tag-hard">硬数据</span> 官方统计 · <span class="tag tag-inst">机构测算</span> IMF／世行／券商 · <span class="tag tag-media">媒体转述</span> · <span class="tag tag-est">作者估算</span> · <span class="tag tag-pend">未获取</span>
+        </p>
+
+        <div class="verdicts">
+          <article class="verdict v1">
+            <div class="no">01</div>
+            <h2>像的不是“停滞”，是“资产负债表”。</h2>
+            <p>中国 2021–2025 的地产轨迹与日本 1991 年后同构：商品房销售面积 <span class="num">17.94</span> 亿㎡ → <span class="num">8.81</span> 亿㎡（<span class="num">−50.9%</span>）、销售额 <span class="num">18.19</span> → <span class="num">8.39</span> 万亿（<span class="num">−53.9%</span>）、开发投资 <span class="num">14.76</span> → <span class="num">8.28</span> 万亿（<span class="num">−43.9%</span>）、土地出让金 <span class="num">8.71</span> → <span class="num">4.15</span> 万亿（<span class="num">−52.3%</span>）。同期居民杠杆率从 <span class="num">62%</span> 降至 <span class="num">59.4%</span><span class="tag tag-hard">硬数据</span>。</p>
+            <p>这意味着真正发生的事不是“需求疲软”，而是<b>三个部门同时修复资产负债表</b>：居民还房贷、企业不扩产、地方政府卖不动地。这正是辜朝明描述的那台机器——<b>不是没人想借钱，是借了钱的人都在还债</b>。</p>
+          </article>
+
+          <article class="verdict v2">
+            <div class="no">02</div>
+            <h2>不像的是“价格”，而这一点决定了结局不同。</h2>
+            <p>日本 1990 年代后是<b>需求端通缩</b>：CPI 常年贴着零、名义工资三十年不动、企业靠降价清库存。</p>
+            <p>中国 2026 年 10 月给出的是另一种组合：<b>PPI 同比 <span class="num">+5.7%</span>、CPI 同比 <span class="num">+0.7%</span></b><span class="tag tag-hard">硬数据</span>。这是“反内卷”限产造成的<b>供给端再通胀</b>，需求端并没有回来。</p>
+            <p>这个组合日本没出现过。它意味着中国大概率不会复制“慢性通缩二十年”，但会复制另一半——<b>名义增长消失、利润向上游集中、中下游靠压成本活着</b>。通缩伤害的是债务人，供给端再通胀伤害的是中下游企业；两者对普通打工者的效果一样：<b>工资不涨</b>。</p>
+          </article>
+
+          <article class="verdict v3">
+            <div class="no">03</div>
+            <h2>分岔在“换轨”，不在“衰退”。</h2>
+            <p>日本失去的三十年，产业上是“整体降级 + 少数环节死守”：半导体全球份额 <span class="num">50.3%</span>（1988）→ 约 <span class="num">8–9%</span>（2024），家电全线退出，但材料、设备、精密、机器人守住了。</p>
+            <p>中国是“旧链清算 + 新链抢占同时进行”：地产链、低端出口在清算；新能源车 <span class="num">70%</span>、动力电池 <span class="num">70%</span>、光伏 <span class="num">80%+</span>、造船 <span class="num">56%</span>、工业机器人装机 <span class="num">59%</span>、创新药 BD 出海 <span class="num">1,357</span> 亿美元（全球 <span class="num">49%</span>）在抢占。</p>
+            <p>所以中国不是“失去的三十年”，更像<b>“失去的十年 + 一场同时进行的产业换轨”</b>。真正的问题不在总量，而在于：<b>换轨的受益者与受害者，不是同一批人，也不在同一个城市</b>。</p>
+          </article>
+        </div>
+      </header>
+
+      <section id="s1" aria-labelledby="s1h">
+        <div class="sec-head">
+          <p class="sec-no">第一节</p>
+          <h2 id="s1h">两条曲线：把两国放同一张时间轴上</h2>
+        </div>
+        <div class="sec-rule"></div>
+
+        <p class="lead-p">先把刻度对齐。日本的资产端从峰值走到谷底用了 19 年 3 个月；中国从 2021 年峰值算起，现在走到第 5 年。</p>
+
+        <figure>
+          <p class="chart-hint">← 横向滑动查看完整曲线 →</p>
+          <div class="chart-scroll" id="chartWrap">
+            <svg viewBox="0 0 720 400" role="img" aria-labelledby="chartTitle chartDesc" preserveAspectRatio="xMidYMid meet">
+              <title id="chartTitle">日经 225 指数四个观测点：1989 峰值、2009 谷底、2026 新高与回落</title>
+              <desc id="chartDesc">1989 年 12 月 29 日收 38,915.87；2009 年 3 月 10 日收 7,054.98，回撤 81.9%，历时 19 年 3 个月；2024 年 2 月 22 日收复 1989 年峰值；2026 年 6 月 25 日创 72,366.34 新高；2026 年 11 月 13 日回落至 61,142。</desc>
+
+              <!-- y grid -->
+              <line class="grid-line" x1="56" y1="356" x2="696" y2="356"/>
+              <line class="grid-line" x1="56" y1="291.6" x2="696" y2="291.6"/>
+              <line class="grid-line" x1="56" y1="227.2" x2="696" y2="227.2"/>
+              <line class="grid-line" x1="56" y1="162.8" x2="696" y2="162.8"/>
+              <line class="grid-line" x1="56" y1="98.4" x2="696" y2="98.4"/>
+              <line class="grid-line" x1="56" y1="34" x2="696" y2="34"/>
+              <line class="axis-line" x1="56" y1="34" x2="56" y2="356"/>
+              <line class="axis-line" x1="56" y1="356" x2="696" y2="356"/>
+
+              <text class="tick-y" x="48" y="359.5">0</text>
+              <text class="tick-y" x="48" y="295">15,000</text>
+              <text class="tick-y" x="48" y="230.7">30,000</text>
+              <text class="tick-y" x="48" y="166.3">45,000</text>
+              <text class="tick-y" x="48" y="101.9">60,000</text>
+              <text class="tick-y" x="48" y="37.5">75,000</text>
+
+              <!-- x ticks -->
+              <text class="tick" x="72.4" y="374" text-anchor="middle">1990</text>
+              <text class="tick" x="154.5" y="374" text-anchor="middle">1995</text>
+              <text class="tick" x="236.5" y="374" text-anchor="middle">2000</text>
+              <text class="tick" x="318.6" y="374" text-anchor="middle">2005</text>
+              <text class="tick" x="400.6" y="374" text-anchor="middle">2010</text>
+              <text class="tick" x="482.7" y="374" text-anchor="middle">2015</text>
+              <text class="tick" x="564.7" y="374" text-anchor="middle">2020</text>
+              <text class="tick" x="646.8" y="374" text-anchor="middle">2025</text>
+              <text class="ann" x="696" y="392" text-anchor="end">年份（线性刻度）</text>
+
+              <!-- peak reference -->
+              <line class="ref-line" x1="56" y1="188.93" x2="632.7" y2="188.93"/>
+
+              <!-- recovery marker -->
+              <line class="ref-line-2" x1="632.7" y1="188.93" x2="632.7" y2="356"/>
+              <text class="ann" x="626" y="252" text-anchor="end">2024-02-22 收复峰值</text>
+
+              <!-- area + line -->
+              <path class="price-area" d="M72.28,188.93 L387.26,325.71 L671.05,45.30 L677.39,93.52 L677.39,356 L72.28,356 Z"/>
+              <polyline class="price-line" points="72.28,188.93 387.26,325.71 671.05,45.30 677.39,93.52"/>
+
+              <!-- annotations -->
+              <text class="ann-drop" x="86" y="250">−81.9%</text>
+              <text class="ann" x="87" y="270">历时 19 年 3 个月</text>
+              <text class="ann" x="87" y="286">1989-12 → 2009-03</text>
+
+              <text class="ann-strong" x="78" y="174">38,915.87 · 1989-12-29</text>
+              <text class="ann-strong" x="384" y="342" text-anchor="end">7,054.98 · 2009-03-10</text>
+              <text class="ann-strong" x="662" y="30" text-anchor="end">72,366.34 · 2026-06-25</text>
+              <text class="ann-strong" x="696" y="118" text-anchor="end">61,142</text>
+              <text class="ann" x="696" y="132" text-anchor="end">2026-11-13</text>
+
+              <!-- points -->
+              <circle class="dot" cx="72.28" cy="188.93" r="4.5"/>
+              <circle class="hit" cx="72.28" cy="188.93" r="16" tabindex="0" role="img"
+                      aria-label="1989 年 12 月 29 日，日经 38,915.87，历史峰值"
+                      data-date="1989-12-29" data-val="38,915.87" data-note="历史峰值"/>
+              <circle class="dot" cx="387.26" cy="325.71" r="4.5"/>
+              <circle class="hit" cx="387.26" cy="325.71" r="16" tabindex="0" role="img"
+                      aria-label="2009 年 3 月 10 日，日经 7,054.98，回撤 81.9%"
+                      data-date="2009-03-10" data-val="7,054.98" data-note="谷底，−81.9%，19 年 3 个月"/>
+              <circle class="dot" cx="671.05" cy="45.30" r="4.5"/>
+              <circle class="hit" cx="671.05" cy="45.30" r="16" tabindex="0" role="img"
+                      aria-label="2026 年 6 月 25 日，日经 72,366.34，历史新高"
+                      data-date="2026-06-25" data-val="72,366.34" data-note="历史新高"/>
+              <circle class="dot" cx="677.39" cy="93.52" r="4.5"/>
+              <circle class="hit" cx="677.39" cy="93.52" r="16" tabindex="0" role="img"
+                      aria-label="2026 年 11 月 13 日，日经 61,142，自高点回落"
+                      data-date="2026-11-13" data-val="61,142" data-note="较 6 月高点回落"/>
+            </svg>
+            <div class="tip" id="tip" hidden><b></b><span></span></div>
+          </div>
+          <figcaption>
+            <b>图 1　日经 225：四个观测点。</b>x 轴按年份线性（1989 → 2028），y 轴 0–75,000。折线仅连接报告采用的四个观测日，<b>不是逐日行情序列</b>；悬停或用 Tab 键停在点上可读数值。
+          </figcaption>
+        </figure>
+
+        <div class="table-wrap">
+          <table class="tl-table">
+            <caption>表 1　两条曲线的事件对照（左：日本；右：中国）</caption>
+            <thead>
+              <tr><th scope="col">年份</th><th scope="col">日本</th><th scope="col">年份</th><th scope="col">中国</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>1985</td><td>广场协议，日元年均 238.5</td><td>2018</td><td>中美贸易战启动</td></tr>
+              <tr><td>1987-02</td><td>公定歩合降至 2.50%，维持 27 个月</td><td>2020-08</td><td>三道红线</td></tr>
+              <tr><td>1989-12-29</td><td>日经 38,915.87（峰值）</td><td>2021</td><td>地产峰值：销售 17.94 亿㎡ / 18.19 万亿元</td></tr>
+              <tr><td>1990-08</td><td>公定歩合升至 6.00%（15 个月 +3.5pp）</td><td>2022</td><td>人口负增长开始</td></tr>
+              <tr><td>1991</td><td>地价拐头，六大都市商业地此后 18 年 −80.1%</td><td>2023</td><td>GDP 平减指数 −0.5%</td></tr>
+              <tr><td>1997</td><td>名义工资指数峰值 112.9；消费税 5%；山一证券、北海道拓殖银行破产</td><td>2024-09</td><td>一揽子增量政策</td></tr>
+              <tr><td>1999</td><td>零利率</td><td>2024-11</td><td>10 万亿化债（6+4+2）</td></tr>
+              <tr><td>2001</td><td>QE 开始</td><td>2025</td><td>出生 792 万；土地出让 4.15 万亿；总人口 −339 万</td></tr>
+              <tr><td>2009-03-10</td><td>日经 7,054.98（−81.9%，历时 19 年 3 个月）</td><td>2026-08</td><td>青年失业率 18.9%</td></tr>
+              <tr><td>2013</td><td>安倍三支箭 / QQE</td><td>2026-10</td><td>PPI +5.7%、CPI +0.7%（供给端再通胀）</td></tr>
+              <tr><td>2016</td><td>负利率 + YCC</td><td class="dash">—</td><td class="dash">—</td></tr>
+              <tr><td>2024-02-22</td><td>日经收复 1989 峰值</td><td class="dash">—</td><td class="dash">—</td></tr>
+              <tr><td>2024-03</td><td>退出负利率</td><td class="dash">—</td><td class="dash">—</td></tr>
+              <tr><td>2026-06-25</td><td>日经 72,366.34 新高（2026-11-13 回落至 61,142）</td><td class="dash">—</td><td class="dash">—</td></tr>
+              <tr><td>2026 春斗</td><td>加薪 5.01%，连续三年 5% 台</td><td class="dash">—</td><td class="dash">—</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p><b>读法</b>：日本的资产端从峰值到出清用了 19 年 3 个月；中国从 2021 年峰值算起，现在是第 5 年。日本在泡沫破裂后第 7 年（1997）才真正引爆金融体系（山一、拓殖、长银），中国目前还没有出现同等级别的金融机构倒闭——这是差别，也是尚未兑现的风险。</p>
+      </section>
+
+      <section id="s2" aria-labelledby="s2h">
+        <div class="sec-head">
+          <p class="sec-no">第二节</p>
+          <h2 id="s2h">机制解剖：钱去哪了</h2>
+        </div>
+        <div class="sec-rule"></div>
+
+        <h3>日本四本账</h3>
+        <dl class="ledger">
+          <div class="row jp">
+            <dt>银行<span class="side">BANK</span></dt>
+            <dd>主银行制下，银行与企业互相持股、互相掩护。住专损失 <span class="num">6.3</span> 兆日元；1998–99 年“30 兆日元框架”实际只投入约 <span class="num">2</span> 兆。地银从 <span class="num">132</span> 家整合到 <span class="num">97</span> 家，第二地银 <span class="num">68</span> → <span class="num">36</span> 家<span class="tag tag-hard">硬数据</span>。<b>用二十年慢慢消化不良，代价是银行失去放贷能力。</b></dd>
+          </div>
+          <div class="row jp">
+            <dt>财政<span class="side">FISCAL</span></dt>
+            <dd>债务/GDP 从 1990 年 <span class="num">59%</span> 到 2000 年 <span class="num">120%</span>，十年翻倍；2024 年 <span class="num">214%</span>（IMF 口径 <span class="num">213.6%</span>）。2025 年度预算中国债费 <span class="num">24.5%</span> + 社保 <span class="num">33.2%</span> = <b><span class="num">57.7%</span></b>（1975 年 <span class="num">23.3%</span>）。</dd>
+          </div>
+          <div class="row jp">
+            <dt>家庭<span class="side">HOUSEHOLD</span></dt>
+            <dd>名义工资 1997 年见顶（<span class="num">112.9</span>），2012 年谷底 <span class="num">98.8</span>，2025 年 <span class="num">111.7</span>——<b>28 年没创新高</b>。</dd>
+          </div>
+          <div class="row jp">
+            <dt>企业<span class="side">CORPORATE</span></dt>
+            <dd>从“借钱扩张”切换到“还债保命”，资产负债表衰退的核心行为变化。</dd>
+          </div>
+        </dl>
+
+        <h3>中国四本账</h3>
+        <dl class="ledger">
+          <div class="row cn">
+            <dt>银行／城投<span class="side">BANK / LGFV</span></dt>
+            <dd>地方政府债务余额 2024 年 <span class="num">47.53</span> 万亿 → 2025 年 <span class="num">54.82</span> 万亿；隐性债务三个口径差 <b><span class="num">6</span> 倍</b>（官方 <span class="num">10.5</span> 万亿／城投有息 <span class="num">62–65</span> 万亿／IMF 广义 <span class="num">164</span> 万亿），<b>引用必须标口径</b>。2024-11 的 10 万亿化债是“以时间换空间”，不是清偿。</dd>
+          </div>
+          <div class="row cn">
+            <dt>财政<span class="side">FISCAL</span></dt>
+            <dd>土地财政依赖度从 <span class="num">78%</span> 降到 <span class="num">34%</span>；白名单贷款 <span class="num">7</span> 万亿、覆盖 <span class="num">2,000</span> 万套；转移支付 <span class="num">10.19</span> 万亿。地方政府的现金流从“卖地”切换到“等转移支付”。</dd>
+          </div>
+          <div class="row cn">
+            <dt>家庭<span class="side">HOUSEHOLD</span></dt>
+            <dd>居民杠杆率 <span class="num">62%</span> → <span class="num">59.4%</span>（2025），已低于日本 1990 年的 <span class="num">68%</span>。<b>“中国居民还在加杠杆”的叙事不成立</b>——现在是在还债。</dd>
+          </div>
+          <div class="row cn">
+            <dt>企业<span class="side">CORPORATE</span></dt>
+            <dd>地产开发投资 <span class="num">−43.9%</span>；制造业投资靠政策（设备更新、以旧换新 <span class="num">3,000</span> 亿）撑着，回报率在下降。</dd>
+          </div>
+        </dl>
+
+        <h3>最关键的结构差异</h3>
+        <p>日本是<b>银行体系承担了全部损失</b>（用二十年利润核销）；中国是<b>地方政府 + 银行 + 居民三方分摊</b>——地方承担土地流拍的收入缺口，银行承担展期与降息，居民承担已购房产的贬值。分摊让冲击更平滑，但也让出清更慢、更不彻底。</p>
+
+        <div class="split">
+          <div class="split-col jp">
+            <h4>日本 · 银行独自扛</h4>
+            <p class="who">单一吸收器 / 二十年利润核销</p>
+            <div class="flow">
+              <div class="flow-three">
+                <div><b>居民</b><i>资产缩水</i></div>
+                <div><b>企业</b><i>去杠杆</i></div>
+                <div><b>政府</b><i>加杠杆</i></div>
+              </div>
+              <div class="flow-arrow">↓ 全部损失落到同一张表</div>
+              <div class="flow-bank">银行体系<span>住专 6.3 兆 · 地银 132→97 家 · 第二地银 68→36 家</span></div>
+              <div class="flow-arrow">↓</div>
+              <div class="flow-out">代价：银行失去放贷能力</div>
+            </div>
+          </div>
+          <div class="split-col cn">
+            <h4>中国 · 三方分摊</h4>
+            <p class="who">分片吸收 / 以时间换空间</p>
+            <div class="flow">
+              <div class="flow-three">
+                <div><b>地方政府</b><i>土地流拍、<br>收入缺口</i></div>
+                <div><b>银行</b><i>展期与降息</i></div>
+                <div><b>居民</b><i>已购房产贬值</i></div>
+              </div>
+              <div class="flow-arrow">↓ 三家各吃一段</div>
+              <div class="flow-split">未出清（展期 · 化债 · 不认账）</div>
+              <div class="flow-arrow">↓</div>
+              <div class="flow-out">冲击更平滑，出清更慢、更不彻底</div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="s3" aria-labelledby="s3h">
+        <div class="sec-head">
+          <p class="sec-no">第三节</p>
+          <h2 id="s3h">人口：坍缩的形状不同</h2>
+        </div>
+        <div class="sec-rule"></div>
+
+        <p class="lead-p">日本的关键数字先摆出来——它们不是“危机指标”，是已经稳定下来的新常态。</p>
+
+        <div class="cards">
+          <div class="card"><div class="k">总人口（2026-10）</div><div class="v sm">1.2269 亿</div><div class="s">上年 1.2322 亿 · <span class="num">−53 万</span>（<span class="num">−0.43%</span>）</div></div>
+          <div class="card"><div class="k">出生（2025）</div><div class="v jp">671,236</div><div class="s">2024 年 686,173</div></div>
+          <div class="card"><div class="k">总和生育率（2025）</div><div class="v jp">1.14</div><div class="s">2024 年 1.15</div></div>
+          <div class="card"><div class="k">自然减少（连续两年）</div><div class="v jp">−91.8 万</div><div class="s">平台期，非陡坡</div></div>
+          <div class="card"><div class="k">65 岁以上</div><div class="v jp">29.4%</div><div class="s">老龄化速度：4 年 +2.2pp</div></div>
+          <div class="card"><div class="k">75 岁以上</div><div class="v jp">17.3%</div><div class="s"><span class="num">2,127</span> 万人</div></div>
+          <div class="card"><div class="k">非正规雇用率</div><div class="v sm">38.2%</div><div class="s">正规 <span class="num">3,503</span> 万 · 非正规 <span class="num">2,165</span> 万（见第四节）</div></div>
+          <div class="card"><div class="k">女性管理职</div><div class="v sm">16.3%</div><div class="s">上市董事 <span class="num">12.5%</span> · Prime <span class="num">15.6%</span>（见第四节）</div></div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <caption>表 2　人口指标对照</caption>
+            <thead><tr><th scope="col" style="width:96px">指标</th><th scope="col">日本</th><th scope="col">中国</th></tr></thead>
+            <tbody>
+              <tr><td>总人口</td><td>2025-10 1.2322 亿 → 2026-10 约 1.2269 亿（−53 万，−0.43%）</td><td>2025 年 140,489 万（−339 万，历史最大降幅）</td></tr>
+              <tr><td>出生</td><td>2024 年 686,173；2025 年 671,236</td><td>2025 年 792 万（2016 年的 44.3%）</td></tr>
+              <tr><td>总和生育率</td><td>1.15（2024）、1.14（2025）</td><td>官方停发，学界估 1.0–1.1<span class="tag tag-pend">未获取</span></td></tr>
+              <tr><td>自然减少</td><td>连续两年 −91.8 万（<b>平台期</b>）</td><td>2025 年 −339 万（<b>陡坡</b>）</td></tr>
+              <tr><td>65+</td><td>29.4%；75+ 17.3%（2,127 万）</td><td>15.9%</td></tr>
+              <tr><td>老龄化速度</td><td>1994 年 14% → 1998 年 +2.2pp（4 年）</td><td>2021 年 14.2% → 2025 年 15.9%（+1.7pp，4 年）</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p><b>两条曲线形状不同，含义完全不同。</b></p>
+        <p>日本已经进入“每年少 50 万、自然减少稳在 −92 万”的<b>平台期</b>——最痛的时候过去了，剩下的是长期低波动。中国还在陡坡上：出生数从 2016 年 1,786 万掉到 2025 年 792 万，十年腰斩，且尚未见底。</p>
+        <p>老龄化速度上两国几乎同速（都是四年 +2pp），但<b>中国是在人均 GDP 1.3 万美元时进入的，日本是 2.5 万美元</b>。这就是“未富先老”的硬含义：日本可以用存量财富养老人，中国必须靠当期产出。</p>
+        <p>补一条容易被忽略的反例：<b>2025 年结婚登记 676.5 万对，同比 +10.8%，为 2014 年以来首次回升</b>。这可能是疫后补偿+龙年效应+政策补贴的叠加，不足以改变趋势，但说明“年轻人彻底不结婚”的叙事过头了。</p>
+      </section>
+
+      <section id="s4" aria-labelledby="s4h">
+        <div class="sec-head">
+          <p class="sec-no">第四节</p>
+          <h2 id="s4h">就业：非正规化是同一张图的另一端</h2>
+        </div>
+        <div class="sec-rule"></div>
+
+        <dl class="ledger">
+          <div class="row jp">
+            <dt>日本<span class="side">JP</span></dt>
+            <dd>就业 <span class="num">6,724</span> 万、失业率 <span class="num">2.4%</span>、<b>非正规率 <span class="num">38.2%</span></b>（正规 <span class="num">3,503</span> 万 / 非正规 <span class="num">2,165</span> 万）。非正规率从 1990 年的 <span class="num">20%</span> 升到 <span class="num">38.2%</span>，与 65+ 占比从 <span class="num">12%</span> 升到 <span class="num">29.4%</span> 是同一条曲线的两端：<b>企业用“不招正式工”消化人口下降的成本</b>。</dd>
+          </div>
+          <div class="row cn">
+            <dt>中国<span class="side">CN</span></dt>
+            <dd>灵活就业 <span class="num">2.8</span> 亿、周均工时 <span class="num">48.6</span> 小时、2026 届毕业生 <span class="num">1,270</span> 万、青年失业率 <span class="num">18.9%</span>（2026-08）、考研报名从 <span class="num">474</span> 万降到 <span class="num">343</span> 万、国考报名 <span class="num">371.8</span> 万（首超考研）。</dd>
+          </div>
+        </dl>
+
+        <p class="lead-p"><b>共同点：入口平权，出口不平权。</b></p>
+        <p>日本女性大学升学率已过半，但管理职仅 <span class="num">16.3%</span>、上市董事 <span class="num">12.5%</span>（Prime <span class="num">15.6%</span>）。中国的版本是：高等教育毛入学率 <span class="num">60%+</span>，但青年失业率 <span class="num">18.9%</span>、考研考公成为“延迟进入市场”的蓄水池。</p>
+
+        <ul class="bars" aria-label="入口与出口的占比对照（0–100% 同尺度）">
+          <li>
+            <span class="b-label">日本 · 女性大学升学率<i>入口</i></span>
+            <span class="b-track"><i class="jp hatch" style="width:50%"></i></span>
+            <span class="b-val">过半</span>
+          </li>
+          <li>
+            <span class="b-label">中国 · 高等教育毛入学率<i>入口</i></span>
+            <span class="b-track"><i class="hatch" style="width:60%"></i></span>
+            <span class="b-val">60%+</span>
+          </li>
+          <li>
+            <span class="b-label">日本 · 女性管理职<i>出口</i></span>
+            <span class="b-track"><i class="jp" style="width:16.3%"></i></span>
+            <span class="b-val">16.3%</span>
+          </li>
+          <li>
+            <span class="b-label">日本 · 上市企业董事<i>出口</i></span>
+            <span class="b-track"><i class="jp" style="width:12.5%"></i></span>
+            <span class="b-val">12.5%</span>
+          </li>
+          <li>
+            <span class="b-label">中国 · 青年失业率<i>出口</i></span>
+            <span class="b-track"><i style="width:18.9%"></i></span>
+            <span class="b-val">18.9%</span>
+          </li>
+        </ul>
+        <p style="font-size:12px;color:var(--gray);line-height:1.7;margin-top:6px">“过半”按 50% 下限画，仅表示口径下限；五项均为占比，同一 0–100% 尺度，但不是同一指标，不可相互加减。</p>
+
+        <p>这条对“读博”的含义很直接：<b>学历扩张发生在入口，稀缺性留在出口</b>。日本用三十年证明了——把大学扩招一倍，不会让管理职多一倍。</p>
+      </section>
+
+      <section id="s5" aria-labelledby="s5h">
+        <div class="sec-head">
+          <p class="sec-no">第五节</p>
+          <h2 id="s5h">消费：不是降级，是迁移</h2>
+        </div>
+        <div class="sec-rule"></div>
+
+        <dl class="ledger">
+          <div class="row jp">
+            <dt>日本<span class="side">JP</span></dt>
+            <dd>家计支出名义近乎零增长（月 <span class="num">289,536</span> 円），但<b>访日游客 2025 年 <span class="num">4,268</span> 万人</b>（2019 年 <span class="num">3,188</span> 万）、2026Q3 消费 <span class="num">2.2076</span> 兆日元、人均 <span class="num">23.4</span> 万日元；便利店 <span class="num">5.6</span> 万家；百元店、二手（BOOKOFF／メルカリ）扩张<span class="tag tag-hard">硬数据</span><span class="tag tag-media">媒体转述</span>。</dd>
+          </div>
+          <div class="row cn">
+            <dt>中国<span class="side">CN</span></dt>
+            <dd>居民消费率 <span class="num">39.9%</span>（美国 <span class="num">68%</span>）、储蓄率 <span class="num">43.4%</span>、社零 <span class="num">50.12</span> 万亿（<span class="num">+3.7%</span>）、服务消费占比 <span class="num">46.1%</span>、恩格尔系数 <span class="num">29.3%</span>。</dd>
+          </div>
+        </dl>
+
+        <blockquote>
+          <p>判决：通缩社会的赢家不是“更贵的东西”，是“更便宜但更高频” + “值得专程来一趟的体验”。</p>
+        </blockquote>
+
+        <p>日本三十年真正长出来的产业，是优衣库、百元店、便利店、动漫、观光、二手交易——全是“低单价 × 高频次”或“体验溢价”。而高端百货（そごう西武 2000 年破产）、奢侈品消费则整体萎缩。</p>
+        <p>中国的对应信号已经出现：蜜雪冰城、拼多多、瑞幸的门店与营收曲线，与高端消费的疲软同时成立；文旅、演出、宠物、银发在扩张。</p>
+      </section>
+      <section id="s6" aria-labelledby="s6h">
+        <div class="sec-head">
+          <p class="sec-no">第六节</p>
+          <h2 id="s6h">产业生死簿</h2>
+        </div>
+        <div class="sec-rule"></div>
+
+        <p>同一本账的两面。左栏塌掉的是整机、品牌、规模制造；右栏守住并变强的是上游、材料、精密与 IP。</p>
+
+        <div class="ledger-2">
+          <div class="pane dead">
+            <h4>塌掉的<span class="pane-tag">DEAD</span></h4>
+            <table>
+              <caption class="sr">日本失去的产业：峰值与死法</caption>
+              <thead><tr><th scope="col">产业</th><th scope="col">峰值 → 2024 · 死法</th></tr></thead>
+              <tbody>
+                <tr>
+                  <td>半导体（制造）</td>
+                  <td><span class="fig">1988 全球 50.3%、DRAM 80% → 2024 约 8–9%（Omdia）</span>
+                  <span class="why">被韩台用资本开支+垂直整合打穿；尔必达 2012 破产，负债 4,480 亿日元</span></td>
+                </tr>
+                <tr>
+                  <td>家电／白电</td>
+                  <td><span class="fig">全球主导 → 东芝白电 514 亿日元售美的；夏普 66% 股权 35 亿美元售鸿海；松下 2011 亏损 7,721 亿日元</span>
+                  <span class="why">品牌还在，利润没了；被中韩用成本+迭代速度挤到边缘</span></td>
+                </tr>
+                <tr>
+                  <td>造船</td>
+                  <td><span class="fig">1970s 全球 50% → 约 8%</span>
+                  <span class="why">被韩国（后中国）用规模+补贴替代，长周期行业里没有第二条护城河</span></td>
+                </tr>
+                <tr>
+                  <td>钢铁</td>
+                  <td><span class="fig">1973 年 1.19 亿吨 → 约 8,400 万吨</span>
+                  <span class="why">内需萎缩 + 中国产能压价</span></td>
+                </tr>
+                <tr>
+                  <td>纺织</td>
+                  <td><span class="fig">1950s–60s 出口主力 → 几乎归零</span>
+                  <span class="why">三井三池 1997 闭山是标志性事件</span></td>
+                </tr>
+                <tr>
+                  <td>百货</td>
+                  <td><span class="fig">1990s 顶峰 → そごう 2000-07-26 民事再生</span>
+                  <span class="why">中产消费迁移到便利店／折扣店／网购</span></td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="callout" style="margin:18px 0 0">
+              <span class="ct">正在进行时</span>
+              2024 年日本破产企业 <b><span class="num">10,006</span> 家</b>（东京商工），11 年来首破万——这不是“失去的三十年”的老账，是<b>正在进行时</b>：人力成本上升 + 内需萎缩 + 后继无人。
+            </div>
+          </div>
+
+          <div class="pane alive">
+            <h4>守住的<span class="pane-tag">ALIVE</span></h4>
+            <table>
+              <caption class="sr">日本守住的产业：现状与含义</caption>
+              <thead><tr><th scope="col">领域</th><th scope="col">现状 · 含义</th></tr></thead>
+              <tbody>
+                <tr>
+                  <td>半导体材料</td>
+                  <td><span class="fig">19 类核心材料中 14 类全球份额 &gt;50%；光刻胶 90%+；12 吋硅片（信越+SUMCO）72%</span>
+                  <span class="why">不卖整机，卖“所有整机都需要的粉和液”</span></td>
+                </tr>
+                <tr>
+                  <td>半导体设备</td>
+                  <td><span class="fig">日本全国设备份额约 30%（2024 年度销售 4 万亿日元，+27%）；但东京电子单家仅 10.4%（涂胶显影约 90%、EUV 用 100%）</span>
+                  <span class="why">不卖整机，卖“所有整机都需要的粉和液”的上游位置</span>
+                  <span class="fix"><span class="tag tag-fix">更正</span>上一版把“日本全国 30%”误记成“TEL 30%”，此处更正：全国约 30%，东京电子单家 10.4%。</span></td>
+                </tr>
+                <tr>
+                  <td>精密部件</td>
+                  <td><span class="fig">村田 MLCC 31.8%、发那科数控系统 50%、基恩士毛利率 80%+、奥林巴斯内窥镜 70%</span>
+                  <span class="why">高毛利、低替代性、绑定客户工艺</span></td>
+                </tr>
+                <tr>
+                  <td>汽车</td>
+                  <td><span class="fig">丰田 2024 年 10,821,480 辆，连续 5 年全球第一；固态电池专利 1,331 项</span>
+                  <span class="why">唯一守住终端品牌的赛道，但电动化落后</span></td>
+                </tr>
+                <tr>
+                  <td>内容／IP</td>
+                  <td><span class="fig">动漫市场 1.8 万亿（2015）→ 3.3 万亿日元（2023）；任天堂 FY2024 净销 1.16 万亿</span>
+                  <span class="why">通缩社会里少数“越卖越贵”的东西</span></td>
+                </tr>
+                <tr>
+                  <td>观光／折扣零售</td>
+                  <td><span class="fig">访日消费 8.1395 万亿日元（2024）；唐吉诃德连续 34 年双增</span>
+                  <span class="why">低单价×高频次 + 体验溢价</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <h3>日本教训的核心</h3>
+        <p>1990 年，日本在半导体、汽车、家电、钢铁、造船<b>五个赛道同时处于全球份额峰值</b>。这不是五个独立的好消息，而是<b>同一个资产负债表在五个行业的投影</b>：同一个银行体系、同一批财阀客户、同一套出口导向。</p>
+
+        <blockquote>
+          <p class="q-lead">同时登顶，就会同时被替代。</p>
+          <p class="q-sub">当汇率、成本、技术路线同时转向，五个赛道一起掉——分散化是假的，因为它们共享同一个资金来源和一个国家的资产负债表。</p>
+          <cite>第六节 · 日本教训</cite>
+        </blockquote>
+
+        <p>2024 年的中国，位置惊人地相似：新能源车 <span class="num">70%</span>、光伏 <span class="num">80%+</span>、造船 <span class="num">55.7%</span>、家电 <span class="num">40%+</span>、钢铁 <span class="num">53.3%</span>，<b>同样是五个赛道同时登顶</b>；半导体自给率 <span class="num">20.7%</span>、面板、创新药仍在追赶位。</p>
+        <p>差别在两点，且都不利于中国：</p>
+        <ul>
+          <li><b>内需更弱</b>：中国居民消费率 <span class="num">39.9%</span>，日本 1990 年约 <span class="num">53%</span>；中国 65+ 已 <span class="num">15.9%</span>，日本 1990 年才 <span class="num">12.1%</span>。</li>
+          <li><b>被替代的路径更明确</b>：日本当年是被韩台替代（盟友体系内竞争），中国现在面对的是关税+技术管制+友岸外包（体系外挤压）。</li>
+        </ul>
+        <p>所以中国要避免的不是“日本式衰退”，而是<b>“日本式同时登顶”</b>——把五个赛道的峰值当成永久优势，然后在同一张资产负债表上一起回调。</p>
+        <p class="fnote">（口径备注：创新药 BD 出海金额两个来源不一致——2024 年约 523 亿美元，2025 年有 1,357 亿美元、占全球 49% 的口径，疑为含里程碑总额。正文暂不引用具体值，待统一。）</p>
+      </section>
+
+      <section id="s7" aria-labelledby="s7h">
+        <div class="sec-head">
+          <p class="sec-no">第七节</p>
+          <h2 id="s7h">不像的地方（这一节才是可下注的地方）</h2>
+        </div>
+        <div class="sec-rule"></div>
+
+        <div class="cards6">
+          <article class="diff">
+            <p class="dno">7.1</p>
+            <h4>汇率与资本账户：中国不会重演“日元升值→泡沫→贬值”的完整剧本</h4>
+            <span class="lab">差异点</span>
+            <p>日本 1985 年被迫让日元从 238.5 升到 128.2（三年 +46%），再用低利率对冲升值冲击，结果吹出资产泡沫；泡沫破了之后日元又一路贬到 151，把人均 GDP 从美国的 157% 折算成 39%。中国有资本管制和汇率管理，<b>不会出现“被迫升值”这一步</b>。</p>
+            <span class="lab">为什么重要</span>
+            <p class="matter">因果链第一环缺失，就复制不了“升值—降息—泡沫”。代价是：人民币资产的国际定价能力弱，外资进出更受管制，<b>泡沫更可能出现在国内资产（地产、债市）而不是对外购买力上</b>。</p>
+          </article>
+
+          <article class="diff">
+            <p class="dno">7.2</p>
+            <h4>损失分摊机制不同：中国出清更慢，但更不容易瞬间崩</h4>
+            <span class="lab">差异点</span>
+            <p>日本是银行体系独自扛（地银 132→97 家，用二十年利润核销）。中国是<b>地方政府 + 银行 + 居民三方分摊</b>：地方吃土地流拍（土地财政依赖度 78%→34%）、银行吃展期与降息、居民吃房价下跌（居民杠杆率已从 62% 降到 59.4%）。</p>
+            <span class="lab">为什么重要</span>
+            <p class="matter">好处是不会出现 1997 年那种“一夜之间三家金融机构倒闭”；坏处是<b>没有人被迫认账，于是没有人真正出清</b>。这就是为什么中国的地产出清会“拖”，而不是“崩”。</p>
+          </article>
+
+          <article class="diff">
+            <p class="dno">7.3</p>
+            <h4>还有城镇化余量，但只剩一半</h4>
+            <span class="lab">差异点</span>
+            <p>日本 1990 年城镇化率约 <span class="num">77%</span>，泡沫破裂时城市化已基本完成，没有增量需求接盘。中国 2025 年城镇化率 <span class="num">67%</span>，理论上还有 <span class="num">10</span> 个百分点的空间——但这是“理论上”：进城的人买不起、县城的人不想进。</p>
+            <span class="lab">为什么重要</span>
+            <p class="matter"><b>余量在数字上存在，在购买力上不存在</b>，所以不能拿“还有城镇化空间”当作需求托底。</p>
+          </article>
+
+          <article class="diff">
+            <p class="dno">7.4</p>
+            <h4>手里有日本当年没有的牌</h4>
+            <span class="lab">差异点</span>
+            <p>新能源车 <span class="num">70%</span>、动力电池 <span class="num">70%</span>、光伏 <span class="num">80%+</span>、工业机器人装机 <span class="num">59%</span>——这些是<b>全球需求仍在增长</b>的赛道，而日本 1990 年的王牌（半导体、家电、钢铁）当时已经在被替代。AI：算力 <span class="num">1,590</span> EFLOPS（全球第二）、模型能力接近前沿。日本 1990 年没有对应物。</p>
+            <span class="lab">为什么重要</span>
+            <p class="matter">但这张牌有个前提：<b>这些赛道的利润正在被价格战吃掉</b>。光伏全行业亏损、车企利润率跌破 5%、机器人靠补贴——<b>份额赢了中国，利润留在了别人手里</b>，这与日本当年“卖得多、赚得少”的后半段是同构的。</p>
+          </article>
+
+          <article class="diff">
+            <p class="dno">7.5</p>
+            <h4>地缘环境：日本是盟友，中国是被管制的对象</h4>
+            <span class="lab">差异点</span>
+            <p>日本泡沫破裂后，美国没有对它关市场；日本企业可以继续在美国卖车、买公司（丰田买下美国工厂）、输出资本。中国面对的是关税、实体清单、设备出口管制、友岸外包。</p>
+            <span class="lab">为什么重要</span>
+            <p class="matter">这意味着中国的“产业升级”必须在<b>没有全球市场准入</b>的条件下完成——这是日本从未遇到的约束，也是 12.2（中美）与 12.1（中日）必须合读的原因。</p>
+          </article>
+
+          <article class="diff">
+            <p class="dno">7.6</p>
+            <h4>政策工具箱更硬，但空间更小</h4>
+            <span class="lab">差异点</span>
+            <p>中国可以直接行政干预：限购、限价、窗口指导、国企兜底、化债重组（10 万亿：6+4+2）。日本靠的是货币政策+财政刺激，工具更软、更慢。</p>
+            <span class="lab">为什么重要</span>
+            <p class="matter">但中国的空间更小：中央财政还有余力（负债率 <span class="num">68.7%</span>），地方已经见底（地方债 <span class="num">54.82</span> 万亿、土地出让 <span class="num">4.15</span> 万亿）；日本当年至少还有“世界第二的经济体量+美国市场”这两张底牌。</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="s8" aria-labelledby="s8h">
+        <div class="sec-head">
+          <p class="sec-no">第八节</p>
+          <h2 id="s8h">时间表与路标（2026–2035）</h2>
+        </div>
+        <div class="sec-rule"></div>
+
+        <p>以下每一条都是<b>可观测的</b>——能在统计局月报、财政部季报、银保监批复里查到，不需要等学者写论文。<b>它们是这份报告的“早起爆指标”</b>：先看到哪一条，就知道走到了哪一步。</p>
+        <p style="font-size:12px;color:var(--gray);letter-spacing:.06em">横向滑动查看全部 8 个观测窗口</p>
+
+        <div class="band-wrap">
+          <div class="band-scroll" tabindex="0" role="group" aria-label="2026 至 2035 的观测窗口时间带，可横向滚动">
+            <ol class="band">
+              <li>
+                <span class="w">2026–2027</span>
+                <h4>PPI 转正能否传导到 CPI</h4>
+                <span class="lbl">触发阈值</span>
+                <p class="cond">核心 CPI 连续 6 个月 &gt;1%</p>
+                <span class="lbl">读到什么</span>
+                <p class="read">能传导＝需求真修复，“日本化”证伪；只 PPI 涨、CPI 不动＝供给端假复苏，继续走日本剧本。</p>
+              </li>
+              <li>
+                <span class="w">2027</span>
+                <h4>城投非标违约是否从“个案”变成“成片”</h4>
+                <span class="lbl">触发阈值</span>
+                <p class="cond">违约由点状扩散为区域成片</p>
+                <span class="lbl">读到什么</span>
+                <p class="read">成片＝地方财政进入硬约束，第二轮化债必然到来。</p>
+              </li>
+              <li>
+                <span class="w">2027–2028</span>
+                <h4>商品房销售面积能否稳在 9 亿㎡</h4>
+                <span class="lbl">触发阈值</span>
+                <p class="cond">9 亿㎡ / 8 亿㎡ 两条线</p>
+                <span class="lbl">读到什么</span>
+                <p class="read">跌破 8 亿㎡＝二次探底；稳在 9 亿以上＝L 型底成立。</p>
+              </li>
+              <li>
+                <span class="w">2028</span>
+                <h4>青年失业率与考研报名</h4>
+                <span class="lbl">触发阈值</span>
+                <p class="cond">青年失业率破 20%；考研报名自 343 万继续下滑</p>
+                <span class="lbl">读到什么</span>
+                <p class="read">破 20%＝蓄水池溢出，社会政策被迫转向。</p>
+              </li>
+              <li>
+                <span class="w">2028–2030</span>
+                <h4>中小银行合并／村镇银行重组是否加速</h4>
+                <span class="lbl">触发阈值</span>
+                <p class="cond">对照日本地银 132→97 的节奏</p>
+                <span class="lbl">读到什么</span>
+                <p class="read">加速＝金融出清开始，这才是“日本第 7 年”的对应点。</p>
+              </li>
+              <li>
+                <span class="w">2030</span>
+                <h4>居民消费率能否从 39.9% 升到 45%</h4>
+                <span class="lbl">触发阈值</span>
+                <p class="cond">45%</p>
+                <span class="lbl">读到什么</span>
+                <p class="read">升不到＝分配问题没解，“内需主导”落空。</p>
+              </li>
+              <li>
+                <span class="w">2030–2032</span>
+                <h4>65+ 占比到 20%（超级老龄化）</h4>
+                <span class="lbl">触发阈值</span>
+                <p class="cond">65+ 占比 20%</p>
+                <span class="lbl">读到什么</span>
+                <p class="read">到点＝社保支出刚性化，财政可动比率快速下降。</p>
+              </li>
+              <li>
+                <span class="w">2032–2035</span>
+                <h4>延迟退休、社保统筹、国资划转</h4>
+                <span class="lbl">触发阈值</span>
+                <p class="cond">三项制度同时推进</p>
+                <span class="lbl">读到什么</span>
+                <p class="read">三者同时推进＝财政已被迫进入“存量再分配”。</p>
+              </li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <caption>表 3　同一组路标的表格版（含完整判读）</caption>
+            <thead><tr><th scope="col" style="width:104px">窗口</th><th scope="col">观测信号</th><th scope="col">判读</th></tr></thead>
+            <tbody>
+              <tr><td>2026–2027</td><td>PPI 转正能否传导到 CPI：核心 CPI 连续 6 个月 &gt;1%</td><td>能传导＝需求真修复，“日本化”证伪；只 PPI 涨、CPI 不动＝供给端假复苏，继续走日本剧本</td></tr>
+              <tr><td>2027</td><td>城投非标违约是否从“个案”变成“成片”</td><td>成片＝地方财政进入硬约束，第二轮化债必然到来</td></tr>
+              <tr><td>2027–2028</td><td>商品房销售面积能否稳在 9 亿㎡</td><td>跌破 8 亿㎡＝二次探底；稳在 9 亿以上＝L 型底成立</td></tr>
+              <tr><td>2028</td><td>青年失业率是否破 20%；考研报名是否继续从 343 万下滑</td><td>破 20%＝蓄水池溢出，社会政策被迫转向</td></tr>
+              <tr><td>2028–2030</td><td>中小银行合并/村镇银行重组是否加速（对照日本地银 132→97）</td><td>加速＝金融出清开始，这才是“日本第 7 年”的对应点</td></tr>
+              <tr><td>2030</td><td>居民消费率能否从 39.9% 升到 45%</td><td>升不到＝分配问题没解，“内需主导”落空</td></tr>
+              <tr><td>2030–2032</td><td>65+ 占比到 20%（超级老龄化）</td><td>到点＝社保支出刚性化，财政可动比率快速下降</td></tr>
+              <tr><td>2032–2035</td><td>延迟退休全面落地、社保全国统筹、国资划转社保规模</td><td>三者同时推进＝财政已被迫进入“存量再分配”</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout">
+          <span class="ct">一条总判据</span>
+          如果 2028 年前看不到“中小银行成片重组”，那么中国走的是<b>“拖长版日本”</b>——用时间换空间，代价是年轻人多等十年；如果 2028 年前出现了，那就是<b>“压缩版日本”</b>——痛感集中，但出清更快、之后更容易起来。
+        </div>
+      </section>
+      <section id="s9" aria-labelledby="s9h">
+        <div class="sec-head">
+          <p class="sec-no">第九节</p>
+          <h2 id="s9h">对个人的含义</h2>
+        </div>
+        <div class="sec-rule"></div>
+
+        <p style="font-size:13px;color:var(--gray)">这一节只写 12.1 新增的判断，不重复 9.x。</p>
+
+        <div class="meaning">
+          <div class="m">
+            <div class="mn">一</div>
+            <div>
+              <h3>“稳定”在日本从来没有兑现成“不变化”，只兑现成“不失业”。</h3>
+              <p>日本用终身雇佣换来了低失业率（<span class="num">2.4%</span>），代价是工资三十年不动、非正规率 <span class="num">38.2%</span>、年轻人升不上去。<b>人们想要的“稳定”，在日本的版本里是“稳定地不变穷，也稳定地不变富”。</b></p>
+            </div>
+          </div>
+          <div class="m">
+            <div class="mn">二</div>
+            <div>
+              <h3>工资不涨的环境里，靠工资攒钱是数学上不可能的。</h3>
+              <p>日本名义工资 2025 年仍低于 1997 年。三十年里唯一能积累财富的路径是：进入当时仍在增长的部门（汽车、材料、动漫、观光），或者持有资产（股市 2024 年才收复 1989 年峰值）。</p>
+              <p>对个人的推论：<b>选行业比选公司重要，选“还在增长的部门”比选“稳定的单位”重要</b>——这条对“高校教职 vs 工业界”的选择同样成立：高校在 2028–2032 仍是需求顶峰，2034 之后进入收缩，那时“稳定”会变成“稳定地被降薪”。</p>
+            </div>
+          </div>
+          <div class="m">
+            <div class="mn">三</div>
+            <div>
+              <h3>学历的入口扩张，不会带来出口扩张。</h3>
+              <p>日本女性大学升学率已过半，管理职仍只有 <span class="num">16.3%</span>；博士也一样——入口扩了，教职、终身轨道没有扩。中国的版本是高等教育毛入学率 <span class="num">60%+</span>，而 2026 届毕业生 <span class="num">1,270</span> 万、青年失业率 <span class="num">18.9%</span>。</p>
+              <p>所以“读博”这件事，<b>买的必须是出口（研究岗准入、编制、特定资格），不是学历本身</b>。如果读完发现出口没变，那就是用四年换了张纸——这正是报告 11 得出的同一个结论，只是日本用三十年替我们付了学费。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="sapp" aria-labelledby="sapph">
+        <div class="sec-head">
+          <p class="sec-no">附录</p>
+          <h2 id="sapph">来源与审计附注</h2>
+        </div>
+        <div class="sec-rule"></div>
+
+        <h3 style="margin-top:0">主要数据源</h3>
+        <p style="font-size:14.5px;line-height:1.95">日本总务省统计局、厚生劳动省（每月勤劳统计、人口动态统计）、内阁府（国民经济计算、月例经济报告）、财务省（债务与预算）、日本银行（公定步合、货币供应）、经济产业省（矿工业指数）、SEAJ、Omdia、东京商工调查、帝国数据银行；中国国家统计局、财政部、人民银行、住建部、海关总署、乘联会、中汽协、SNE Research、CPIA；IMF、世界银行、WID.world、OWID。</p>
+
+        <h3>审计附注（7 条）</h3>
+        <details>
+          <summary>附注 1 · 人均 GDP 对比必须拆分汇率与实体</summary>
+          <div class="body"><p>日本“失去的三十年”的 GDP 对比必须拆分汇率与实体——人均 GDP 相对美国从 <span class="num">157%</span> 降到 <span class="num">39%</span>，其中约一半来自日元贬值（<span class="num">94.0</span>→<span class="num">151.5</span>），不能全部归因于增长差。</p></div>
+        </details>
+        <details>
+          <summary>附注 2 · 中日“居民杠杆率”不可直接比较</summary>
+          <div class="body"><p>日本 1990 年 <span class="num">68%</span> 含大量经营性贷款，中国 <span class="num">59.4%</span> 以房贷为主。两个数字放在一起只表示量级，不表示同一口径。</p></div>
+        </details>
+        <details>
+          <summary>附注 3 · 隐性债务三个口径差 6 倍</summary>
+          <div class="body"><p>官方 <span class="num">10.5</span> 万亿 / 城投有息 <span class="num">62–65</span> 万亿 / IMF 广义 <span class="num">164</span> 万亿，凡引用必须标口径。</p></div>
+        </details>
+        <details>
+          <summary>附注 4 · PPI 成因是作者估算</summary>
+          <div class="body"><p>2026 年 PPI <span class="num">+5.7%</span> 的成因（反内卷限产）是<span class="tag tag-est">作者估算</span>，官方未给因果表述。</p></div>
+        </details>
+        <details>
+          <summary>附注 5 · 日本青年问题只有定性、没有序列</summary>
+          <div class="body"><p>日本青年问题（freeter、蛰居、自杀率）的官方数据表本次未取得<span class="tag tag-pend">未获取</span>，报告中相关段落只做定性，不给序列。</p></div>
+        </details>
+        <details>
+          <summary>附注 6 · 创新药 BD 金额两口径未统一</summary>
+          <div class="body"><p>创新药 BD 金额两口径（<span class="num">523</span> 亿 / <span class="num">1,357</span> 亿美元）未统一，正文未引用具体值。</p></div>
+        </details>
+        <details>
+          <summary>附注 7 · 全国设备份额与东京电子单家份额不可混用</summary>
+          <div class="body"><p>日本全国半导体设备份额约 <span class="num">30%</span>，东京电子单家 <span class="num">10.4%</span>——两者不可混用。上一版曾把“日本全国 30%”误记成“TEL 30%”，正文第六节已更正。</p></div>
+        </details>
+      </section>
+
+      <footer class="site-foot">
+        <p class="fh">数据截止与来源说明</p>
+        <p>本页数据截止 <b style="color:var(--ink)">2026-11-14</b>。报告版本 1.0。原文所有结论、数字与口径备注照实转写，未做增删；版式与图表为本页所加，图表所用数值全部取自原文。</p>
+
+        <dl>
+          <dt>官方统计</dt>
+          <dd>日本总务省统计局、厚生劳动省、内阁府、财务省、日本银行、经济产业省；中国国家统计局、财政部、人民银行、住建部、海关总署。</dd>
+          <dt>行业与市场机构</dt>
+          <dd>SEAJ、Omdia、东京商工调查、帝国数据银行、乘联会、中汽协、SNE Research、CPIA。</dd>
+          <dt>国际组织</dt>
+          <dd>IMF、世界银行、WID.world、OWID。</dd>
+          <dt>媒体转述</dt>
+          <dd>仅用于补充单一事件的时点与金额，正文以<span class="tag tag-media">媒体转述</span>标注。</dd>
+        </dl>
+
+        <p class="fine">
+          <b style="color:var(--ink)">三级证据说明。</b>
+          <span class="tag tag-hard">硬数据</span>官方统计口径，可直接引用，须带机构与时点；
+          <span class="tag tag-inst">官方模型</span>IMF／世行／券商与行业协会的测算值，随口径与假设变化，引用时须一并给出假设；
+          <span class="tag tag-est">作者估算</span>本报告自行推断的因果或区间，不可当作官方结论。
+          此外<span class="tag tag-pend">未获取</span>表示该项数据本次未取得，正文只做定性判断；<span class="tag tag-media">媒体转述</span>表示单一来源报道，未经交叉验证。
+        </p>
+      </footer>
+
+      <script>
+      (function(){
+        var doc=document.documentElement;
+        var fill=document.getElementById('progFill');
+        var ticking=false;
+        function upd(){
+          var max=doc.scrollHeight-doc.clientHeight;
+          var p=max>0?(window.pageYOffset||doc.scrollTop)/max*100:0;
+          fill.style.width=Math.max(0,Math.min(100,p))+'%';
+          ticking=false;
+        }
+        window.addEventListener('scroll',function(){
+          if(!ticking){ticking=true;window.requestAnimationFrame(upd);}
+        },{passive:true});
+        window.addEventListener('resize',upd);
+        upd();
+
+        var links=[].slice.call(document.querySelectorAll('a[data-nav]'));
+        function setActive(id){
+          links.forEach(function(a){
+            if(a.getAttribute('href')==='#'+id){a.setAttribute('aria-current','true');}
+            else{a.removeAttribute('aria-current');}
+          });
+        }
+        var secs=[].slice.call(document.querySelectorAll('#s0,#s1,#s2,#s3,#s4,#s5,#s6,#s7,#s8,#s9,#sapp'));
+        if('IntersectionObserver' in window){
+          var io=new IntersectionObserver(function(entries){
+            entries.forEach(function(en){ if(en.isIntersecting){ setActive(en.target.id); } });
+          },{rootMargin:'-15% 0px -72% 0px',threshold:0});
+          secs.forEach(function(s){io.observe(s);});
+        }
+        setActive('s0');
+
+        var wrap=document.getElementById('chartWrap');
+        var tip=document.getElementById('tip');
+        var tipVal=tip.querySelector('b');
+        var tipMeta=tip.querySelector('span');
+
+        function place(x,y){
+          var w=tip.offsetWidth;
+          var cw=wrap.clientWidth;
+          var left=Math.max(w/2+4,Math.min(cw-w/2-4,x));
+          tip.style.left=(left+wrap.scrollLeft)+'px';
+          tip.style.top=Math.max(30,y-14)+'px';
+        }
+        function show(el,ev){
+          tipVal.textContent=el.getAttribute('data-val');
+          tipMeta.textContent=el.getAttribute('data-date')+' · '+el.getAttribute('data-note');
+          tip.hidden=false;
+          var wr=wrap.getBoundingClientRect();
+          if(ev&&ev.clientX){
+            place(ev.clientX-wr.left, ev.clientY-wr.top);
+          }else{
+            var r=el.getBoundingClientRect();
+            place(r.left+r.width/2-wr.left, r.top-wr.top);
+          }
+        }
+        function hide(){tip.hidden=true;}
+        [].slice.call(wrap.querySelectorAll('.hit')).forEach(function(el){
+          el.addEventListener('mouseenter',function(e){show(el,e);});
+          el.addEventListener('mousemove',function(e){show(el,e);});
+          el.addEventListener('mouseleave',hide);
+          el.addEventListener('focus',function(){show(el);});
+          el.addEventListener('blur',hide);
+          el.addEventListener('click',function(e){show(el,e);});
+        });
+
+        var band=document.querySelector('.band-scroll');
+        if(band){
+          band.addEventListener('keydown',function(e){
+            if(e.key==='ArrowRight'){band.scrollLeft+=280;e.preventDefault();}
+            if(e.key==='ArrowLeft'){band.scrollLeft-=280;e.preventDefault();}
+          });
+        }
+      })();
+      </script>
+    </div>
+  </main>
+</div>
+<!--SCRIPTS-->
+<a class="book-toc" href="./index.html" aria-label="返回目录">← 目录</a>
+</body>
+</html>

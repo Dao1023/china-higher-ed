@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>中国高校"三类分化"判决书 · 宏观</title>
+<style>
+  :root{
+    --bg:#0d0e11;          /* 近黑底 */
+    --surface:#16181d;     /* 卡片面 */
+    --line:#2a2d35;        /* 分隔线 */
+    --ink:#e8e4da;         /* 主文字（暖白，衬纸感） */
+    --ink-dim:#9a978e;     /* 次级文字 */
+    --gold:#c9a45c;        /* 金 · 主点缀 */
+    --vermilion:#c0392b;   /* 朱红 · 判决/警示 */
+    --pale:#8fa8b8;        /* 青灰 · 中性数据 */
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{background:var(--bg);color:var(--ink);}
+  body{
+    font-family:"Source Han Serif SC","Noto Serif SC","Songti SC","SimSun",serif;
+    line-height:1.75;font-size:16px;-webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:920px;margin:0 auto;padding:48px 24px 96px;}
+  /* ---------- 印章与题头 ---------- */
+  header{border-bottom:3px double var(--gold);padding-bottom:32px;margin-bottom:48px;position:relative;}
+  .court{color:var(--ink-dim);letter-spacing:.35em;font-size:13px;margin-bottom:16px;}
+  h1{font-size:clamp(28px,5vw,44px);font-weight:700;line-height:1.35;letter-spacing:.04em;}
+  h1 .accent{color:var(--gold);}
+  .subtitle{color:var(--ink-dim);margin-top:12px;font-size:15px;}
+  .seal{
+    position:absolute;top:8px;right:0;width:86px;height:86px;border:3px solid var(--vermilion);
+    border-radius:10px;display:flex;align-items:center;justify-content:center;
+    color:var(--vermilion);font-size:22px;font-weight:700;letter-spacing:.2em;
+    writing-mode:vertical-rl;transform:rotate(6deg);opacity:.85;user-select:none;
+  }
+  @media(max-width:640px){.seal{display:none;}}
+  /* ---------- 编（章）标题 ---------- */
+  .bian{margin:72px 0 28px;display:flex;align-items:baseline;gap:14px;}
+  .bian .num{color:var(--gold);font-size:14px;letter-spacing:.3em;white-space:nowrap;}
+  .bian h2{font-size:clamp(20px,3.4vw,27px);font-weight:700;letter-spacing:.06em;}
+  .bian::after{content:"";flex:1;border-bottom:1px solid var(--line);transform:translateY(-6px);}
+  section{margin-bottom:20px;}
+  h3{font-size:18px;color:var(--gold);margin:32px 0 12px;letter-spacing:.04em;}
+  p{margin:10px 0;color:var(--ink);}
+  p.note,.dim{color:var(--ink-dim);}
+  strong{color:var(--ink);font-weight:700;}
+  .gold{color:var(--gold);} .red{color:var(--vermilion);}
+  /* 置信度标签 */
+  .tag{display:inline-block;font-size:11px;padding:1px 8px;border-radius:3px;margin-left:6px;
+       vertical-align:2px;font-family:"Microsoft YaHei",sans-serif;letter-spacing:.05em;}
+  .t-hard{border:1px solid var(--gold);color:var(--gold);}
+  .t-off{border:1px solid var(--pale);color:var(--pale);}
+  .t-est{border:1px solid var(--ink-dim);color:var(--ink-dim);}
+  /* ---------- 卡片 ---------- */
+  .card{background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--gold);
+        border-radius:6px;padding:20px 22px;margin:18px 0;}
+  .card.verdict{border-left-color:var(--vermilion);}
+  .card h4{font-size:16px;margin-bottom:8px;letter-spacing:.03em;}
+  .card .hammer{color:var(--vermilion);font-weight:700;letter-spacing:.15em;}
+  .verdict-title{font-size:clamp(18px,3vw,24px);margin:8px 0 10px;line-height:1.5;}
+  /* ---------- 情景概率（交互水平条） ---------- */
+  .scen{cursor:pointer;outline:none;}
+  .scen .bar-bg{background:#22252c;border-radius:3px;height:22px;overflow:hidden;margin-top:6px;}
+  .scen .bar{height:100%;border-radius:3px;width:0;transition:width .9s cubic-bezier(.25,.8,.3,1),filter .2s;}
+  .scen:hover .bar,.scen:focus-visible .bar{filter:brightness(1.25);}
+  .scen .label{display:flex;justify-content:space-between;font-size:14px;}
+  .scen .pct{font-family:"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums;color:var(--gold);}
+  .scen .detail{max-height:0;overflow:hidden;transition:max-height .45s ease;color:var(--ink-dim);
+                font-size:14px;padding:0 2px;}
+  .scen.open .detail{max-height:300px;padding-top:10px;}
+  .bA{background:var(--pale);} .bB{background:var(--gold);} .bC{background:var(--vermilion);}
+  /* ---------- 法条前科时间线（政策演进） ---------- */
+  .pre-line{border-left:2px solid var(--line);margin:20px 0 8px 8px;padding-left:22px;}
+  .pre-item{position:relative;margin-bottom:22px;}
+  .pre-item::before{content:"";position:absolute;left:-28px;top:9px;width:10px;height:10px;
+     border-radius:50%;background:var(--bg);border:2px solid var(--gold);}
+  .pre-item.fail::before{border-color:var(--ink-dim);}
+  .pre-item .yr{font-family:"Microsoft YaHei",sans-serif;color:var(--gold);font-size:13px;letter-spacing:.1em;}
+  .pre-item h4{font-size:15px;margin:2px 0;}
+  .pre-item .why{color:var(--ink-dim);font-size:14px;}
+  /* ---------- 时间带（退场时间表） ---------- */
+  .timeline-band{margin:24px 0;}
+  .tl-scale{position:relative;height:14px;}
+  .tl-scale .tick{position:absolute;top:0;transform:translateX(-50%);color:var(--ink-dim);font-size:12px;
+     font-family:"Microsoft YaHei",sans-serif;}
+  .tl-bar{display:flex;height:34px;border-radius:5px;overflow:hidden;border:1px solid var(--line);margin-top:6px;}
+  .tl-bar .seg{display:flex;align-items:center;justify-content:center;font-size:13px;white-space:nowrap;
+     overflow:hidden;color:var(--bg);font-weight:700;letter-spacing:.05em;font-family:"Microsoft YaHei",sans-serif;}
+  .seg1{background:var(--gold);flex:5;} .seg2{background:var(--vermilion);flex:6;color:var(--ink);}
+  .seg3{background:#3d3527;flex:5;color:var(--gold);}
+  .tl-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:16px;}
+  .tl-card{background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--gold);
+     border-radius:6px;padding:14px 16px;font-size:14px;}
+  .tl-card.s2{border-top-color:var(--vermilion);}
+  .tl-card.s3{border-top-color:#6b5a33;}
+  .tl-card b{display:block;font-size:15px;margin-bottom:6px;}
+  .tl-card .rng{color:var(--gold);font-family:"Microsoft YaHei",sans-serif;}
+  /* ---------- SVG 图 ---------- */
+  figure{margin:26px 0;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:18px;}
+  figcaption{color:var(--ink-dim);font-size:13px;margin-top:10px;line-height:1.6;}
+  svg text{font-family:"Microsoft YaHei",sans-serif;}
+  .axis{stroke:var(--line);} .axis-lb{fill:var(--ink-dim);font-size:11px;}
+  .hitbox{cursor:pointer;}
+  #svgTip{position:fixed;pointer-events:none;background:#1e2128;border:1px solid var(--gold);
+     color:var(--ink);padding:8px 12px;border-radius:4px;font-size:13px;max-width:260px;
+     opacity:0;transition:opacity .15s;z-index:10;line-height:1.5;
+     font-family:"Microsoft YaHei",sans-serif;}
+  /* ---------- 表格 ---------- */
+  table{width:100%;border-collapse:collapse;margin:16px 0;font-size:14px;}
+  th{color:var(--gold);text-align:left;border-bottom:2px solid var(--gold);padding:8px 10px;
+     font-weight:700;letter-spacing:.05em;white-space:nowrap;}
+  td{border-bottom:1px solid var(--line);padding:9px 10px;vertical-align:top;}
+  td.num{font-variant-numeric:tabular-nums;font-family:"Microsoft YaHei",sans-serif;white-space:nowrap;}
+  /* ---------- 终审 ---------- */
+  .final{margin-top:56px;border:2px solid var(--gold);border-radius:8px;padding:32px 28px;
+     text-align:center;background:linear-gradient(180deg,var(--surface),var(--bg));}
+  .final .k{color:var(--gold);letter-spacing:.4em;font-size:13px;margin-bottom:16px;}
+  .final p{font-size:clamp(17px,2.8vw,22px);line-height:1.9;font-weight:700;}
+  .final .stamp{margin-top:24px;color:var(--vermilion);letter-spacing:.5em;font-size:15px;}
+  footer{margin-top:64px;border-top:1px solid var(--line);padding-top:20px;color:var(--ink-dim);font-size:13px;}
+  footer a{color:var(--pale);}
+  /* 可读性底线：焦点可见 */
+  a:focus-visible,.scen:focus-visible{outline:2px solid var(--gold);outline-offset:2px;}
+  ::selection{background:var(--gold);color:var(--bg);}
+  @media(max-width:640px){
+    table{display:block;width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;}
+  }
+</style>
+<style id="book-toc-pill">.book-toc{position:fixed;right:16px;bottom:16px;z-index:2147483000;font:500 13px/1.4 "Noto Serif SC","Songti SC","SimSun",serif;letter-spacing:.14em;color:#f4ecd8;background:rgba(24,22,20,.78);border:1px solid rgba(244,236,216,.28);border-radius:999px;padding:8px 15px 8px 13px;text-decoration:none;box-shadow:0 2px 10px rgba(0,0,0,.22);backdrop-filter:blur(4px);transition:opacity .2s}.book-toc:hover{background:rgba(24,22,20,.95);color:#fff}@media print{.book-toc{display:none}}</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="court">高教政策研究 · 终审文书</div>
+  <h1>中国高校<span class="accent">"三类分化"</span>判决书</h1>
+  <p class="subtitle">—— 兼论政策演进与 2027–2035 年政策走向预测 · 2026 年 10 月修订</p>
+  <div class="seal" aria-hidden="true">终审判决</div>
+</header>
+
+<p class="note">本页为《报告1-宏观：中国高校三类分化猜想检验与分层模型》的可视化判决书。文中数据标注三级置信度：
+<span class="tag t-hard">硬数据</span>（教育部统计公报、公开公告等可核实来源）、
+<span class="tag t-off">官方模型</span>（依据官方口径推算）、
+<span class="tag t-est">作者估算</span>（研究推算，置信度最低）。</p>
+
+<!-- ================= 引言 ================= -->
+<div class="bian"><span class="num">引言</span><h2>判决所依据的"新法条"</h2></div>
+<p>2026 年 9 月 20 日，中共中央办公厅、国务院办公厅印发<strong>《关于分类推进高校改革的意见》</strong>。这份文件不再停留于"引导"语汇，而是系统部署了三大板块：</p>
+<table>
+  <thead><tr><th>板块</th><th>核心内容</th></tr></thead>
+  <tbody>
+    <tr><td>优化分类布局结构</td><td>确立"综合性、特色化"基本方向；按隶属关系建立"多元适配"分类模式</td></tr>
+    <tr><td>激发分类发展动能</td><td>提出"优质特色应用型本科院校和学科专业建设工程"（应用型"双优"，遴选约 200 所）</td></tr>
+    <tr><td>健全分类发展机制</td><td>分类管理机制 + 多赛道多主体分类评价 + 资源配置激励</td></tr>
+  </tbody>
+</table>
+<p>但判决必须先审查立法史——<strong>过去十一年，同类"法条"已颁行多部而多未执行到位。前科记录，是预测未来的最佳证据。</strong></p>
+
+<!-- ================= 第一编 政策演进 ================= -->
+<div class="bian"><span class="num">第一编</span><h2>政策演进审查：十一年的"判决前科"</h2></div>
+
+<div class="pre-line">
+  <div class="pre-item fail"><span class="yr">2015</span><h4>《关于引导部分地方普通本科高校向应用型转变的指导意见》</h4>
+    <p class="why">意图推动 600 余所地方本科转型；"自主申报、自愿转变"，无拨款、无评价、无编制配套。全国实质性整体转型不足百所<span class="tag t-est">作者估算</span>——"温柔的口号"。</p></div>
+  <div class="pre-item fail"><span class="yr">2019</span><h4>"职教 20 条"</h4>
+    <p class="why">确立职教类型地位；首批 15 所职业大学属"增量试点"而非"存量改革"，普通本科体系岿然不动。</p></div>
+  <div class="pre-item fail"><span class="yr">2021</span><h4>《关于推动现代职业教育高质量发展的意见》</h4>
+    <p class="why">职本招生不低于高职 10% 的目标靠"升格新增"完成，存量转化被回避。</p></div>
+  <div class="pre-item fail"><span class="yr">2022</span><h4>新《职业教育法》 +"双师型"认定标准</h4>
+    <p class="why">法律意义大于操作意义：类型地位有了"名分"，无"身价"——法条未配置财政与人事杠杆。</p></div>
+  <div class="pre-item"><span class="yr">2025.01</span><h4>《教育强国建设规划纲要（2024–2035）》</h4>
+    <p class="why">首次把分类改革写入 2035 中长期规划，信号层级跃升；但仍是"纲要"而非操作方案。</p></div>
+  <div class="pre-item"><span class="yr">2025</span><h4>教育部 7 场片区调研会</h4>
+    <p class="why">统一各地分类口径，确认"按隶属关系"分类——部属、省属、市属分轨<span class="tag t-off">官方模型</span>。</p></div>
+  <div class="pre-item"><span class="yr">"十五五"</span><h4>"双优"建设 200 所应用型本科</h4>
+    <p class="why">第一次用"真金白银 + 身份标签"推动存量分化，对标"双一流"逻辑造"帽子"。</p></div>
+  <div class="pre-item"><span class="yr">2026.09</span><h4>《关于分类推进高校改革的意见》（集大成）</h4>
+    <p class="why">分类框架、评价、资源配置三机制首次并提，出自两办、配评价与拨款抓手、绑定"十五五"。<strong>但至今无名单、无细则、无拨款公式——执行的"牙齿"尚未长出。</strong></p></div>
+</div>
+
+<h3>地方试点差异：六省市六种口径</h3>
+<table>
+  <thead><tr><th>地区</th><th>分类模式</th><th>特征</th></tr></thead>
+  <tbody>
+    <tr><td>上海</td><td>"四类"</td><td>学术研究 / 应用研究 / 应用技术 / 应用技能，2024 年起"任务清单"管理</td></tr>
+    <tr><td>江西</td><td>"两型四类"</td><td>研究型 / 应用型两大方向细分四类，申报后动态调整</td></tr>
+    <tr><td>北京</td><td>"三类"</td><td>部属高校基本全部自认研究型，分类只对市属高校真正"咬合"</td></tr>
+    <tr><td>广东</td><td>"三类五型"</td><td>配套"冲一流、补短板、强特色"资金分组——分类直接挂拨款</td></tr>
+    <tr><td>山东</td><td>按学位层次</td><td>以博士 / 硕士授权划分梯队，实质是层次分类而非类型分类</td></tr>
+    <tr><td>江苏</td><td>职称单列</td><td>教学为主型、科研为主型等下沉到人事制度</td></tr>
+  </tbody>
+</table>
+<div class="card">
+  <h4><span class="hammer">审查结论</span></h4>
+  <p>"三类"只是方向性定位标签，各地方分类都服务于本地财政与拨款安排。<strong>分类在中国高教治理中的真实身份，是拨款与评价的分轨机制，而非行政编制意义上的管理分类。</strong>这是理解后文一切预测的前提。</p>
+</div>
+
+<!-- ================= 第二编 数据审查 ================= -->
+<div class="bian"><span class="num">第二编</span><h2>数据审查：证据链补强</h2></div>
+
+<h3>一、"85% 博士放弃研究型"——入口拥堵的量化链</h3>
+<figure>
+  <svg id="phdChart" viewBox="0 0 860 300" width="100%" role="img"
+       aria-label="2019至2025年博士年毕业数柱状图：从6.26万增至预计突破10万，六年增长约55%。图下方另有文字说明入口拆解。">
+  </svg>
+  <figcaption>博士年毕业数（万人）<span class="tag t-hard">硬数据</span><span class="tag t-off">官方模型</span>：2019 约 6.26 → 2025 预计突破 10，六年毕业量增长约 55%。2024 年研究生招生 135.68 万，其中博士招生超 13 万，继续扩张——学历通胀与教职拥堵同步发生。
+  悬停/点按柱体可查看明细。</figcaption>
+</figure>
+<div class="card">
+  <h4>研究型教职入口拆解<span class="tag t-est">作者估算</span></h4>
+  <table>
+    <tbody>
+      <tr><td>全国"双一流"及研究型高校每年新聘教职（含预聘）</td><td class="num">约 3–4 万</td></tr>
+      <tr><td>扣除退休流失回补（存量替换）</td><td class="num">−约 1 万</td></tr>
+      <tr><td>博后出站留任占去的实职</td><td class="num">−0.8–1 万</td></tr>
+      <tr><td><strong>留给应届博士的净新增 + 净替换岗位</strong></td><td class="num"><strong>约 2 万 / 年</strong></td></tr>
+    </tbody>
+  </table>
+  <p>以每年 10 万博士毕业、约半数有学术意向计，<strong>应届博士进入研究型教职的比例不足 15%</strong>——"85% 放弃研究型"不是主观皈依应用型，而是<span class="red">入口在物理上只开了 15% 的门</span>。</p>
+  <p class="dim" style="font-size:14px;">佐证（硬数据）：985 高校"非升即走"岗位报录比普遍数十比一乃至百比一；东部某 C9 高校一个预聘教职公示候选人动辄数百人，海归博士年回流约 2–3 万人<span class="tag t-est">作者估算</span>。</p>
+</div>
+
+<h3>二、"600–800 所退场"——出清规模的量化链</h3>
+<ul style="margin:12px 0 12px 22px;">
+  <li><strong>民办高校总量拐点</strong><span class="tag t-hard">硬数据</span>：2021 年前后达约 829 所历史峰值后回落；在校生规模 2023 年前后见顶约 500 万量级。</li>
+  <li><strong>已退场名单</strong><span class="tag t-hard">硬数据</span>：2021 年教育部集中注销 9 所民办/独立学院资格；"转公办、转民办、终止办学"三种方式中，第三种开始常态化。</li>
+  <li><strong>招生缺额与零投档</strong><span class="tag t-hard">硬数据</span>：多省征集志愿大面积缺额，个别民办院校出现"零投档"专业组；2025 年高考报名人数出现下降，首当其冲是民办高校。</li>
+  <li><strong>经费断层</strong><span class="tag t-hard">硬数据</span>：民办高校师均科研经费约 6900 元，仅相当于公办的约 12%；学费依赖度超 80%——在"分类评价 + 拨款激励"新规则下无法购买转型。</li>
+  <li><strong>国际参照</strong><span class="tag t-hard">硬数据</span>：台湾数十所大学退场（退场条例被讥为"僵尸大学法"）；韩国近半数地方大学被评估为存续危机；日本 18 岁人口自 1990 年代高峰腰斩，累计数百家短大、大学停招关校。</li>
+</ul>
+
+<h3>三、"公办职本存活率 ≈ 100%"——扩容与兜底的量化链</h3>
+<figure>
+  <svg id="zbcChart" viewBox="0 0 860 210" width="100%" role="img"
+       aria-label="职业本科扩容时间线：2019年首批15所，2024年9月51所，2026年3月66所，2026年6月达124所，且2026年两批新增37所全部为公办。"></svg>
+  <figcaption>职业本科扩容时间线<span class="tag t-hard">硬数据</span>：2026 年 3 月与 6 月两批合计新增 37 所、<span class="gold">全部为公办</span>——扩容通道已由公办完全垄断。</figcaption>
+</figure>
+<div class="card">
+  <h4>"政府兜底"三件套<span class="tag t-off">官方模型</span><span class="tag t-est">作者估算</span></h4>
+  <p><strong>生均拨款法定化</strong>（多数省份对标高职生均 1.2–2 万元再上浮）＋ <strong>中央与省级职教专项资金</strong>（"双高计划"及地方配套）＋ <strong>地方政府专项债</strong>（职教产教融合项目是专项债重点投向）。公办职本的退场风险被财政结构性地买断了——这正是存活率接近 100% 的制度原因。</p>
+</div>
+
+<!-- ================= 第三编 预测 ================= -->
+<div class="bian"><span class="num">第三编</span><h2>未来预测：2027–2035 年政策走向</h2></div>
+
+<h3>一、高置信度节奏<span class="tag t-off">官方模型</span><span class="tag t-est">作者模型</span></h3>
+<table>
+  <thead><tr><th>预测项</th><th>节奏</th><th>依据</th></tr></thead>
+  <tbody>
+    <tr><td>分类名单</td><td class="num">2027 上半年首批公布</td><td>文件后 12–18 个月内出实施细则的惯例；7 场片区调研已锁地方口径</td></tr>
+    <tr><td>分类评价 + 拨款改革</td><td class="num">2027 试点 → 2028 省级推开 → 2030 前全国覆盖</td><td>上海、广东已有分类评价挂拨款的成熟模板；"十五五"（2026–2030）是拨款公式改革天然窗口</td></tr>
+    <tr><td>应用型"双优"200 所首轮遴选</td><td class="num">2027 启动</td><td>预测偏向：省级重点建设地方大学、产教融合示范校、有硕士点培育潜力的头部应用型、产业密集区（长三角 / 珠三角 / 成渝 / 山东半岛）公办校；<span class="red">民办入围首轮概率低</span>（帽子与财政挂钩，民办无拨款通道）</td></tr>
+  </tbody>
+</table>
+
+<h3>二、法律与制度修订方向</h3>
+<ul style="margin:12px 0 12px 22px;">
+  <li><strong>《职业教育法》</strong>（2030 年前后可能修订，<span class="tag t-est">作者估算</span>）：把职本扩容目标（2035 年职本占本科教育 10–15%）与"应用型本科与职本学分互认、贯通培养"写死，消除两赛道边界模糊。</li>
+  <li><strong>编制与人事</strong>：研究型岗编比继续收紧；应用型获"双师型"单列职称序列与企业兼职编制弹性——江苏职称模式将全国化。</li>
+  <li><strong>《民办教育促进法实施条例》</strong><span class="tag t-est">作者估算</span>：对无法达标的民办高校增设"有序退出 + 学生安置"专章，把退场从"事故"变成"程序"。</li>
+</ul>
+
+<h3>三、政策会在哪里失灵<span class="tag t-est">作者模型</span></h3>
+<div class="card"><h4>① 地方财政付不起转型成本</h4>
+  <p>应用型转型真实成本（实训设备、双师薪酬、产教融合基地）每校需<strong>数亿至数十亿元</strong>。土地财政退坡后，中西部省份连生均拨款达标都吃力——"双优"建设在财政弱省必然缩水为"材料式达标"。</p></div>
+<div class="card"><h4>② 央地博弈</h4>
+  <p>中央要出清，地方要保就业、保稳定、保招生经济（高校是地方消费与地产的锚）。退场将集中发生在<strong>"财政弱 + 人口流出 + 学校无议价权"三重叠加处</strong>。</p></div>
+<div class="card"><h4>③ 评估指标仍走研究型老路</h4>
+  <p>只要硕士点、国家自科基金、EI 论文仍占评价权重，应用型院校就会继续"穿应用型的鞋、走学术型的路"。<strong>全国推广时指标是否真被按类型重写，是政策成败的最细观察点。</strong></p></div>
+
+<h3>四、三情景及概率（2027–2035）<span class="tag t-est">作者模型</span></h3>
+<p class="dim" style="font-size:14px;">点击/回车展开各情景依据。概率为主观校准的贝叶斯判断，其价值在排序而非数值本身。</p>
+<div id="scenarios" style="margin:18px 0;">
+  <div class="card scen" tabindex="0" role="button" aria-expanded="false" data-w="25">
+    <div class="label"><span><strong>情景 A · 顺利推进</strong> <span class="dim">分类—评价—拨款三步 2028 年前闭合</span></span><span class="pct">约 25%</span></div>
+    <div class="bar-bg"><div class="bar bA"></div></div>
+    <div class="detail">"双优"遴选带动存量真转，民办退场程序化。依据：2026 年《意见》层级够高、与"十五五"绑定、地方已有模板。</div>
+  </div>
+  <div class="card scen" tabindex="0" role="button" aria-expanded="true" data-w="45">
+    <div class="label"><span><strong>情景 B · 折中拖延</strong> <span class="gold">（基准情景）</span></span><span class="pct">约 45%</span></div>
+    <div class="bar-bg"><div class="bar bB"></div></div>
+    <div class="detail">名单与评价按期出台，但拨款改革各省自定节奏、指标对学术型老路让步，"双优"变成新一轮"帽子工程"；出清主要靠人口下行自动完成，政策只是顺势加速度。依据：十一年前科全部如此——文件很强，牙齿迟到。</div>
+  </div>
+  <div class="card scen" tabindex="0" role="button" aria-expanded="false" data-w="30">
+    <div class="label"><span><strong>情景 C · 名分化实不出清</strong></span><span class="pct">约 30%</span></div>
+    <div class="bar-bg"><div class="bar bC"></div></div>
+    <div class="detail">地方财政持续承压 + 稳就业优先，分类沦为台账工程：所有学校都有类别、没有学校改变行为。退场被"合并""暂停招生""转为非学历"等软形式吸收，账面高校数几乎不动。依据：2015 年转型文件即此模式完整预演；2026 年《意见》"稳妥推进、合理引导预期"给了不出清以政策台阶。</div>
+  </div>
+</div>
+
+<!-- ================= 退场时间带 ================= -->
+<h3>三段退场时间表（判决二配套）</h3>
+<div class="timeline-band">
+  <div class="tl-scale" aria-hidden="true">
+    <span class="tick" style="left:0%">2028</span>
+    <span class="tick" style="left:31.25%">2032</span>
+    <span class="tick" style="left:62.5%">2038</span>
+    <span class="tick" style="left:100%">2039→</span>
+  </div>
+  <div class="tl-bar" role="img" aria-label="退场时间带：2028至2032年倒下100至150所；2033至2038年再倒300至450所，累计600至800所；2039年后进入长尾。">
+    <div class="seg seg1">第一段 100–150 所</div>
+    <div class="seg seg2">第二段 300–450 所 · 累计 600–800</div>
+    <div class="seg seg3">长尾 / 软退场</div>
+  </div>
+  <div class="tl-cards">
+    <div class="tl-card"><b>第一段 <span class="rng">2028–2032</span></b>倒下 <span class="rng">100–150 所</span>。以每年 18 岁人口下台阶 + 民办招生缺额扩大测算<span class="tag t-off">官方模型</span><span class="tag t-est">作者模型</span>。</div>
+    <div class="tl-card s2"><b>第二段 <span class="rng">2033–2038</span></b>再倒 <span class="rng">300–450 所</span>，累计 <span class="rng">600–800 所</span>。东亚参照支持该区间处于国际经验的保守端。</div>
+    <div class="tl-card s3"><b>第三段 <span class="rng">2039 之后</span></b>残余软退场：合并、暂停招生、转非学历等吸收形式。</div>
+  </div>
+</div>
+
+<!-- ================= 600-800 SVG ================= -->
+<figure>
+  <svg id="exitChart" viewBox="0 0 860 340" width="100%" role="img"
+       aria-label="600至800所累计退场区间图：以约1400所办学实体为基数，带不确定区间的累计退场曲线，2028年起步，2033至2038年陡升，2038年前后达到600至800所区间。"></svg>
+  <figcaption>累计退场高校数（所）区间估计<span class="tag t-off">官方数据</span><span class="tag t-est">作者模型</span>：基数约 1400 所办学实体，15–20% 的高校本体检出清（东亚经验的保守区间）→ 约 200–400 所直接关停 + 加并转等软退场 = 累计 600–800 所退出现有形态。悬停曲线可读数值。</figcaption>
+</figure>
+
+<!-- ================= 第四编 判决 ================= -->
+<div class="bian"><span class="num">第四编</span><h2>判决</h2></div>
+
+<div class="card verdict">
+  <h4><span class="hammer">判决一（维持原判）</span></h4>
+  <p class="verdict-title">研究型赛道：<span class="red">85% 的博士将放弃研究型道路</span></p>
+  <p>入口拆解证明这是<strong>结构性硬约束而非观念问题</strong>：年毕业博士迈向 10 万+<span class="tag t-hard">硬数据</span>，研究型净入口岗位约 2 万量级<span class="tag t-est">作者估算</span>，报录比数十比一已是常态<span class="tag t-hard">硬数据</span>。85% 的"放弃"是被入口决定的。</p>
+</div>
+
+<div class="card verdict">
+  <h4><span class="hammer">判决二（维持原判）</span></h4>
+  <p class="verdict-title">应用型与民办赛道：<span class="red">三段退场时间表成立</span></p>
+  <p>第一段（2028–2032）倒下 100–150 所；第二段（2033–2038）再倒 300–450 所，累计 600–800 所。已注销名单证明退场程序已经启动，零投档案例证明需求端已在投票。</p>
+</div>
+
+<div class="card verdict">
+  <h4><span class="hammer">判决三（维持原判）</span></h4>
+  <p class="verdict-title">公办职业本科存活率 <span class="gold">≈ 100%</span>；民办高校 <span class="gold">50–60% 缓刑</span></p>
+  <p>职本 124 所且 2026 年两批新增全为公办<span class="tag t-hard">硬数据</span>，生均拨款 + 专项 + 专项债三重兜底使其成为唯一"财政买断退场风险"的赛道。民办高校中约 50–60% 地处人口与财政尚可支撑区域，获十年期缓刑，其余进入实质出清。</p>
+</div>
+
+<div class="card verdict">
+  <h4><span class="hammer">终审判决（维持原判）</span></h4>
+  <p class="verdict-title"><span class="red">出清不是分工</span></p>
+  <p>分类改革的话语是"分工"，机制的真实效果是"出清"。分类评价与拨款改革一旦咬合，资源将沿<strong>研究型头部—公办职本</strong>两条轨道集中，中间地带的应用型与民办院校承接的是退场程序而非功能分工。2027–2035 年最可能的路径（情景 B，45%）是：政策以分工之名加速，体系以出清之实完成。</p>
+</div>
+
+<div class="final">
+  <div class="k">判　决　如　下</div>
+  <p>中国高校"三类分化"的终局，<br>不是三类各得其所的分工体系，<br>而是<span class="red">以分类为法律程序的系统性出清</span>。</p>
+  <div class="stamp">本判决为终审判决</div>
+</div>
+
+<!-- ================= 审计附注 ================= -->
+<div class="bian"><span class="num">附注</span><h2>审计附注（核验）</h2></div>
+<ul style="margin:12px 0 12px 22px;color:var(--ink-dim);font-size:14px;">
+  <li>"2025 年高考报名人数骤降约 45 万"在公开口径中无法核实，已弱化为"出现下降"表述。</li>
+  <li>三情景概率（25/45/30）是主观校准的贝叶斯判断而非频率统计，其价值在排序（折中拖延最可能、顺利推进最不可能）而非数值本身。</li>
+  <li>与报告 2 交叉验证成立：本判决"岗位顶点 2026–2030"与需求潮汐"顶峰 2028–2030"同构；情景 B 正是需求潮报告"退休替换主导、政策只加速度"的宏观对应。</li>
+  <li>文中标注"作者估算 / 作者模型"者为研究推算，置信度低于硬数据与官方模型。主要资料来源见原报告文末的来源清单。</li>
+</ul>
+
+<footer>
+  <p>深色判决书主题 · v0 克制配色（≤5 色）+ Heydon 可读性底线 · 纯 HTML + 内联 CSS/JS + 原生 SVG，离线可用，无构建步骤。</p>
+</footer>
+
+</div>
+<div id="svgTip" role="tooltip"></div>
+
+<script>
+(function(){
+  "use strict";
+  var NS="http://www.w3.org/2000/svg";
+  function el(tag,attrs,txt){var e=document.createElementNS(NS,tag);
+    for(var k in attrs)e.setAttribute(k,attrs[k]);
+    if(txt!=null)e.textContent=txt;return e;}
+  var tip=document.getElementById("svgTip");
+  function bindTip(node,text){
+    node.classList.add("hitbox");
+    function show(ev){tip.innerHTML=text;tip.style.opacity=1;move(ev);}
+    function move(ev){var x=ev.clientX+14,y=ev.clientY+14;
+      if(x+280>window.innerWidth)x=ev.clientX-290;
+      tip.style.left=x+"px";tip.style.top=y+"px";}
+    function hide(){tip.style.opacity=0;}
+    node.addEventListener("mouseenter",show);node.addEventListener("mousemove",move);
+    node.addEventListener("mouseleave",hide);
+    node.addEventListener("touchstart",function(e){show(e.touches[0]);},{passive:true});
+    node.addEventListener("touchend",hide);
+  }
+
+  /* ---------- 博士毕业数柱状图 ---------- */
+  (function(){
+    var svg=document.getElementById("phdChart");if(!svg)return;
+    var W=860,H=300,L=56,R=20,T=26,B=44;
+    var data=[
+      {y:2019,v:6.26,c:"硬数据",n:"教育部历年教育统计公报"},
+      {y:2020,v:6.62,c:"硬数据",n:"教育部历年教育统计公报"},
+      {y:2021,v:7.20,c:"硬数据",n:"教育部历年教育统计公报"},
+      {y:2022,v:8.23,c:"硬数据",n:"教育部历年教育统计公报"},
+      {y:2023,v:8.71,c:"硬数据",n:"教育部历年教育统计公报"},
+      {y:2024,v:9.3,c:"官方模型",n:"依据当年在读规模推算"},
+      {y:2025,v:10.0,c:"官方模型",n:"预计突破10万"}
+    ];
+    var vmax=11, iw=W-L-R, ih=H-T-B;
+    function X(i){return L+iw*(i+0.5)/data.length;}
+    function Y(v){return T+ih*(1-v/vmax);}
+    [2,4,6,8,10].forEach(function(v){
+      svg.appendChild(el("line",{x1:L,y1:Y(v),x2:W-R,y2:Y(v),stroke:"#2a2d35","stroke-width":1}));
+      svg.appendChild(el("text",{x:L-8,y:Y(v)+4,"text-anchor":"end",fill:"#9a978e","font-size":11},v));
+    });
+    svg.appendChild(el("line",{x1:L,y1:Y(0),x2:W-R,y2:Y(0),stroke:"#2a2d35","stroke-width":1.5}));
+    var bw=Math.min(52,iw/data.length*0.6);
+    data.forEach(function(d,i){
+      var bar=el("rect",{x:X(i)-bw/2,y:Y(d.v),width:bw,height:Y(0)-Y(d.v),
+        fill:d.c==="硬数据"?"#c9a45c":(d.c==="官方模型"?"#8fa8b8":"#9a978e"),rx:3});
+      svg.appendChild(bar);
+      svg.appendChild(el("text",{x:X(i),y:Y(d.v)-7,"text-anchor":"middle",fill:"#e8e4da","font-size":12},d.v.toFixed(2).replace(/\.?0+$/,"")));
+      svg.appendChild(el("text",{x:X(i),y:H-B+20,"text-anchor":"middle",fill:"#9a978e","font-size":12},d.y+(d.c==="官方模型"?"*":"")));
+      bindTip(bar,"<b>"+d.y+" 年</b>：约 "+d.v+" 万人<br>置信度："+d.c+"<br>"+d.n);
+    });
+    // 15% 入口注释线（示意：右侧净入口对照）
+    svg.appendChild(el("text",{x:L,y:T-10,fill:"#c9a45c","font-size":12,fontWeight:"bold"},"博士年毕业数（万人）·六年增长约55%"));
+    svg.appendChild(el("text",{x:W-R,y:H-B+20,"text-anchor":"end",fill:"#9a978e","font-size":11},"* 官方模型推算"));
+  })();
+
+  /* ---------- 职本扩容时间线 ---------- */
+  (function(){
+    var svg=document.getElementById("zbcChart");if(!svg)return;
+    var W=860,H=210,L=56,R=20,T=30,B=40;
+    var pts=[
+      {t:"2019 首批",v:15,note:"首批15所职业大学起步"},
+      {t:"2024.09",v:51,note:"达51所"},
+      {t:"2026.03",v:66,note:"批复新增15所"},
+      {t:"2026.06",v:124,note:"再批22所且全部为公办；两批合计37所全为公办"}
+    ];
+    var iw=W-L-R, ih=H-T-B, vmax=135;
+    function X(i){return L+iw*i/(pts.length-1);}
+    function Y(v){return T+ih*(1-v/vmax);}
+    [0,40,80,120].forEach(function(v){
+      svg.appendChild(el("line",{x1:L,y1:Y(v),x2:W-R,y2:Y(v),stroke:"#2a2d35"}));
+      svg.appendChild(el("text",{x:L-8,y:Y(v)+4,"text-anchor":"end",fill:"#9a978e","font-size":11},v));
+    });
+    var d="";
+    pts.forEach(function(p,i){d+=(i?" L":"M")+X(i)+" "+Y(p.v);});
+    svg.appendChild(el("path",{d:d,fill:"none",stroke:"#c9a45c","stroke-width":2.5}));
+    pts.forEach(function(p,i){
+      var c=el("circle",{cx:X(i),cy:Y(p.v),r:5,fill:"#0d0e11",stroke:"#c9a45c","stroke-width":2.5});
+      svg.appendChild(c);
+      svg.appendChild(el("text",{x:X(i),y:Y(p.v)-12,"text-anchor":"middle",fill:"#e8e4da","font-size":13,"font-weight":"bold"},p.v+" 所"));
+      svg.appendChild(el("text",{x:X(i),y:H-B+22,"text-anchor":"middle",fill:"#9a978e","font-size":12},p.t));
+      bindTip(c,"<b>"+p.t+"</b>："+p.note+"<br>置信度：硬数据");
+    });
+    svg.appendChild(el("text",{x:L,y:T-12,fill:"#c9a45c","font-size":12,"font-weight":"bold"},"职业本科累计数（所）· 扩容通道已由公办完全垄断"));
+  })();
+
+  /* ---------- 600-800 累计退场区间图 ---------- */
+  (function(){
+    var svg=document.getElementById("exitChart");if(!svg)return;
+    var W=860,H=340,L=64,R=24,T=34,B=48;
+    var iw=W-L-R, ih=H-T-B;
+    var x0=2026,x1=2040,vmax=900;
+    function X(y){return L+iw*(y-x0)/(x1-x0);}
+    function Y(v){return T+ih*(1-v/vmax);}
+    [0,200,400,600,800].forEach(function(v){
+      svg.appendChild(el("line",{x1:L,y1:Y(v),x2:W-R,y2:Y(v),stroke:"#2a2d35"}));
+      svg.appendChild(el("text",{x:L-8,y:Y(v)+4,"text-anchor":"end",fill:"#9a978e","font-size":11},v));
+      svg.appendChild(el("text",{x:L-8,y:Y(v)-6,"text-anchor":"end",fill:"#555",fill:"#9a978e","font-size":10},""));
+    });
+    for(var yr=x0;yr<=x1;yr+=2){
+      svg.appendChild(el("text",{x:X(yr),y:H-B+22,"text-anchor":"middle",fill:"#9a978e","font-size":11},yr));
+    }
+    svg.appendChild(el("line",{x1:L,y1:Y(0),x2:W-R,y2:Y(0),stroke:"#2a2d35","stroke-width":1.5}));
+    // 段落底色
+    svg.appendChild(el("rect",{x:X(2028),y:T,width:X(2032.999)-X(2028),height:ih,fill:"#c9a45c",opacity:0.06}));
+    svg.appendChild(el("rect",{x:X(2033),y:T,width:X(2038.999)-X(2033),height:ih,fill:"#c0392b",opacity:0.07}));
+    svg.appendChild(el("rect",{x:X(2039),y:T,width:X(2040)-X(2039),height:ih,fill:"#6b5a33",opacity:0.08}));
+    svg.appendChild(el("text",{x:X(2030),y:T+16,"text-anchor":"middle",fill:"#c9a45c","font-size":11},"第一段 2028–32"));
+    svg.appendChild(el("text",{x:X(2035.5),y:T+16,"text-anchor":"middle",fill:"#c0392b","font-size":11},"第二段 2033–38"));
+    svg.appendChild(el("text",{x:X(2039.8),y:T+16,"text-anchor":"middle",fill:"#8a7443","font-size":11},"2039+"));
+    // 上界/下界/中位 曲线（分两段斜率：2028-32 到 100-150，2033-38 累计 600-800，之后趋平）
+    var lo=[[2026,0],[2028,0],[2032,100],[2038,600],[2040,620]];
+    var mid=[[2026,0],[2028,0],[2032,125],[2038,700],[2040,720]];
+    var hi=[[2026,0],[2028,10],[2032,150],[2038,800],[2040,820]];
+    function pathOf(pts){var d="";pts.forEach(function(p,i){d+=(i?" L":"M")+X(p[0])+" "+Y(p[1]);});return d;}
+    svg.appendChild(el("path",{d:pathOf(hi),fill:"none",stroke:"#c0392b","stroke-width":1.5,"stroke-dasharray":"5 4",opacity:0.9}));
+    svg.appendChild(el("path",{d:pathOf(lo),fill:"none",stroke:"#8fa8b8","stroke-width":1.5,"stroke-dasharray":"5 4",opacity:0.9}));
+    // 区间填充
+    var area=pathOf(hi)+" L"+X(lo[lo.length-1][0])+" "+Y(lo[lo.length-1][1]);
+    for(var i=lo.length-2;i>=0;i--)area+=" L"+X(lo[i][0])+" "+Y(lo[i][1]);
+    area+=" Z";
+    svg.appendChild(el("path",{d:area,fill:"#c9a45c",opacity:0.18}));
+    svg.appendChild(el("path",{d:pathOf(mid),fill:"none",stroke:"#c9a45c","stroke-width":3}));
+    // 终点标注
+    svg.appendChild(el("circle",{cx:X(2038),cy:Y(700),r:5,fill:"#c9a45c"}));
+    svg.appendChild(el("text",{x:X(2038)+10,y:Y(700)-10,fill:"#e8e4da","font-size":13,"font-weight":"bold"},"累计 600–800 所"));
+    svg.appendChild(el("text",{x:X(2032),y:Y(150)-12,"text-anchor":"middle",fill:"#c9a45c","font-size":12},"100–150 所"));
+    svg.appendChild(el("text",{x:X(2038)-8,y:Y(830),fill:"#c0392b","font-size":11,"text-anchor":"end"},"不确定区间上界"));
+    svg.appendChild(el("text",{x:X(2038)-8,y:Y(560),fill:"#8fa8b8","font-size":11,"text-anchor":"end"},"不确定区间下界"));
+    svg.appendChild(el("text",{x:L,y:T-12,fill:"#c9a45c","font-size":12,"font-weight":"bold"},"累计退场高校数（退出现有形态）· 基数约1400所办学实体 · 出清15–20%"));
+    // 悬停
+    [[2032,"第一段结束（2032）：累计 100–150 所<br>驱动：18岁人口下台阶 + 民办招生缺额扩大"],
+     [2035,"第二段中段（2035）：陡升期<br>东亚参照（台湾数十所/日本数百家/韩国半数地方大学告急）的保守端"],
+     [2038,"第二段结束（2038）：累计 600–800 所<br>即1400所实体 × 15–20% 体检出清（直接关停200–400 + 加并转软退场）"],
+     [2040,"2039 之后：长尾软退场（合并/暂停招生/转非学历）"]]
+    .forEach(function(p){
+      var hit=el("rect",{x:X(p[0])-14,y:T,width:28,height:ih,fill:"transparent"});
+      svg.appendChild(hit);bindTip(hit,"<b>"+p[1]+"</b>");
+    });
+  })();
+
+  /* ---------- 情景条动画 + 展开 ---------- */
+  document.querySelectorAll(".scen").forEach(function(card){
+    var bar=card.querySelector(".bar");
+    var w=card.getAttribute("data-w")*2.6; /* 45% -> ~117px，条宽按相对权重放大便于辨识 */
+    if(card.classList.contains("open"))bar.style.width=w+"%";
+    function toggle(){
+      card.classList.toggle("open");
+      card.setAttribute("aria-expanded",card.classList.contains("open"));
+      if(card.classList.contains("open"))bar.style.width=w+"%";
+    }
+    card.addEventListener("click",toggle);
+    card.addEventListener("keydown",function(e){
+      if(e.key==="Enter"||e.key===" "){e.preventDefault();toggle();}
+    });
+  });
+})();
+</script>
+<a class="book-toc" href="./index.html" aria-label="返回目录">← 目录</a>
+</body>
+</html>
